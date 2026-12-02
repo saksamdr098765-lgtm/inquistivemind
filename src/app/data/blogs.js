@@ -10,12 +10,13 @@ export const blogs = [
     excerpt:
       "New to French exams for Canada PR? Understand what TEF and TCF stand for, how they compare, their score charts, exam duration, and fees — all in one place.",
     category: "TEF/TCF Preparation",
-   author: {
-      name: "Sakshi Goel",
-      credentials: "French Faculty · 10+ Years Teaching Experience · DELF/DALF Trained",
-      image: "/founder.webp",
+    author: {
+      name: "Inquisitive Mind Academy Editorial Team",
+      role: "Academic & Editorial Team",
+      credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+      image: SITE_CONFIG.logo,
       bio:
-        "French language educator with 10+ years of teaching experience, having taught both adults and young learners across different institutions. Experienced in preparing students for TEF/TCF-style examinations, with specialization in French language, communication skills, and exam-oriented preparation across beginner to advanced levels.",
+        "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. Our guides reflect the questions parents, students, and tutors ask us most often.",
     },
      relatedCourses: [
       "french-c2-mastery-course",
@@ -26,8 +27,8 @@ export const blogs = [
       "french-c1-proficiency-course"
     ],
     reviewedBy: {
-      name: "Sakshi Goel",
-      role: "French Faculty",
+      name: SITE_CONFIG.name,
+      role: "Academic Team",
     },
     publishedAt: "August 20, 2026",
     readingTime: "10 min read",
@@ -46,7 +47,7 @@ export const blogs = [
   title:
     "TEF vs TCF Canada: Which Is Easier? Fees & Score Chart 2026",
   description:
-    "TEF or TCF for Canada PR? See which is easier, the key differences, CLB score chart and exam fees in India (₹18,000–₹20,000).",
+    "TEF or TCF for Canada PR? See which is easier, the key differences, CLB score chart and exam fees in India (around ₹26,000).",
   keywords: [
     "What is TEF exam",
     "What is TCF exam",
@@ -69,7 +70,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-         "Short answer: IRCC accepts TEF Canada and TCF Canada equally for Express Entry, so choose the one that fits you. TCF Canada tends to suit beginners (shorter listening clips, progressive difficulty). TEF Canada tends to suit stronger candidates aiming for CLB 7+. Fees in India are roughly ₹18,000–₹20,000 for either. Below: the full comparison, score chart and how to decide.",
+         "Short answer: IRCC accepts TEF Canada and TCF Canada equally for Express Entry, so choose the one that fits you. TCF Canada tends to suit beginners (shorter listening clips, progressive difficulty). TEF Canada tends to suit stronger candidates aiming for CLB 7+. Fees in India are around ₹26,000 for either. Below: the full comparison, score chart and how to decide.",
       },
        {
         type: "heading",
@@ -184,8 +185,8 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TEF Canada exam fee: approximately ₹18,000–₹20,000 (varies by test center)",
-          "TCF Canada exam fee: approximately ₹18,000–₹19,500 (varies by test center)",
+          "TEF Canada exam fee: approximately ₹26,000 (varies by test center)",
+          "TCF Canada exam fee: approximately ₹26,000 (varies by test center)",
           "Additional charges may apply for late registration or rescheduling",
           "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
         ],
@@ -338,7 +339,7 @@ export const blogs = [
   description:
     "Looking for reliable French exam coaching? Book a free consultation with expert tutors, get a personalized study plan, and prepare confidently for TEF or TCF Canada.",
   serviceName: "TEF/TCF Canada Coaching",
-  serviceLink: "/services/tef-tcf-canada-preparation",
+  serviceLink: "/services/tef-canada-coaching-chandigarh",
   bookingLink:
     `https://wa.me/${SITE_CONFIG.whatsapp}?text=Hi%2C%20I%20want%20to%20book%20a%20free%20consultation%20for%20TEF%2FTCF%20Canada%20preparation.%20Please%20share%20the%20available%20batch%20timings.`,
   whatsappLink:
@@ -361,15 +362,16 @@ export const blogs = [
       "Planning to join French classes in Chandigarh? Here's a clear, tutor-verified breakdown of what home tuition, online classes, and group batches actually cost — plus DELF/TEF/TCF exam fees.",
     category: "Fees & Cost Guides",
     author: {
-      name: "Sakshi Goel",
-      credentials: "French Faculty · 10+ Years Teaching Experience · DELF/DALF Trained",
-      image: "/founder.webp",
+      name: "Inquisitive Mind Academy Editorial Team",
+      role: "Academic & Editorial Team",
+      credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+      image: SITE_CONFIG.logo,
       bio:
-        "French language educator with 10+ years of teaching experience, having taught both adults and young learners across different institutions. Experienced in preparing students for TEF/TCF-style examinations, with specialization in French language, communication skills, and exam-oriented preparation across beginner to advanced levels.",
+        "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. Our guides reflect the questions parents, students, and tutors ask us most often.",
     },
     reviewedBy: {
-      name: "Sakshi Goel",
-      role: "French Faculty",
+      name: SITE_CONFIG.name,
+      role: "Academic Team",
     },
     publishedAt: "August 14, 2026",
     lastUpdated: "August 14, 2026",
@@ -538,8 +540,8 @@ export const blogs = [
         type: "list",
         items: [
           "DELF exam fee: varies by level (A1 through B2) and exam center — confirm with your nearest Alliance Française or authorized DELF center",
-          "TEF Canada exam fee: approximately ₹18,000–₹20,000, varies by test center",
-          "TCF Canada exam fee: approximately ₹18,000–₹19,500, varies by test center",
+          "TEF Canada exam fee: approximately ₹26,000, varies by test center",
+          "TCF Canada exam fee: approximately ₹26,000, varies by test center",
           "Fees change periodically — always confirm the latest amount directly with your exam center before booking",
         ],
       },
@@ -712,16 +714,17 @@ export const blogs = [
     id: 3,
     slug: "tcf-canada-exam-guide-registration-fees-score-chart",
     title:
-      "TCF Canada Exam Fees in India 2026 (₹18,000–₹19,500)",
+      "TCF Canada Exam Fees in India 2026 (~₹26,000)",
     excerpt:
-      "TCF Canada exam fees in India are ₹18,000–₹19,500 depending on the centre. Here's the full fee breakdown, registration steps, CLB score chart and exam pattern.",
+      "TCF Canada exam fees in India are around ₹26,000 depending on the centre. Here's the full fee breakdown, registration steps, CLB score chart and exam pattern.",
     category: "TEF/TCF Preparation",
     author: {
-      name: "Sakshi Goel",
-      credentials: "French Faculty · 10+ Years Teaching Experience · DELF/DALF Trained",
-      image: "/founder.webp",
+      name: "Inquisitive Mind Academy Editorial Team",
+      role: "Academic & Editorial Team",
+      credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+      image: SITE_CONFIG.logo,
       bio:
-        "French language educator with 10+ years of teaching experience, having taught both adults and young learners across different institutions. Experienced in preparing students for TEF/TCF-style examinations, with specialization in French language, communication skills, and exam-oriented preparation across beginner to advanced levels.",
+        "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. Our guides reflect the questions parents, students, and tutors ask us most often.",
     },
     relatedCourses: [
       "french-c2-mastery-course",
@@ -732,8 +735,8 @@ export const blogs = [
       "french-c1-proficiency-course"
     ],
     reviewedBy: {
-      name: "Sakshi Goel",
-      role: "French Faculty",
+      name: SITE_CONFIG.name,
+      role: "Academic Team",
     },
     publishedAt: "August 26, 2026",
     readingTime: "9 min read",
@@ -750,9 +753,9 @@ export const blogs = [
 
     seo: {
       title:
-        "TCF Canada Exam Fees in India 2026 (₹18,000–₹19,500)",
+        "TCF Canada Exam Fees in India 2026 (~₹26,000)",
       description:
-        "TCF Canada exam fees in India: ₹18,000–₹19,500 depending on the centre. Registration steps, CLB score chart, exam pattern and booking tips.",
+        "TCF Canada exam fees in India: around ₹26,000 depending on the centre. Registration steps, CLB score chart, exam pattern and booking tips.",
       keywords: [
         "TCF exam fees",
         "TCF Canada exam fees",
@@ -782,7 +785,7 @@ export const blogs = [
         type: "tip",
         title: "TCF Exam Fees at a Glance",
         text:
-          "TCF Canada exam fees in India typically range from ₹18,000–₹19,500, depending on the test center. Some centers charge separately per module if taken individually, and additional charges may apply for late registration or rescheduling. See the full breakdown below.",
+          "TCF Canada exam fees in India are typically around ₹26,000, depending on the test center. Some centers charge separately per module if taken individually, and additional charges may apply for late registration or rescheduling. See the full breakdown below.",
       },
       {
         type: "heading",
@@ -792,7 +795,7 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TCF Canada exam fee: approximately ₹18,000–₹19,500 (varies by test center)",
+          "TCF Canada exam fee: approximately ₹26,000 (varies by test center)",
           "Some centers charge separately for the four modules if taken individually",
           "Additional charges may apply for late registration, rescheduling, or result rechecking",
           "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
@@ -998,7 +1001,7 @@ export const blogs = [
       {
         question: "How much does TCF Canada cost in India?",
         answer:
-          "TCF Canada exam fees in India are typically in the range of ₹18,000–₹19,500, though this varies by test center and is subject to change. Always confirm the current fee directly with your center before booking.",
+          "TCF Canada exam fees in India are typically around ₹26,000, though this varies by test center and is subject to change. Always confirm the current fee directly with your center before booking.",
       },
       {
         question: "How do I prepare for TCF?",
@@ -1036,7 +1039,7 @@ export const blogs = [
       description:
         "Looking for reliable TCF Canada coaching? Book a free consultation with expert tutors, get a personalized study plan, and prepare confidently for your target CLB score.",
       serviceName: "TCF Canada Coaching",
-      serviceLink: "/services/tcf-canada-coaching",
+      serviceLink: "/services/tcf-canada-coaching-chandigarh",
       bookingLink:
         `https://wa.me/${SITE_CONFIG.whatsapp}?text=Hi%2C%20I%20want%20to%20book%20a%20free%20consultation%20for%20TCF%20Canada%20preparation.%20Please%20share%20the%20available%20batch%20timings.`,
       whatsappLink:
@@ -1059,11 +1062,12 @@ export const blogs = [
       "Planning to give TEF Canada for PR? Here's everything you need — registration process, exam fees in India, CLB score chart, exam pattern, and how to prepare.",
     category: "TEF/TCF Preparation",
     author: {
-      name: "Sakshi Goel",
-      credentials: "French Faculty · 10+ Years Teaching Experience · DELF/DALF Trained",
-      image: "/founder.webp",
+      name: "Inquisitive Mind Academy Editorial Team",
+      role: "Academic & Editorial Team",
+      credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+      image: SITE_CONFIG.logo,
       bio:
-        "French language educator with 10+ years of teaching experience, having taught both adults and young learners across different institutions. Experienced in preparing students for TEF/TCF-style examinations, with specialization in French language, communication skills, and exam-oriented preparation across beginner to advanced levels.",
+        "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. Our guides reflect the questions parents, students, and tutors ask us most often.",
     },
     relatedCourses: [
       "french-c2-mastery-course",
@@ -1074,8 +1078,8 @@ export const blogs = [
       "french-c1-proficiency-course"
     ],
     reviewedBy: {
-      name: "Sakshi Goel",
-      role: "French Faculty",
+      name: SITE_CONFIG.name,
+      role: "Academic Team",
     },
     publishedAt: "September 8, 2026",
     readingTime: "9 min read",
@@ -1094,7 +1098,7 @@ export const blogs = [
   title:
     "TEF Canada Exam Fees in India 2026 + Score Chart (CLB 7 & 9)",
   description:
-  "TEF Canada exam fees in India (₹18,000–₹20,000), registration steps, CLB score chart, exam pattern and how to read your TEF results.",
+  "TEF Canada exam fees in India (~₹26,000), registration steps, CLB score chart, exam pattern and how to read your TEF results.",
   keywords: [
     "TEF Canada registration",
     "TEF Canada fees",
@@ -1216,7 +1220,7 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TEF Canada exam fee: approximately ₹18,000–₹20,000 (varies by test center)",
+          "TEF Canada exam fee: approximately ₹26,000 (varies by test center)",
           "Some centers charge separately for individual modules if taken apart from the full test",
           "Additional charges may apply for late registration, rescheduling, or result rechecking",
           "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
@@ -1351,7 +1355,7 @@ export const blogs = [
       {
         question: "How much does the TEF exam cost in India?",
         answer:
-          "TEF Canada exam fees in India are typically in the range of ₹18,000–₹20,000, though this varies by test center and is subject to change. Always confirm the current fee directly with your center before booking.",
+          "TEF Canada exam fees in India are typically around ₹26,000, though this varies by test center and is subject to change. Always confirm the current fee directly with your center before booking.",
       },
       {
         question: "Is the TEF exam hard to pass?",
@@ -1401,15 +1405,16 @@ export const blogs = [
       "How much does a home tutor earn in Chandigarh? See what decides tuition pay, how to calculate your monthly income, and how freshers and college students can start earning.",
     category: "Tutor Careers",
     author: {
-      name: "Sakshi Goel",
-      credentials: "French Faculty · 10+ Years Teaching Experience · DELF/DALF Trained",
-      image: "/founder.webp",
+      name: "Inquisitive Mind Academy Editorial Team",
+      role: "Academic & Editorial Team",
+      credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+      image: SITE_CONFIG.logo,
       bio:
-        "French language educator with 10+ years of teaching experience, having taught both adults and young learners across different institutions. Experienced in preparing students for TEF/TCF-style examinations, with specialization in French language, communication skills, and exam-oriented preparation across beginner to advanced levels.",
+        "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. Our guides reflect the questions parents, students, and tutors ask us most often.",
     },
     reviewedBy: {
-      name: "Sakshi Goel",
-      role: "French Faculty",
+      name: SITE_CONFIG.name,
+      role: "Academic Team",
     },
     relatedCourses: [
       "french-c2-mastery-course",
@@ -1707,11 +1712,12 @@ export const blogs = [
       "DELF exam fees in India for 2026 are ₹11,210 (A1/A2) and ₹13,265 (B1/B2) for external candidates. Here are the levels, exam pattern, passing marks, dates and results.",
     category: "DELF Preparation",
     author: {
-      name: "Sakshi Goel",
-      credentials: "French Faculty · 10+ Years Teaching Experience · DELF/DALF Trained",
-      image: "/founder.webp",
+      name: "Inquisitive Mind Academy Editorial Team",
+      role: "Academic & Editorial Team",
+      credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+      image: SITE_CONFIG.logo,
       bio:
-        "French language educator with 10+ years of teaching experience, having taught both adults and young learners across different institutions. Experienced in preparing students for TEF/TCF-style examinations, with specialization in French language, communication skills, and exam-oriented preparation across beginner to advanced levels.",
+        "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. Our guides reflect the questions parents, students, and tutors ask us most often.",
     },
     relatedCourses: [
       "french-a1-beginner-course",
@@ -1721,8 +1727,8 @@ export const blogs = [
       "delf-b2-exam-prep-masterclass",
     ],
     reviewedBy: {
-      name: "Sakshi Goel",
-      role: "French Faculty",
+      name: SITE_CONFIG.name,
+      role: "Academic Team",
     },
     publishedAt: "October 14, 2026",
     lastUpdated: "October 14, 2026",
@@ -2157,15 +2163,16 @@ export const blogs = [
     "How much does a home tutor cost in Chandigarh? Learn what decides tuition fees, how to estimate your monthly cost, and how to compare tutors beyond price.",
   category: "Fees & Cost Guides",
   author: {
-    name: "Sakshi Goel",
-    credentials: "French Faculty · 10+ Years Teaching Experience · DELF/DALF Trained",
-    image: "/founder.webp",
+    name: "Inquisitive Mind Academy Editorial Team",
+    role: "Academic & Editorial Team",
+    credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+    image: SITE_CONFIG.logo,
     bio:
-      "French language educator with 10+ years of teaching experience, having taught both adults and young learners across different institutions. Experienced in preparing students for TEF/TCF-style examinations, with specialization in French language, communication skills, and exam-oriented preparation across beginner to advanced levels.",
+      "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. Our guides reflect the questions parents, students, and tutors ask us most often.",
   },
   reviewedBy: {
-    name: "Sakshi Goel",
-    role: "French Faculty",
+    name: SITE_CONFIG.name,
+    role: "Academic Team",
   },
  relatedCourses: [
       "french-c2-mastery-course",
@@ -2481,6 +2488,332 @@ export const blogs = [
       "Class 1–12, English & French",
       "Matched to Your Sector",
       "Flexible Timings",
+    ],
+  },
+},
+{
+  id: 9,
+  slug: "best-online-maths-tutor-in-india-how-to-choose",
+  title: "Best Online Maths Tutor in India: 7 Checks Before You Pay",
+  excerpt:
+    "How do you choose the best online maths tutor? Use seven practical checks on teaching style, trial class, board fit, fees and tools before you pay anyone.",
+  category: "Tutor Guides",
+  author: {
+    name: "Inquisitive Mind Academy Editorial Team",
+    role: "Academic & Editorial Team",
+    credentials: "Academic Team · Tutor Matching, Chandigarh Tricity & Online Across India",
+    image: SITE_CONFIG.logo,
+    bio:
+      "The Inquisitive Mind Academy academic team matches students with tutors for live online and home tuition across India and the Tricity. This guide reflects the questions parents and students ask us most often when choosing a maths tutor.",
+  },
+  reviewedBy: {
+    name: SITE_CONFIG.name,
+    role: "Academic Team",
+  },
+  relatedCourses: [
+    "academic-excellence-program",
+    "english-speaking-mastery",
+    "french-language-program",
+  ],
+  publishedAt: "December 2, 2026",
+  lastUpdated: "December 2, 2026",
+  readingTime: "8 min read",
+  coverImage: "/blogs/best-online-maths-tutor-in-india-how-to-choose/cover.webp",
+  featured: false,
+  quickInfo: {
+    courseName: "Choosing an Online Maths Tutor — Parent & Student Guide",
+    duration: "8 mins",
+    mode: "Live Online & Home Tuition",
+    level: "Class 6–12 Maths",
+    batchSize: "1-on-1 & Small Groups",
+    certification: "N/A",
+  },
+
+  seo: {
+    title: "Best Online Maths Tutor in India: 7 Checks Before You Pay",
+    // 56 characters
+    description:
+      "Choosing an online maths tutor? Use these 7 checks on teaching style, trial class, board fit, fees and tools before you pay anyone in India.",
+    // 140 characters
+    keywords: [
+      "best online maths tutor",
+      "best online maths tuition",
+      "how to choose an online maths tutor",
+      "online maths teacher",
+      "online maths tutor fees",
+      "online maths tutor vs coaching",
+    ],
+  },
+
+  tags: [
+    "Online Maths Tutor",
+    "Maths Tuition",
+    "Parents Guide",
+    "How to Choose",
+    "Online Tuition",
+  ],
+
+  content: [
+    {
+      type: "paragraph",
+      text:
+        "Short answer: the best online maths tutor is the one who teaches your child's board and class, works live and 1-on-1, finds the real gap in a trial class, and gives regular practice and feedback. Check seven things before you pay: board and class fit, live versus recorded teaching, a trial class on a hard topic, how the tutor finds gaps, the practice and feedback loop, the tools used, and clear fees and exit terms.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Check 1: Does the Tutor Teach Your Board and Class?",
+    },
+    {
+      type: "paragraph",
+      text:
+        "A tutor who is excellent at Class 12 calculus may be a poor fit for a Class 7 beginner, and a CBSE specialist may not know the ICSE or state-board paper style. Ask which classes and boards the tutor teaches regularly, not which degrees they hold.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Check 2: Is the Teaching Live and 1-on-1?",
+    },
+    {
+      type: "paragraph",
+      text:
+        "Live 1-on-1 lessons let the tutor see your working and stop you at the step where it goes wrong. Recorded videos and apps explain methods but cannot see mistakes, so the same errors repeat. If you only want practice questions, an app may be enough, but if your child is stuck, choose a live tutor.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Check 3: Will the Trial Class Use a Topic Your Child Finds Hard?",
+    },
+    {
+      type: "paragraph",
+      text:
+        "A trial class on an easy topic tells you nothing. Choose a chapter your child struggles with and watch how the tutor explains it, whether they ask questions to check understanding, and how your child responds. Comfortable and curious is a better sign than impressed but nervous.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Check 4: How Does the Tutor Find the Real Gap?",
+    },
+    {
+      type: "paragraph",
+      text:
+        "Most maths problems are old problems in disguise. A weak trigonometry chapter may come from unclear ratios, and a weak calculus unit from shaky algebra. Good tutors start with a short diagnostic and go back to the missing idea before moving forward.",
+    },
+    {
+      type: "tip",
+      title: "Parent Tip",
+      text:
+        "Ask the tutor, 'Which earlier topic do you think is causing this?' A specific answer shows they are diagnosing the gap, while a vague answer such as 'more practice' suggests they are not.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Check 5: Is There a Practice and Feedback Loop?",
+    },
+    {
+      type: "list",
+      items: [
+        "Practice questions set after each lesson, matched to what was just taught",
+        "Written work checked line by line, not just the final answer",
+        "Short timed checks before school tests, so speed is trained too",
+        "A short progress note every few lessons that you can compare with school test scores",
+      ],
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Check 6: What Tools and Set-Up Does the Tutor Use?",
+    },
+    {
+      type: "paragraph",
+      text:
+        "Maths needs a way to write. A digital whiteboard, a tablet or paper held to the camera all work, but a tutor who talks over a static screen does not. Check that the audio is clear and that your child can write in a notebook and show it for correction.",
+    },
+    {
+      type: "interlinking",
+      title: "Find an Online Maths Tutor by Class",
+      description:
+        "Live 1-on-1 online maths tuition matched to your board and class.",
+      items: [
+        {
+          title: "Online Maths Tutor for Class 6–12",
+          description: "Live 1-on-1 lessons with a tutor matched to your board and level, across India.",
+          href: "/services/online-maths-tutor",
+          badge: "Service",
+        },
+        {
+          title: "Online Maths Tuition for Class 9 & 10",
+          description: "Diagnostic, board-style answer writing and timed practice for CBSE, ICSE and state boards.",
+          href: "/services/online-maths-tuition-class-10",
+          badge: "Service",
+        },
+        {
+          title: "Online Maths Tuition for Class 12",
+          description: "Calculus, algebra and vectors with pre-board practice for CBSE, ISC and state boards.",
+          href: "/services/online-maths-tuition-class-12",
+          badge: "Service",
+        },
+        {
+          title: "Maths & Science Tutor in Chandigarh",
+          description: "Prefer a tutor who visits your home? Maths and science tutors across the Tricity.",
+          href: "/services/maths-science-tutor-chandigarh",
+          badge: "Service",
+        },
+      ],
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Check 7: Are Fees, Schedule and Exit Terms Clear?",
+    },
+    {
+      type: "paragraph",
+      text:
+        "Before the first paid class, agree the fee per session or per month, the number of sessions, how missed lessons are handled and how you can change tutors. Avoid paying a long period upfront before you have seen the tutor teach. For a worked example of how to estimate a monthly cost, see our tuition fees guide.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Online Maths Tutor vs App vs Coaching Class",
+    },
+    {
+      type: "list",
+      items: [
+        "Live 1-on-1 tutor: best for students who are stuck, need their written working checked or want a custom pace, and costs more per hour than a group",
+        "Maths app or recorded videos: cheap and flexible, good for extra practice, but cannot see your mistakes or adapt to your gaps",
+        "Coaching class: good for students who understand lessons and benefit from a group and fixed timetable, but the pace is the class average",
+        "A mix often works best: a coaching class or school for the syllabus, plus a tutor for the weak chapters",
+      ],
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Red Flags to Avoid",
+    },
+    {
+      type: "list",
+      items: [
+        "A tutor who will not do a trial class or insists on payment first",
+        "Promises of guaranteed marks, since no honest tutor can guarantee results",
+        "Lessons that are mostly the tutor talking, with little time for your child to solve problems",
+        "No clear plan beyond 'we will cover the syllabus'",
+        "Pressure to pay for a long package before you have seen a single lesson",
+      ],
+    },
+    {
+      type: "warning",
+      title: "Keep Online Lessons Safe",
+      text:
+        "For younger children, keep the device in a shared room, stay nearby for the first few lessons, and keep payments and personal details with the academy rather than sharing them in private chats.",
+    },
+    {
+      type: "heading",
+      level: 2,
+      text: "Conclusion",
+    },
+    {
+      type: "paragraph",
+      text:
+        "The best online maths tutor is the one who fits your child, not the one with the loudest advertising. Check the board fit, insist on live 1-on-1 teaching, use a trial class on a hard topic, and ask how the tutor finds gaps and tracks progress. If those checks pass, you have found a tutor worth paying.",
+    },
+    {
+      type: "interlinking",
+      title: "Fees, Locations & Next Steps",
+      description:
+        "Estimate your monthly cost, or compare online with home tutors near you.",
+      items: [
+        {
+          title: "Home Tuition Fees in Chandigarh: Cost Guide",
+          description: "How tuition fees are decided and how to estimate your monthly cost.",
+          href: "/blogs/home-tuition-fees-in-chandigarh-cost-guide",
+          badge: "Blog",
+        },
+        {
+          title: "Request a Home Tutor",
+          description: "Class 1–12 tutors across Chandigarh, Mohali and Panchkula, with a trial class first.",
+          href: "/services/home-tutor-chandigarh",
+          badge: "Service",
+        },
+        {
+          title: "Home Tuition in Mohali",
+          description: "Tutors matched to your phase or sector for CBSE, ICSE and Punjab Board.",
+          href: "/locations/home-tuition-mohali",
+          badge: "Mohali",
+        },
+        {
+          title: "Home Tuition in Panchkula",
+          description: "Tutors matched to your sector for CBSE and Haryana Board students.",
+          href: "/locations/home-tuition-panchkula",
+          badge: "Panchkula",
+        },
+      ],
+    },
+  ],
+
+  faq: [
+    {
+      question: "Who is the best online maths tutor?",
+      answer:
+        "There is no single best tutor for every student. The best one teaches your child's board and class, explains clearly, finds the real gap in a trial class, and gives regular practice and feedback. Use the seven checks in this guide to compare options.",
+    },
+    {
+      question: "How do I choose an online maths tutor?",
+      answer:
+        "Check the board and class fit, insist on live 1-on-1 lessons, attend a trial class on a topic your child finds hard, ask how the tutor finds gaps and tracks progress, and agree fees and exit terms before paying.",
+    },
+    {
+      question: "Is an online maths tutor worth it?",
+      answer:
+        "It is worth it when your child is stuck, has weak basics or needs written working checked, because a live tutor can fix the exact step. If your child already understands lessons and only needs practice, an app or extra worksheets may be enough.",
+    },
+    {
+      question: "Are online maths tutors effective for weak students?",
+      answer:
+        "Yes, provided the tutor goes back to earlier concepts and the lessons are live and 1-on-1. Weak students benefit from a pace that is not set by a class average.",
+    },
+    {
+      question: "How many online maths sessions a week do I need?",
+      answer:
+        "Two to three sessions a week suit most students, plus practice between lessons. Your tutor can add sessions before exams.",
+    },
+    {
+      question: "Should I choose a group class or a private online maths tutor?",
+      answer:
+        "Choose a private tutor if your child is stuck or needs a custom pace, and a group class if your child understands lessons and benefits from peers and a fixed timetable. Many families use both.",
+    },
+    {
+      question: "Is it safe for my child to learn maths online?",
+      answer:
+        "Yes, with simple precautions: keep the device in a shared room, stay nearby at first, and keep payments and personal details with the academy rather than in private chats.",
+    },
+    {
+      question: "How much should I pay for an online maths tutor?",
+      answer:
+        "Fees depend on the class, 1-on-1 or group, tutor experience and sessions per week, so there is no single rate. Use the formula in our tuition fees guide to estimate a monthly cost and compare quotes only when these factors match.",
+    },
+    {
+      question: "Can I change the tutor if it is not working?",
+      answer:
+        "You should always be able to, and you should agree this before you start. With Inquisitive Mind Academy, if the teaching style does not suit after the trial class, tell us and we look for a better match.",
+    },
+  ],
+
+  cta: {
+    title: "Book a Trial Class With an Online Maths Tutor",
+    description:
+      "Share your class, board and the chapters that trouble you, and we will match a live 1-on-1 tutor and set up a trial lesson.",
+    serviceName: "Online Maths Tutor",
+    serviceLink: "/services/online-maths-tutor",
+    bookingLink:
+      `https://wa.me/${SITE_CONFIG.whatsapp}?text=Hi%2C%20I%20want%20an%20online%20maths%20tutor.%20Class%3A%20__%2C%20Board%3A%20__%2C%20Weak%20chapters%3A%20__.`,
+    whatsappLink:
+      `https://wa.me/${SITE_CONFIG.whatsapp}?text=Hi%2C%20I%20have%20a%20question%20about%20online%20maths%20tuition.`,
+    features: [
+      "Live 1-on-1 Lessons",
+      "Class 6–12, All Major Boards",
+      "Trial Class on a Hard Topic",
+      "Evening & Weekend Timings",
+      "Home Tutor Option in the Tricity",
     ],
   },
 }

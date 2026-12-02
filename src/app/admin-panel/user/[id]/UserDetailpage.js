@@ -690,7 +690,7 @@ export default function UserDetailsPage({ id }) {
             <PortalInput
               label="Phone Number"
               icon={FaPhoneAlt}
-              placeholder="e.g. +91 98765 43210"
+              placeholder="e.g. +91 98552 93752"
               error={errors.phone?.message}
               {...register("phone")}
             />

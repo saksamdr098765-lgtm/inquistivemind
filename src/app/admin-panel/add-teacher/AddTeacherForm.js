@@ -279,7 +279,7 @@ export default function AddTeacherForm() {
             name="phone"
             value={form.phone}
             onChange={handleChange}
-            placeholder="+91 98765 43210"
+            placeholder="+91 98552 93752"
             icon={FaPhoneAlt}
           />
           <PortalSelect

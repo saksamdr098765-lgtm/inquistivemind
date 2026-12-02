@@ -717,7 +717,7 @@ export default function SignUpPage() {
                       <input
                         type="tel"
                         maxLength={10}
-                        placeholder="e.g. 9876543210"
+                        placeholder="e.g. 9855293752"
                         value={teacherProfile.phone}
                         onChange={(e) =>
                           handleTeacherChange("phone", e.target.value.replace(/\D/g, ""))

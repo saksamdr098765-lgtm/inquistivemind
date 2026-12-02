@@ -171,7 +171,7 @@ export default function BlogContent({ content, tags, author, reviewedBy }) {
                     About {author.name}
                   </h3>
                   <p className="text-xs font-semibold text-amber-700">
-                    {author.role || "Certified Language Faculty"}
+                    {author.role || "Academic & Editorial Team"}
                   </p>
                 </div>
 

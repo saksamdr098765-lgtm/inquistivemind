@@ -130,7 +130,7 @@ export default function StudentProfile() {
               <Info
                 icon={<FaPhone />}
                 label="Phone"
-                value="+91 9876543210"
+                value="+91 98552 93752"
               />
 
               <Info
@@ -266,7 +266,7 @@ export default function StudentProfile() {
 
               <ProfileItem
                 label="Guardian Phone"
-                value="+91 9876543210"
+                value="+91 98552 93752"
               />
 
               <ProfileItem

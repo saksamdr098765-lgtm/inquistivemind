@@ -35,7 +35,7 @@ export default function StudentSuccess({ referenceCode, form, onContinue }) {
     }. My Requirement ID is: ${referenceCode || "NEW-LEAD"}. Please help me schedule my free demo class.`
   );
 
-  const whatsappUrl = `https://wa.me/${SITE_CONFIG?.contact?.whatsapp || "919876543210"}?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${whatsappMessage}`;
 
   return (
     <div className="relative overflow-hidden py-3 sm:py-8 lg:py-10 select-none">

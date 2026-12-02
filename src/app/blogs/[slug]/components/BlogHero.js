@@ -80,7 +80,7 @@ export default function BlogHero({ blog }) {
               </p>
 
               <p className="text-xs font-medium text-amber-700">
-                {blog.author?.role || "Certified Language Faculty"}
+                {blog.author?.role || "Academic & Editorial Team"}
               </p>
 
               {blog.author?.credentials && (

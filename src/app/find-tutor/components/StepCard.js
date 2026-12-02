@@ -288,7 +288,7 @@ export function ContactForm({ form, update, isTutor = false }) {
       key: "phone",
       label: "Phone Number (10 digits)",
       type: "tel",
-      placeholder: "e.g. 9876543210",
+      placeholder: "e.g. 9855293752",
       autoCap: "none",
       icon: FaPhone,
       required: true,

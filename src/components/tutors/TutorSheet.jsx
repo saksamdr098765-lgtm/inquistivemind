@@ -18,6 +18,7 @@ import {
   Award,
 } from "lucide-react";
 import { getSubjectTheme } from "@/data/tutors";
+import SITE_CONFIG from "@/app/siteConfig";
 
 export default function TutorSheet({
   tutor,
@@ -45,7 +46,7 @@ export default function TutorSheet({
     const text = encodeURIComponent(
       `Hello Inquisitive Mind Academy! I am interested in booking a trial class with ${tutor.name} (${tutor.primarySubject}).`
     );
-    window.open(`https://wa.me/919876543210?text=${text}`, "_blank");
+    window.open(`https://wa.me/${SITE_CONFIG.whatsapp}?text=${text}`, "_blank");
   };
 
   return (

@@ -12,7 +12,7 @@ export default function BookingForm() {
     course: "english",
   });
 
-  const { whatsappNumber, phone } = SITE_CONFIG;
+  const { whatsapp, phone } = SITE_CONFIG;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -34,7 +34,7 @@ export default function BookingForm() {
 📚 Course: ${form.course}
     `;
 
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(
       message
     )}`;
 

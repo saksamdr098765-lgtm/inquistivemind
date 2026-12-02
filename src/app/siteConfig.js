@@ -7,24 +7,20 @@ const SITE_CONFIG = {
   shortName: "IMA",
   legalName: "Inquisitive Mind Academy",
 
-  tagline: "Master French with Certified Experts - Live Online & Home Tutoring",
+  tagline: "Live Online & Home Tutoring in Chandigarh — Maths, English, French & More",
   description:
-    "Inquisitive Mind Academy offers structured French language courses, DELF/DALF exam preparation, 1-on-1 tutoring, TEF Canada prep, and interactive learning modules. Start your journey to fluency today.",
+    "Inquisitive Mind Academy matches students with tutors for live online and home tuition in Chandigarh, Mohali and Panchkula. Maths, English and French.",
 
   keywords: [
     "Inquisitive Mind Academy",
-    "Learn French Online",
-    "French Language Course",
-    "DELF Preparation Coaching",
-    "French Classes Punjab",
+    "Home Tutor in Chandigarh",
+    "Home Tuition in Mohali",
+    "Home Tuition in Panchkula",
+    "Online Maths Tutor",
+    "Spoken English Classes Chandigarh",
     "French Classes Chandigarh",
-    "French Classes Mohali",
-    "French Classes Ludhiana",
+    "DELF Preparation Coaching",
     "TEF Canada Prep",
-    "French Tutors Near Me",
-    "Spoken French Masterclass",
-    "French Certification",
-    "Foreign Language Academy",
   ],
 
   /* -------------------------------------------------------------------------- */
@@ -65,7 +61,6 @@ const SITE_CONFIG = {
     "Mohali",
     "Panchkula",
     "Zirakpur",
-    "Ludhiana",
     "Online across India",
   ],
 

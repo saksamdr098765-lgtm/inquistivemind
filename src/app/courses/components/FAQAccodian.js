@@ -9,7 +9,7 @@ import SITE_CONFIG from "@/app/siteConfig";
 import { trackWhatsAppClick } from "@/lib/traking";
 import { faqs } from "./faqData";
 
-const { whatsappNumber } = SITE_CONFIG;
+const { whatsapp } = SITE_CONFIG;
 
 export default function FAQAccordion() {
   const [active, setActive] = useState(0);
@@ -19,7 +19,7 @@ export default function FAQAccordion() {
     trackWhatsAppClick("courses");
 
     window.open(
-      `https://wa.me/${whatsappNumber}`,
+      `https://wa.me/${whatsapp}`,
       "_blank"
     );
   };

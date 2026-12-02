@@ -986,8 +986,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
   areasWeServe: [
     { city: "Chandigarh", center: "All Sectors (Home & Online)", href: "/services/home-tutor-chandigarh" },
-    // TODO: replace href with /locations/home-tuition-mohali once that page is published
-    { city: "Mohali", center: "All Phases & Sectors", href: "/services/home-tutor-chandigarh" },
+    { city: "Mohali", center: "All Phases & Sectors", href: "/locations/home-tuition-mohali" },
     { city: "Panchkula", center: "All Sectors", href: "/locations/home-tuition-panchkula" },
     { city: "Online", center: "Live Online From Anywhere", href: "/services/home-tutor-chandigarh" },
   ],
@@ -1445,10 +1444,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     { city: "Chandigarh", center: "All Sectors (Home & Online)", href: "/services/maths-science-tutor-chandigarh" },
     { city: "Mohali", center: "All Phases & Sectors", href: "/locations/home-tuition-mohali" },
     { city: "Panchkula", center: "All Sectors", href: "/locations/home-tuition-panchkula" },
-    { city: "Online", center: "Live Online From Anywhere", href: "/services/maths-science-tutor-chandigarh" },
+    { city: "Online", center: "Live Online From Anywhere", href: "/services/online-maths-tutor" },
   ],
 
   relatedServices: [
+    "online-maths-tutor",
     "home-tutor-chandigarh",
     "spoken-english-classes-chandigarh",
     "home-tutor-jobs-chandigarh",
@@ -1467,25 +1467,719 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       "Hi Inquisitive Mind Academy! I want a maths/science tutor. Class: __, Board: __, Subject: __, Area: __.",
   },
 
-  seo: {
-    title: "Maths & Science Tutor Chandigarh | Inquisitive Mind Academy",
-    // 59 characters
-    description:
-      "Maths, Physics, Chemistry and Biology tutors in Chandigarh for Class 6–12. Home or online 1-on-1 tuition matched to your board, with a trial class.",
-    // 146 characters
-    keywords: [
-      "maths tuition in Chandigarh",
-      "maths tutor in Chandigarh",
-      "physics tutor in Chandigarh",
-      "chemistry tutor in Chandigarh",
-      "biology tutor in Chandigarh",
-      "science tuition in Chandigarh",
-      "class 10 maths tuition",
-      "class 12 physics tutor",
-      "maths tutor in Mohali",
-    ],
+    seo: {
+      title: "Maths & Science Tutor Chandigarh | Inquisitive Mind Academy",
+      // 59 characters
+      description:
+        "Maths, Physics, Chemistry and Biology tutors in Chandigarh for Class 6–12. Home or online 1-on-1 tuition matched to your board, with a trial class.",
+      // 146 characters
+      keywords: [
+        "maths tuition in Chandigarh",
+        "maths tutor in Chandigarh",
+        "physics tutor in Chandigarh",
+        "chemistry tutor in Chandigarh",
+        "biology tutor in Chandigarh",
+        "science tuition in Chandigarh",
+        "class 10 maths tuition",
+        "class 12 physics tutor",
+        "maths tutor in Mohali",
+      ],
+    },
   },
-},
+
+  {
+    slug: "online-maths-tutor",
+    category: "student",
+    targetAudience: "For Class 6–12 Students & Parents Across India",
+    ctaType: "enroll",
+    title: "Online Maths Tutor for Class 6–12 — Live 1-on-1 Across India",
+    subtitle:
+      "Learn Maths From Home With a Tutor Matched to Your Board, Level and Timings.",
+    description:
+      "Find an online maths tutor for Class 6 to 12. Share your class, board and weak chapters, and Inquisitive Mind Academy matches a live 1-on-1 tutor, with a trial class before you pay.",
+    coverImage: "/services/online-maths-tutor/cover.webp",
+
+    trustBadges: [
+      "Live 1-on-1 Online Lessons",
+      "Class 6–12, All Major Boards",
+      "Profile-Checked Tutors",
+      "Trial Class First",
+    ],
+
+    briefOverview: {
+      summary:
+        "Online maths only works when a real tutor watches you work a problem and stops you at the step where it went wrong. Recorded videos and apps cannot do that. Inquisitive Mind Academy teaches live online across India, with home tutoring in the Tricity for families who want it. You share the class, board, weak chapters and timings once, and we match a tutor who teaches that syllabus. Lessons are 1-on-1 on video: the tutor solves on a digital whiteboard or on paper held to the camera while you write alongside. Start with a trial class on a chapter you find hard, then decide.",
+      highlights: [
+        "Live 1-on-1 lessons, not recorded videos or app drills",
+        "CBSE, ICSE, ISC and state-board syllabi for Class 6 to 12",
+        "Learn from home anywhere in India, with evening and weekend slots",
+        "A trial class first, so you judge the tutor before you pay",
+      ],
+    },
+
+    quickInfo: {
+      duration: "Ongoing — Sessions Set by You",
+      mode: "100% Live Online (1-on-1)",
+      level: "Class 6–12 Maths",
+      batchSize: "1-on-1 (Small Group on Request)",
+      certification: "Board-Aligned Syllabus Support",
+    },
+
+    howItWorks: [
+      {
+        step: "01",
+        title: "Tell Us Class, Board & Weak Chapters",
+        desc: "Share the class, school board, the chapters that cause trouble and the days you are free. Mention if you want evening or weekend lessons.",
+      },
+      {
+        step: "02",
+        title: "Get Matched With a Maths Tutor",
+        desc: "We match a tutor who teaches your class and syllabus, based on a profile check and a short demo before the tutor ever reaches you.",
+      },
+      {
+        step: "03",
+        title: "Attend a Trial Class on a Hard Topic",
+        desc: "The trial uses a chapter you actually struggle with, so you see how the tutor explains it. If the style does not suit, tell us and we look for a better match.",
+      },
+      {
+        step: "04",
+        title: "Start Weekly Lessons With Practice",
+        desc: "Lessons combine concept teaching with practice questions and short checks, and you can add more sessions or another subject later.",
+      },
+    ],
+
+    whatsCovered: [
+      {
+        title: "Class 6–8: Strong Foundations",
+        desc: "Fractions, ratios, basic algebra, geometry and mental arithmetic, so the habits that cause trouble later are fixed early.",
+      },
+      {
+        title: "Class 9–10: School Exams & Boards",
+        desc: "Algebra, geometry, trigonometry, mensuration, statistics and probability, with board-style answer writing and timed practice.",
+      },
+      {
+        title: "Class 11–12: Algebra, Calculus & Beyond",
+        desc: "Functions, matrices, calculus, vectors and probability for senior-school and board preparation.",
+      },
+      {
+        title: "Doubt Solving & Homework Support",
+        desc: "Questions from school homework or worksheets worked through step by step, so you learn the method and not only the answer.",
+      },
+      {
+        title: "Test & Exam Revision",
+        desc: "Chapter-wise revision and practice papers before unit tests, half-yearlies and annual exams.",
+      },
+    ],
+
+    whyChooseUs: [
+      {
+        title: "A Tutor Who Watches You Solve",
+        desc: "Mistakes in maths hide in the middle of a solution. A live tutor sees your working as you write and corrects the exact step, which no recorded video can do.",
+      },
+      {
+        title: "Matched by Board and Class",
+        desc: "A tutor who is excellent at Class 12 calculus may not suit a Class 7 beginner. We match by class, board and your specific weak areas.",
+      },
+      {
+        title: "Only a Device and Pen and Paper Needed",
+        desc: "A phone, tablet or laptop with video, a stable connection and a notebook is enough. The tutor handles the whiteboard side.",
+      },
+      {
+        title: "Home Tutor Option in the Tricity",
+        desc: "In Chandigarh, Mohali and Panchkula, you can switch between online and home lessons with the same matching process.",
+      },
+    ],
+
+    pricing: {
+      planName: "Online Maths Tutor — Fee Plan",
+      fee: "Contact for Fee Plan",
+      originalFee: "",
+      duration: "Monthly, Based on Sessions per Week",
+      includes: [
+        "Live 1-on-1 online lessons",
+        "Tutor matched to your class and board",
+        "Trial class on a topic you find hard",
+        "Evening and weekend timings",
+      ],
+      discountNote:
+        "Fees depend on the class, 1-on-1 or small group, and sessions per week, and senior classes usually cost more. Our tuition fees guide shows how to estimate a monthly figure.",
+      pricePageLink: "/blogs/home-tuition-fees-in-chandigarh-cost-guide",
+      pricePageTitle: "Read the Tuition Fees Guide",
+    },
+
+    tutorCallout: {
+      title: "Are You a Maths Tutor?",
+      description:
+        "Teach live online and get matched with students across India and the Tricity.",
+      buttonText: "Apply as an Online Tutor",
+      link: "/services/online-tutor-jobs",
+    },
+
+    faq: [
+      {
+        question: "How does an online maths tutor work?",
+        answer:
+          "You join a live video lesson with your matched tutor. The tutor explains on a digital whiteboard or on paper held to the camera, you solve problems in your own notebook, and the tutor corrects your working in real time. Between lessons you get practice questions to try on your own.",
+      },
+      {
+        question: "Is online maths tuition effective?",
+        answer:
+          "Yes, when the lessons are live, 1-on-1 and focused on your child's gaps. It works less well when it is a recorded video or an app that never sees your working. A trial class tells you quickly whether the format suits your child.",
+      },
+      {
+        question: "Who is the best online maths tutor?",
+        answer:
+          "There is no single best tutor. The best one is the one who teaches your child's board and class, explains clearly, finds the real gap in a trial class and gives regular practice. Our guide to choosing an online maths tutor lists seven checks to use.",
+      },
+      {
+        question: "How much does an online maths tutor cost?",
+        answer:
+          "Fees depend on the class level, whether you choose 1-on-1 or a small group, and how many sessions you take each week. Senior classes and board preparation usually cost more than middle school. Contact us for a fee plan or use the formula in our fees guide.",
+      },
+      {
+        question: "Can I find a maths tutor near me who also teaches online?",
+        answer:
+          "If you live in Chandigarh, Mohali or Panchkula, we can match a home tutor close to you, and you can switch to online lessons during exams or travel. If you live elsewhere in India, online lessons give you the same matching and trial class.",
+      },
+      {
+        question: "What do I need to start online maths classes?",
+        answer:
+          "A phone, tablet or laptop with a camera, a stable internet connection, a quiet place to sit and a notebook and pen. The tutor provides the digital whiteboard.",
+      },
+      {
+        question: "Is an online maths tutor better than a maths app or recorded videos?",
+        answer:
+          "For most students, yes. Apps and videos explain a method but cannot see where you went wrong, so errors repeat. A live tutor spots the exact step and fixes it, which matters most for students who are stuck.",
+      },
+      {
+        question: "Can online lessons help a child who is weak in maths?",
+        answer:
+          "Yes. A 1-on-1 tutor can go back to earlier concepts without the embarrassment of slowing a class down. The trial class is built around a topic your child finds hard, so you can see how the tutor handles a weak area.",
+      },
+      {
+        question: "Which classes and boards do you cover?",
+        answer:
+          "Class 6 to 12 for CBSE, ICSE, ISC and state boards including Punjab and Haryana. Mention your board and class when you request a tutor so we match the right syllabus.",
+      },
+      {
+        question: "Do you teach Vedic maths?",
+        answer:
+          "Our focus is school maths for Class 6 to 12. If you want Vedic maths techniques alongside it, mention that in your request and we will confirm what a tutor can offer.",
+      },
+    ],
+
+    areasWeServe: [
+      { city: "Online across India", center: "Live Online From Anywhere", href: "/services/online-maths-tutor" },
+      { city: "Chandigarh", center: "Home & Online Maths Tutors", href: "/services/maths-science-tutor-chandigarh" },
+      { city: "Mohali", center: "Home & Online Tuition", href: "/locations/home-tuition-mohali" },
+      { city: "Panchkula", center: "Home & Online Tuition", href: "/locations/home-tuition-panchkula" },
+    ],
+
+    relatedServices: [
+      "online-maths-tuition-class-10",
+      "online-maths-tuition-class-12",
+      "maths-science-tutor-chandigarh",
+      "home-tutor-chandigarh",
+    ],
+
+    relatedBlogs: [
+      "best-online-maths-tutor-in-india-how-to-choose",
+      "home-tuition-fees-in-chandigarh-cost-guide",
+    ],
+
+    finalCta: {
+      title: "Book a Trial Class With an Online Maths Tutor",
+      description:
+        "Share your class, board and the chapters that trouble you, and we will match a tutor and set up a trial class.",
+      buttonText: "Request a Maths Tutor",
+      whatsappMsg:
+        "Hi Inquisitive Mind Academy! I want an online maths tutor. Class: __, Board: __, Weak chapters: __.",
+    },
+
+    seo: {
+      title: "Online Maths Tutor in India | Inquisitive Mind Academy",
+      // 54 characters
+      description:
+        "Online maths tutor for Class 6–12 across India. Live 1-on-1 lessons with a tutor matched to your board and level, plus a trial class first.",
+      // 139 characters
+      keywords: [
+        "online maths tutor",
+        "online maths teacher",
+        "online maths classes",
+        "online maths coaching",
+        "private online maths tutor",
+        "online maths tutor India",
+        "maths tutor near me",
+        "online maths tuition near me",
+      ],
+    },
+  },
+
+  {
+    slug: "online-maths-tuition-class-10",
+    category: "student",
+    targetAudience: "For Class 9 & 10 Students Preparing for School Exams and Boards",
+    ctaType: "enroll",
+    title: "Online Maths Tuition for Class 9 & 10 — CBSE, ICSE & State Boards",
+    subtitle:
+      "Fix Class 9 Gaps, Learn to Score Marks for Steps, and Walk Into Boards With Timed Practice.",
+    description:
+      "Online maths tuition for Class 9 and Class 10 with a live 1-on-1 tutor. Algebra, geometry, trigonometry and board-style answer writing for CBSE, ICSE, Punjab and Haryana boards.",
+    coverImage: "/services/online-maths-tuition-class-10/cover.webp",
+
+    trustBadges: [
+      "Class 9 & 10 Specialists",
+      "CBSE, ICSE, PSEB & HBSE",
+      "Live 1-on-1 Lessons",
+      "Trial Class on a Weak Chapter",
+    ],
+
+    briefOverview: {
+      summary:
+        "Class 9 builds the algebra and geometry that Class 10 then tests, and a gap left in Class 9 usually turns into lost marks a year later. Our online maths tuition for Class 9 and 10 starts with a short diagnostic to find which chapters are shaky, then works through your board's syllabus in the order that matters before school tests and boards. Lessons are live and 1-on-1, so the tutor sees every line you write and corrects habits that cost marks, such as skipped steps, missing units and untidy working. Students across India join from home, and Tricity families can switch to a home tutor.",
+      highlights: [
+        "Starts with a diagnostic, so Class 9 gaps are fixed before they reach Class 10",
+        "Step-by-step answer writing practice, because boards reward working, not just answers",
+        "CBSE, ICSE, Punjab Board and Haryana Board syllabi",
+        "Timed practice papers before school tests and pre-boards",
+      ],
+    },
+
+    quickInfo: {
+      duration: "Flexible — Plan Backwards From Your Exam Date",
+      mode: "100% Live Online (1-on-1)",
+      level: "Class 9 & 10 Maths",
+      batchSize: "1-on-1",
+      certification: "Board-Aligned (CBSE / ICSE / PSEB / HBSE)",
+    },
+
+    howItWorks: [
+      {
+        step: "01",
+        title: "Diagnostic on Class 9 and 10 Topics",
+        desc: "A short set of questions across algebra, geometry and trigonometry shows which chapters need rebuilding and which only need practice.",
+      },
+      {
+        step: "02",
+        title: "Chapter Plan Built Around Your Exam Dates",
+        desc: "Share your school test and board dates. The tutor plans the weak chapters first, then revision, so nothing is left for the last week.",
+      },
+      {
+        step: "03",
+        title: "Learn, Then Write the Answer the Examiner Wants",
+        desc: "Each chapter pairs concept teaching with questions solved in board format, with formulas stated, steps shown and units written.",
+      },
+      {
+        step: "04",
+        title: "Timed Papers and Revision",
+        desc: "Closer to the exam, timed practice papers and error review make speed and accuracy habits automatic.",
+      },
+    ],
+
+    whatsCovered: [
+      {
+        title: "Algebra",
+        desc: "Polynomials, linear and quadratic equations and progressions, with the common mistakes in factorising and sign handling targeted directly.",
+      },
+      {
+        title: "Geometry & Coordinate Geometry",
+        desc: "Triangles, circles and coordinate geometry, with proofs and diagrams practised in the format examiners expect.",
+      },
+      {
+        title: "Trigonometry",
+        desc: "Ratios, identities and heights-and-distances problems, with a method for drawing the right diagram first.",
+      },
+      {
+        title: "Mensuration, Statistics & Probability",
+        desc: "Surface areas, volumes, mean, median, mode and probability, including the word problems that trip students up.",
+      },
+      {
+        title: "Answer Writing for Boards",
+        desc: "How to present steps, state formulas, label diagrams and budget time across sections so marks are not lost on presentation.",
+      },
+      {
+        title: "Standard or Basic? Guidance for CBSE Class 10",
+        desc: "Your tutor can help you weigh the Standard and Basic papers against your plans for Class 11 maths, though your school's rules make the final call.",
+      },
+    ],
+
+    whyChooseUs: [
+      {
+        title: "Gaps Fixed at the Root",
+        desc: "If trigonometry fails because ratios were never clear, more practice will not help. The tutor goes back to the missing idea first.",
+      },
+      {
+        title: "Marks Come From Steps",
+        desc: "A correct answer with missing working loses marks. Lessons train you to write solutions the way a board paper rewards.",
+      },
+      {
+        title: "Syllabus Order That Matches Your School",
+        desc: "Tell us where your school has reached, and the tutor runs in step with it so tuition supports classwork instead of competing with it.",
+      },
+      {
+        title: "Practice That Is Timed and Reviewed",
+        desc: "Timed papers are followed by a review of every lost mark, so you see whether the cause was concept, speed or carelessness.",
+      },
+    ],
+
+    pricing: {
+      planName: "Class 9 & 10 Online Maths — Fee Plan",
+      fee: "Contact for Fee Plan",
+      originalFee: "",
+      duration: "Monthly, Based on Sessions per Week",
+      includes: [
+        "Live 1-on-1 online lessons",
+        "Diagnostic and chapter-wise plan",
+        "Board-format practice and timed papers",
+        "Trial class on a weak chapter",
+      ],
+      discountNote:
+        "Fees depend on the class, sessions per week and how close boards are. Our fees guide explains how to estimate a monthly cost before you enquire.",
+      pricePageLink: "/blogs/home-tuition-fees-in-chandigarh-cost-guide",
+      pricePageTitle: "Read the Tuition Fees Guide",
+    },
+
+    tutorCallout: {
+      title: "Are You a Maths Tutor?",
+      description:
+        "Teach Class 9 and 10 maths online and get matched with students across India.",
+      buttonText: "Apply as an Online Tutor",
+      link: "/services/online-tutor-jobs",
+    },
+
+    faq: [
+      {
+        question: "Is online maths tuition good for Class 10 boards?",
+        answer:
+          "Yes, if lessons are live and 1-on-1 and include board-style practice. The tutor can see your working, correct step errors and run timed papers, which are the things that move board marks.",
+      },
+      {
+        question: "When should we start online maths tuition for Class 10?",
+        answer:
+          "Ideally several months before boards, so weak chapters get rebuilt before revision begins. Starting earlier in the academic year also lets the tutor run alongside school instead of cramming. Late starters can still focus on the highest-value chapters.",
+      },
+      {
+        question: "Should my child take Maths Standard or Basic in CBSE Class 10?",
+        answer:
+          "It depends on your child's plans for Class 11. Students who want to study maths further usually need the Standard paper, but your school's rules decide. Discuss it with the school, and your tutor can help you judge whether the Standard paper is realistic.",
+      },
+      {
+        question: "Can a tutor fix Class 9 maths gaps now?",
+        answer:
+          "Yes. The first lessons target the Class 9 concepts that Class 10 depends on, such as algebraic identities and geometry basics, before moving on to new chapters.",
+      },
+      {
+        question: "How many sessions a week does Class 10 maths need?",
+        answer:
+          "Most students do well with two to three sessions a week, plus practice between lessons. Your tutor adjusts the number as exams approach.",
+      },
+      {
+        question: "Do you cover ICSE Class 10 maths?",
+        answer:
+          "Yes. Mention ICSE when you request a tutor, and we match one who teaches that syllabus and paper pattern.",
+      },
+      {
+        question: "Do you have tutors for Punjab Board and Haryana Board Class 10?",
+        answer:
+          "We match tutors for PSEB and HBSE depending on availability. Mention your board in the request so we can confirm a match.",
+      },
+      {
+        question: "Can I book a tutor for just trigonometry or one weak chapter?",
+        answer:
+          "Yes. You can book a short set of lessons focused on a single chapter and extend later if you need more.",
+      },
+      {
+        question: "Is online tuition better than a Class 10 coaching class?",
+        answer:
+          "Coaching suits students who understand lessons and need group practice. Online 1-on-1 tuition suits students who are stuck, need a different pace or want their written working checked. Many students use a tutor to fix weak chapters alongside school.",
+      },
+      {
+        question: "How do I know my child is improving?",
+        answer:
+          "Watch the trial class, compare school test scores over a few weeks, and ask the tutor for short progress notes. Improvement shows first in fewer step errors and faster attempts, then in marks.",
+      },
+      {
+        question: "Does writing on a tablet or paper on camera work for maths?",
+        answer:
+          "Yes. The tutor can solve on a digital whiteboard, and you can write in your notebook and hold it to the camera for corrections.",
+      },
+    ],
+
+    areasWeServe: [
+      { city: "Online across India", center: "Live Online From Anywhere", href: "/services/online-maths-tuition-class-10" },
+      { city: "Chandigarh", center: "Home & Online Maths Tutors", href: "/services/maths-science-tutor-chandigarh" },
+      { city: "Mohali", center: "Home & Online Tuition", href: "/locations/home-tuition-mohali" },
+      { city: "Panchkula", center: "Home & Online Tuition", href: "/locations/home-tuition-panchkula" },
+    ],
+
+    relatedServices: [
+      "online-maths-tutor",
+      "online-maths-tuition-class-12",
+      "maths-science-tutor-chandigarh",
+    ],
+
+    relatedBlogs: [
+      "best-online-maths-tutor-in-india-how-to-choose",
+      "home-tuition-fees-in-chandigarh-cost-guide",
+    ],
+
+    finalCta: {
+      title: "Book a Class 9 or 10 Maths Trial",
+      description:
+        "Tell us the class, board and weakest chapters, and we will match a tutor and set up a trial lesson.",
+      buttonText: "Request a Class 10 Maths Tutor",
+      whatsappMsg:
+        "Hi Inquisitive Mind Academy! I want online maths tuition for Class 9/10. Class: __, Board: __, Weak chapters: __.",
+    },
+
+    seo: {
+      title: "Online Maths Tuition Class 10 | Inquisitive Mind Academy",
+      // 56 characters
+      description:
+        "Online maths tuition for Class 9 and 10 CBSE, ICSE and state boards. 1-on-1 tutor, board exam practice and a trial class on a chapter you find hard.",
+      // 148 characters
+      keywords: [
+        "online maths tuition class 10",
+        "online maths tutor for class 10",
+        "online maths classes for class 10",
+        "online maths tutor for class 9",
+        "online maths classes for class 9",
+        "class 10 maths tuition",
+        "CBSE class 10 maths online tutor",
+        "ICSE class 10 maths online tuition",
+      ],
+    },
+  },
+
+  {
+    slug: "online-maths-tuition-class-12",
+    category: "student",
+    targetAudience: "For Class 11 & 12 Students Preparing for Boards and Pre-Boards",
+    ctaType: "enroll",
+    title: "Online Maths Tuition for Class 12 — CBSE, ISC & State Boards",
+    subtitle:
+      "Calculus, Algebra and Vectors Explained Live, With Practice Built for Board Marks.",
+    description:
+      "Online maths tuition for Class 12 with a live 1-on-1 tutor. Calculus, matrices, vectors and probability for CBSE, ISC, Punjab and Haryana boards, with pre-board practice and a trial class.",
+    coverImage: "/services/online-maths-tuition-class-12/cover.webp",
+
+    trustBadges: [
+      "Class 11 & 12 Maths",
+      "CBSE, ISC, PSEB & HBSE",
+      "Live 1-on-1 Lessons",
+      "Pre-Board Practice",
+    ],
+
+    briefOverview: {
+      summary:
+        "Class 12 maths gives you one year to master topics that build on each other, and a weak Class 11 base shows up first in calculus. Our online maths tuition for Class 12 gives you a live 1-on-1 tutor who explains why a method works, then makes you apply it until you can do it without help. The plan starts with a quick check on Class 11 foundations such as trigonometric identities, sequences and limits, then moves through calculus, algebra, vectors and probability with practice built for board marks. Students across India join from home, and families in the Tricity can pair online lessons with home visits.",
+      highlights: [
+        "Rebuilds shaky Class 11 foundations before they block Class 12 calculus",
+        "Concept-first explanations, then problems from easy to board level",
+        "CBSE, ISC, Punjab Board and Haryana Board syllabi",
+        "Pre-board practice and revision plans from your tutor",
+      ],
+    },
+
+    quickInfo: {
+      duration: "Flexible — One Academic Year or Short Revision Blocks",
+      mode: "100% Live Online (1-on-1)",
+      level: "Class 11 & 12 Maths",
+      batchSize: "1-on-1",
+      certification: "Board-Aligned (CBSE / ISC / PSEB / HBSE)",
+    },
+
+    howItWorks: [
+      {
+        step: "01",
+        title: "Check Class 11 Foundations",
+        desc: "A short set of questions on identities, sequences, limits and functions shows what to repair before the Class 12 chapters stack on top.",
+      },
+      {
+        step: "02",
+        title: "Unit-by-Unit Plan",
+        desc: "Share your school's pace, test dates and pre-board schedule. The tutor sequences calculus, algebra, vectors and probability to match.",
+      },
+      {
+        step: "03",
+        title: "Concept, Then Problems Up to Board Level",
+        desc: "Each topic begins with why the method works, then moves from simple drills to the longer questions that decide the paper.",
+      },
+      {
+        step: "04",
+        title: "Pre-Board Papers and Final Revision",
+        desc: "In the last months, timed papers, error analysis and a revision plan prepare you for the board exam.",
+      },
+    ],
+
+    whatsCovered: [
+      {
+        title: "Calculus",
+        desc: "Limits, continuity, derivatives and their applications, then integrals and differential equations, with methods chosen for accuracy under time pressure.",
+      },
+      {
+        title: "Algebra: Matrices & Determinants",
+        desc: "Operations, inverses, determinants and systems of equations, with attention to the routine mistakes that cost full questions.",
+      },
+      {
+        title: "Relations, Functions & Inverse Trigonometry",
+        desc: "Definitions, types of functions and inverse trigonometric functions, taught through graphs and examples instead of memorised rules.",
+      },
+      {
+        title: "Vectors & Three-Dimensional Geometry",
+        desc: "Vector algebra, lines and planes in space, with diagram drawing practised so the geometry becomes visible.",
+      },
+      {
+        title: "Probability",
+        desc: "Conditional probability, Bayes' theorem and distributions, with word problems practised until setup becomes automatic.",
+      },
+      {
+        title: "Pre-Board & Board Paper Strategy",
+        desc: "How to read the paper, order your attempts, manage time and avoid careless losses on questions you know.",
+      },
+    ],
+
+    whyChooseUs: [
+      {
+        title: "Explains Why, Not Just How",
+        desc: "Calculus rewards understanding. Your tutor shows why a rule works, which makes unfamiliar board questions approachable.",
+      },
+      {
+        title: "Class 11 Gaps Found Early",
+        desc: "Many Class 12 struggles trace back to a Class 11 idea. Checking foundations first prevents wasted weeks.",
+      },
+      {
+        title: "Ready for Your Board's Paper Style",
+        desc: "CBSE, ISC and state boards differ in emphasis and format. Tell us your board and the tutor practises that pattern.",
+      },
+      {
+        title: "Flexible: Full Year or Short Blocks",
+        desc: "Book a full-year plan, or a few weeks before pre-boards focused on the units where you lose the most marks.",
+      },
+    ],
+
+    pricing: {
+      planName: "Class 12 Online Maths — Fee Plan",
+      fee: "Contact for Fee Plan",
+      originalFee: "",
+      duration: "Monthly, Based on Sessions per Week",
+      includes: [
+        "Live 1-on-1 online lessons",
+        "Foundation check and unit-by-unit plan",
+        "Board-level practice and pre-board papers",
+        "Trial class on a topic you find hard",
+      ],
+      discountNote:
+        "Fees depend on sessions per week and the stage of the year, and senior-class tutors usually charge more than middle-school tutors. Our fees guide explains how to estimate a monthly figure.",
+      pricePageLink: "/blogs/home-tuition-fees-in-chandigarh-cost-guide",
+      pricePageTitle: "Read the Tuition Fees Guide",
+    },
+
+    tutorCallout: {
+      title: "Are You a Maths Tutor?",
+      description:
+        "Teach senior-school maths online and get matched with Class 11 and 12 students.",
+      buttonText: "Apply as an Online Tutor",
+      link: "/services/online-tutor-jobs",
+    },
+
+    faq: [
+      {
+        question: "Can an online tutor handle Class 12 calculus?",
+        answer:
+          "Yes. Calculus is well suited to live online teaching because the tutor can sketch graphs and work derivations step by step on a digital whiteboard while you follow and then try similar problems yourself.",
+      },
+      {
+        question: "Is it too late to start maths tuition in Class 12?",
+        answer:
+          "Not usually. Starting earlier is better, but a focused plan on the highest-value units can still help. Tell us your exam dates when you request a tutor so the plan is built backward from them.",
+      },
+      {
+        question: "My Class 11 maths was weak. Can that be fixed now?",
+        answer:
+          "Yes, often quickly if the gap is a few core ideas such as trigonometric identities or functions. The first lessons check those foundations and repair them before moving on to Class 12 topics.",
+      },
+      {
+        question: "Is there a difference between CBSE, ISC and state board Class 12 maths tuition?",
+        answer:
+          "The core topics overlap, but emphasis, question style and marking differ. Tell us your board so your tutor practises the right paper pattern.",
+      },
+      {
+        question: "Can the tutor help with CUET or JEE-style maths too?",
+        answer:
+          "Our tutors teach board maths first. If you also want entrance-exam practice such as CUET, mention it in your request and we will confirm what a tutor can cover.",
+      },
+      {
+        question: "What if my school offers Applied Mathematics instead of core maths?",
+        answer:
+          "Tell us which paper you take. We match a tutor who teaches the syllabus of the subject your school has chosen.",
+      },
+      {
+        question: "How many hours a week does Class 12 maths need?",
+        answer:
+          "Most students do well with two to three lessons a week plus regular practice on their own. Your tutor can increase the sessions before pre-boards.",
+      },
+      {
+        question: "Can the tutor help with pre-board preparation?",
+        answer:
+          "Yes. Closer to the pre-boards the lessons shift to timed papers, error analysis and a revision plan for the units where you lose the most marks.",
+      },
+      {
+        question: "Is online or home tuition better for Class 12?",
+        answer:
+          "Most Class 12 students adapt well to online lessons because the content is conceptual and works on a shared whiteboard. Home tuition in the Tricity is available if you prefer face-to-face help.",
+      },
+      {
+        question: "Why does Class 12 maths tuition cost more than lower classes?",
+        answer:
+          "Senior-class maths needs a tutor with deeper subject knowledge, and board-year lessons are in higher demand. Our fees guide explains the factors, and we quote a fee based on the tutor we match.",
+      },
+    ],
+
+    areasWeServe: [
+      { city: "Online across India", center: "Live Online From Anywhere", href: "/services/online-maths-tuition-class-12" },
+      { city: "Chandigarh", center: "Home & Online Maths Tutors", href: "/services/maths-science-tutor-chandigarh" },
+      { city: "Mohali", center: "Home & Online Tuition", href: "/locations/home-tuition-mohali" },
+      { city: "Panchkula", center: "Home & Online Tuition", href: "/locations/home-tuition-panchkula" },
+    ],
+
+    relatedServices: [
+      "online-maths-tutor",
+      "online-maths-tuition-class-10",
+      "maths-science-tutor-chandigarh",
+    ],
+
+    relatedBlogs: [
+      "best-online-maths-tutor-in-india-how-to-choose",
+      "home-tuition-fees-in-chandigarh-cost-guide",
+    ],
+
+    finalCta: {
+      title: "Book a Class 12 Maths Trial",
+      description:
+        "Share your board, current chapter and exam dates, and we will match a tutor and set up a trial lesson.",
+      buttonText: "Request a Class 12 Maths Tutor",
+      whatsappMsg:
+        "Hi Inquisitive Mind Academy! I want online maths tuition for Class 12. Board: __, Weak units: __, Exam date: __.",
+    },
+
+    seo: {
+      title: "Online Maths Tuition Class 12 | Inquisitive Mind Academy",
+      // 56 characters
+      description:
+        "Online maths tuition for Class 12 CBSE, ISC and state boards. Live 1-on-1 help with calculus, algebra and vectors, plus a trial class first.",
+      // 140 characters
+      keywords: [
+        "online maths tuition class 12",
+        "online maths tutor for class 12",
+        "online maths classes for class 12",
+        "class 12 maths tutor online",
+        "CBSE class 12 maths online tuition",
+        "class 12 calculus tutor online",
+        "ISC class 12 maths tutor",
+      ],
+    },
+  },
 
   // ==========================================
   // TEACHER / TUTOR SERVICES (Jobs & Hiring)
@@ -1963,7 +2657,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       description:
         "Students and parents can request a home or online tutor for French, spoken English and more, with a free trial class.",
       buttonText: "Find a Tutor",
-      link: "/services/french-classes-chandigarh",
+      link: "/services/home-tutor-chandigarh",
     },
 
     faq: [
@@ -2013,7 +2707,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       { city: "Chandigarh", center: "All Sectors", href: "/services/home-tutor-jobs-chandigarh" },
       { city: "Mohali", center: "Phase 3B2 to Phase 11, Sector 62–71", href: "/locations/home-tutor-jobs-mohali" },
       { city: "Panchkula", center: "All Sectors", href: "/locations/french-classes-panchkula" },
-      { city: "Online Global", center: "Work From Anywhere", href: "/services/online-french-tutor-jobs" },
+      { city: "Online Global", center: "Work From Anywhere", href: "/services/online-tutor-jobs" },
     ],
 
     relatedServices: [

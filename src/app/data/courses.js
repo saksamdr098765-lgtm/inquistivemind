@@ -1930,7 +1930,7 @@ export const courses = [
       { title: "Computer Test Simulator", description: "Practice on an interface mimicking the official e-TEF platform with timed questions and audio streams." },
       { title: "Plug-and-Play Speaking Templates", description: "Proven rhetorical outlines for Section A and Section B speaking tasks that keep your answers structured." },
       { title: "Daily Audio-Sprint Drills", description: "Train your ears on fast Quebecois and metropolitan French recordings to overcome acoustic distortion." },
-      { title: "Detailed IRCC Band Prediction", description: "Know your exact NCLC band before booking your ₹28,000 official exam fee." },
+      { title: "Detailed IRCC Band Prediction", description: "Know your exact NCLC band before booking your ₹26,000 official exam fee." },
     ],
     instructor: {
         image: "/founder.webp",

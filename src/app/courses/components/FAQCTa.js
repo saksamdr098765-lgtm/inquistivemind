@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import SITE_CONFIG from "@/app/siteConfig";
 import { trackWhatsAppClick } from "@/lib/traking";
 
-const { whatsappNumber } = SITE_CONFIG;
+const { whatsapp } = SITE_CONFIG;
 
 export default function FAQCTA() {
   const router = useRouter();
@@ -13,7 +13,7 @@ export default function FAQCTA() {
     trackWhatsAppClick("courses");
 
     window.open(
-      `https://wa.me/${whatsappNumber}`,
+      `https://wa.me/${whatsapp}`,
       "_blank"
     );
   };

@@ -13,6 +13,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { toast } from "sonner";
+import SITE_CONFIG from "@/app/siteConfig";
 
 export default function BookingModal({
   isOpen = false,
@@ -57,7 +58,7 @@ export default function BookingModal({
     const text = encodeURIComponent(
       `Hello Inquisitive Mind Academy! I have booked a free trial class for ${studentName || "Student"} with ${tutor.name} (${tutor.primarySubject}) for ${selectedDay || "this week"} at ${selectedSlot || "preferred time"}. Please confirm my booking!`
     );
-    window.open(`https://wa.me/919876543210?text=${text}`, "_blank");
+    window.open(`https://wa.me/${SITE_CONFIG.whatsapp}?text=${text}`, "_blank");
   };
 
   return (

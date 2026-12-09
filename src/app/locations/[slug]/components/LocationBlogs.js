@@ -1,10 +1,33 @@
 import Link from "next/link";
 import { blogs } from "@/app/data/blogs";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight } from "react-icons/fi";
 
 export default function LocationBlogs({ location }) {
   if (!blogs || !blogs.length) return null;
-  const displayBlogs = blogs.slice(0, 2);
+
+  const isTeacher = isTeacherEntity(location);
+  const isFrench = isFrenchEntity(location);
+
+  let matchedBlogs = [];
+  if (Array.isArray(location?.relatedBlogs) && location.relatedBlogs.length) {
+    matchedBlogs = blogs.filter((b) => location.relatedBlogs.includes(b.slug));
+  } else if (isTeacher) {
+    matchedBlogs = blogs.filter((b) => /salary|tutor-jobs/i.test(b.slug));
+  } else if (isFrench) {
+    matchedBlogs = blogs.filter((b) => isFrenchEntity(b));
+  } else {
+    matchedBlogs = blogs.filter((b) => !isFrenchEntity(b) && !/salary/i.test(b.slug));
+  }
+
+  const displayBlogs = matchedBlogs.slice(0, 2);
+  if (!displayBlogs.length) return null;
+
+  const heading = isTeacher
+    ? "Tutor Earnings & Career Guides"
+    : isFrench
+    ? "French Exam Guides & Language Articles"
+    : "Tuition Fees & Study Guides";
 
   return (
     <section className="py-16 bg-white border-b border-slate-100">
@@ -13,10 +36,10 @@ export default function LocationBlogs({ location }) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-yellow-700">
               <FiBookOpen />
-              <span>Blogs Central Hub</span>
+              <span>Helpful Guides</span>
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              French Exam Guides & Language Articles
+              {heading}
             </h2>
           </div>
 

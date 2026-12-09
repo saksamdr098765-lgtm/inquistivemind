@@ -1,7 +1,28 @@
 import Link from "next/link";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 import { FiUserPlus, FiArrowRight } from "react-icons/fi";
 
 export default function LocationTeacherCallout({ location }) {
+  if (!location || isTeacherEntity(location)) return null;
+
+  const isFrench = isFrenchEntity(location);
+  const custom = location.teacherCallout;
+
+  const title =
+    custom?.title ||
+    (isFrench
+      ? `Are You a Certified French Teacher in ${location.city}?`
+      : `Are You a Tutor in ${location.city}?`);
+
+  const description =
+    custom?.description ||
+    (isFrench
+      ? `Join Inquisitive Mind Academy's teaching network for live online batches and 1-on-1 French home tutoring in ${location.city}.`
+      : `Apply to teach school subjects, Spoken English, or languages via home tuition or live online classes in ${location.city}.`);
+
+  const linkHref = custom?.link || "/become-a-tutor";
+  const buttonText = custom?.buttonText || "Apply as a Tutor";
+
   return (
     <section className="py-12 bg-white border-b border-slate-100">
       <div className="mx-auto max-w-5xl px-5 sm:px-6">
@@ -11,20 +32,16 @@ export default function LocationTeacherCallout({ location }) {
               <FiUserPlus className="text-2xl" />
             </div>
             <div>
-              <h3 className="text-xl font-bold text-slate-900">
-                Are You a Certified French Teacher in {location.city}?
-              </h3>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600">
-                Join Inquisitive Mind Academy's teaching network for live online batches and 1-on-1 home tutoring in {location.city}. Flexible hours & competitive compensation.
-              </p>
+              <h3 className="text-xl font-bold text-slate-900">{title}</h3>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600">{description}</p>
             </div>
           </div>
 
           <Link
-            href="/become-a-tutor"
+            href={linkHref}
             className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-xs sm:text-sm font-bold text-white transition-all hover:bg-yellow-500 hover:text-slate-950 shrink-0 shadow-sm"
           >
-            <span>Apply as a Teacher</span>
+            <span>{buttonText}</span>
             <FiArrowRight />
           </Link>
         </div>

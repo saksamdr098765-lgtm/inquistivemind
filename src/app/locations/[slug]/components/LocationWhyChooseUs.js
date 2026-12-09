@@ -1,24 +1,11 @@
 import { FiCheckCircle, FiAward } from "react-icons/fi";
+import { isTeacherEntity } from "@/lib/subjectUtils";
 
 export default function LocationWhyChooseUs({ location }) {
-  const points = location.whyChoose || [
-    {
-      title: "Certified NCLC 9+ & DELF Tutors",
-      description: "Learn directly from native and bilingual language experts with proven track records in DELF & TEF Canada success.",
-    },
-    {
-      title: "Guaranteed Small Batch Sizes (Max 8–10)",
-      description: "Strict student caps per batch ensure every candidate gets at least 25 minutes of dedicated speaking practice per session.",
-    },
-    {
-      title: "Interactive Digital Tools & Audio Drills",
-      description: "Equipped with live interactive digital tools and listening comprehension drills for authentic exam practice.",
-    },
-    {
-      title: "Comprehensive Mock Exam Preparation",
-      description: "Structured curriculum aligned with Alliance Française and FEI standards to ensure passing results.",
-    },
-  ];
+  const points = location?.whyChoose;
+  if (!points || !points.length) return null;
+
+  const isTeacher = isTeacherEntity(location);
 
   return (
     <section className="py-16 bg-white border-b border-slate-100">
@@ -26,13 +13,13 @@ export default function LocationWhyChooseUs({ location }) {
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-yellow-700">
             <FiAward />
-            <span>Teaching Excellence</span>
+            <span>{isTeacher ? "Educator Support" : "Why Families Choose Us"}</span>
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             Why Choose Inquisitive Mind Academy in {location.city}?
           </h2>
           <p className="mt-3 text-base text-slate-600 leading-relaxed">
-            Discover what sets our {location.city} live classes and home tutoring apart for French language mastery, TEF Canada preparation, and official DELF diplomas.
+            {location.whyChooseSubtitle || location.shortDescription}
           </p>
         </div>
 
@@ -55,7 +42,7 @@ export default function LocationWhyChooseUs({ location }) {
               </div>
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-bold text-yellow-700">
                 <FiCheckCircle />
-                <span>Verified Quality</span>
+                <span>{location.city}</span>
               </div>
             </div>
           ))}

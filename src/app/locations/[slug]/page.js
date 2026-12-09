@@ -107,7 +107,7 @@ export default async function LocationPage({ params }) {
           <LocationHowToApply location={location} />
 
           {/* 6. Other Services Offered */}
-          <LocationOtherServices />
+          <LocationOtherServices location={location} />
 
           {/* 7. Other Locations We Serve */}
           <LocationOtherAreas currentSlug={location.slug} />

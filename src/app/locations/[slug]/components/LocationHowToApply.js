@@ -2,27 +2,75 @@ import Link from "next/link";
 import SITE_CONFIG from "@/app/siteConfig";
 import { FiEdit3, FiCheckCircle, FiArrowRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 
 export default function LocationHowToApply({ location }) {
-  const steps = [
-    {
-      step: "Step 01",
-      title: "Select Course & Batch Timing",
-      desc: `Choose from French A1-B2, TEF Canada prep, or Spoken French modules in live online or 1-on-1 home tutoring slots for ${location.city}.`,
-    },
-    {
-      step: "Step 02",
-      title: "Book Free Demo & Placement Evaluation",
-      desc: `Attend a free live online trial session or take a quick diagnostic level test with a senior instructor.`,
-    },
-    {
-      step: "Step 03",
-      title: "Complete Registration & Start Classes",
-      desc: `Finalize seat reservation, receive your digital workbooks, and begin your live interactive French classes.`,
-    },
-  ];
+  if (!location) return null;
 
-  const whatsappMsg = `Hi Inquisitive Mind Academy, I want to apply for batch enrollment for ${location.city}.`;
+  const isTeacher = isTeacherEntity(location);
+  const isFrench = isFrenchEntity(location);
+
+  const defaultSteps = isTeacher
+    ? [
+        {
+          step: "Step 01",
+          title: "Share Subjects, Areas & Timings",
+          desc: `Tell us the classes or subjects you teach, your preferred sectors in ${location.city}, and when you are free for home or online sessions.`,
+        },
+        {
+          step: "Step 02",
+          title: "Profile Check & Short Demo",
+          desc: "Complete a quick profile review and short demonstration so we can match you with fitting student requests.",
+        },
+        {
+          step: "Step 03",
+          title: "Start Teaching Matched Students",
+          desc: `Receive student enquiries in ${location.city} or live online and begin lessons on your agreed schedule.`,
+        },
+      ]
+    : isFrench
+    ? [
+        {
+          step: "Step 01",
+          title: "Share Your French Goal & Timing",
+          desc: `Tell us your target level (A1–B2, DELF, TEF Canada or TCF Canada) and preferred schedule in ${location.city} or live online.`,
+        },
+        {
+          step: "Step 02",
+          title: "Attend a Free Trial & Level Check",
+          desc: "Join a live session to check your current French level and see how the tutor teaches before you enrol.",
+        },
+        {
+          step: "Step 03",
+          title: "Begin Structured Batches or 1-on-1",
+          desc: "Confirm your batch or 1-on-1 slot and start live interactive classes.",
+        },
+      ]
+    : [
+        {
+          step: "Step 01",
+          title: "Share Class, Subject & Sector",
+          desc: `Tell us the student's class, school board, subjects needed, and your sector or phase in ${location.city}.`,
+        },
+        {
+          step: "Step 02",
+          title: "Attend a Trial Class First",
+          desc: "Meet the matched tutor in a trial lesson before making any monthly commitment.",
+        },
+        {
+          step: "Step 03",
+          title: "Start Home or Live Online Tuition",
+          desc: `Begin regular weekly sessions in ${location.city} or switch to online mode whenever convenient.`,
+        },
+      ];
+
+  const steps = Array.isArray(location.howToApply) && location.howToApply.length
+    ? location.howToApply
+    : defaultSteps;
+
+  const whatsappMsg = isTeacher
+    ? `Hi ${SITE_CONFIG.name}, I want to apply for tutor opportunities in ${location.city}.`
+    : `Hi ${SITE_CONFIG.name}, I want to enquire about classes/tutoring in ${location.city}.`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
@@ -31,13 +79,15 @@ export default function LocationHowToApply({ location }) {
         <div className="text-center max-w-3xl mx-auto mb-12">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-yellow-700">
             <FiEdit3 />
-            <span>Admission Process</span>
+            <span>{isTeacher ? "Application Process" : "How to Get Started"}</span>
           </span>
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            How To Apply & Enroll for {location.city}
+            {isTeacher
+              ? `How To Apply as a Tutor in ${location.city}`
+              : `How To Book a Trial Class in ${location.city}`}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600">
-            Follow these 3 easy steps to reserve your seat in the upcoming batch for {location.city}.
+            {location.shortDescription}
           </p>
         </div>
 
@@ -67,14 +117,13 @@ export default function LocationHowToApply({ location }) {
               <div className="mt-6 pt-4 border-t border-slate-100">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700">
                   <FiCheckCircle className="text-yellow-500" />
-                  <span>Simple Registration</span>
+                  <span>{isTeacher ? "Direct Application" : "Simple Setup"}</span>
                 </span>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Dual Conversion Actions */}
         <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
           <a
             href={whatsappUrl}
@@ -86,10 +135,10 @@ export default function LocationHowToApply({ location }) {
             <span>Message on WhatsApp</span>
           </a>
           <Link
-            href="/find-tutor"
+            href={isTeacher ? "/become-a-tutor" : "/find-tutor"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-7 py-4 text-base font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-xs"
           >
-            <span>Find a Tutor</span>
+            <span>{isTeacher ? "Fill Tutor Application Form" : "Find a Tutor"}</span>
             <FiArrowRight />
           </Link>
         </div>

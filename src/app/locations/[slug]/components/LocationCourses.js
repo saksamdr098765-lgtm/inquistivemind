@@ -1,12 +1,22 @@
 import Link from "next/link";
 import { courses } from "@/app/data/courses";
-import { FiBookOpen, FiArrowRight, FiClock, FiCheckCircle } from "react-icons/fi";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
+import { FiBookOpen, FiArrowRight, FiClock } from "react-icons/fi";
 
 export default function LocationCourses({ location }) {
-  const locationCourses = courses.filter((c) =>
-    (location.courses || []).includes(c.slug)
-  );
-  const displayCourses = locationCourses.length ? locationCourses : courses.slice(0, 3);
+  if (!location || isTeacherEntity(location)) return null;
+
+  const courseSlugs = Array.isArray(location.courses) ? location.courses : [];
+  const displayCourses = courses.filter((c) => courseSlugs.includes(c.slug));
+
+  if (!displayCourses.length) return null;
+
+  const isFrench = isFrenchEntity(location);
+  const heading =
+    location.coursesHeading ||
+    (isFrench
+      ? `Popular French Courses in ${location.city}`
+      : `Programs & Subjects Covered in ${location.city}`);
 
   return (
     <section className="py-16 bg-white border-b border-slate-100">
@@ -15,10 +25,10 @@ export default function LocationCourses({ location }) {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-yellow-700">
               <FiBookOpen />
-              <span>{location.city} Batches</span>
+              <span>{location.city} Programs</span>
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              Popular French Courses at {location.city}
+              {heading}
             </h2>
           </div>
 
@@ -45,22 +55,18 @@ export default function LocationCourses({ location }) {
                   {c.title}
                 </h3>
                 <p className="mt-2 text-xs text-slate-600 line-clamp-2 leading-relaxed">
-                  {c.shortDescription}
+                  {c.shortDescription || c.heroSubtitle}
                 </p>
 
-                <div className="mt-4 flex items-center gap-2 text-xs text-slate-500 font-medium">
-                  <FiClock className="text-yellow-500" />
-                  <span>{c.duration}</span>
-                </div>
+                {(c.duration || c.durationWeeks) && (
+                  <div className="mt-4 flex items-center gap-2 text-xs text-slate-500 font-medium">
+                    <FiClock className="text-yellow-500" />
+                    <span>{c.duration || `${c.durationWeeks} Weeks`}</span>
+                  </div>
+                )}
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-                {/* <div>
-                  <span className="text-[10px] uppercase text-slate-400 font-bold">Course Fee</span>
-                  <p className="text-base font-extrabold text-slate-900">
-                    ₹{c.price?.toLocaleString()}
-                  </p>
-                </div> */}
                 <Link
                   href={`/courses/${c.slug}`}
                   className="rounded-full bg-yellow-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-yellow-400 transition-all shadow-xs"

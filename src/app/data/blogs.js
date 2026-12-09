@@ -45,9 +45,9 @@ export const blogs = [
   
    seo: {
   title:
-    "TEF vs TCF Canada: Which Is Easier? Fees & Score Chart 2026",
+    "TEF vs TCF Canada: Which Is Easier? CLB Chart & Fees",
   description:
-    "TEF or TCF for Canada PR? See which is easier, the key differences, CLB score chart and exam fees in India (around ₹26,000).",
+    "Compare TEF vs TCF Canada for Express Entry PR: difficulty for beginners vs B2+, exam format, CLB 7 & 9 scores, and India fees. Book a free coaching demo.",
   keywords: [
     "What is TEF exam",
     "What is TCF exam",
@@ -753,9 +753,9 @@ export const blogs = [
 
     seo: {
       title:
-        "TCF Canada Exam Fees in India 2026 (~₹26,000)",
+        "TCF Canada Exam Fees in India, Score Chart & Guide",
       description:
-        "TCF Canada exam fees in India: around ₹26,000 depending on the centre. Registration steps, CLB score chart, exam pattern and booking tips.",
+        "See TCF Canada exam fees in India, Alliance Francaise registration steps, adaptive pattern, CLB 4–9 score chart, and preparation tips. Book a free demo.",
       keywords: [
         "TCF exam fees",
         "TCF Canada exam fees",
@@ -1096,9 +1096,9 @@ export const blogs = [
 
   seo: {
   title:
-    "TEF Canada Exam Fees in India 2026 + Score Chart (CLB 7 & 9)",
+    "TEF Canada Exam Fees in India, CLB Chart & Results",
   description:
-  "TEF Canada exam fees in India (~₹26,000), registration steps, CLB score chart, exam pattern and how to read your TEF results.",
+    "Check TEF Canada exam fees in India, test centre registration, 4-skill pattern, CLB 7 & 9 score chart, and how to read your results. Book a free demo.",
   keywords: [
     "TEF Canada registration",
     "TEF Canada fees",
@@ -1745,10 +1745,9 @@ export const blogs = [
     },
 
     seo: {
-      title: "DELF Exam Fees in India 2026: A1–B2 Cost, Levels & Pattern",
-    
+      title: "DELF Exam Fees in India: A1–B2 Cost, Dates & Pattern",
       description:
-      "DELF exam fees in India 2026: ₹11,210 for A1/A2 and ₹13,265 for B1/B2 (external candidates, incl. GST). Levels, pattern, passing marks and dates.",
+        "Check DELF exam fees in India by level (A1 to B2), internal vs external rules, exam pattern, passing marks, dates, and registration. Book a free DELF demo.",
       keywords: [
         "DELF exam",
         "DELF exam fees in India",

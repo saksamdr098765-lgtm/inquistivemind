@@ -1,67 +1,76 @@
 import React, { Suspense } from 'react'
 import StudentOnboarding from './components/StudentOnboarding'
+import { getSiteUrl } from '@/lib/siteUrl'
 
-export const metadata = {
-  title: "Find a Tutor Online | Inquisitive Mind Academy",
+export async function generateMetadata({ searchParams }) {
+  const resolvedSearchParams = (await searchParams) || {};
+  const hasQueryParams = Object.keys(resolvedSearchParams).length > 0;
+  const canonicalUrl = `${getSiteUrl()}/find-tutor`;
 
-  description:
-    "Get matched with verified tutors at Inquisitive Mind Academy for French, English, and academic subjects. Live 1-on-1 online classes, personalized guidance, and flexible schedules.",
-
-  keywords: [
-    "Find a Tutor",
-    "Online Tutor",
-    "French Tutor",
-    "English Speaking Tutor",
-    "Academic Tutor",
-    "Home Tutor Online",
-    "Private Tutor India",
-    "One to One Classes",
-    "CBSE ICSE Tutor",
-    "French Language Tutor",
-    "Online Tutor Jobs",
-    "Find French Tutor Online",
-  ],
-
-  alternates: {
-    canonical: "/find-tutor",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-
-  openGraph: {
+  return {
     title: "Find a Tutor Online | Inquisitive Mind Academy",
 
     description:
-      "Connect with qualified tutors for French, English, and academic subjects — personalized online learning made simple.",
+      "Get matched with verified tutors at Inquisitive Mind Academy for French, English, and academic subjects. Live 1-on-1 online classes, personalized guidance, and flexible schedules.",
 
-    url: "/find-tutor",
-
-    type: "website",
-
-    images: [
-      {
-        url: "/web-app-manifest-512x512.png",
-        width: 1200,
-        height: 630,
-        alt: "Find a Tutor Online",
-      },
+    keywords: [
+      "Find a Tutor",
+      "Online Tutor",
+      "French Tutor",
+      "English Speaking Tutor",
+      "Academic Tutor",
+      "Home Tutor Online",
+      "Private Tutor India",
+      "One to One Classes",
+      "CBSE ICSE Tutor",
+      "French Language Tutor",
+      "Online Tutor Jobs",
+      "Find French Tutor Online",
     ],
-  },
 
-  twitter: {
-    card: "summary_large_image",
+    alternates: {
+      canonical: canonicalUrl,
+    },
 
-    title: "Find a Tutor Online",
+    // Parameterized filter URLs (e.g. ?subject=french, ?track=tutor) remain
+    // crawlable/followable while canonicalizing and noindexing back to clean /find-tutor.
+    robots: {
+      index: !hasQueryParams,
+      follow: true,
+    },
 
-    description:
-      "Personalized tutoring across French, English, and academic subjects.",
+    openGraph: {
+      title: "Find a Tutor Online | Inquisitive Mind Academy",
 
-    images: ["/web-app-manifest-512x512.png"],
-  },
-};
+      description:
+        "Connect with qualified tutors for French, English, and academic subjects — personalized online learning made simple.",
+
+      url: canonicalUrl,
+
+      type: "website",
+
+      images: [
+        {
+          url: "/web-app-manifest-512x512.png",
+          width: 1200,
+          height: 630,
+          alt: "Find a Tutor Online",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+
+      title: "Find a Tutor Online",
+
+      description:
+        "Personalized tutoring across French, English, and academic subjects.",
+
+      images: ["/web-app-manifest-512x512.png"],
+    },
+  };
+}
 
 export default function page() {
   return (

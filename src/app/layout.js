@@ -9,6 +9,9 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import Footer from "./Components/Footer";
 import DeveloperCredit from "./Components/DeveloperCredit";
 import AuthProvider from "./Components/AuthProvider";
+import { getSiteUrl } from "@/lib/siteUrl";
+
+const siteUrl = getSiteUrl();
 
 export const metadata = {
   title:
@@ -53,11 +56,7 @@ export const metadata = {
   creator: "Sakshi Goel",
   publisher: "Sakshi Goel",
 
-  metadataBase: new URL("https://www.inquistivemindacademy.com"),
-
-  alternates: {
-    canonical: "/",
-  },
+  metadataBase: new URL(siteUrl),
 
   robots: {
     index: true,

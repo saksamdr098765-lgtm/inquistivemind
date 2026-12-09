@@ -3,6 +3,9 @@
 
 import TutorDiscoveryClient from "@/components/tutors/TutorDiscoveryClient";
 import { TUTORS_DATA, normalizeTutor } from "@/data/tutors";
+import { getSiteUrl } from "@/lib/siteUrl";
+
+const siteUrl = getSiteUrl();
 
 export const metadata = {
   title: "Find Your Expert Tutor | Inquisitive Mind Academy",
@@ -16,12 +19,22 @@ export const metadata = {
     "Home tutoring Mohali",
     "Inquisitive Mind Academy tutors",
   ],
+  alternates: {
+    canonical: `${siteUrl}/tutors`,
+  },
+  // NEEDS CLIENT CONFIRMATION: Fallback profiles in src/data/tutors.js contain
+  // unverified/sample credentials and unconfirmed subjects (e.g., German, Vedic Math).
+  // Keep noindex until real, consented, verified tutor profiles are published.
+  robots: {
+    index: false,
+    follow: true,
+  },
   openGraph: {
     title: "Find Your Expert Tutor | Inquisitive Mind Academy",
     description:
       "Explore certified educators, compare hourly fees, and schedule your free 1-on-1 trial session.",
     type: "website",
-    url: "https://www.inquistivemindacademy.com/tutors",
+    url: `${siteUrl}/tutors`,
   },
 };
 

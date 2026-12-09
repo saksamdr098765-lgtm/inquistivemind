@@ -1,5 +1,7 @@
+import { getSiteUrl } from "@/lib/siteUrl";
+
 export default function robots() {
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.inquistivemindacademy.com").replace(/\/$/, "");
+  const siteUrl = getSiteUrl();
 
   return {
     rules: [
@@ -7,9 +9,9 @@ export default function robots() {
         userAgent: "*",
         allow: "/",
         disallow: [
-          "/login",
-          "/signup",
-          "/forget-password",
+          // Auth-protected portal areas and API routes remain disallowed.
+          // Note: /login, /signup, and /forget-password are intentionally allowed
+          // so Googlebot can crawl them and honor their noindex metadata for de-indexing.
           "/teacher-profile",
           "/teacher-profile/*",
           "/admin-panel",
@@ -17,8 +19,6 @@ export default function robots() {
           "/student-profile",
           "/student-profile/*",
           "/api/*",
-          "/mutations/*",
-          "/Skeletons/*",
         ],
       },
     ],

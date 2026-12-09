@@ -35,6 +35,7 @@ const EXPLORE_HUBS = [
   { name: "French Classes Zirakpur", path: "/locations/french-classes-zirakpur" },
   { name: "French Classes Panchkula", path: "/locations/french-classes-panchkula" },
   { name: "Educational Blogs", path: "/blogs" },
+  { name: "Contact Us", path: "/contact" },
 ];
 
 const TEACHER_CAREERS = [

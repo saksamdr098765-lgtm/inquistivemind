@@ -20,6 +20,7 @@ export default function sitemap() {
     { url: `${siteUrl}/courses`, changeFrequency: "daily", priority: 0.95 },
     { url: `${siteUrl}/book-free-trial`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${siteUrl}/contact`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/find-tutor`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${siteUrl}/become-a-tutor`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${siteUrl}/blogs`, changeFrequency: "weekly", priority: 0.8 },

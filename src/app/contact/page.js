@@ -1,0 +1,146 @@
+import Link from "next/link";
+import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaClock, FaGlobeAsia, FaArrowRight } from "react-icons/fa";
+import SITE_CONFIG from "@/app/siteConfig";
+import { getSiteUrl } from "@/lib/siteUrl";
+
+const siteUrl = getSiteUrl();
+
+export const metadata = {
+  title: "Contact Inquisitive Mind Academy | Call or WhatsApp",
+  description:
+    "Contact Inquisitive Mind Academy on +91 98552 93752, WhatsApp, or email (Mon–Sat, 9 AM–8 PM) for live online classes and Tricity home tutors.",
+  alternates: {
+    canonical: `${siteUrl}/contact`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Contact Inquisitive Mind Academy | Call or WhatsApp",
+    description:
+      "Reach Inquisitive Mind Academy by phone, WhatsApp, or email (Mon–Sat, 9 AM–8 PM) for online tuition and home tutoring enquiries.",
+    url: `${siteUrl}/contact`,
+    siteName: SITE_CONFIG.name,
+    type: "website",
+    locale: "en_IN",
+  },
+};
+
+export default function ContactPage() {
+  const telHref = `tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`;
+  const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(
+    "Hi Inquisitive Mind Academy! I would like to enquire about tutoring / demo classes."
+  )}`;
+
+  return (
+    <main className="relative min-h-screen bg-white text-slate-900 pt-24 pb-20">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,0.12),transparent_65%)]" />
+
+      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto">
+          <span className="inline-flex items-center gap-2 rounded-full border border-yellow-300 bg-yellow-50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-yellow-900">
+            Student, Parent &amp; Tutor Support
+          </span>
+          <h1 className="mt-4 text-3xl sm:text-5xl font-black tracking-tight text-slate-950">
+            Contact Inquisitive Mind Academy
+          </h1>
+          <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Reach out by phone, WhatsApp, or email for enquiries about live 1-on-1 online classes across India or home tutoring in Chandigarh, Mohali, and Panchkula.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-800">
+                <FaPhoneAlt className="text-lg" />
+              </div>
+              <h2 className="mt-4 text-xl font-bold text-slate-900">Phone &amp; WhatsApp</h2>
+              <p className="mt-2 text-sm text-slate-600">
+                Speak with our academic coordination team directly during support hours or send your class, subject, and preferred schedule on WhatsApp.
+              </p>
+              <a
+                href={telHref}
+                className="mt-4 inline-block text-lg font-extrabold text-slate-950 hover:text-yellow-700 transition-colors"
+              >
+                {SITE_CONFIG.phone}
+              </a>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition-colors"
+              >
+                <FaWhatsapp className="text-base" />
+                <span>Message on WhatsApp</span>
+              </a>
+              <a
+                href={telHref}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors"
+              >
+                <FaPhoneAlt className="text-xs" />
+                <span>Call Now</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+            <div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-800">
+                <FaEnvelope className="text-lg" />
+              </div>
+              <h2 className="mt-4 text-xl font-bold text-slate-900">Email &amp; Support Hours</h2>
+              <div className="mt-4 space-y-3 text-sm text-slate-700">
+                <div className="flex items-start gap-3">
+                  <FaEnvelope className="mt-1 text-yellow-600 shrink-0" />
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="font-semibold text-slate-900 hover:text-yellow-700 break-all"
+                  >
+                    {SITE_CONFIG.email}
+                  </a>
+                </div>
+                <div className="flex items-start gap-3">
+                  <FaClock className="mt-1 text-yellow-600 shrink-0" />
+                  <span>Mon–Sat, 9:00 AM – 8:00 PM</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <FaGlobeAsia className="mt-1 text-yellow-600 shrink-0" />
+                  <span>Live Online Classes (India) &amp; Home Tutoring in Chandigarh, Mohali &amp; Panchkula</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-10 rounded-3xl border border-amber-200 bg-gradient-to-r from-yellow-50/80 via-white to-amber-50/40 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">Ready to Start or Book a Trial Class?</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              Share your subject, class or exam goal, and preferred timings to request a tutor match or free demo.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <Link
+              href="/find-tutor"
+              className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-yellow-500 transition-colors"
+            >
+              <span>Find a Tutor</span>
+              <FaArrowRight className="text-xs" />
+            </Link>
+            <Link
+              href="/book-free-trial"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors"
+            >
+              <span>Book Free Trial</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

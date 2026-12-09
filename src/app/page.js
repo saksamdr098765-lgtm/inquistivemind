@@ -12,12 +12,12 @@ import HOME_CONTENT from "./data/homeContent";
 export const metadata = {
   metadataBase: new URL("https://www.inquistivemindacademy.com"),
   title: {
-    default: "Inquisitive Mind Academy | Tuition, French & Tutor Jobs",
+    default: "Inquisitive Mind Academy | Online & Home Tutors Across India",
     template: "%s | Inquisitive Mind Academy",
   },
 
   description:
-    "Learn or teach online with Inquisitive Mind Academy — French courses, academic tuition for Class 1-12, and tutor opportunities, all with expert guidance.",
+    "Find 1-on-1 online and home tutors across India and Chandigarh Tricity for Maths, Spoken English, French, DELF & TEF Canada prep. Book a free demo class.",
 
   keywords: [
     "Inquisitive Mind Academy",
@@ -75,17 +75,17 @@ export const metadata = {
     url: "/",
     siteName: "Inquisitive Mind Academy",
 
-    title: "Inquisitive Mind Academy | Tuition, French & Tutor Jobs",
+    title: "Inquisitive Mind Academy | Online & Home Tutors Across India",
 
     description:
-      "Learn or teach online with Inquisitive Mind Academy — French courses, academic tuition for Class 1-12, and tutor opportunities, all with expert guidance.",
+      "Find 1-on-1 online and home tutors across India and Chandigarh Tricity for Maths, Spoken English, French, DELF & TEF Canada prep. Book a free demo class.",
 
     images: [
       {
         url: "/web-app-manifest-512x512.png",
         width: 1200,
         height: 630,
-        alt: "Inquisitive Mind Academy - Tuition, French & Tutor Jobs",
+        alt: "Inquisitive Mind Academy - Online & Home Tutors Across India",
       },
     ],
   },
@@ -93,10 +93,10 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Inquisitive Mind Academy | Tuition, French & Tutor Jobs",
+    title: "Inquisitive Mind Academy | Online & Home Tutors Across India",
 
     description:
-      "Learn or teach online with Inquisitive Mind Academy — French courses, academic tuition for Class 1-12, and tutor opportunities, all with expert guidance.",
+      "Find 1-on-1 online and home tutors across India and Chandigarh Tricity for Maths, Spoken English, French, DELF & TEF Canada prep. Book a free demo class.",
 
     images: ["/web-app-manifest-512x512.png"],
   },

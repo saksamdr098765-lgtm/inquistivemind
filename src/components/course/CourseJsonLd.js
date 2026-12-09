@@ -1,7 +1,9 @@
+import { getSiteUrl } from "@/lib/siteUrl";
+
 export default function CourseJsonLd({ course }) {
   if (!course) return null;
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.inquistivemindacademy.com").replace(/\/$/, "");
+  const siteUrl = getSiteUrl();
   const courseUrl = `${siteUrl}/courses/${course.slug}`;
 
   // 1. EducationalOrganization Schema (Service-area business; NO street address anywhere)

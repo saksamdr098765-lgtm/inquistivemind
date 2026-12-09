@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { FaGraduationCap, FaCheckCircle, FaWhatsapp, FaArrowRight } from "react-icons/fa";
 import { getAllCourses } from "@/app/data/courses";
+import { getSiteUrl } from "@/lib/siteUrl";
 import CoursesHubClient from "./components/CoursesHubClient";
 import LevelMatcher from "./components/LevelMatcher";
 import HubFAQ, { hubFaqs } from "./components/HubFAQ";
@@ -51,7 +52,7 @@ export const metadata = {
 
 export default function CoursesHubPage() {
   const allCourses = getAllCourses();
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.inquistivemindacademy.com").replace(/\/$/, "");
+  const siteUrl = getSiteUrl();
 
   // Hub JSON-LD Graph
   const jsonLd = {

@@ -1,3 +1,5 @@
+import { CANONICAL_SITE_URL, getSiteUrl } from "@/lib/siteUrl";
+
 const SITE_CONFIG = {
   /* -------------------------------------------------------------------------- */
   /*                                Basic Details                               */
@@ -27,7 +29,7 @@ const SITE_CONFIG = {
   /*                                  Website                                   */
   /* -------------------------------------------------------------------------- */
 
-  url: "https://www.inquistivemindacademy.com",
+  url: getSiteUrl(),
   domain: "inquistivemindacademy.com",
 
   language: "en-IN",

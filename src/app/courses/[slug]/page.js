@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { getAllCourses, getCourse } from "@/app/data/courses";
+import { getSiteUrl } from "@/lib/siteUrl";
 import SectionRenderer from "@/components/course/SectionRenderer";
 import StickyMobileCTA from "@/components/course/StickyMobileCTA";
 import CourseJsonLd from "@/components/course/CourseJsonLd";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.inquistivemindacademy.com").replace(/\/$/, "");
+  const siteUrl = getSiteUrl();
   const canonicalUrl = `${siteUrl}/courses/${course.slug}`;
 
   // CTR Title formula: "[Course] in Chandigarh | [Benefit] | Free Trial Class" (max ~60 chars)

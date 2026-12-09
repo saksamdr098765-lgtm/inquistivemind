@@ -3,27 +3,61 @@ import Image from "next/image";
 import { locations } from "@/app/data/locations";
 import { blogs } from "@/app/data/blogs";
 import { services } from "@/app/data/services";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight } from "react-icons/fi";
 
 export default function ServicePricingAndAreas({ service }) {
-  // 1. Extract related blogs from data
+  const isTeacher = isTeacherEntity(service);
+  const isFrench = isFrenchEntity(service);
+
+  // 1. Extract related blogs from data (strictly matched by slug or subject category)
   const relatedBlogSlugs = service?.relatedBlogs || [];
   let matchedBlogs = blogs.filter((b) => relatedBlogSlugs.includes(b.slug));
   if (!matchedBlogs.length) {
-    matchedBlogs = blogs.slice(0, 1);
+    matchedBlogs = blogs.filter((b) =>
+      isTeacher
+        ? /salary|tutor-jobs/i.test(b.slug)
+        : isFrench
+        ? isFrenchEntity(b)
+        : !isFrenchEntity(b) && !/salary/i.test(b.slug)
+    );
   }
 
-  // 2. Extract related services from data
+  // 2. Extract related services from data (keep audience & subject relevant)
   const relatedServicesSlugs = service?.relatedServices || [];
-  let matchedServices = services.filter((s) => s.slug !== service?.slug && relatedServicesSlugs.includes(s.slug));
+  let matchedServices = services.filter(
+    (s) => s.slug !== service?.slug && relatedServicesSlugs.includes(s.slug)
+  );
   if (!matchedServices.length) {
-    matchedServices = services.filter((s) => s.slug !== service?.slug).slice(0, 1);
+    matchedServices = services
+      .filter(
+        (s) =>
+          s.slug !== service?.slug &&
+          isTeacherEntity(s) === isTeacher &&
+          (isFrench ? isFrenchEntity(s) : !isFrenchEntity(s))
+      )
+      .slice(0, 2);
   }
 
-  // 3. Extract related location from data
-  const matchedLocations = locations.slice(0, 1);
+  // 3. Extract related locations from service.areasWeServe or matching subject/category
+  const areaLocationSlugs = (service?.areasWeServe || [])
+    .map((a) => (a.href?.startsWith("/locations/") ? a.href.replace("/locations/", "") : null))
+    .filter(Boolean);
 
-  // Combine into a single array of 2-3 items for 1 single row
+  let matchedLocations = locations.filter((l) => areaLocationSlugs.includes(l.slug));
+  if (!matchedLocations.length) {
+    matchedLocations = locations
+      .filter((l) =>
+        isTeacher
+          ? isTeacherEntity(l)
+          : isFrench
+          ? isFrenchEntity(l)
+          : !isFrenchEntity(l) && !isTeacherEntity(l) && !/spoken-english/i.test(service?.slug || "")
+      )
+      .slice(0, 1);
+  }
+
+  // Combine into a single array of up to 3 relevant cards
   const rowItems = [
     ...matchedBlogs.map((b) => ({ ...b, itemType: "blog" })),
     ...matchedServices.map((s) => ({ ...s, itemType: "service" })),

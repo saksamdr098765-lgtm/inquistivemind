@@ -4,14 +4,14 @@ export default function ServiceHowItWorks({ service }) {
   const isTeacher = service.category === "teacher";
   const defaultSteps = isTeacher
     ? [
-        { step: "01", title: "Submit Application", desc: "Share your French proficiency level, teaching experience, and preferred mode (home, online, or both)." },
-        { step: "02", title: "Verification & Evaluation", desc: "Our academic panel reviews your profile and conducts a brief demo or oral assessment." },
-        { step: "03", title: "Get Matched With Students", desc: "Start receiving matched student assignments and launch your teaching batches." },
+        { step: "01", title: "Submit Application", desc: "Share your subject expertise, teaching experience, and preferred mode (home, online, or both)." },
+        { step: "02", title: "Verification & Evaluation", desc: "Our academic panel reviews your profile and conducts a brief demo." },
+        { step: "03", title: "Get Matched With Students", desc: "Start receiving matched student enquiries based on your subjects and timings." },
       ]
     : [
-        { step: "01", title: "Post Your Requirement", desc: "Share your target exam date, preferred batch timing, and current level." },
-        { step: "02", title: "Certified Tutor Assignment", desc: "Get matched with a specialized trainer who prepares your custom roadmap." },
-        { step: "03", title: "Start Live Classes & Mocks", desc: "Begin interactive live classes, daily speaking practice, and mock tests." },
+        { step: "01", title: "Share Your Requirement", desc: "Share your class, subject or target exam, preferred timing, and learning goals." },
+        { step: "02", title: "Get Matched With a Tutor", desc: "Get matched with a tutor suited to your syllabus and level." },
+        { step: "03", title: "Start Live Classes", desc: "Attend a trial session and begin regular lessons with guided practice." },
       ];
 
   const steps = service.howItWorks || defaultSteps;

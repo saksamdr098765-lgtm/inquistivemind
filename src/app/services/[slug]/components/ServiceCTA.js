@@ -10,18 +10,18 @@ export default function ServiceCTA({ service }) {
   const title =
     finalCta?.title ||
     (isTeacher
-      ? "Apply as a French Tutor Today"
-      : "Speak With a Senior Language Academic Advisor");
+      ? `Apply for ${service?.title || "Tutor Opportunities"}`
+      : `Book a Trial Class — ${service?.title || "Inquisitive Mind Academy"}`);
 
   const description =
     finalCta?.description ||
     (isTeacher
-      ? "Share your details and teaching preferences — home, online, or both — and join our growing educator network."
-      : "Get customized guidance on course selection, timetable customization, DELF exam strategies, and Canadian Express Entry points.");
+      ? "Share your subjects, areas, and preferred schedule — home tuition, live online, or both."
+      : service?.description || "Share your goals and preferred timings to book a free demo class.");
 
   const defaultWhatsapp = isTeacher
-    ? `Hi ${SITE_CONFIG.name}! I want to apply as a French tutor for ${service?.title || "teaching opportunities"}. Please share the application process.`
-    : `Hi ${SITE_CONFIG.name}! I want to book a free consultation for ${service?.title || "coaching"}.`;
+    ? `Hi ${SITE_CONFIG.name}! I want to apply for ${service?.title || "teaching opportunities"}. Please share the application process.`
+    : `Hi ${SITE_CONFIG.name}! I want to book a free consultation for ${service?.title || "classes"}.`;
 
   const whatsappMsg = finalCta?.whatsappMsg || defaultWhatsapp;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;

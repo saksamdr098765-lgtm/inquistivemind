@@ -1,9 +1,20 @@
 import Link from "next/link";
 import { services } from "@/app/data/services";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight, FiCheckCircle, FiBriefcase } from "react-icons/fi";
 
 export default function ServiceOtherServices({ currentSlug }) {
-  const otherServices = services.filter((s) => s.slug !== currentSlug);
+  const currentService = services.find((s) => s.slug === currentSlug);
+  const currentIsTeacher = isTeacherEntity(currentService);
+  const currentIsFrench = isFrenchEntity(currentService);
+
+  // Keep audience separated (student vs teacher) and avoid showing French coaching
+  // cards on non-French pages when matching non-French services exist.
+  const sameAudience = services.filter(
+    (s) => s.slug !== currentSlug && isTeacherEntity(s) === currentIsTeacher
+  );
+  const subjectMatched = sameAudience.filter((s) => isFrenchEntity(s) === currentIsFrench);
+  const otherServices = subjectMatched.length > 0 ? subjectMatched : sameAudience;
 
   if (!otherServices.length) return null;
 

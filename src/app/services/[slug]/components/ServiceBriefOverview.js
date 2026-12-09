@@ -7,22 +7,10 @@ export default function ServiceBriefOverview({ service }) {
     overview?.summary ||
     service?.description ||
     (isTeacher
-      ? "Join our growing network of French educators. Connect with motivated students for home tuition or live online classes with flexible hours and competitive payouts."
-      : "This specialized educational program is designed to deliver targeted language training with certified instructors, interactive live practice, and comprehensive study materials.");
+      ? "Connect with students for home tuition or live online classes with flexible schedules."
+      : "Personalized live instruction tailored to your syllabus, goals, and schedule.");
 
-  const defaultHighlights = isTeacher
-    ? [
-        "Teach home tuition, live online classes, or exam bootcamps",
-        "Pre-screened student matching handled entirely by our academy team",
-        "Flexible part-time or full-time schedules around your availability",
-        "Transparent, timely direct payouts with performance bonuses",
-      ]
-    : [
-        "Comprehensive coverage of core skills & exam task formats",
-        "Personalized feedback from certified language master trainers",
-        "Real exam computer-based mock tests & timed drills",
-        "Flexible batch timings for students, professionals, and job seekers",
-      ];
+  const defaultHighlights = [];
 
   const highlights = overview?.highlights || defaultHighlights;
 
@@ -82,30 +70,30 @@ export default function ServiceBriefOverview({ service }) {
                 </div>
 
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  {isTeacher
-                    ? "Joining our educator network connects you with pre-screened students and steady teaching assignments — home tuition or live online."
-                    : "Enrolling in this service connects you with certified language faculty who guide you step-by-step from foundational concepts to advanced exam strategy."}
+                  {service?.subtitle || service?.description}
                 </p>
 
                 <div className="mt-6 space-y-2.5 pt-4 border-t border-yellow-200/60">
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
-                    <span>{isTeacher ? "Teaching Format" : "Mentorship Type"}</span>
-                    <span className="text-yellow-700">
-                      {isTeacher ? "Home Visits & Live Online" : "1-on-1 & Small Batches"}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
-                    <span>{isTeacher ? "Student Referrals" : "Mock Evaluations"}</span>
-                    <span className="text-yellow-700">
-                      {isTeacher ? "Pre-Screened & Guaranteed" : "Included (Timed Drills)"}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
-                    <span>{isTeacher ? "Pay Frequency" : "Certificate"}</span>
-                    <span className="text-yellow-700">
-                      {isTeacher ? "Transparent Monthly / Hourly" : "Official IMA Completion"}
-                    </span>
-                  </div>
+                  {service?.quickInfo?.mode && (
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800">
+                      <span>{isTeacher ? "Teaching Format" : "Class Mode"}</span>
+                      <span className="text-yellow-700 text-right">{service.quickInfo.mode}</span>
+                    </div>
+                  )}
+                  {service?.quickInfo?.batchSize && (
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800">
+                      <span>{isTeacher ? "Class Size" : "Format"}</span>
+                      <span className="text-yellow-700 text-right">{service.quickInfo.batchSize}</span>
+                    </div>
+                  )}
+                  {(service?.quickInfo?.certification || service?.quickInfo?.level) && (
+                    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-800">
+                      <span>{isTeacher ? "Subjects" : "Focus"}</span>
+                      <span className="text-yellow-700 text-right">
+                        {service.quickInfo.certification || service.quickInfo.level}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 

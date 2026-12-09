@@ -1,14 +1,27 @@
 import Link from "next/link";
 import { courses } from "@/app/data/courses";
-import { FiBookOpen, FiArrowRight, FiClock, FiTag, FiCheckCircle, FiBriefcase } from "react-icons/fi";
+import { FiBookOpen, FiArrowRight, FiClock, FiTag, FiBriefcase } from "react-icons/fi";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 
 export default function ServiceCoursesWeOffer({ service }) {
-  const isTeacher = service.category === "teacher";
-  const relatedSlugs = service?.relatedCourses || [];
-  const matchedCourses = courses.filter((c) => relatedSlugs.includes(c.slug));
-  const displayCourses = matchedCourses.length > 0 ? matchedCourses : courses.slice(0, 3);
+  if (!service) return null;
 
+  const isTeacher = isTeacherEntity(service);
+  const relatedSlugs = Array.isArray(service?.relatedCourses) ? service.relatedCourses : [];
+  const displayCourses = courses.filter((c) => relatedSlugs.includes(c.slug));
+
+  // Hide this section rather than falling back to unrelated French courses
+  // when a service does not define its own relatedCourses list.
   if (!displayCourses.length) return null;
+
+  const isFrench = isFrenchEntity(service);
+  const heading =
+    service.coursesHeading ||
+    (isTeacher
+      ? "Syllabus & Courses You Will Teach"
+      : isFrench
+      ? "French Courses & Certification Programs We Offer"
+      : "Related Courses & Programs");
 
   return (
     <section className="py-16 bg-white border-b border-slate-100">
@@ -20,14 +33,12 @@ export default function ServiceCoursesWeOffer({ service }) {
               <span>{isTeacher ? "Teaching Curriculum" : "Structured Programs"}</span>
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-              {isTeacher
-                ? "Syllabus & Courses You Will Teach"
-                : "French Courses & Certification Programs We Offer"}
+              {heading}
             </h2>
             <p className="mt-2 text-sm text-slate-600">
               {isTeacher
-                ? "Explore the structured course modules and exam tracks you will lead as an instructor."
-                : "Enroll in live interactive batches, exam preparation modules, or customized learning tracks."}
+                ? "Explore the structured course modules you may lead as an instructor."
+                : "Explore structured tracks matching this service."}
             </p>
           </div>
 
@@ -51,12 +62,12 @@ export default function ServiceCoursesWeOffer({ service }) {
                   <div className="flex items-center gap-3 text-xs text-slate-500">
                     <span className="inline-flex items-center gap-1 font-semibold text-yellow-700">
                       <FiTag />
-                      <span>{course.category || course.level || "French Track"}</span>
+                      <span>{course.category || course.level || "Program"}</span>
                     </span>
                     <span>•</span>
                     <span className="inline-flex items-center gap-1">
                       <FiClock />
-                      <span>{course.duration || (course.durationWeeks ? `${course.durationWeeks} Weeks` : "Structured")}</span>
+                      <span>{course.duration || (course.durationWeeks ? `${course.durationWeeks} Weeks` : "Flexible")}</span>
                     </span>
                   </div>
                   {course.badge && (

@@ -198,9 +198,9 @@ relatedServices:[
     },
 
     seo: {
-    title: "French Classes Online & Near Me | Inquisitive Mind Academy",
+    title: "French Classes in Chandigarh — Online & Home Tutors",
 description:
-  "Learn French with a certified French tutor online or home tuition near me. Small batches, DELF/DALF-trained faculty, free trial class.",
+  "Join French classes in Chandigarh or live 1-on-1 French tuition online for school boards, DELF, and TEF Canada with small batches. Book a free trial class.",
   keywords: [
         "French tutor online",
         "French tuition online",
@@ -392,9 +392,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
    seo: {
-  title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
+  title: "TCF Canada Coaching in Chandigarh & Online | Free Demo",
  description:
-  "TCF Canada coaching for Chandigarh students — live online batches, all 4 modules, mock tests & exam registration guidance.",
+  "Join TCF Canada coaching in Chandigarh and live online covering all 4 modules, speaking & writing practice, mock tests, and exam registration. Free demo.",
    keywords: [
     "TCF Canada coaching Chandigarh",
     "TCF classes in Chandigarh",
@@ -570,9 +570,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
   seo: {
-  title: "TEF Canada Coaching Chandigarh | Inquisitive Mind Academy",
+  title: "TEF Canada Coaching in Chandigarh & Online | Free Demo",
   description:
-    "TEF Canada coaching for Chandigarh students — live online batches, mock tests & a study plan for your target CLB score.",
+    "Prepare for TEF Canada with live online batches and Chandigarh mentorship covering speaking, writing, reading, listening, mocks & study plans. Book a demo.",
   keywords: [
     "TEF Canada coaching Chandigarh",
     "TEF classes in Chandigarh",
@@ -787,11 +787,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "DELF Coaching in Chandigarh | Inquisitive Mind Academy",
-      // 54 characters
+      title: "DELF Coaching in Chandigarh & Online (A1–B2) | Demo",
+      // 51 characters
       description:
-        "Prepare for DELF A1 to B2 with live online coaching for Chandigarh learners. Level-wise batches, mock tests, speaking practice and a free trial class.",
-      // 150 characters
+        "Join DELF A1, A2, B1 and B2 coaching in Chandigarh and live online with mock tests, speaking practice, and a free level check before you enrol.",
+      // 144 characters
       keywords: [
         "DELF coaching in Chandigarh",
         "DELF classes in Chandigarh",
@@ -1242,11 +1242,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   },
 
   seo: {
-    title: "Spoken English Classes Chandigarh | Inquisitive Mind Academy",
-    // 60 characters
+    title: "Spoken English Classes in Chandigarh — Online & Home",
+    // 52 characters
     description:
-      "Join spoken English classes in Chandigarh, live online or at home. Batches for adults, students and professionals with a demo class.",
-    // 132 characters
+      "Build daily speaking fluency with Spoken English classes in Chandigarh, live online or via home tutors for students and professionals. Book a demo class.",
+    // 152 characters
     keywords: [
       "spoken English classes in Chandigarh",
       "spoken English classes near me",
@@ -1697,11 +1697,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "Online Maths Tutor in India | Inquisitive Mind Academy",
-      // 54 characters
+      title: "Online Maths Tutor India (Class 6–12) — Live 1-on-1",
+      // 51 characters
       description:
-        "Online maths tutor for Class 6–12 across India. Live 1-on-1 lessons with a tutor matched to your board and level, plus a trial class first.",
-      // 139 characters
+        "Hire an online maths tutor for Class 6–12 across India. Live 1-on-1 lessons matched to CBSE, ICSE or state boards, weak-chapter focus & trial class first.",
+      // 154 characters
       keywords: [
         "online maths tutor",
         "online maths teacher",
@@ -1933,11 +1933,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "Online Maths Tuition Class 10 | Inquisitive Mind Academy",
-      // 56 characters
+      title: "Online Maths Tuition for Class 9 & 10 | Live 1-on-1",
+      // 51 characters
       description:
-        "Online maths tuition for Class 9 and 10 CBSE, ICSE and state boards. 1-on-1 tutor, board exam practice and a trial class on a chapter you find hard.",
-      // 148 characters
+        "Online maths tuition for Class 9 and 10 across CBSE, ICSE and state boards. Live 1-on-1 coaching, step-by-step board paper practice & a trial class first.",
+      // 154 characters
       keywords: [
         "online maths tuition class 10",
         "online maths tutor for class 10",
@@ -2164,11 +2164,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "Online Maths Tuition Class 12 | Inquisitive Mind Academy",
-      // 56 characters
+      title: "Online Maths Tuition for Class 12 CBSE & ISC | 1-on-1",
+      // 53 characters
       description:
-        "Online maths tuition for Class 12 CBSE, ISC and state boards. Live 1-on-1 help with calculus, algebra and vectors, plus a trial class first.",
-      // 140 characters
+        "Live 1-on-1 online maths tuition for Class 12 CBSE, ISC and state boards covering calculus, algebra, vectors & pre-board practice. Start with a trial.",
+      // 150 characters
       keywords: [
         "online maths tuition class 12",
         "online maths tutor for class 12",

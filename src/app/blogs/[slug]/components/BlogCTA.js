@@ -90,10 +90,10 @@ export default function BlogCTA({
 
        
             <Link
-              href="/find-tutor"
+              href={targetHref || "/find-tutor"}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-white px-6 py-3 text-sm font-bold text-amber-950 transition-all hover:bg-amber-50 text-center shadow-2xs"
             >
-              <span>Find a Tutor</span>
+              <span>{secondaryText}</span>
               <FiArrowRight size={14} className="text-amber-800 shrink-0" />
             </Link>
       

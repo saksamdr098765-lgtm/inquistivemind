@@ -75,9 +75,12 @@ export default async function BlogPage({ params }) {
   }
 
   const schemas = getBlogSchema(blog);
-  const relatedBlogs = blogs
-    .filter((item) => item.slug !== blog.slug)
-    .slice(0, 3);
+  const isTutorBlog = /salary|tutor-jobs/i.test(blog.slug);
+  const relatedBlogs = Array.isArray(blog.relatedBlogs)
+    ? blogs.filter((item) => blog.relatedBlogs.includes(item.slug))
+    : blogs
+        .filter((item) => item.slug !== blog.slug && /salary|tutor-jobs/i.test(item.slug) === isTutorBlog)
+        .slice(0, 3);
 
   return (
     <>
@@ -145,11 +148,13 @@ export default async function BlogPage({ params }) {
           </div>
         </section>
 
-      { relatedBlogs.length && <section className="border-t border-gray-100 bg-slate-50 relative">
+      {relatedBlogs.length > 0 && (
+        <section className="border-t border-gray-100 bg-slate-50 relative">
           <div className="mx-auto max-w-7xl px-3.5 sm:px-6 py-8 sm:py-12">
             <RelatedPosts blogs={relatedBlogs} />
           </div>
-        </section>}
+        </section>
+      )}
       </main>
     </>
   );

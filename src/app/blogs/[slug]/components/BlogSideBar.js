@@ -1,13 +1,46 @@
 import SITE_CONFIG from "@/app/siteConfig";
 import Link from "next/link";
-import { FiBookOpen, FiArrowRight, FiPhone, FiCheckCircle } from "react-icons/fi";
+import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
+import { FiBookOpen, FiArrowRight, FiPhone } from "react-icons/fi";
 
 export default function BlogSidebar({ currentBlog, blogs }) {
-  const recentBlogs = blogs
-    .filter((blog) => blog.slug !== currentBlog.slug)
+  const isTutorBlog = isTeacherEntity(currentBlog) || /salary/i.test(currentBlog?.slug || "");
+  const isFrenchBlog = isFrenchEntity(currentBlog);
+
+  const recentBlogs = (blogs || [])
+    .filter((blog) => {
+      if (blog.slug === currentBlog.slug) return false;
+      const itemIsTutor = isTeacherEntity(blog) || /salary/i.test(blog.slug || "");
+      return itemIsTutor === isTutorBlog;
+    })
     .slice(0, 4);
 
-  const categories = [...new Set(blogs.map((b) => b.category))];
+  const categories = [...new Set((blogs || []).map((b) => b.category))];
+
+  const sidebarCta = isTutorBlog
+    ? {
+        heading: "Apply to Teach With Us",
+        copy: "Share your subjects, areas, and timings to apply for home tuition or live online teaching.",
+        href: "/become-a-tutor",
+        buttonText: "Become a Tutor",
+      }
+    : isFrenchBlog
+    ? {
+        heading: "Book a Free Consultation",
+        copy: "Get guidance on DELF, TEF Canada, TCF Canada, or live online and Chandigarh French batches.",
+        href: currentBlog?.cta?.serviceLink || "/services/french-classes-chandigarh",
+        buttonText: currentBlog?.cta?.serviceName
+          ? `Explore ${currentBlog.cta.serviceName}`
+          : "Explore French Classes",
+      }
+    : {
+        heading: "Find a Matched 1-on-1 Tutor",
+        copy: "Share your class, board, and weak topics to request a tutor match and trial class.",
+        href: currentBlog?.cta?.serviceLink || "/find-tutor",
+        buttonText: currentBlog?.cta?.serviceName
+          ? `Explore ${currentBlog.cta.serviceName}`
+          : "Find a Tutor",
+      };
 
   return (
     <aside className="space-y-6">
@@ -59,25 +92,23 @@ export default function BlogSidebar({ currentBlog, blogs }) {
         </div>
       </div>
 
-      {/* Academy Demo CTA */}
+      {/* Contextual CTA */}
       <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-amber-950 p-6 text-white shadow-xl shadow-amber-500/10">
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30">
           <FiBookOpen className="h-6 w-6" />
         </div>
 
-        <h3 className="text-xl font-bold text-white">
-          Book Your Free Demo Class
-        </h3>
+        <h3 className="text-xl font-bold text-white">{sidebarCta.heading}</h3>
 
         <p className="mt-2.5 text-xs leading-relaxed text-slate-300">
-          Experience our interactive teaching methods with certified French trainers. Reserve your spot today!
+          {sidebarCta.copy}
         </p>
 
         <Link
-          href="/courses"
+          href={sidebarCta.href}
           className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 font-bold text-slate-950 shadow-md transition-all duration-300 hover:bg-amber-400"
         >
-          <span>Explore Courses</span>
+          <span>{sidebarCta.buttonText}</span>
           <FiArrowRight />
         </Link>
       </div>

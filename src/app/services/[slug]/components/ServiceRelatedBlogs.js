@@ -1,12 +1,17 @@
 import Link from "next/link";
+import { isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight } from "react-icons/fi";
 
 export default function ServiceRelatedBlogs({ service, blogs }) {
   if (!blogs || !blogs.length) return null;
 
+  const isTeacher = isTeacherEntity(service);
   const relatedSlugs = service.relatedBlogs || [];
   const matchedBlogs = blogs.filter((b) => relatedSlugs.includes(b.slug));
-  const displayBlogs = matchedBlogs.length > 0 ? matchedBlogs : blogs.slice(0, 2);
+  const fallbackBlogs = blogs.filter(
+    (b) => (/salary|tutor-jobs/i.test(b.slug) === isTeacher)
+  );
+  const displayBlogs = (matchedBlogs.length > 0 ? matchedBlogs : fallbackBlogs).slice(0, 3);
 
   if (!displayBlogs.length) return null;
 

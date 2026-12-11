@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight } from "react-icons/fi";
 
 export default function LocationCentralHub({ location }) {
@@ -6,12 +7,20 @@ export default function LocationCentralHub({ location }) {
 
   if (!rawHub) return null;
 
+  const isTeacher = isTeacherEntity(location);
+
   // Dynamically extract items whether centralHub is an array or object
-  const hubItems = Array.isArray(rawHub)
+  const extracted = Array.isArray(rawHub)
     ? rawHub
     : typeof rawHub === "object"
     ? Object.values(rawHub).filter((item) => item && item.title && item.href)
     : [];
+
+  // Keep student vs teacher journeys separated (LocationTeacherCallout handles the tutor callout)
+  const hubItems = extracted.filter((item) => {
+    const hrefIsTeacher = /tutor-jobs|become-a-tutor/i.test(item?.href || "");
+    return hrefIsTeacher === isTeacher;
+  });
 
   if (hubItems.length === 0) return null;
 

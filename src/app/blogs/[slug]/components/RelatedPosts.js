@@ -20,7 +20,7 @@ export default function RelatedPosts({ blogs = [] }) {
           </h2>
 
           <p className="mx-auto mt-2 max-w-2xl text-xs sm:text-sm leading-relaxed text-slate-600">
-            Expand your knowledge with more guides on French language, DELF exam prep, vocabulary building, and study techniques.
+            Explore more learning guides, exam breakdowns, and fee comparisons from Inquisitive Mind Academy.
           </p>
         </div>
 

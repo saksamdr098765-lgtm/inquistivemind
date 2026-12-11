@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react'
+import Link from 'next/link'
 import StudentOnboarding from './components/StudentOnboarding'
 import { getSiteUrl } from '@/lib/siteUrl'
 
@@ -202,6 +203,13 @@ export default function page() {
               🎁 Free Trial Class
             </span>
           </div>
+
+          <p className="mt-3 text-xs text-slate-500">
+            Prefer calling or messaging our team first?{" "}
+            <Link href="/contact" className="font-semibold text-yellow-800 underline hover:text-yellow-950">
+              Contact us
+            </Link>
+          </p>
         </header>
 
         {/* Client Onboarding Multi-Step Form Component */}

@@ -245,7 +245,12 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
 
       {/* Alternative Immediate WhatsApp & Phone Action */}
       <div className="mt-8 pt-6 border-t border-slate-100 text-center">
-        <p className="text-xs text-slate-500 font-medium mb-3">Prefer immediate personal assistance?</p>
+        <p className="text-xs text-slate-500 font-medium mb-3">
+          Prefer immediate personal assistance?{" "}
+          <Link href="/contact" className="font-semibold text-yellow-800 underline hover:text-yellow-950">
+            View all contact details
+          </Link>
+        </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <a
             href="https://wa.me/919855293752?text=Hello!%20I%20would%20like%20to%20book%20a%20free%20trial%20class%20at%20Inquisitive%20Mind%20Academy."

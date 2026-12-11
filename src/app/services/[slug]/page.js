@@ -13,6 +13,7 @@ import ServiceWhyChooseUs from "./components/ServiceWhyChooseUs";
 import ServiceOnlineClasses from "./components/ServiceOnlineClasses";
 import ServiceCoursesWeOffer from "./components/ServiceCoursesWeOffer";
 import ServicePricingAndAreas from "./components/ServicePricingAndAreas";
+import ServiceAreasWeServe from "./components/ServiceAreasWeServe";
 import ServiceTutorCallout from "./components/ServiceTutorCallout";
 import ServiceFAQ from "./components/ServiceFAQ";
 import ServiceOtherServices from "./components/ServiceOtherServices";
@@ -119,6 +120,8 @@ export default async function ServicePage({ params }) {
 
           {/* 9. Pricing, Fee Plans & Service Areas */}
           <ServicePricingAndAreas service={service} />
+
+          <ServiceAreasWeServe service={service} />
 
           {/* 10. Become a Tutor callout */}
           <ServiceTutorCallout service={service} />

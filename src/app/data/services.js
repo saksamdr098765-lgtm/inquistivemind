@@ -182,11 +182,20 @@ export const services = [
     ],
 
 relatedServices:[
-  "french-tutor-jobs-chandigarh"
+  "delf-coaching-chandigarh",
+  "tef-canada-coaching-chandigarh",
+  "tcf-canada-coaching-chandigarh",
 ],
+    areasWeServe: [
+      { city: "Chandigarh", center: "Home Tuition & Online Batches", href: "/services/french-classes-chandigarh" },
+      { city: "Mohali", center: "Phase 3B2 to Sector 70 & Kharar", href: "/locations/french-classes-mohali" },
+      { city: "Panchkula", center: "All Sectors (Online & Home)", href: "/locations/french-classes-panchkula" },
+      { city: "Zirakpur", center: "VIP Road, Dhakoli & Baltana", href: "/locations/french-classes-zirakpur" },
+    ],
+
     relatedBlogs: [
       "french-classes-fees-in-chandigarh-cost-guide",
-  
+      "what-is-tef-tcf-exam-comparison-scores-fees",
     ],
 
     finalCta: {
@@ -377,6 +386,19 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       },
     ],
 
+    areasWeServe: [
+      { city: "Chandigarh", center: "All Sectors & Online", href: "/services/tcf-canada-coaching-chandigarh" },
+      { city: "Mohali", center: "Live Online TCF Batches", href: "/locations/french-classes-mohali" },
+      { city: "Panchkula", center: "Live Online TCF Batches", href: "/locations/french-classes-panchkula" },
+      { city: "Zirakpur", center: "Live Online TCF Batches", href: "/locations/french-classes-zirakpur" },
+    ],
+
+    relatedServices: [
+      "tef-canada-coaching-chandigarh",
+      "french-classes-chandigarh",
+      "delf-coaching-chandigarh",
+    ],
+
     relatedBlogs: [
       "tcf-canada-exam-guide-registration-fees-score-chart",
       "what-is-tef-tcf-exam-comparison-scores-fees",
@@ -553,6 +575,19 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         answer:
           "TEF Canada is conducted through Alliance Française Chandigarh and other CCIP-authorized centers in the Tricity region. We guide students through registration and exam-date selection as part of our coaching.",
       },
+    ],
+
+    areasWeServe: [
+      { city: "Chandigarh", center: "All Sectors & Online", href: "/services/tef-canada-coaching-chandigarh" },
+      { city: "Mohali", center: "Live Online TEF Batches", href: "/locations/french-classes-mohali" },
+      { city: "Panchkula", center: "Live Online TEF Batches", href: "/locations/french-classes-panchkula" },
+      { city: "Zirakpur", center: "Live Online TEF Batches", href: "/locations/french-classes-zirakpur" },
+    ],
+
+    relatedServices: [
+      "tcf-canada-coaching-chandigarh",
+      "french-classes-chandigarh",
+      "delf-coaching-chandigarh",
     ],
 
     relatedBlogs: [
@@ -2326,14 +2361,20 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     areasWeServe: [
       { city: "Chandigarh", center: "All Sectors (Home & Online)", href: "/services/french-tutor-jobs-chandigarh" },
-      { city: "Mohali", center: "All Phases & Sectors", href: "/locations/french-classes-mohali" },
-      { city: "Panchkula", center: "All Sectors", href: "/locations/french-classes-panchkula" },
+      { city: "Mohali", center: "All Phases & Sectors", href: "/locations/home-tutor-jobs-mohali" },
+      { city: "Home Tuition Jobs", center: "All School Subjects", href: "/services/home-tutor-jobs-chandigarh" },
       { city: "Online Global", center: "Work From Anywhere", href: "/services/online-french-tutor-jobs" },
     ],
 
+    relatedServices: [
+      "online-french-tutor-jobs",
+      "home-tutor-jobs-chandigarh",
+      "online-tutor-jobs",
+    ],
+
     relatedBlogs: [
+      "home-tutor-salary-in-chandigarh-how-much-can-you-earn",
       "french-classes-fees-in-chandigarh-cost-guide",
-      // "what-is-tef-tcf-exam-comparison-scores-fees",
     ],
 
     finalCta: {
@@ -2508,9 +2549,15 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     ],
 
 
+    relatedServices: [
+      "french-tutor-jobs-chandigarh",
+      "online-tutor-jobs",
+      "home-tutor-jobs-chandigarh",
+    ],
+
     relatedBlogs: [
+      "home-tutor-salary-in-chandigarh-how-much-can-you-earn",
       "french-classes-fees-in-chandigarh-cost-guide",
-      "what-is-tef-tcf-exam-comparison-scores-fees",
     ],
 
     finalCta: {
@@ -2706,18 +2753,18 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     areasWeServe: [
       { city: "Chandigarh", center: "All Sectors", href: "/services/home-tutor-jobs-chandigarh" },
       { city: "Mohali", center: "Phase 3B2 to Phase 11, Sector 62–71", href: "/locations/home-tutor-jobs-mohali" },
-      { city: "Panchkula", center: "All Sectors", href: "/locations/french-classes-panchkula" },
-      { city: "Online Global", center: "Work From Anywhere", href: "/services/online-tutor-jobs" },
+      { city: "Online Teaching", center: "Teach From Home", href: "/services/online-tutor-jobs" },
+      { city: "Apply Online", center: "Submit Tutor Application", href: "/become-a-tutor" },
     ],
 
     relatedServices: [
+      "online-tutor-jobs",
       "french-tutor-jobs-chandigarh",
       "online-french-tutor-jobs",
     ],
 
     relatedBlogs: [
       "home-tutor-salary-in-chandigarh-how-much-can-you-earn",
-      "french-classes-fees-in-chandigarh-cost-guide",
     ],
 
     finalCta: {
@@ -2933,7 +2980,6 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
   relatedBlogs: [
     "home-tutor-salary-in-chandigarh-how-much-can-you-earn",
-    "home-tuition-fees-in-chandigarh-cost-guide",
   ],
 
   finalCta: {

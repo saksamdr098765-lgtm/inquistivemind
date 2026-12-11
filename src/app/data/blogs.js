@@ -47,7 +47,7 @@ export const blogs = [
   title:
     "TEF vs TCF Canada: Which Is Easier? CLB Chart & Fees",
   description:
-    "Compare TEF vs TCF Canada for Express Entry PR: difficulty for beginners vs B2+, exam format, CLB 7 & 9 scores, and India fees. Book a free coaching demo.",
+    "Compare TEF vs TCF Canada for Express Entry PR: difficulty for beginners vs B2+, exam format, CLB 7 & 9 scores, and India fees. Book a free consultation.",
   keywords: [
     "What is TEF exam",
     "What is TCF exam",
@@ -755,7 +755,7 @@ export const blogs = [
       title:
         "TCF Canada Exam Fees in India, Score Chart & Guide",
       description:
-        "See TCF Canada exam fees in India, Alliance Francaise registration steps, adaptive pattern, CLB 4–9 score chart, and preparation tips. Book a free demo.",
+        "See TCF Canada exam fees in India, Alliance Française registration steps, adaptive format, CLB 4–9 chart, and prep tips. Book a free consultation.",
       keywords: [
         "TCF exam fees",
         "TCF Canada exam fees",
@@ -1098,7 +1098,7 @@ export const blogs = [
   title:
     "TEF Canada Exam Fees in India, CLB Chart & Results",
   description:
-    "Check TEF Canada exam fees in India, test centre registration, 4-skill pattern, CLB 7 & 9 score chart, and how to read your results. Book a free demo.",
+    "Check TEF Canada exam fees in India, centre registration, four-module pattern, CLB 7 & 9 chart & how to read your results. Book a free consultation.",
   keywords: [
     "TEF Canada registration",
     "TEF Canada fees",
@@ -1747,7 +1747,7 @@ export const blogs = [
     seo: {
       title: "DELF Exam Fees in India: A1–B2 Cost, Dates & Pattern",
       description:
-        "Check DELF exam fees in India by level (A1 to B2), internal vs external rules, exam pattern, passing marks, dates, and registration. Book a free DELF demo.",
+        "Check DELF exam fees in India for A1 to B2 external candidates, exam pattern, passing marks, session dates & registration. Book a free trial class.",
       keywords: [
         "DELF exam",
         "DELF exam fees in India",

@@ -200,7 +200,7 @@ relatedServices:[
     seo: {
     title: "French Classes in Chandigarh — Online & Home Tutors",
 description:
-  "Join French classes in Chandigarh or live 1-on-1 French tuition online for school boards, DELF, and TEF Canada with small batches. Book a free trial class.",
+  "Learn French in Chandigarh or live online with 1-on-1 or small batches for school exams, DELF, TEF and TCF Canada prep. Book a free trial class today.",
   keywords: [
         "French tutor online",
         "French tuition online",
@@ -392,9 +392,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
    seo: {
-  title: "TCF Canada Coaching in Chandigarh & Online | Free Demo",
+  title: "TCF Canada Coaching in Chandigarh & Online | CLB Prep",
  description:
-  "Join TCF Canada coaching in Chandigarh and live online covering all 4 modules, speaking & writing practice, mock tests, and exam registration. Free demo.",
+  "TCF Canada coaching for Chandigarh students via live online batches covering all four modules, mocks & study plans. Book a free consultation today.",
    keywords: [
     "TCF Canada coaching Chandigarh",
     "TCF classes in Chandigarh",
@@ -570,9 +570,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
   seo: {
-  title: "TEF Canada Coaching in Chandigarh & Online | Free Demo",
+  title: "TEF Canada Coaching in Chandigarh & Online | CLB Prep",
   description:
-    "Prepare for TEF Canada with live online batches and Chandigarh mentorship covering speaking, writing, reading, listening, mocks & study plans. Book a demo.",
+    "TEF Canada coaching for Chandigarh students via live online batches covering all four modules, mocks & study plans. Book a free consultation today.",
   keywords: [
     "TEF Canada coaching Chandigarh",
     "TEF classes in Chandigarh",
@@ -1933,8 +1933,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "Online Maths Tuition for Class 9 & 10 | Live 1-on-1",
-      // 51 characters
+      title: "Online Maths Tuition Class 9 & 10 — CBSE, ICSE & State",
+      // 54 characters
       description:
         "Online maths tuition for Class 9 and 10 across CBSE, ICSE and state boards. Live 1-on-1 coaching, step-by-step board paper practice & a trial class first.",
       // 154 characters
@@ -2164,8 +2164,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "Online Maths Tuition for Class 12 CBSE & ISC | 1-on-1",
-      // 53 characters
+      title: "Online Maths Tuition Class 12 — CBSE, ISC & State Boards",
+      // 56 characters
       description:
         "Live 1-on-1 online maths tuition for Class 12 CBSE, ISC and state boards covering calculus, algebra, vectors & pre-board practice. Start with a trial.",
       // 150 characters

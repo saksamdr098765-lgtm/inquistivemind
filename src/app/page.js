@@ -12,12 +12,12 @@ import HOME_CONTENT from "./data/homeContent";
 export const metadata = {
   metadataBase: new URL("https://www.inquistivemindacademy.com"),
   title: {
-    default: "Inquisitive Mind Academy | Online & Home Tutors Across India",
+    default: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
     template: "%s | Inquisitive Mind Academy",
   },
 
   description:
-    "Find 1-on-1 online and home tutors across India and Chandigarh Tricity for Maths, Spoken English, French, DELF & TEF Canada prep. Book a free demo class.",
+    "Find 1-on-1 online tutors across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF & TEF. Book a free demo.",
 
   keywords: [
     "Inquisitive Mind Academy",
@@ -75,17 +75,17 @@ export const metadata = {
     url: "/",
     siteName: "Inquisitive Mind Academy",
 
-    title: "Inquisitive Mind Academy | Online & Home Tutors Across India",
+    title: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
 
     description:
-      "Find 1-on-1 online and home tutors across India and Chandigarh Tricity for Maths, Spoken English, French, DELF & TEF Canada prep. Book a free demo class.",
+      "Find 1-on-1 online tutors across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF & TEF. Book a free demo.",
 
     images: [
       {
         url: "/web-app-manifest-512x512.png",
         width: 1200,
         height: 630,
-        alt: "Inquisitive Mind Academy - Online & Home Tutors Across India",
+        alt: "Inquisitive Mind Academy - Online & Chandigarh Home Tutors",
       },
     ],
   },
@@ -93,10 +93,10 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Inquisitive Mind Academy | Online & Home Tutors Across India",
+    title: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
 
     description:
-      "Find 1-on-1 online and home tutors across India and Chandigarh Tricity for Maths, Spoken English, French, DELF & TEF Canada prep. Book a free demo class.",
+      "Find 1-on-1 online tutors across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF & TEF. Book a free demo.",
 
     images: ["/web-app-manifest-512x512.png"],
   },

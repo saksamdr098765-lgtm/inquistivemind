@@ -21,10 +21,10 @@ export default function LocationPricing({ location }) {
           </div>
 
           <Link
-            href="/prices"
+            href="/courses"
             className="inline-flex items-center gap-1 text-sm font-bold text-yellow-700 hover:text-yellow-800 shrink-0"
           >
-            <span>View All Price Pages</span>
+            <span>View All Courses</span>
             <FiArrowRight />
           </Link>
         </div>

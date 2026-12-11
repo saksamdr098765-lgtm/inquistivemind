@@ -282,7 +282,7 @@ export const blogs = [
         {
           title: "TEF Canada Test Information",
           publisher: "Chambre de Commerce et d'Industrie de Paris (CCIP)",
-          url: "https://www.lefrancaisdesaffaires.fr/en/tests-diplomas/tef-canada/",
+          url: "https://www.lefrancaisdesaffaires.fr/en/candidate/tef-canada/",
         },
         {
           title: "TCF Canada Test Information",
@@ -623,7 +623,7 @@ export const blogs = [
           {
             title: "TEF Canada Test Information",
             publisher: "Chambre de Commerce et d'Industrie de Paris (CCIP)",
-            url: "https://www.lefrancaisdesaffaires.fr/en/tests-diplomas/tef-canada/",
+            url: "https://www.lefrancaisdesaffaires.fr/en/candidate/tef-canada/",
           },
         ],
       },
@@ -1326,7 +1326,7 @@ export const blogs = [
           {
             title: "TEF Canada Test Information",
             publisher: "Chambre de Commerce et d'Industrie de Paris (CCIP)",
-            url: "https://www.lefrancaisdesaffaires.fr/en/tests-diplomas/tef-canada/",
+            url: "https://www.lefrancaisdesaffaires.fr/en/candidate/tef-canada/",
           },
           {
             title: "Canadian Language Benchmarks (CLB)",
@@ -1724,7 +1724,7 @@ export const blogs = [
       "french-a2-elementary-course",
       "french-b1-intermediate-course",
       "french-b2-advanced-course",
-      "delf-b2-exam-prep-masterclass",
+      "french-b2-advanced-course",
     ],
     reviewedBy: {
       name: SITE_CONFIG.name,
@@ -2071,14 +2071,14 @@ export const blogs = [
             url: "https://lucknow.afindia.org/delf-dalf-fees/",
           },
           {
-            title: "DELF-DALF TP September 2026 Exam Notice",
+            title: "DELF-DALF Exam Details & Calendar",
             publisher: "Alliance Française de Delhi",
-            url: "https://afdelhi.org/?p=93157",
+            url: "https://afdelhi.org/delf-dalf-exams/",
           },
           {
             title: "Language Testing for Express Entry",
             publisher: "Immigration, Refugees and Citizenship Canada (IRCC)",
-            url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-requirements/language-testing.html",
+            url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
           },
         ],
       },

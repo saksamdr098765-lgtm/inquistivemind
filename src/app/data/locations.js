@@ -50,7 +50,7 @@ export const locations = [
       "french-a2-elementary-course",
       "french-b1-intermediate-course",
       "french-b2-advanced-course",
-      "delf-b2-exam-prep-masterclass",
+      "french-b2-advanced-course",
       "tef-canada-preparation-bundle",
     ],
     features: [
@@ -183,7 +183,7 @@ export const locations = [
       "french-a2-elementary-course",
       "french-b1-intermediate-course",
       "french-b2-advanced-course",
-      "delf-b2-exam-prep-masterclass",
+      "french-b2-advanced-course",
       "tef-canada-preparation-bundle",
     ],
     features: [
@@ -318,7 +318,7 @@ export const locations = [
     "french-a2-elementary-course",
     "french-b1-intermediate-course",
     "french-b2-advanced-course",
-    "delf-b2-exam-prep-masterclass",
+    "french-b2-advanced-course",
     "tef-canada-preparation-bundle",
   ],
   features: [
@@ -597,7 +597,7 @@ seo: {
       "french-a2-elementary-course",
       "french-b1-intermediate-course",
       "french-b2-advanced-course",
-      "delf-b2-exam-prep-masterclass",
+      "french-b2-advanced-course",
     ],
     features: [
       "Separate Live Online Batches for DELF A1, A2, B1 and B2",

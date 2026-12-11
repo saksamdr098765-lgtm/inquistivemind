@@ -15,46 +15,34 @@ const siteUrl = getSiteUrl();
 
 export const metadata = {
   title:
-    "Inquisitive Mind Academy | Learn French Online | French Language Learning Platform",
+    "Inquisitive Mind Academy | Online & Chandigarh Home Tutors",
 
   description:
-    "Explore Inquisitive Mind Academy, a modern French language learning platform designed to help students master French through interactive lessons, structured courses, progress tracking, assignments, quizzes, and a seamless online learning experience.",
+    "Live 1-on-1 online tuition across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF and TEF Canada prep.",
 
   keywords: [
     "Inquisitive Mind Academy",
-    "Learn French Online",
-    "French Language Learning",
-    "French Courses",
-    "French Classes",
-    "Online French Course",
-    "French Learning Platform",
-    "French for Beginners",
-    "French Grammar",
-    "French Vocabulary",
-    "French Speaking Course",
-    "French Certification",
-    "Online Language Learning",
-    "Language Learning Platform",
-    "Education Platform",
-    "Student Dashboard",
-    "Learning Management System",
-    "French Classes in Chandigarh",
-    "French Classes in Mohali",
-    "DELF B2 Preparation Online",
-    "TEF Canada French Coaching",
-    "French Home Tutor Panchkula",
-    "French Tutor Zirakpur",
+    "Online Tuition India",
+    "Home Tutor in Chandigarh",
+    "Home Tuition in Mohali",
+    "Home Tuition in Panchkula",
+    "Online Maths Tutor",
+    "Spoken English Classes Chandigarh",
+    "French Classes Chandigarh",
+    "DELF Preparation",
+    "TEF Canada Coaching",
+    "TCF Canada Coaching",
   ],
 
   authors: [
     {
-      name: "Sakshi Goel",
+      name: "Inquisitive Mind Academy",
       url: "https://www.inquistivemindacademy.com",
     },
   ],
 
-  creator: "Sakshi Goel",
-  publisher: "Sakshi Goel",
+  creator: "Inquisitive Mind Academy",
+  publisher: "Inquisitive Mind Academy",
 
   metadataBase: new URL(siteUrl),
 
@@ -72,10 +60,10 @@ export const metadata = {
 
   openGraph: {
     title:
-      "Inquisitive Mind Academy | Modern French Learning Platform",
+      "Inquisitive Mind Academy | Online & Chandigarh Home Tutors",
 
     description:
-      "A modern French language learning platform featuring structured courses, interactive lessons, quizzes, assignments, progress tracking, and dedicated student and admin dashboards.",
+      "Live 1-on-1 online tuition across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF and TEF Canada prep.",
 
     url:
       "https://www.inquistivemindacademy.com",
@@ -91,7 +79,7 @@ export const metadata = {
         url: "/web-app-manifest-512x512.png",
         width: 1200,
         height: 630,
-        alt: "Inquisitive Mind Academy French Learning Platform",
+        alt: "Inquisitive Mind Academy - Online & Chandigarh Home Tutors",
       },
     ],
   },
@@ -100,10 +88,10 @@ export const metadata = {
     card: "summary_large_image",
 
     title:
-      "Inquisitive Mind Academy | French Learning Platform",
+      "Inquisitive Mind Academy | Online & Chandigarh Home Tutors",
 
     description:
-      "A premium French language learning platform built with Next.js, Node.js, Express.js, and MongoDB.",
+      "Live 1-on-1 online tuition across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF and TEF Canada prep.",
 
     images: [
       "/web-app-manifest-512x512.png",

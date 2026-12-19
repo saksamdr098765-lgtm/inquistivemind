@@ -36,6 +36,7 @@ export const blogs = [
       "delf-exam-guide-levels-fees-pattern-results",
     ],
     publishedAt: "August 20, 2026",
+    lastUpdated: "December 11, 2026",
     readingTime: "10 min read",
     coverImage: "/blogs/what-is-tef-tcf-exam-comparison-scores-fees/cover.webp",
     featured: false,
@@ -45,7 +46,7 @@ export const blogs = [
       mode: "Live Online & Home Tutoring",
       level: "A1 to C2 (All Levels)",
       batchSize: "6–10 Students",
-      certification: "Exam-Ready Score Guarantee Program",
+      certification: "Live Exam-Format Coaching (IRCC TEF/TCF)",
     },
   
    seo: {
@@ -75,7 +76,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-         "Short answer: IRCC accepts TEF Canada and TCF Canada equally for Express Entry, so choose the one that fits you. TCF Canada tends to suit beginners (shorter listening clips, progressive difficulty). TEF Canada tends to suit stronger candidates aiming for CLB 7+. Fees in India are around ₹26,000 for either. Below: the full comparison, score chart and how to decide.",
+         "Short answer: IRCC accepts TEF Canada and TCF Canada equally for Express Entry, so choose the format that fits how you test. TCF Canada uses shorter audio clips and progressively harder questions from A1 to C2, while TEF Canada uses longer passages at a fixed difficulty mix. Exam fees vary by test centre; check the current fee directly with your centre before booking. Checked against official sources on 11 December 2026.",
       },
        {
         type: "heading",
@@ -152,21 +153,43 @@ export const blogs = [
         text: "Score Comparison: TEF & TCF to CLB Chart",
       },
       {
-        type: "list",
-        items: [
-          "CLB 4 (Basic): TEF ~121–150 | TCF ~331–368",
-          "CLB 5 (Basic): TEF ~151–180 | TCF ~369–397",
-          "CLB 6 (Intermediate): TEF ~181–216 | TCF ~398–457",
-          "CLB 7 (Intermediate): TEF ~248–279 | TCF ~458–502",
-          "CLB 8 (Advanced): TEF ~280–307 | TCF ~503–522",
-          "CLB 9 (Advanced): TEF ~309–348 | TCF ~549–580",
+        type: "paragraph",
+        text:
+          "IRCC maps each of the four abilities separately to an NCLC/CLB level — there is no single combined number. For TEF Canada certificates issued after 10 December 2023, IRCC Express Entry uses the \"Équivalence ancien score\" column (not the raw /699 score). For TCF Canada, Listening and Reading are scored out of 699 while Speaking and Writing are scored out of 20. Checked against official sources on 11 December 2026 (canada.ca).",
+      },
+      {
+        type: "table",
+        title: "TEF Canada Official IRCC NCLC/CLB Conversion (Équivalence ancien score)",
+        headers: ["CLB / NCLC", "Reading", "Listening", "Writing", "Speaking"],
+        rows: [
+          ["NCLC 4", "121–150", "145–180", "181–225", "181–225"],
+          ["NCLC 5", "151–180", "181–216", "226–270", "226–270"],
+          ["NCLC 6", "181–206", "217–248", "271–309", "271–309"],
+          ["NCLC 7", "207–232", "249–279", "310–348", "310–348"],
+          ["NCLC 8", "233–247", "280–297", "349–370", "349–370"],
+          ["NCLC 9", "248–262", "298–315", "371–392", "371–392"],
+          ["NCLC 10", "263–300", "316–360", "393–450", "393–450"],
+        ],
+      },
+      {
+        type: "table",
+        title: "TCF Canada Official IRCC NCLC/CLB Conversion",
+        headers: ["CLB / NCLC", "Reading (/699)", "Listening (/699)", "Writing (/20)", "Speaking (/20)"],
+        rows: [
+          ["NCLC 4", "342–374", "331–368", "4–5", "4–5"],
+          ["NCLC 5", "375–405", "369–397", "6", "6"],
+          ["NCLC 6", "406–452", "398–457", "7–9", "7–9"],
+          ["NCLC 7", "453–498", "458–502", "10–11", "10–11"],
+          ["NCLC 8", "499–523", "503–522", "12–13", "12–13"],
+          ["NCLC 9", "524–548", "523–548", "14–15", "14–15"],
+          ["NCLC 10+", "549–699", "549–699", "16–20", "16–20"],
         ],
       },
       {
         type: "warning",
         title: "Important Note",
         text:
-          "CLB conversion thresholds are periodically updated by IRCC. Always verify the current chart on the official IRCC website before setting your target score.",
+          "CLB conversion thresholds are periodically updated by IRCC. Always verify the current chart on the official IRCC website (canada.ca) before setting your target score.",
       },
       {
         type: "heading",
@@ -176,8 +199,8 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TEF Canada total duration: approximately 3 hours across all 4 modules",
-          "TCF Canada total duration: approximately 2 hours 42 minutes across all 4 modules",
+          "TEF Canada total duration: approximately 2 hours 55 minutes across all 4 modules (Reading 60m, Listening 40m, Writing 60m, Speaking 15m)",
+          "TCF Canada total duration: 2 hours 47 minutes across all 4 modules (Listening 35m, Reading 60m, Writing 60m, Speaking 12m)",
           "Both exams can be taken on the same day or split across scheduled slots depending on the test center",
           "Results are typically available within 2–4 weeks after the test date",
         ],
@@ -190,8 +213,8 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TEF Canada exam fee: approximately ₹26,000 (varies by test center)",
-          "TCF Canada exam fee: approximately ₹26,000 (varies by test center)",
+          "TEF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your centre before booking",
+          "TCF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your centre before booking",
           "Additional charges may apply for late registration or rescheduling",
           "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
         ],
@@ -232,10 +255,10 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TCF Canada tends to feel easier for beginners — its adaptive format adjusts question difficulty based on your responses, so weaker candidates aren't stuck struggling through content far above their level",
-          "TCF Canada also suits first-time test takers who find long passages overwhelming, and those who want a slightly faster overall test duration",
-          "TEF Canada tends to feel easier for candidates already comfortable at B2+ level, since its fixed-difficulty format doesn't 'waste time' ramping up",
-          "TEF Canada is often preferred by stronger candidates targeting CLB 7+, as its structure rewards consistency over adaptability",
+          "TCF Canada uses progressive linear difficulty (39 multiple-choice questions ordered from A1 to C2 in Listening and Reading), which lets beginners settle in before tackling higher-level items",
+          "TCF Canada also suits first-time test takers who prefer shorter audio clips and a 2 hours 47 minutes total test time",
+          "TEF Canada tends to suit candidates comfortable at B2+ level who prefer longer, steady-difficulty passages and two structured writing tasks",
+          "TEF Canada is often preferred by candidates targeting CLB 7+ who want consistent exposure to B2-level texts and prompts",
         ],
       },
       {
@@ -295,9 +318,9 @@ export const blogs = [
           url: "https://www.france-education-international.fr/en/test/tcf-canada",
         },
         {
-          title: "Canadian Language Benchmarks (CLB)",
-          publisher: "Language Canada",
-          url: "https://www.language.ca/",
+          title: "Language Testing — Skilled Immigrants (Express Entry)",
+          publisher: "Immigration, Refugees and Citizenship Canada (IRCC)",
+          url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
         },
       ],
     },
@@ -321,7 +344,7 @@ export const blogs = [
        {
         question: "Which is easy, TEF or TCF Canada?",
         answer:
-          "Neither is officially easier. TCF Canada's adaptive format tends to suit beginners and lower-intermediate learners, while TEF Canada's fixed-difficulty structure tends to suit stronger candidates targeting CLB 7 or higher. Taking a free mock test of both is the best way to decide for yourself.",
+          "Neither is officially easier. TCF Canada's progressive A1–C2 format tends to suit beginners and lower-intermediate learners, while TEF Canada's fixed-difficulty structure tends to suit stronger candidates targeting CLB 7 or higher. Taking a mock test of both is a practical way to decide.",
       },
       {
         question: "What is the TCF test for Canada?",
@@ -550,8 +573,8 @@ export const blogs = [
         type: "list",
         items: [
           "DELF exam fee: varies by level (A1 through B2) and exam center — confirm with your nearest Alliance Française or authorized DELF center",
-          "TEF Canada exam fee: approximately ₹26,000, varies by test center",
-          "TCF Canada exam fee: approximately ₹26,000, varies by test center",
+          "TEF Canada exam fee: varies by authorized test centre; check the current fee directly with your centre before booking",
+          "TCF Canada exam fee: varies by authorized test centre; check the current fee directly with your centre before booking",
           "Fees change periodically — always confirm the latest amount directly with your exam center before booking",
         ],
       },
@@ -749,6 +772,7 @@ export const blogs = [
       role: "Academic Team",
     },
     publishedAt: "August 26, 2026",
+    lastUpdated: "December 11, 2026",
     relatedBlogs: [
       "what-is-tef-tcf-exam-comparison-scores-fees",
       "tef-canada-exam-guide-registration-fees-score-chart",
@@ -763,7 +787,7 @@ export const blogs = [
       mode: "Live Online & Home Tutoring",
       level: "A1 to C2 (All Levels)",
       batchSize: "6–10 Students",
-      certification: "Exam-Ready Score Guarantee Program",
+      certification: "Live TCF Canada Exam-Format Coaching",
     },
 
     seo: {
@@ -794,13 +818,13 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "If you've decided to take TCF Canada for your Express Entry or PR application, the first practical question is usually cost — followed by how to register, what score you need, and how to prepare. This guide covers all of it in one place, starting with the fees.",
+          "If you've decided to take TCF Canada for your Express Entry or PR application, the first practical question is usually cost — followed by how to register, what score you need, and how to prepare. This guide covers all of it in one place. Checked against official sources on 11 December 2026.",
       },
       {
         type: "tip",
         title: "TCF Exam Fees at a Glance",
         text:
-          "TCF Canada exam fees in India are typically around ₹26,000, depending on the test center. Some centers charge separately per module if taken individually, and additional charges may apply for late registration or rescheduling. See the full breakdown below.",
+          "TCF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your Alliance Française or FEI-approved centre before booking. Additional charges may apply for late registration or rescheduling.",
       },
       {
         type: "heading",
@@ -810,8 +834,8 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TCF Canada exam fee: approximately ₹26,000 (varies by test center)",
-          "Some centers charge separately for the four modules if taken individually",
+          "TCF Canada exam fees vary by authorized test centre and session — check the current fee directly with your centre before booking",
+          "Some centers charge separately for the four modules if retaken individually where permitted",
           "Additional charges may apply for late registration, rescheduling, or result rechecking",
           "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
         ],
@@ -869,11 +893,11 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "Listening Comprehension: Progressively harder audio clips with multiple-choice questions, roughly 35 minutes",
-          "Reading Comprehension: Short to medium passages with multiple-choice questions, roughly 60 minutes",
-          "Speaking (Expression Orale): One-on-one or recorded oral task with an examiner, roughly 12 minutes",
-          "Writing (Expression Écrite): Structured writing tasks across increasing difficulty tiers, roughly 60 minutes",
-          "Total duration: approximately 2 hours 42 minutes across all four modules",
+          "Listening Comprehension: 39 multiple-choice questions arranged in progressive difficulty from A1 to C2, 35 minutes",
+          "Reading Comprehension: 39 multiple-choice questions arranged in progressive difficulty from A1 to C2, 60 minutes",
+          "Speaking (Expression Orale): Three individual oral tasks with an examiner (12 minutes, including 2 minutes prep for Task 2)",
+          "Writing (Expression Écrite): Three structured writing tasks across progressive difficulty levels, 60 minutes",
+          "Total duration: 2 hours 47 minutes across all four compulsory modules (Checked against official FEI details on 11 December 2026)",
         ],
       },
       {
@@ -882,14 +906,22 @@ export const blogs = [
         text: "TCF Canada Score Chart (CLB Conversion)",
       },
       {
-        type: "list",
-        items: [
-          "CLB 4 (Basic): TCF ~331–368",
-          "CLB 5 (Basic): TCF ~369–397",
-          "CLB 6 (Intermediate): TCF ~398–457",
-          "CLB 7 (Intermediate): TCF ~458–502",
-          "CLB 8 (Advanced): TCF ~503–522",
-          "CLB 9 (Advanced): TCF ~549–580",
+        type: "paragraph",
+        text:
+          "For TCF Canada, Listening and Reading are scored out of 699, while Writing and Speaking are scored out of 20. IRCC evaluates each skill independently against NCLC/CLB benchmarks (official IRCC chart checked on 11 December 2026):",
+      },
+      {
+        type: "table",
+        title: "TCF Canada Official IRCC NCLC / CLB Score Chart",
+        headers: ["CLB / NCLC", "Reading (/699)", "Listening (/699)", "Writing (/20)", "Speaking (/20)"],
+        rows: [
+          ["CLB 4 (NCLC 4)", "342–374", "331–368", "4–5", "4–5"],
+          ["CLB 5 (NCLC 5)", "375–405", "369–397", "6", "6"],
+          ["CLB 6 (NCLC 6)", "406–452", "398–457", "7–9", "7–9"],
+          ["CLB 7 (NCLC 7)", "453–498", "458–502", "10–11", "10–11"],
+          ["CLB 8 (NCLC 8)", "499–523", "503–522", "12–13", "12–13"],
+          ["CLB 9 (NCLC 9)", "524–548", "523–548", "14–15", "14–15"],
+          ["CLB 10+ (NCLC 10+)", "549–699", "549–699", "16–20", "16–20"],
         ],
       },
       {
@@ -942,7 +974,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "TCF Canada's adaptive format means the questions get harder as you answer correctly, so consistent accuracy matters more than speed alone. Here's a practical approach to preparation.",
+          "TCF Canada Listening and Reading use 39 multiple-choice questions arranged in progressive difficulty from A1 to C2, so steady accuracy across earlier levels builds the base before tackling C1–C2 items. Here is a practical approach to preparation.",
       },
       {
         type: "list",
@@ -958,7 +990,7 @@ export const blogs = [
         type: "tip",
         title: "Study Tip",
         text:
-          "Because TCF adapts to your responses, a few careless mistakes early in the listening or reading sections can lower the difficulty (and your ceiling score) for the rest of that module. Accuracy in the first few questions matters more than people expect.",
+          "Because TCF items scale progressively from A1 to C2 across 39 questions, avoiding careless errors on A2–B1 items ensures you protect your baseline points before tackling tougher B2–C2 passages.",
       },
       {
         type: "heading",
@@ -1005,9 +1037,9 @@ export const blogs = [
             url: "https://www.france-education-international.fr/en/test/tcf-canada",
           },
           {
-            title: "Canadian Language Benchmarks (CLB)",
-            publisher: "Language Canada",
-            url: "https://www.language.ca/",
+            title: "Language Testing — Skilled Immigrants (Express Entry)",
+            publisher: "Immigration, Refugees and Citizenship Canada (IRCC)",
+            url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
           },
         ],
       },
@@ -1016,7 +1048,7 @@ export const blogs = [
       {
         question: "How much does TCF Canada cost in India?",
         answer:
-          "TCF Canada exam fees in India are typically around ₹26,000, though this varies by test center and is subject to change. Always confirm the current fee directly with your center before booking.",
+          "TCF Canada exam fees vary by authorized test centre and GST/currency updates. Always check the current fee directly with your Alliance Française or FEI-approved centre before booking.",
       },
       {
         question: "How do I prepare for TCF?",
@@ -1036,12 +1068,12 @@ export const blogs = [
       {
         question: "What score do I need in TCF for PR?",
         answer:
-          "It depends on your target CRS points, but many Express Entry candidates aim for at least CLB 7 (TCF score roughly 458–502) to claim meaningful French-language points, with CLB 9 (roughly 549–580) unlocking higher point brackets.",
+          "It depends on your target CRS points, and every skill is evaluated separately. For CLB 7 (NCLC 7), IRCC requires Listening 458–502, Reading 453–498, Writing 10–11/20, and Speaking 10–11/20. For CLB 9 (NCLC 9), IRCC requires Listening 523–548, Reading 524–548, Writing 14–15/20, and Speaking 14–15/20 (Checked against official sources on 11 December 2026).",
       },
       {
         question: "Is the TCF exam hard?",
         answer:
-          "TCF Canada's adaptive format adjusts question difficulty based on your responses, which many beginners find more manageable than fixed-difficulty formats. Difficulty ultimately depends on your current French level and how well you've practiced each module.",
+          "TCF Canada uses progressive difficulty from A1 to C2 across 39 Listening and 39 Reading questions, which many beginners find easier to ease into than fixed-length B2+ passages. Difficulty ultimately depends on your current French level and practice across all four modules.",
       },
       {
         question: "Can I give TCF in India?",
@@ -1097,6 +1129,7 @@ export const blogs = [
       role: "Academic Team",
     },
     publishedAt: "September 8, 2026",
+    lastUpdated: "December 11, 2026",
     relatedBlogs: [
       "what-is-tef-tcf-exam-comparison-scores-fees",
       "tcf-canada-exam-guide-registration-fees-score-chart",
@@ -1111,7 +1144,7 @@ export const blogs = [
       mode: "Live Online & Home Tutoring",
       level: "A1 to C2 (All Levels)",
       batchSize: "6–10 Students",
-      certification: "Exam-Ready Score Guarantee Program",
+      certification: "Live TEF Canada Exam-Format Coaching",
     },
 
   seo: {
@@ -1141,7 +1174,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "If you've decided to take TEF Canada for your Express Entry or PR application, the next questions are usually practical ones — how do I register, what does it cost, what score do I actually need, and how do I prepare. This guide walks through all of it in one place, so you can plan your exam timeline with confidence.",
+          "If you've decided to take TEF Canada for your Express Entry or PR application, the next questions are usually practical ones — how do I register, what does it cost, what score do I actually need, and how do I prepare. This guide walks through all of it in one place. Checked against official sources on 11 December 2026.",
       },
       { type: "heading", level: 2, text: "How to Understand Your TEF Canada Results" },
 { type: "paragraph", text: "Your TEF Canada result shows a separate score for each of the four modules: listening, speaking, reading and writing. Each score is converted to its own CLB level, and your CRS French points come from those four levels. One weak module can cost points even if the others are strong." },
@@ -1216,21 +1249,29 @@ export const blogs = [
         text: "TEF Canada Score Chart (CLB Conversion)",
       },
       {
-        type: "list",
-        items: [
-          "CLB 4 (Basic): TEF ~121–150",
-          "CLB 5 (Basic): TEF ~151–180",
-          "CLB 6 (Intermediate): TEF ~181–216",
-          "CLB 7 (Intermediate): TEF ~248–279",
-          "CLB 8 (Advanced): TEF ~280–307",
-          "CLB 9 (Advanced): TEF ~309–348",
+        type: "paragraph",
+        text:
+          "For IRCC Express Entry, TEF Canada results must use the \"Équivalence ancien score\" column on your certificate (not the raw /699 column) and each skill is evaluated separately (official IRCC table checked on 11 December 2026):",
+      },
+      {
+        type: "table",
+        title: "TEF Canada Official IRCC NCLC / CLB Score Chart (Équivalence ancien score)",
+        headers: ["CLB / NCLC", "Reading", "Listening", "Writing", "Speaking"],
+        rows: [
+          ["CLB 4 (NCLC 4)", "121–150", "145–180", "181–225", "181–225"],
+          ["CLB 5 (NCLC 5)", "151–180", "181–216", "226–270", "226–270"],
+          ["CLB 6 (NCLC 6)", "181–206", "217–248", "271–309", "271–309"],
+          ["CLB 7 (NCLC 7)", "207–232", "249–279", "310–348", "310–348"],
+          ["CLB 8 (NCLC 8)", "233–247", "280–297", "349–370", "349–370"],
+          ["CLB 9 (NCLC 9)", "248–262", "298–315", "371–392", "371–392"],
+          ["CLB 10 (NCLC 10)", "263–300", "316–360", "393–450", "393–450"],
         ],
       },
       {
         type: "warning",
         title: "Important Note",
         text:
-          "CLB conversion thresholds are periodically updated by IRCC. Always verify the current chart on the official IRCC website before setting your target score.",
+          "CLB conversion thresholds are periodically updated by IRCC. Always verify the current chart on the official IRCC website (canada.ca) before setting your target score.",
       },
       {
         type: "heading",
@@ -1240,7 +1281,7 @@ export const blogs = [
       {
         type: "list",
         items: [
-          "TEF Canada exam fee: approximately ₹26,000 (varies by test center)",
+          "TEF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your centre before booking",
           "Some centers charge separately for individual modules if taken apart from the full test",
           "Additional charges may apply for late registration, rescheduling, or result rechecking",
           "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
@@ -1286,14 +1327,14 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "TEF Canada's fixed-difficulty format rewards consistency rather than adaptive pacing, so building steady accuracy across all four modules matters more than any single strategy.",
+          "TEF Canada's fixed-difficulty mix means questions do not adapt to earlier answers, so building steady accuracy and time management across all four modules matters most.",
       },
       {
         type: "list",
         items: [
           "Start with a diagnostic mock test to identify your current CLB level before building a study plan",
           "Practice listening daily with authentic French audio — news clips, podcasts, and past TEF listening samples",
-          "Build reading speed with longer passages, since TEF's reading section runs longer than TCF's",
+          "Build reading speed with longer passages, since TEF's reading section uses longer multi-paragraph texts",
           "Record yourself for the speaking module and get feedback from a trainer — self-assessment alone often misses pronunciation and fluency gaps",
           "Practice the two structured writing tasks under timed conditions to match the actual exam format",
         ],
@@ -1302,7 +1343,7 @@ export const blogs = [
         type: "tip",
         title: "Study Tip",
         text:
-          "Because TEF uses fixed-difficulty passages rather than adapting to your answers, pacing matters more than in TCF — practicing under a strict clock is the single biggest score lever for most students.",
+          "Because TEF Canada presents a fixed question difficulty mix across the test, pacing under a strict clock across all 40 listening and 40 reading MCQs is one of the biggest score levers.",
       },
       {
         type: "heading",
@@ -1349,9 +1390,9 @@ export const blogs = [
             url: "https://www.lefrancaisdesaffaires.fr/en/candidate/tef-canada/",
           },
           {
-            title: "Canadian Language Benchmarks (CLB)",
-            publisher: "Language Canada",
-            url: "https://www.language.ca/",
+            title: "Language Testing — Skilled Immigrants (Express Entry)",
+            publisher: "Immigration, Refugees and Citizenship Canada (IRCC)",
+            url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
           },
         ],
       },
@@ -1365,22 +1406,22 @@ export const blogs = [
       {
         question: "Which is better, TEF or TCF?",
         answer:
-          "Neither is officially better — both are equally IRCC-recognized. TEF Canada's fixed-difficulty format tends to suit stronger candidates targeting CLB 7 or higher, while TCF Canada's adaptive format tends to suit beginners.",
+          "Neither is officially better — both are equally IRCC-recognized. TEF Canada tends to suit candidates comfortable with longer fixed-difficulty passages, while TCF Canada's progressive A1–C2 format tends to suit beginners easing into the test.",
       },
       {
         question: "What is the CLB 7 score in TEF?",
         answer:
-          "A TEF Canada score of roughly 248–279 typically converts to CLB 7, though IRCC periodically updates these thresholds — always verify the current chart before setting your target.",
+          "Under IRCC's official equivalency (Équivalence ancien score), CLB 7 / NCLC 7 requires Reading 207–232, Listening 249–279, Writing 310–348, and Speaking 310–348 (Checked against official sources on 11 December 2026). Always verify the current chart on canada.ca.",
       },
       {
         question: "How much does the TEF exam cost in India?",
         answer:
-          "TEF Canada exam fees in India are typically around ₹26,000, though this varies by test center and is subject to change. Always confirm the current fee directly with your center before booking.",
+          "TEF Canada exam fees vary by authorized test centre and GST/currency updates. Always check the current fee directly with your Alliance Française or CCIP centre before booking.",
       },
       {
         question: "Is the TEF exam hard to pass?",
         answer:
-          "Difficulty depends on your current French level and comfort with TEF's fixed-difficulty, longer-passage format. Candidates already comfortable at B2+ level tend to find it more manageable than TCF's adaptive style.",
+          "Difficulty depends on your current French level and comfort with TEF's longer passages and timed writing tasks. Candidates already comfortable at B2+ level often prefer its structure over TCF's progressive A1–C2 layout.",
       },
       {
         question: "Can I give TEF from India?",
@@ -1390,7 +1431,7 @@ export const blogs = [
       {
         question: "What TEF level is needed for PR?",
         answer:
-          "It depends on your target CRS points, but many Express Entry candidates aim for at least CLB 7 (TEF score roughly 248–279) to claim meaningful French-language points, with CLB 9 (roughly 309–348) unlocking higher point brackets.",
+          "It depends on your target CRS points, and every skill is converted individually. Many Express Entry candidates target at least CLB 7 (Reading 207+, Listening 249+, Writing/Speaking 310+ on ancien score), while CLB 9 (Reading 248+, Listening 298+, Writing/Speaking 371+) unlocks higher point brackets (Checked against official sources on 11 December 2026).",
       },
       {
         question: "How are TEF Canada tests scored?",
@@ -1752,7 +1793,7 @@ export const blogs = [
       role: "Academic Team",
     },
     publishedAt: "October 14, 2026",
-    lastUpdated: "October 14, 2026",
+    lastUpdated: "December 11, 2026",
     relatedBlogs: [
       "french-classes-fees-in-chandigarh-cost-guide",
       "what-is-tef-tcf-exam-comparison-scores-fees",
@@ -1792,12 +1833,12 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "DELF is the official French language diploma that most learners in India take to prove their French for study, work or personal goals. If you are new to it, the questions are usually the same: what does DELF stand for, which level should you take, how much does it cost, and how hard is it? This guide answers each of them in one place, with 2026 fee details and a practical preparation plan.",
+          "DELF is the official French language diploma that most learners in India take to prove their French for study, work or personal goals. If you are new to it, the questions are usually the same: what does DELF stand for, which level should you take, how much does it cost, and how hard is it? This guide answers each of them in one place. Checked against official sources on 11 December 2026.",
       },
       {
   type: "tip",
   title: "DELF Exam Fees at a Glance",
-  text: "External candidates pay ₹11,210 for DELF A1/A2, ₹13,265 for B1/B2 and ₹14,553 for DALF C1/C2 (2026 rates, incl. GST). Alliance Française students pay less. Full breakdown below.",
+  text: "Alliance Française Delhi's 2026 published schedule lists external rates (incl. 18% GST) of ₹11,210 for DELF A1/A2, ₹13,263 for B1/B2 and ₹14,549 for DALF C1/C2 (afdelhi.org / lucknow.afindia.org). Alliance Française internal students pay lower slabs; minor GST/chapter rounding can vary by centre, so check your local centre's notice before paying (Checked against official sources on 11 December 2026).",
 },
       {
         type: "heading",
@@ -1873,15 +1914,15 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "DELF exam fees in India are set nationally and published each year by Alliance Française. The 2026 rates below include GST.",
+          "DELF/DALF exam fees in India are published per annual cycle by Alliance Française centres. Alliance Française Delhi's 2026 schedule (including 18% GST, checked against official sources on 11 December 2026 via afdelhi.org and lucknow.afindia.org/delf-dalf-fees/) lists the following rates — minor rounding can vary slightly across chapters, so check your centre's current notice before paying:",
       },
       {
         type: "list",
         items: [
-          "DELF A1 and A2: ₹11,210 for external candidates",
-          "DELF B1 and B2: ₹13,265 for external candidates",
-          "DALF C1 and C2: ₹14,553 for external candidates",
-          "Candidates enrolled at an Alliance Française pay a lower rate, roughly ₹7,300 to ₹8,800 for A1 to B2",
+          "DELF A1 and A2: ₹11,210 for external candidates (AF Delhi / Lucknow 2026 rate incl. GST)",
+          "DELF B1 and B2: ₹13,263 for external candidates (AF Delhi / Lucknow 2026 rate incl. GST; some centres round by a few rupees)",
+          "DALF C1 and C2: ₹14,549 for external candidates (AF Delhi / Lucknow 2026 rate incl. GST)",
+          "Candidates enrolled internally at an Alliance Française pay lower published slabs (e.g., AF Delhi 2026 internal rates: ₹7,287 for A1, ₹7,847 for A2, ₹8,756 for B1/B2 incl. GST)",
         ],
       },
       {
@@ -1945,7 +1986,7 @@ export const blogs = [
         type: "tip",
         title: "Register Early",
         text:
-          "Windows can close within about two weeks. For example, Alliance Française de Delhi opened registration for its September 2026 session on 17 August and closed it on 31 August, with written papers from 15 to 19 September. Seats can also be limited: the June 2024 session at Alliance Française de Chandigarh listed just six seats per level.",
+          "Registration windows typically close within about two weeks of opening, and seats per level at each centre can be limited. Check your local Alliance Française exam noticeboard (such as afdelhi.org/delf-dalf-exams/ or chandigarh.afindia.org) for active session dates and seat availability.",
       },
       {
         type: "heading",
@@ -2012,7 +2053,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "Results are not instant. Centres announce them some weeks after the exam: the September 2026 session at Alliance Française de Delhi, for example, listed its result date about a month after the written papers. You are scored out of 25 in each paper, and you pass with at least 50 out of 100 and no paper below 5. A passed diploma is valid for life. How results and diplomas are issued differs by centre, so ask your centre.",
+          "Results are not instant. Centres typically announce results several weeks after the written and speaking papers conclude. You are scored out of 25 in each paper, and you pass with at least 50 out of 100 and no paper below 5 (France Éducation international rule, checked on 11 December 2026). A passed diploma is valid for life. Check your chosen Alliance Française centre's exam calendar for exact result dates and certificate collection rules.",
       },
       {
         type: "heading",
@@ -2045,7 +2086,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "It is worth it when it matches your goal. A DELF diploma never expires, it is the standard proof of French for many French-taught university programmes, and employers recognise it. At ₹11,210 to ₹13,265 for external candidates, it is a real investment, so choose the level by your goal rather than by guesswork, and pick TEF or TCF if your goal is Canadian immigration.",
+          "It is worth it when it matches your goal. A DELF diploma never expires, it is the standard proof of French for many French-taught university programmes, and employers recognise it. Because external exam fees are an investment (₹11,210 for A1/A2 and ₹13,263 for B1/B2 on AF Delhi's 2026 schedule; verify with your local centre), choose the level by your goal rather than guesswork, and pick TEF or TCF if your goal is Canadian immigration.",
       },
       {
         type: "heading",
@@ -2133,7 +2174,7 @@ export const blogs = [
       {
         question: "How much does the DELF exam cost in India?",
         answer:
-          "For 2026, external candidates pay ₹11,210 for A1 and A2 and ₹13,265 for B1 and B2, including GST, according to Alliance Française's published rates. Students enrolled at an Alliance Française pay less. Confirm the current fee with your centre.",
+          "Alliance Française Delhi's 2026 schedule (afdelhi.org / lucknow.afindia.org, checked on 11 December 2026) lists ₹11,210 for A1/A2, ₹13,263 for B1/B2, and ₹14,549 for DALF C1/C2 for external candidates (incl. GST). Students enrolled at an Alliance Française pay lower internal slabs. Check the current fee directly with your chosen test centre before paying.",
       },
       {
         question: "Where can I take the DELF exam in Chandigarh?",

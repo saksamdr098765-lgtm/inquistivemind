@@ -261,7 +261,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       mode: "100% Live Online",
       level: "A1 to C2 — Based on Your Target CLB Score",
       batchSize: "6–10 Students",
-      certification: "Exam-Ready Score Guarantee Program",
+      certification: "Live TCF Canada Exam-Format Coaching",
     },
 
     howItWorks: [
@@ -382,7 +382,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       {
         question: "Is TCF or TEF better for Canada PR?",
         answer:
-          "Both are equally valid and IRCC-recognized. TCF Canada's adaptive format tends to suit beginners, while TEF Canada's fixed-difficulty format tends to suit stronger candidates. We can help you decide based on a quick assessment.",
+          "Both are equally valid and IRCC-recognized. TCF Canada's progressive A1–C2 format tends to suit beginners, while TEF Canada's fixed-difficulty format tends to suit stronger candidates. We can help you decide based on a quick assessment.",
       },
     ],
 
@@ -464,7 +464,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       mode: "100% Live Online",
       level: "A1 to C2 — Based on Your Target CLB Score",
       batchSize: "6–10 Students",
-      certification: "Exam-Ready Score Guarantee Program",
+      certification: "Live TEF Canada Exam-Format Coaching",
     },
 
     howItWorks: [
@@ -568,7 +568,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       {
         question: "Is TEF or TCF better for Canada PR?",
         answer:
-          "Both are equally valid and IRCC-recognized. TEF Canada's fixed-difficulty format tends to suit stronger candidates targeting CLB 7+, while TCF Canada's adaptive format tends to suit beginners. We can help you decide based on a quick assessment.",
+          "Both are equally valid and IRCC-recognized. TEF Canada's fixed-difficulty format tends to suit stronger candidates targeting CLB 7+, while TCF Canada's progressive A1–C2 format tends to suit beginners. We can help you decide based on a quick assessment.",
       },
       {
         question: "Where can I take the TEF exam in Chandigarh?",

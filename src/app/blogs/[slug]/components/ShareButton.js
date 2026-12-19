@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FiCheck,
   FiCopy,
@@ -10,11 +10,18 @@ import {
   FiTwitter,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import SITE_CONFIG from "@/app/siteConfig";
 
 export default function ShareButtons({ blog }) {
   const [copied, setCopied] = useState(false);
+  const [url, setUrl] = useState(`${SITE_CONFIG.url}/blogs/${blog.slug}`);
+  const [canNativeShare, setCanNativeShare] = useState(false);
 
-  const url = typeof window !== "undefined" ? window.location.href : "";
+  useEffect(() => {
+    setUrl(window.location.href);
+    setCanNativeShare(typeof navigator !== "undefined" && Boolean(navigator.share));
+  }, []);
+
   const shareText = blog.title;
 
   const copyLink = async () => {
@@ -60,8 +67,12 @@ export default function ShareButtons({ blog }) {
         </div>
 
         <div className="w-full lg:w-auto">
-          <div className="grid grid-cols-5 gap-2 sm:flex sm:flex-wrap sm:gap-3">
-            {typeof navigator !== "undefined" && navigator.share && (
+          <div
+            className={`grid gap-2 sm:flex sm:flex-wrap sm:gap-3 ${
+              canNativeShare ? "grid-cols-5" : "grid-cols-4"
+            }`}
+          >
+            {canNativeShare && (
               <button
                 onClick={nativeShare}
                 className="flex h-11 w-full sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-500 text-slate-950 font-bold shadow-md transition-all duration-300 hover:scale-105 hover:bg-amber-400"

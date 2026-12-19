@@ -304,15 +304,6 @@ export default function Footer() {
             >
               Contact
             </TrackedLink>
-            <span>•</span>
-            <TrackedLink
-              href="/sitemap.xml"
-              label="Footer Sitemap"
-              category="Footer Legal"
-              className="hover:text-yellow-600 transition"
-            >
-              Sitemap
-            </TrackedLink>
           </div>
         </div>
       </div>

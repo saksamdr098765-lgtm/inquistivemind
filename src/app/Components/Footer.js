@@ -297,21 +297,12 @@ export default function Footer() {
 
           <div className="flex items-center gap-5 font-medium">
             <TrackedLink
-              href="/privacy-policy"
-              label="Footer Privacy Policy"
+              href="/contact"
+              label="Footer Contact"
               category="Footer Legal"
               className="hover:text-yellow-600 transition"
             >
-              Privacy Policy
-            </TrackedLink>
-            <span>•</span>
-            <TrackedLink
-              href="/terms-of-service"
-              label="Footer Terms"
-              category="Footer Legal"
-              className="hover:text-yellow-600 transition"
-            >
-              Terms of Service
+              Contact
             </TrackedLink>
             <span>•</span>
             <TrackedLink

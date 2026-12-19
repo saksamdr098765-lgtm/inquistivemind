@@ -354,7 +354,7 @@ export default function HomeHero() {
               <div className="flex md:hidden items-center justify-center my-3">
                 <div className="flex items-center gap-2 rounded-full bg-yellow-100/90 border border-yellow-300 px-3 py-1 text-[10px] font-bold text-yellow-950 shadow-xs">
                   <FaBolt className="text-yellow-600 text-[10px] animate-bounce" />
-                  <span>Curiosity Matched to Verified Guide</span>
+                  <span>Curiosity Matched to Guide</span>
                   <FaBolt className="text-yellow-600 text-[10px] animate-bounce" />
                 </div>
               </div>

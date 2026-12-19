@@ -1,0 +1,34 @@
+# Verified Official Exam Fee Sources (India)
+
+**Research Date:** 19 December 2026  
+**Policy:** Every entry below comes strictly from opening official Alliance Française India or official exam-body pages (`lefrancaisdesaffaires.fr`, `france-education-international.fr`, `afdelhi.org`, `*.afindia.org`). No coaching blogs, aggregators, or forum estimates were used. Centres whose pages returned `404`, timed out, showed only PDFs/images without HTML fee text, or omitted fee figures are marked **`UNVERIFIED`** and excluded from the live blog fee tables.
+
+---
+
+## 1. Verified Official Fee Records (Include in Blog "Fees by centre" Tables)
+
+| Exam | Authorised Centre | Verified Fee (INR) | GST / Fee Notes | Official Page URL (Opened `200 OK`) | Date Checked | Status |
+|---|---|---|---|---|---|---|
+| **TEF Canada** (4 modules) | Alliance Française de Chandigarh | **₹26,000** (`Rs 22,034 + 18% GST = Rs 26,000 /-`) | Effective tariffs from `01 January 2026`; also lists 2 modules (CO & EO) at `₹13,570` (`Rs 11,500 + 18% GST`) and 1 module at `₹6,785` (`Rs 5,750 + 18% GST`). No refund/transfer once registrations close. | https://chandigarh.afindia.org/tef-general-information/ | 19 December 2026 | **VERIFIED** |
+| **TEF Canada** (4 modules) | Alliance Française de Lucknow | **₹26,000** (`Rs 22,034 + 18% GST = Rs 26,000 /-`) | States *"The TEF CANADA fees are the same in every Alliances Françaises in India"*; also lists 2 modules (CO & EO) at `₹13,570` and 1 module at `₹6,785`; rescheduling fee listed as `₹2,000` from `01/01/2027`. | https://lucknow.afindia.org/tef-canada-2/ | 19 December 2026 | **VERIFIED** |
+| **TEF Canada** (4 compulsory sections) | Alliance Française Hyderabad | **₹26,000** (`INR 26000`) | Explicitly marked **Incl. 18% GST**. Notes fees may change without prior notice and no refund/transfer once closed. | https://hyderabad.afindia.org/e-tef-2/ | 19 December 2026 | **VERIFIED** |
+| **TCF Canada** (All 4 compulsory modules: CO, CE, EO, EE) | Alliance Française de Delhi | **₹26,000** (`Rs. 26,000/- (with GST)`) | Listed in official TCF Canada exam slot & fee block for all 4 modules together (Listening, Reading, Oral Expression, Written Expression). Valid passport required at registration from Jan 2026. | https://afdelhi.org/tcf-exams/ | 19 December 2026 | **VERIFIED** |
+| **DELF / DALF** (Tout Public / Adult — **2027 National Rates**) | Alliance Française de Lucknow | **External:** A1/A2 `₹11,330` • B1/B2 `₹13,395` • C1/C2 `₹14,695` <br> **AF Lucknow Internal:** A1 `₹7,670` • A2 `₹8,145` • B1/B2 `₹9,205` • C1 `₹10,100` • C2 `₹10,620` | Published `10 December 2026` as *"DELF-DALF examination fees for 2027"*. Explicitly states **all fees include GST** and notes: *"these are national rates, valid for all Alliances françaises in India and decided by the French Embassy in India."* Also lists DELF Prim (`₹11,330` external / `₹5,900` internal) and DELF Junior (`₹11,330` A1–A2, `₹13,395` B1–B2 external / `₹5,900`–`₹6,490` internal). | https://lucknow.afindia.org/delf-dalf-fees/ | 19 December 2026 | **VERIFIED** |
+
+---
+
+## 2. Checked Official Pages Marked `UNVERIFIED` (Omitted From Blog Fee Tables)
+
+| Centre / Exam Body | Exam(s) | Page Checked | Outcome / Why Excluded | Date Checked | Status |
+|---|---|---|---|---|---|
+| **Alliance Française de Delhi** | DELF / DALF (2026 & 2027) | https://afdelhi.org/delf-dalf-exams/ <br> https://afdelhi.org/delf-dalf-exams-schedule-2026/ <br> https://afdelhi.org/delf-dalf-exams-schedule-2027/ | Returned `200 OK`; defines External vs Internal candidates and notes a `₹4,000` post-exam correction penalty, but published DELF/DALF fee amounts are inside downloadable calendar attachments rather than readable page HTML. | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française de Delhi** | TEF Canada | https://afdelhi.org/tef-tcf/, `/tef/`, `/tef-canada/` | Returned `404` (AF Delhi hosts TCF Canada rather than TEF Canada on its exam pages). | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française de Chandigarh** | DELF / DALF | https://chandigarh.afindia.org/delf-dalf-2/ <br> https://chandigarh.afindia.org/register-for-delf-dalf/ | Returned `200 OK` with diploma/registration details, but no INR fee table on the HTML page. | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française de Chandigarh** | TCF Canada | https://chandigarh.afindia.org/tcf-canada/ | Returned `404` (AF Chandigarh exam menu covers DELF/DALF and TEF Canada/Quebec, not TCF Canada). | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française de Bombay** | DELF / DALF & E-TEF | https://bombay.afindia.org/delf-dalf/ <br> https://bombay.afindia.org/e-tef/ <br> https://bombay.afindia.org/e-tef-registration-exams-rules/ | Returned `200 OK` with session dates and registration steps; fee figures reside in downloadable/portal links (`2026.pdf`, `E-TEF 2027` modal/buttons) not in readable HTML text. | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française de Pune** | DELF / DALF & E-TEF | https://pune.afindia.org/delf-dalf-adult/ <br> https://pune.afindia.org/e-tef/ | Returned `200 OK`; links out to CDN PDF (`DELF-DALF-TARIFF-2027_Website.pdf` / `ETEF-Calendar-2027-1.pdf`), no inline HTML fee table. | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française de Bangalore** | TCF Canada & DELF/DALF | https://bangalore.afindia.org/tcf-canada/ <br> https://bangalore.afindia.org/officialexams_/ | `/tcf-canada/` returned `200 OK` (with calendar JPG), no INR fee figure in HTML; `/officialexams_/` and `/delf-dalf-2/` failed/timed out. | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française d'Ahmedabad** | DELF/DALF, TEF Canada, TCF | https://ahmedabad.afindia.org/delfdalf/ <br> https://ahmedabad.afindia.org/tef-canada-exam/ <br> https://ahmedabad.afindia.org/tcf/ | All three returned `200 OK` with exam dates/overviews, but no INR fee table in HTML text. | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française Hyderabad** | DELF / DALF | https://hyderabad.afindia.org/diplomas-delf-dalf/ <br> https://hyderabad.afindia.org/delf-dalf-registration/ | Returned `200 OK`; fee/tariff details appear inside embedded image graphics rather than accessible text. | 19 December 2026 | **UNVERIFIED** |
+| **Alliance Française Madras / Kolkata / Jaipur** | All | https://madras.afindia.org/, `kolkata.afindia.org/`, `jaipur.afindia.org/` | Connection timeout / fetch failure during verification window. | 19 December 2026 | **UNVERIFIED** |
+| **FEI (France Éducation international) / CCIP** | TCF Canada / TEF Canada | https://www.france-education-international.fr/en/test/tcf-canada?langue=en <br> https://www.lefrancaisdesaffaires.fr/en/candidate/tef-canada/ | Exam bodies do not publish fixed nationwide INR tariffs; fees are collected in local currency by authorised test centres. | 19 December 2026 | **UNVERIFIED** (No central INR table) |

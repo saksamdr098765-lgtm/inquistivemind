@@ -36,7 +36,7 @@ export const blogs = [
       "delf-exam-guide-levels-fees-pattern-results",
     ],
     publishedAt: "August 20, 2026",
-    lastUpdated: "December 11, 2026",
+    lastUpdated: "December 19, 2026",
     readingTime: "10 min read",
     coverImage: "/blogs/what-is-tef-tcf-exam-comparison-scores-fees/cover.webp",
     featured: false,
@@ -76,7 +76,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-         "Short answer: IRCC accepts TEF Canada and TCF Canada equally for Express Entry, so choose the format that fits how you test. TCF Canada uses shorter audio clips and progressively harder questions from A1 to C2, while TEF Canada uses longer passages at a fixed difficulty mix. Exam fees vary by test centre; check the current fee directly with your centre before booking. Checked against official sources on 11 December 2026.",
+         "Short answer: IRCC accepts TEF Canada and TCF Canada equally for Express Entry, so choose the format that fits how you test. TCF Canada uses shorter audio clips and progressively harder questions from A1 to C2, while TEF Canada uses longer passages at a fixed difficulty mix. Exam fees vary by test centre; check the current fee directly with your centre before booking. Exam format and score tables checked against official sources on 11 December 2026; listed centre fees checked on 19 December 2026. Fees and dates vary by test centre; confirm with your centre.",
       },
        {
         type: "heading",
@@ -155,7 +155,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "IRCC maps each of the four abilities separately to an NCLC/CLB level — there is no single combined number. For TEF Canada certificates issued after 10 December 2023, IRCC Express Entry uses the \"Équivalence ancien score\" column (not the raw /699 score). For TCF Canada, Listening and Reading are scored out of 699 while Speaking and Writing are scored out of 20. Checked against official sources on 11 December 2026 (canada.ca).",
+          "IRCC maps each of the four abilities separately to an NCLC/CLB level — there is no single combined number. For TEF Canada certificates issued after 10 December 2023, IRCC Express Entry uses the \"Équivalence ancien score\" column (not the raw /699 score). For TCF Canada, Listening and Reading are scored out of 699 while Speaking and Writing are scored out of 20. IRCC score conversion tables checked against official sources on 11 December 2026 (canada.ca).",
       },
       {
         type: "table",
@@ -211,12 +211,55 @@ export const blogs = [
         text: "TEF & TCF Exam Fees (India)",
       },
       {
+        type: "paragraph",
+        text:
+          "Published fees from authorised Alliance Française centres whose official exam pages were opened and checked directly are listed below. Fees vary by test centre, GST updates, and retake policies, so confirm the current fee directly with your chosen centre before booking:",
+      },
+      {
+        type: "table",
+        title: "Fees by centre (Verified Official Pages Only)",
+        headers: ["Centre", "Exam", "Published Fee (INR)", "GST / Notes", "Source", "Checked"],
+        rows: [
+          [
+            "Alliance Française de Chandigarh",
+            "TEF Canada (4 modules)",
+            "₹26,000",
+            "Rs 22,034 + 18% GST (from 01 Jan 2026); 2 modules ₹13,570; 1 module ₹6,785",
+            { label: "chandigarh.afindia.org", href: "https://chandigarh.afindia.org/tef-general-information/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française de Lucknow",
+            "TEF Canada (4 modules)",
+            "₹26,000",
+            "Rs 22,034 + 18% GST; 2 modules ₹13,570; 1 module ₹6,785; rescheduling ₹2,000 from 01/01/2027",
+            { label: "lucknow.afindia.org", href: "https://lucknow.afindia.org/tef-canada-2/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française Hyderabad",
+            "TEF Canada (4 compulsory sections)",
+            "₹26,000",
+            "Inclusive of 18% GST",
+            { label: "hyderabad.afindia.org", href: "https://hyderabad.afindia.org/e-tef-2/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française de Delhi",
+            "TCF Canada (4 compulsory modules)",
+            "₹26,000",
+            "Inclusive of GST (AF Delhi hosts TCF Canada rather than TEF Canada)",
+            { label: "afdelhi.org", href: "https://afdelhi.org/tcf-exams/" },
+            "Checked: 19 December 2026",
+          ],
+        ],
+      },
+      {
         type: "list",
         items: [
-          "TEF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your centre before booking",
-          "TCF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your centre before booking",
+          "Other Alliance Française chapters (such as Bangalore, Ahmedabad, Bombay, and Pune) do not publish inline INR tables on their web pages or vary by session — confirm directly with your chosen centre before booking",
           "Additional charges may apply for late registration or rescheduling",
-          "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
+          "Fees vary by centre and are subject to change — always confirm before booking",
         ],
       },
        {
@@ -772,7 +815,7 @@ export const blogs = [
       role: "Academic Team",
     },
     publishedAt: "August 26, 2026",
-    lastUpdated: "December 11, 2026",
+    lastUpdated: "December 19, 2026",
     relatedBlogs: [
       "what-is-tef-tcf-exam-comparison-scores-fees",
       "tef-canada-exam-guide-registration-fees-score-chart",
@@ -818,13 +861,13 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "If you've decided to take TCF Canada for your Express Entry or PR application, the first practical question is usually cost — followed by how to register, what score you need, and how to prepare. This guide covers all of it in one place. Checked against official sources on 11 December 2026.",
+          "If you've decided to take TCF Canada for your Express Entry or PR application, the first practical question is usually cost — followed by how to register, what score you need, and how to prepare. This guide covers all of it in one place. Exam format and score tables checked against official sources on 11 December 2026; listed centre fees checked on 19 December 2026. Fees and dates vary by test centre; confirm with your centre.",
       },
       {
         type: "tip",
         title: "TCF Exam Fees at a Glance",
         text:
-          "TCF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your Alliance Française or FEI-approved centre before booking. Additional charges may apply for late registration or rescheduling.",
+          "TCF Canada exam fees vary by authorized test centre and GST/currency updates; Alliance Française de Delhi lists ₹26,000 (with GST) for all four compulsory modules (checked 19 December 2026). Check the current fee directly with your Alliance Française or FEI-approved centre before booking.",
       },
       {
         type: "heading",
@@ -832,12 +875,27 @@ export const blogs = [
         text: "TCF Canada Exam Fees in India",
       },
       {
+        type: "table",
+        title: "Fees by centre (Verified Official Pages Only)",
+        headers: ["Centre", "Exam", "Published Fee (INR)", "GST / Notes", "Source", "Checked"],
+        rows: [
+          [
+            "Alliance Française de Delhi",
+            "TCF Canada (all 4 compulsory modules)",
+            "₹26,000",
+            "Listed with GST across Listening, Reading, Oral, and Written modules",
+            { label: "afdelhi.org", href: "https://afdelhi.org/tcf-exams/" },
+            "Checked: 19 December 2026",
+          ],
+        ],
+      },
+      {
         type: "list",
         items: [
-          "TCF Canada exam fees vary by authorized test centre and session — check the current fee directly with your centre before booking",
-          "Some centers charge separately for the four modules if retaken individually where permitted",
+          "Other FEI-approved Alliance Française centres (such as Bangalore and Ahmedabad) run TCF Canada sessions without publishing an inline INR tariff on their exam overview pages — confirm directly before booking (AF Chandigarh does not list TCF Canada on its site)",
+          "Some centers charge separately for individual modules if retaken where permitted",
           "Additional charges may apply for late registration, rescheduling, or result rechecking",
-          "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
+          "Fees vary by centre and are subject to change — always confirm the latest amount directly with your test center before booking",
         ],
       },
       {
@@ -897,7 +955,7 @@ export const blogs = [
           "Reading Comprehension: 39 multiple-choice questions arranged in progressive difficulty from A1 to C2, 60 minutes",
           "Speaking (Expression Orale): Three individual oral tasks with an examiner (12 minutes, including 2 minutes prep for Task 2)",
           "Writing (Expression Écrite): Three structured writing tasks across progressive difficulty levels, 60 minutes",
-          "Total duration: 2 hours 47 minutes across all four compulsory modules (Checked against official FEI details on 11 December 2026)",
+          "Total duration: 2 hours 47 minutes across all four compulsory modules (Exam pattern checked against official FEI details on 11 December 2026)",
         ],
       },
       {
@@ -908,7 +966,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "For TCF Canada, Listening and Reading are scored out of 699, while Writing and Speaking are scored out of 20. IRCC evaluates each skill independently against NCLC/CLB benchmarks (official IRCC chart checked on 11 December 2026):",
+          "For TCF Canada, Listening and Reading are scored out of 699, while Writing and Speaking are scored out of 20. IRCC evaluates each skill independently against NCLC/CLB benchmarks (IRCC score chart checked on 11 December 2026):",
       },
       {
         type: "table",
@@ -1068,7 +1126,7 @@ export const blogs = [
       {
         question: "What score do I need in TCF for PR?",
         answer:
-          "It depends on your target CRS points, and every skill is evaluated separately. For CLB 7 (NCLC 7), IRCC requires Listening 458–502, Reading 453–498, Writing 10–11/20, and Speaking 10–11/20. For CLB 9 (NCLC 9), IRCC requires Listening 523–548, Reading 524–548, Writing 14–15/20, and Speaking 14–15/20 (Checked against official sources on 11 December 2026).",
+          "It depends on your target CRS points, and every skill is evaluated separately. For CLB 7 (NCLC 7), IRCC requires Listening 458–502, Reading 453–498, Writing 10–11/20, and Speaking 10–11/20. For CLB 9 (NCLC 9), IRCC requires Listening 523–548, Reading 524–548, Writing 14–15/20, and Speaking 14–15/20 (IRCC chart checked on 11 December 2026).",
       },
       {
         question: "Is the TCF exam hard?",
@@ -1129,7 +1187,7 @@ export const blogs = [
       role: "Academic Team",
     },
     publishedAt: "September 8, 2026",
-    lastUpdated: "December 11, 2026",
+    lastUpdated: "December 19, 2026",
     relatedBlogs: [
       "what-is-tef-tcf-exam-comparison-scores-fees",
       "tcf-canada-exam-guide-registration-fees-score-chart",
@@ -1174,7 +1232,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "If you've decided to take TEF Canada for your Express Entry or PR application, the next questions are usually practical ones — how do I register, what does it cost, what score do I actually need, and how do I prepare. This guide walks through all of it in one place. Checked against official sources on 11 December 2026.",
+          "If you've decided to take TEF Canada for your Express Entry or PR application, the next questions are usually practical ones — how do I register, what does it cost, what score do I actually need, and how do I prepare. This guide walks through all of it in one place. Exam format and score tables checked against official sources on 11 December 2026; listed centre fees checked on 19 December 2026. Fees and dates vary by test centre; confirm with your centre.",
       },
       { type: "heading", level: 2, text: "How to Understand Your TEF Canada Results" },
 { type: "paragraph", text: "Your TEF Canada result shows a separate score for each of the four modules: listening, speaking, reading and writing. Each score is converted to its own CLB level, and your CRS French points come from those four levels. One weak module can cost points even if the others are strong." },
@@ -1251,7 +1309,7 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "For IRCC Express Entry, TEF Canada results must use the \"Équivalence ancien score\" column on your certificate (not the raw /699 column) and each skill is evaluated separately (official IRCC table checked on 11 December 2026):",
+          "For IRCC Express Entry, TEF Canada results must use the \"Équivalence ancien score\" column on your certificate (not the raw /699 column) and each skill is evaluated separately (IRCC table checked on 11 December 2026):",
       },
       {
         type: "table",
@@ -1279,12 +1337,43 @@ export const blogs = [
         text: "TEF Canada Exam Fees in India",
       },
       {
+        type: "table",
+        title: "Fees by centre (Verified Official Pages Only)",
+        headers: ["Centre", "Exam / Modules", "Published Fee (INR)", "GST / Notes", "Source", "Checked"],
+        rows: [
+          [
+            "Alliance Française de Chandigarh",
+            "TEF Canada (4 modules)",
+            "₹26,000",
+            "Rs 22,034 + 18% GST (from 01 Jan 2026); 2 modules (CO & EO) ₹13,570; 1 module ₹6,785",
+            { label: "chandigarh.afindia.org", href: "https://chandigarh.afindia.org/tef-general-information/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française de Lucknow",
+            "TEF Canada (4 modules)",
+            "₹26,000",
+            "Rs 22,034 + 18% GST; 2 modules (CO & EO) ₹13,570; 1 module ₹6,785; rescheduling ₹2,000 from 01/01/2027",
+            { label: "lucknow.afindia.org", href: "https://lucknow.afindia.org/tef-canada-2/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française Hyderabad",
+            "TEF Canada (4 compulsory sections)",
+            "₹26,000",
+            "Inclusive of 18% GST (no refund/transfer once registrations close)",
+            { label: "hyderabad.afindia.org", href: "https://hyderabad.afindia.org/e-tef-2/" },
+            "Checked: 19 December 2026",
+          ],
+        ],
+      },
+      {
         type: "list",
         items: [
-          "TEF Canada exam fees vary by authorized test centre and GST/currency updates; check the current fee directly with your centre before booking",
+          "Other CCIP-authorized centres either publish tariffs inside PDFs/booking portals or adjust charges locally — check the current fee directly with your centre before booking",
           "Some centers charge separately for individual modules if taken apart from the full test",
           "Additional charges may apply for late registration, rescheduling, or result rechecking",
-          "Fees are subject to change — always confirm the latest amount directly with your test center before booking",
+          "Fees vary by centre and are subject to change — always confirm the latest amount directly with your test center before booking",
         ],
       },
       {
@@ -1411,7 +1500,7 @@ export const blogs = [
       {
         question: "What is the CLB 7 score in TEF?",
         answer:
-          "Under IRCC's official equivalency (Équivalence ancien score), CLB 7 / NCLC 7 requires Reading 207–232, Listening 249–279, Writing 310–348, and Speaking 310–348 (Checked against official sources on 11 December 2026). Always verify the current chart on canada.ca.",
+          "Under IRCC's official equivalency (Équivalence ancien score), CLB 7 / NCLC 7 requires Reading 207–232, Listening 249–279, Writing 310–348, and Speaking 310–348 (IRCC table checked on 11 December 2026). Always verify the current chart on canada.ca.",
       },
       {
         question: "How much does the TEF exam cost in India?",
@@ -1431,7 +1520,7 @@ export const blogs = [
       {
         question: "What TEF level is needed for PR?",
         answer:
-          "It depends on your target CRS points, and every skill is converted individually. Many Express Entry candidates target at least CLB 7 (Reading 207+, Listening 249+, Writing/Speaking 310+ on ancien score), while CLB 9 (Reading 248+, Listening 298+, Writing/Speaking 371+) unlocks higher point brackets (Checked against official sources on 11 December 2026).",
+          "It depends on your target CRS points, and every skill is converted individually. Many Express Entry candidates target at least CLB 7 (Reading 207+, Listening 249+, Writing/Speaking 310+ on ancien score), while CLB 9 (Reading 248+, Listening 298+, Writing/Speaking 371+) unlocks higher point brackets (IRCC table checked on 11 December 2026).",
       },
       {
         question: "How are TEF Canada tests scored?",
@@ -1769,9 +1858,9 @@ export const blogs = [
   {
     id: 6,
     slug: "delf-exam-guide-levels-fees-pattern-results",
-    title: "DELF Exam Fees in India 2026: A1–B2 Cost, Levels & Pattern",
+    title: "DELF Exam Fees in India: A1–B2 Cost, Levels & Pattern",
     excerpt:
-      "Alliance Française Delhi 2026 DELF external fees are ₹11,210 (A1/A2) and ₹13,263 (B1/B2) — check your centre for current rates. Levels, pattern, passing marks & dates.",
+      "Alliance Française de Lucknow's published 2027 national DELF external fees are ₹11,330 (A1/A2) and ₹13,395 (B1/B2) — confirm your centre's current notice. Levels, pattern & passing marks.",
     category: "DELF Preparation",
     author: {
       name: "Inquisitive Mind Academy Editorial Team",
@@ -1793,7 +1882,7 @@ export const blogs = [
       role: "Academic Team",
     },
     publishedAt: "October 14, 2026",
-    lastUpdated: "December 11, 2026",
+    lastUpdated: "December 19, 2026",
     relatedBlogs: [
       "french-classes-fees-in-chandigarh-cost-guide",
       "what-is-tef-tcf-exam-comparison-scores-fees",
@@ -1833,12 +1922,12 @@ export const blogs = [
       {
         type: "paragraph",
         text:
-          "DELF is the official French language diploma that most learners in India take to prove their French for study, work or personal goals. If you are new to it, the questions are usually the same: what does DELF stand for, which level should you take, how much does it cost, and how hard is it? This guide answers each of them in one place. Checked against official sources on 11 December 2026.",
+          "DELF is the official French language diploma that most learners in India take to prove their French for study, work or personal goals. If you are new to it, the questions are usually the same: what does DELF stand for, which level should you take, how much does it cost, and how hard is it? This guide answers each of them in one place. Exam format and level structure checked against official sources on 11 December 2026; listed 2027 DELF/DALF fees checked on 19 December 2026. Fees and dates vary by test centre and session; confirm with your centre.",
       },
       {
   type: "tip",
   title: "DELF Exam Fees at a Glance",
-  text: "Alliance Française Delhi's 2026 published schedule lists external rates (incl. 18% GST) of ₹11,210 for DELF A1/A2, ₹13,263 for B1/B2 and ₹14,549 for DALF C1/C2 (afdelhi.org / lucknow.afindia.org). Alliance Française internal students pay lower slabs; minor GST/chapter rounding can vary by centre, so check your local centre's notice before paying (Checked against official sources on 11 December 2026).",
+  text: "Alliance Française de Lucknow's 2027 national fee schedule (incl. GST, published Dec 2026) lists external rates of ₹11,330 for DELF A1/A2, ₹13,395 for B1/B2, and ₹14,695 for DALF C1/C2 (lucknow.afindia.org). Internal Alliance Française students pay lower slabs; rates vary by cycle and centre, so confirm with your local centre before paying.",
 },
       {
         type: "heading",
@@ -1909,20 +1998,61 @@ export const blogs = [
       {
         type: "heading",
         level: 2,
-        text: "DELF Exam Fees in India (2026)",
+        text: "DELF Exam Fees in India",
       },
       {
         type: "paragraph",
         text:
-          "DELF/DALF exam fees in India are published per annual cycle by Alliance Française centres. Alliance Française Delhi's 2026 schedule (including 18% GST, checked against official sources on 11 December 2026 via afdelhi.org and lucknow.afindia.org/delf-dalf-fees/) lists the following rates — minor rounding can vary slightly across chapters, so check your centre's current notice before paying:",
+          "DELF/DALF exam fees in India are set per annual cycle and vary by centre and internal/external student status. The verified official fee table opened during our check comes from Alliance Française de Lucknow's 2027 national rate page (note that it states these rates include GST; other centres such as AF Delhi and AF Chandigarh publish fee figures inside session PDFs or registration portals, so always confirm with your chosen centre before paying):",
+      },
+      {
+        type: "table",
+        title: "Fees by centre (Verified Official Pages Only)",
+        headers: ["Centre", "Category / Level", "External Candidate (INR)", "AF Internal Candidate (INR)", "GST / Notes", "Source", "Checked"],
+        rows: [
+          [
+            "Alliance Française de Lucknow",
+            "DELF Adult A1",
+            "₹11,330",
+            "₹7,670",
+            "2027 schedule; inclusive of GST (listed as national rates valid across AF India)",
+            { label: "lucknow.afindia.org", href: "https://lucknow.afindia.org/delf-dalf-fees/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française de Lucknow",
+            "DELF Adult A2",
+            "₹11,330",
+            "₹8,145",
+            "2027 schedule; inclusive of GST",
+            { label: "lucknow.afindia.org", href: "https://lucknow.afindia.org/delf-dalf-fees/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française de Lucknow",
+            "DELF Adult B1 / B2",
+            "₹13,395",
+            "₹9,205",
+            "2027 schedule; inclusive of GST",
+            { label: "lucknow.afindia.org", href: "https://lucknow.afindia.org/delf-dalf-fees/" },
+            "Checked: 19 December 2026",
+          ],
+          [
+            "Alliance Française de Lucknow",
+            "DALF C1 / C2",
+            "₹14,695",
+            "₹10,100 (C1) / ₹10,620 (C2)",
+            "2027 schedule; inclusive of GST",
+            { label: "lucknow.afindia.org", href: "https://lucknow.afindia.org/delf-dalf-fees/" },
+            "Checked: 19 December 2026",
+          ],
+        ],
       },
       {
         type: "list",
         items: [
-          "DELF A1 and A2: ₹11,210 for external candidates (AF Delhi / Lucknow 2026 rate incl. GST)",
-          "DELF B1 and B2: ₹13,263 for external candidates (AF Delhi / Lucknow 2026 rate incl. GST; some centres round by a few rupees)",
-          "DALF C1 and C2: ₹14,549 for external candidates (AF Delhi / Lucknow 2026 rate incl. GST)",
-          "Candidates enrolled internally at an Alliance Française pay lower published slabs (e.g., AF Delhi 2026 internal rates: ₹7,287 for A1, ₹7,847 for A2, ₹8,756 for B1/B2 incl. GST)",
+          "DELF Prim and DELF Junior carry lower internal student slabs; confirm the exact category fee with your centre",
+          "Other Alliance Française chapters (including Chandigarh, Delhi, Bombay, Pune, Hyderabad, Bangalore, and Ahmedabad) list fee notices per exam window via portals or PDFs — confirm directly before registering",
         ],
       },
       {
@@ -2133,8 +2263,8 @@ export const blogs = [
             url: "https://www.france-education-international.fr/en",
           },
           {
-            title: "DELF-DALF Examination Fees 2026",
-            publisher: "Alliance Française (national rates for India)",
+            title: "DELF-DALF Examination Fees (2027 National Rates)",
+            publisher: "Alliance Française de Lucknow (for India)",
             url: "https://lucknow.afindia.org/delf-dalf-fees/",
           },
           {
@@ -2174,7 +2304,7 @@ export const blogs = [
       {
         question: "How much does the DELF exam cost in India?",
         answer:
-          "Alliance Française Delhi's 2026 schedule (afdelhi.org / lucknow.afindia.org, checked on 11 December 2026) lists ₹11,210 for A1/A2, ₹13,263 for B1/B2, and ₹14,549 for DALF C1/C2 for external candidates (incl. GST). Students enrolled at an Alliance Française pay lower internal slabs. Check the current fee directly with your chosen test centre before paying.",
+          "Fees vary by test centre and annual exam cycle. Alliance Française de Lucknow's published 2027 national schedule (lucknow.afindia.org/delf-dalf-fees/, checked 19 December 2026) lists external rates (incl. GST) of ₹11,330 for DELF A1/A2, ₹13,395 for B1/B2, and ₹14,695 for DALF C1/C2, with lower internal student slabs. Always confirm the current fee directly with your chosen test centre before paying.",
       },
       {
         question: "Where can I take the DELF exam in Chandigarh?",

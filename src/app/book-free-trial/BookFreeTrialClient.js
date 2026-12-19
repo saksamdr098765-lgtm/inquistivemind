@@ -119,13 +119,13 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
     <div className="mx-auto max-w-2xl rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xl">
       <div className="text-center max-w-lg mx-auto">
         <span className="inline-block rounded-full bg-yellow-400/20 text-yellow-800 border border-yellow-300 px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-2">
-          100% FREE • NO PAYMENT REQUIRED
+          Quick Trial Request
         </span>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Book Your Free Trial Class
-        </h1>
+        <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
+          Share Your Class Details
+        </h2>
         <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Experience our interactive live classroom, test your speaking reflexes with certified mentors, and receive an honest level assessment.
+          Choose your subject, current level, and preferred timing so our coordination team can arrange your trial session.
         </p>
       </div>
 

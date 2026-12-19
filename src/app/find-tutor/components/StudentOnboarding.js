@@ -155,7 +155,7 @@ export default function StudentOnboarding() {
   return (
     <section className="relative overflow-hidden py-2 sm:py-8 lg:py-12">
       <div className="relative mx-auto max-w-4xl px-2.5 xs:px-3 sm:px-6 lg:px-8">
-        <h1 className="sr-only">Find a Tutor — Search Qualified Tutors</h1>
+        <h2 className="sr-only">Find a Tutor — Request Tutor Matching</h2>
 
         {/* FLOATING XP GAIN BADGE (Mobile Friendly Position) */}
         <AnimatePresence>

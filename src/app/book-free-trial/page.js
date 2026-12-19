@@ -46,7 +46,19 @@ export default function BookFreeTrialPage() {
       <div className="pointer-events-none absolute left-0 sm:-left-10 top-24 h-72 w-72 rounded-full bg-yellow-300/20 blur-3xl" />
       <div className="pointer-events-none absolute right-0 sm:-right-10 top-60 h-80 w-80 rounded-full bg-yellow-200/20 blur-3xl" />
 
-      <div className="relative z-10">
+      <div className="relative z-10 px-4">
+        <header className="mx-auto max-w-2xl text-center mb-6 sm:mb-8">
+          <span className="inline-block rounded-full bg-yellow-400/20 text-yellow-800 border border-yellow-300 px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-3">
+            Live 1-on-1 • No Payment Required Upfront
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
+            Book a Trial Class
+          </h1>
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg mx-auto">
+            Experience a live interactive class across French (A1–C2), Spoken English, or School Tuition (Class 1–12) before you enrol.
+          </p>
+        </header>
+
         <BookFreeTrialClient />
       </div>
     </main>

@@ -139,7 +139,7 @@ export default function MatchingScreen({ form, onContinue, mutation }) {
             </h2>
 
             <p className="mt-1 text-xs sm:text-sm text-slate-600 max-w-sm font-medium px-2">
-              Validating requirements against available teaching hours and certified faculty.
+              Matching your requirements against available teaching hours and subject tutors.
             </p>
 
             {/* High-Tech Progress Meter */}

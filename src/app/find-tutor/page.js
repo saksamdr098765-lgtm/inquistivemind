@@ -146,7 +146,7 @@ export default function page() {
                 name: "Can I choose my own tutor?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Yes! After sharing your learning goals, you can browse matched tutor profiles, review their credentials, teaching experience, and ratings before selecting the best instructor for your needs.",
+                  text: "After sharing your learning goals, our team shares matched tutor options based on subject, board, and timings before you proceed with a trial session.",
                 },
               },
               {
@@ -154,7 +154,7 @@ export default function page() {
                 name: "Do you offer a free trial class?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Absolutely. We provide a 100% free demo evaluation session so you can experience our interactive live online classroom, meet your instructor, and discuss your learning objectives before enrolling.",
+                  text: "We arrange a trial class on a topic you want help with so you can experience our live online classroom and meet your matched tutor before enrolling.",
                 },
               },
               {
@@ -188,19 +188,19 @@ export default function page() {
           <div className="mx-auto mt-2.5 sm:mt-3 h-1 w-14 sm:w-20 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500" />
 
           <p className="mx-auto mt-2 sm:mt-3 max-w-xl text-xs sm:text-base lg:text-lg text-slate-600 font-medium leading-relaxed px-2">
-            Level up your learning. Complete the 2-minute quest &amp; we will match certified French, English &amp; academic faculty to your exact goals.
+            Share your class, board or exam goal, and preferred timings to get matched with French, English &amp; academic tutors.
           </p>
 
           {/* Quick Quest Badges */}
           <div className="mt-3 sm:mt-4 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 text-[11px] sm:text-xs font-bold text-slate-700">
             <span className="inline-flex items-center gap-1 rounded-full bg-yellow-50 border border-yellow-200 px-2.5 py-0.5 sm:px-3 sm:py-1">
-              ⚡ 2-Minute Setup
+              ⚡ Quick Setup
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 sm:px-3 sm:py-1">
               🎯 Tailored Matchmaking
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-green-50 border border-green-200 px-2.5 py-0.5 sm:px-3 sm:py-1 text-green-800">
-              🎁 Free Trial Class
+              🎁 Trial Class First
             </span>
           </div>
 
@@ -257,7 +257,7 @@ export default function page() {
                 <span className="text-2xl sm:text-3xl font-black text-yellow-500">02</span>
                 <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900">We Match Tutors</h3>
                 <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Our platform matches top certified tutors to your exact requirements.
+                  Our team reviews your goals and matches tutors suited to your syllabus and timings.
                 </p>
               </div>
               <div className="mt-4 sm:mt-6 h-1 w-8 sm:w-10 rounded-full bg-yellow-500" />
@@ -267,9 +267,9 @@ export default function page() {
             <div className="rounded-2xl sm:rounded-[32px] border border-slate-200/80 bg-white/90 p-5 sm:p-6 shadow-md shadow-slate-200/40 backdrop-blur-md flex flex-col justify-between">
               <div>
                 <span className="text-2xl sm:text-3xl font-black text-yellow-500">03</span>
-                <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900">Browse Profiles</h3>
+                <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900">Review Match Details</h3>
                 <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Review tutor qualifications, ratings, and personalized lesson plans.
+                  Discuss subject fit, timings, and teaching approach with our coordination team.
                 </p>
               </div>
               <div className="mt-4 sm:mt-6 h-1 w-8 sm:w-10 rounded-full bg-yellow-500" />
@@ -279,9 +279,9 @@ export default function page() {
             <div className="rounded-2xl sm:rounded-[32px] border border-slate-200/80 bg-white/90 p-5 sm:p-6 shadow-md shadow-slate-200/40 backdrop-blur-md flex flex-col justify-between">
               <div>
                 <span className="text-2xl sm:text-3xl font-black text-yellow-500">04</span>
-                <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900">Book Free Trial</h3>
+                <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900">Attend Trial Class</h3>
                 <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Attend your live 1-on-1 demo session with zero commitment required.
+                  Try a live 1-on-1 session on a topic you find hard before committing.
                 </p>
               </div>
               <div className="mt-4 sm:mt-6 h-1 w-8 sm:w-10 rounded-full bg-yellow-500" />
@@ -319,7 +319,7 @@ export default function page() {
                 </div>
                 <h3 className="mt-4 sm:mt-6 text-base sm:text-xl font-bold text-slate-900">French Language &amp; Exam Prep</h3>
                 <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Structured DELF, DALF, and TEF Canada preparation, spoken French fluency, and school curriculum support taught by certified language experts.
+                  Structured DELF, DALF, and TEF/TCF Canada preparation, spoken French fluency, and school curriculum support with experienced French tutors.
                 </p>
               </div>
               <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-yellow-700">
@@ -405,7 +405,7 @@ export default function page() {
                 </span>
               </summary>
               <p className="mt-3 text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed">
-                Yes! After sharing your learning goals, you can browse matched tutor profiles, review their credentials, teaching experience, and ratings before selecting the best instructor for your needs.
+                After sharing your learning goals, our team shares matched tutor options based on subject, board, and timings before you proceed with a trial session.
               </p>
             </details>
 
@@ -418,7 +418,7 @@ export default function page() {
                 </span>
               </summary>
               <p className="mt-3 text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed">
-                Absolutely. We provide a 100% free demo evaluation session so you can experience our interactive live online classroom, meet your instructor, and discuss your learning objectives before enrolling.
+                We arrange a trial class on a topic you want help with so you can experience our live online classroom and meet your matched tutor before enrolling.
               </p>
             </details>
 

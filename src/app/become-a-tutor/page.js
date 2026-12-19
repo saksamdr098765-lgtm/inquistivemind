@@ -314,7 +314,7 @@ export default function page() {
             <div className="mx-auto mt-3 sm:mt-4 h-1 w-12 sm:w-16 rounded-full bg-yellow-500" />
 
             <p className="mx-auto mt-3 sm:mt-4 max-w-xl text-xs sm:text-base text-slate-600">
-              Enjoy complete teaching flexibility, verified student leads, and reliable payouts.
+              Enjoy teaching flexibility, matched student enquiries, and clear payout terms.
             </p>
           </div>
 
@@ -341,13 +341,13 @@ export default function page() {
                 <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-yellow-50 text-yellow-800 text-lg sm:text-xl font-bold border border-yellow-200">
                   🎯
                 </div>
-                <h3 className="mt-4 sm:mt-6 text-base sm:text-xl font-bold text-slate-900">Verified Student Leads</h3>
+                <h3 className="mt-4 sm:mt-6 text-base sm:text-xl font-bold text-slate-900">Matched Student Enquiries</h3>
                 <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Get steady, matched student inquiries for French, German, English, and Class 1 to 12 academic subjects directly.
+                  Receive student inquiries for French, Spoken English, and Class 1 to 12 school subjects matched to your schedule.
                 </p>
               </div>
               <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-yellow-700">
-                <span>French &bull; German &bull; English &bull; K-12</span>
+                <span>French &bull; English &bull; Maths &bull; K-12</span>
               </div>
             </div>
 
@@ -357,13 +357,13 @@ export default function page() {
                 <div className="flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-yellow-50 text-yellow-800 text-lg sm:text-xl font-bold border border-yellow-200">
                   💼
                 </div>
-                <h3 className="mt-4 sm:mt-6 text-base sm:text-xl font-bold text-slate-900">Competitive Earnings</h3>
+                <h3 className="mt-4 sm:mt-6 text-base sm:text-xl font-bold text-slate-900">Clear Payout Terms</h3>
                 <p className="mt-2 sm:mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Enjoy transparent pay rates based on your qualification, timely monthly payouts, and ongoing professional development support.
+                  Rates and payout schedules depend on subject, class level, and mode, and are agreed clearly during onboarding.
                 </p>
               </div>
               <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-yellow-700">
-                <span>Transparent Rates &bull; Timely Pay</span>
+                <span>Online &amp; Tricity Home Roles</span>
               </div>
             </div>
           </div>
@@ -413,7 +413,7 @@ export default function page() {
                 </span>
               </summary>
               <p className="mt-3 text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed">
-                We recruit qualified tutors for French (A1 to C2, TEF/DELF), German (Goethe A1-B2), English fluency &amp; IELTS coaching, and Class 1 to 12 academic subjects across CBSE and ICSE curricula.
+                We accept applications from tutors for French (A1 to C2, TEF/TCF/DELF), Spoken English &amp; IELTS coaching, and Class 1 to 12 academic subjects across CBSE and ICSE curricula.
               </p>
             </details>
 

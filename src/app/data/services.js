@@ -13,7 +13,7 @@ export const services = [
     title: "French Classes in Chandigarh & Live French Tuition Online",
     subtitle: "Home & Online French Batches — Beginner to Advanced, Near You",
     description:
-      "Learn French with a certified French tutor online or home tuition near you. Small batches, DELF/DALF-trained faculty, and flexible timings — for kids, exam preparation, and working professionals.",
+      "Learn French with an experienced French tutor online or home tuition near you. Small batches, DELF/DALF-trained faculty, and flexible timings — for kids, exam preparation, and working professionals.",
     coverImage:
       "/services/french-classes-chandigarh/cover.webp",
 
@@ -87,7 +87,7 @@ export const services = [
       },
       {
         title: "French Tutor Near Me & Online",
-        desc: "Flexible options: book home visits in Chandigarh, Mohali & Panchkula or learn with a certified French tutor online.",
+        desc: "Flexible options: book home visits in Chandigarh, Mohali & Panchkula or learn with a DELF/DALF-trained French tutor online.",
       },
       {
         title: "Small Batches, Real Attention",
@@ -125,9 +125,9 @@ export const services = [
           "Yes — we offer French classes across Chandigarh, including home tuition and live online batches, so there's a near-me option whether you prefer in-person or remote learning.",
       },
       {
-        question: "How can I find a certified French tutor online?",
+        question: "How can I find a French tutor online?",
         answer:
-          "Inquisitive Mind Academy offers 100% live interactive French tuition online with certified DELF/DALF faculty for all levels (A1 to C2) and exam prep.",
+          "Inquisitive Mind Academy offers 100% live interactive French tuition online with DELF/DALF-trained faculty for all levels (A1 to C2) and exam prep.",
       },
       {
         question: "Are there French tuition near me options available for home visits?",
@@ -240,8 +240,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     trustBadges: [
       "100% Live Online Classes",
-      "Free Mock Test Included",
-      "Certified French Faculty",
+      "Mock Tests Included",
+      "DELF/DALF-Trained Faculty",
       "Small Batch Sizes (6–10 Students)",
     ],
 
@@ -443,8 +443,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     trustBadges: [
       "100% Live Online Classes",
-      "Free Mock Test Included",
-      "Certified French Faculty",
+      "Mock Tests Included",
+      "DELF/DALF-Trained Faculty",
       "Small Batch Sizes (6–10 Students)",
     ],
 
@@ -640,7 +640,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     briefOverview: {
       summary:
-        "The DELF exam rewards preparation that matches its format, not just general French. Our DELF coaching in Chandigarh follows the exam paper by paper: you practise each of the four skills at your level, sit timed mock papers and get written and spoken feedback before exam day. Batches run live online for learners across Chandigarh, Mohali, Panchkula and Zirakpur, taught by certified DELF/DALF-trained faculty.",
+        "The DELF exam rewards preparation that matches its format, not just general French. Our DELF coaching in Chandigarh follows the exam paper by paper: you practise each of the four skills at your level, sit timed mock papers and get written and spoken feedback before exam day. Batches run live online for learners across Chandigarh, Mohali, Panchkula and Zirakpur, taught by DELF/DALF-trained faculty.",
       highlights: [
         "Separate batches for DELF A1, A2, B1 and B2, so you study at the level you will sit",
         "Practice built around the four papers: listening, reading, writing and speaking",
@@ -2265,13 +2265,13 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       },
       {
         step: "02",
-        title: "Get Verified & Evaluated",
+        title: "Profile & Demo Evaluation",
         desc: "We review your profile and conduct a brief conversational evaluation to match you with suitable student levels.",
       },
       {
         step: "03",
         title: "Receive Student Assignments",
-        desc: "Once verified, receive student match notifications in your preferred area or online schedule.",
+        desc: "Once onboarded, receive student match notifications in your preferred area or online schedule.",
       },
     ],
 
@@ -2315,16 +2315,16 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     pricing: {
       planName: "Tutor Earnings Structure",
-      fee: "₹400 - ₹1,200 / Hour",
+      fee: "Based on Subject, Mode & Experience",
       originalFee: "",
       duration: "Paid Per Session / Per Batch",
       includes: [
         "Home Tuition Session Rates",
         "Online Class Session Rates",
-        "Group Batch Teaching Bonuses",
-        "Exam-Prep Batch Bonuses (DELF/TEF/TCF)",
+        "Group Batch Teaching Terms",
+        "Exam-Prep Batch Teaching (DELF/TEF/TCF)",
       ],
-      discountNote: "Earnings depend on mode (home/online), batch size, and your experience level. Discuss details during onboard interview.",
+      discountNote: "Earnings depend on mode (home/online), batch size, and your experience level. Discuss details during onboarding.",
       pricePageLink: "/services/french-tutor-jobs-chandigarh",
       pricePageTitle: "Apply to Discuss Your Earning Potential",
     },
@@ -2444,13 +2444,13 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       },
       {
         step: "02",
-        title: "Get Verified & Evaluated",
+        title: "Profile & Demo Evaluation",
         desc: "We review your profile and conduct a brief conversational evaluation to match you with suitable student levels.",
       },
       {
         step: "03",
         title: "Receive Student Assignments",
-        desc: "Once verified, receive student match notifications and start teaching live online on your own schedule.",
+        desc: "Once onboarded, receive student match notifications and start teaching live online on your own schedule.",
       },
     ],
 
@@ -2494,17 +2494,17 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     pricing: {
       planName: "Online Tutor Earnings Structure",
-      fee: "₹400 - ₹1,200 / Hour",
+      fee: "Based on Subject, Mode & Experience",
       originalFee: "",
       duration: "Paid Per Session / Per Batch",
       includes: [
         "Online 1-on-1 Session Rates",
         "Online Group Batch Rates",
-        "Exam-Prep Batch Bonuses (DELF/TEF/TCF)",
-        "Referral Bonuses for Steady Batches",
+        "Exam-Prep Batch Teaching (DELF/TEF/TCF)",
+        "Clear Payout Terms Explained at Onboarding",
       ],
-      discountNote: "Earnings depend on batch size, student level, and your experience. Discuss details during onboarding interview.",
-      pricePageLink: "/online-french-tutor-jobs",
+      discountNote: "Earnings depend on batch size, student level, and your experience. Discuss details during onboarding.",
+      pricePageLink: "/services/online-french-tutor-jobs",
       pricePageTitle: "Apply to Discuss Your Earning Potential",
     },
 
@@ -2694,7 +2694,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         "Exam-Prep & Specialist Subject Rates (French, Spoken English)",
       ],
       discountNote:
-        "Earnings depend on subject, class level, mode (home or online), batch size and your experience. French tutors currently earn ₹400–₹1,200 per hour. Other subjects are discussed during onboarding.",
+        "Earnings depend on subject, class level, mode (home or online), batch size and your experience. Rates and payout schedules are shared during onboarding.",
       pricePageLink: "/blogs/home-tutor-salary-in-chandigarh-how-much-can-you-earn",
       pricePageTitle: "Read the Home Tutor Salary Guide",
     },
@@ -2731,7 +2731,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       {
         question: "What is the salary of a home tutor in Chandigarh?",
         answer:
-          "It depends on the subject, class level, mode, and how many students you teach. French tutors with us currently earn ₹400–₹1,200 per hour. Our home tutor salary guide shows how to work out your monthly income.",
+          "It depends on the subject, class level, mode, and how many students you teach. Exact hourly or per-session rates are shared during onboarding. Our home tutor salary guide shows how to work out your monthly income.",
       },
       {
         question: "Are part-time home tutor jobs available?",
@@ -2904,7 +2904,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       "Clear payout structure explained at onboarding",
     ],
     discountNote:
-      "French tutors currently earn ₹400–₹1,200 per hour. Rates for other subjects depend on class level, mode and experience, and are discussed during onboarding. Read our home tutor salary guide to estimate your monthly income.",
+      "Rates depend on subject, class level, mode and experience, and are discussed during onboarding. Read our home tutor salary guide to estimate your monthly income.",
     pricePageLink: "/blogs/home-tutor-salary-in-chandigarh-how-much-can-you-earn",
     pricePageTitle: "Read the Tutor Salary Guide",
   },
@@ -2941,7 +2941,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     {
       question: "How much can an online tutor earn?",
       answer:
-        "Earnings depend on subject, class level, mode and how many students you teach. French tutors with us currently earn ₹400–₹1,200 per hour, and other subjects are discussed at onboarding. Our salary guide explains how to calculate a monthly figure.",
+        "Earnings depend on subject, class level, mode and how many students you teach. Exact rates are discussed at onboarding. Our salary guide explains how to calculate a monthly figure.",
     },
     {
       question: "Is online tutoring a full-time job or a side income?",

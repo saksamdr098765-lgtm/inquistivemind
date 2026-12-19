@@ -6,9 +6,9 @@ import { FiStar, FiArrowRight, FiCheckCircle, FiBriefcase } from "react-icons/fi
 export default function Hero({ service }) {
   const isTeacher = service.category === "teacher";
   const trustBadges = service.trustBadges || [
-    "100% Certified Tutors",
-    "Proven Results",
+    "Matched Tutors",
     "Live Interactive Classes",
+    "Trial Class First",
   ];
 
   const whatsappMsg = isTeacher

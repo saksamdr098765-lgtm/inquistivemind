@@ -134,15 +134,15 @@ export default function ServicesClient({ services = [] }) {
             >
               <div className="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-xs border border-slate-200/80">
                 <FiCheckCircle className="text-emerald-500" />
-                <span>Proven Exam Readiness</span>
+                <span>Exam-Format Practice</span>
               </div>
               <div className="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-xs border border-slate-200/80">
                 <FiUserCheck className="text-sky-500" />
-                <span>100% Live Interactive</span>
+                <span>Live 1-on-1 &amp; Small Groups</span>
               </div>
               <div className="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-xs border border-slate-200/80">
                 <FiStar className="text-amber-500 fill-amber-400" />
-                <span>4.9/5 Student Rating</span>
+                <span>Trial Class Available</span>
               </div>
             </motion.div>
           </div>
@@ -357,8 +357,8 @@ export default function ServicesClient({ services = [] }) {
               const firstFeature =
                 service.whatsCovered?.[0]?.title ||
                 service.trustBadges?.[0] ||
-                "Certified Mentorship";
-              const rating = service.quickInfo?.rating || "4.9/5";
+                "Live 1-on-1 & Small Group Tutoring";
+              const rating = service.quickInfo?.rating;
               const duration = service.quickInfo?.duration || "Flexible Batches";
               const mode = service.quickInfo?.mode || "Live Online";
 
@@ -387,11 +387,12 @@ export default function ServicesClient({ services = [] }) {
                         </span>
                       </div>
 
-                      {/* Rating Badge */}
-                      <div className="absolute bottom-2.5 right-3 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[10px] font-bold text-amber-300 backdrop-blur flex items-center gap-1">
-                        <FiStar size={10} className="fill-amber-400 text-amber-400" />
-                        <span>{rating}</span>
-                      </div>
+                      {rating && (
+                        <div className="absolute bottom-2.5 right-3 rounded-full bg-slate-900/80 px-2.5 py-0.5 text-[10px] font-bold text-amber-300 backdrop-blur flex items-center gap-1">
+                          <FiStar size={10} className="fill-amber-400 text-amber-400" />
+                          <span>{rating}</span>
+                        </div>
+                      )}
                     </div>
 
                     {/* Card Content Body */}

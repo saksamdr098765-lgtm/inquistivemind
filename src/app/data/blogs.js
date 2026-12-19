@@ -286,7 +286,7 @@ export const blogs = [
   items: [
     {
       title: "French Classes for Mohali — Live Online",
-      description: "Certified faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
+      description: "DELF/DALF-trained faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
       href: "/locations/french-classes-mohali",
       badge: "Mohali",
     },
@@ -387,7 +387,7 @@ export const blogs = [
     title:
       "French Classes Fees in Chandigarh — Complete Cost Guide (2026)",
     excerpt:
-      "Planning to join French classes in Chandigarh? Here's a clear, tutor-verified breakdown of what home tuition, online classes, and group batches actually cost — plus DELF/TEF/TCF exam fees.",
+      "Planning to join French classes in Chandigarh? Here's a clear breakdown of what home tuition, online classes, and group batches typically cost — plus DELF/TEF/TCF exam fee guidance.",
     category: "Fees & Cost Guides",
     author: {
       name: "Inquisitive Mind Academy Editorial Team",
@@ -1010,7 +1010,7 @@ export const blogs = [
         items: [
           {
             title: "French Classes for Mohali — Live Online",
-            description: "Certified faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
+            description: "DELF/DALF-trained faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
             href: "/locations/french-classes-mohali",
             badge: "Mohali",
           },
@@ -1363,7 +1363,7 @@ export const blogs = [
         items: [
           {
             title: "French Classes for Mohali — Live Online",
-            description: "Certified faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
+            description: "DELF/DALF-trained faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
             href: "/locations/french-classes-mohali",
             badge: "Mohali",
           },
@@ -1623,7 +1623,7 @@ export const blogs = [
           },
           {
             title: "French Tutor Jobs in Chandigarh",
-            description: "Teach French at home or online and earn ₹400–₹1,200 per hour.",
+            description: "Teach French at home or online on flexible schedules.",
             href: "/services/french-tutor-jobs-chandigarh",
             badge: "Service",
           },
@@ -1719,7 +1719,7 @@ export const blogs = [
       {
         question: "How much can a home tutor get paid in Chandigarh?",
         answer:
-          "Rates vary by subject and class level. French tutors with Inquisitive Mind Academy currently earn ₹400–₹1,200 per hour, and rates for other subjects depend on the class and your experience.",
+          "Rates vary by subject, class level, mode, and experience, and specific hourly rates with Inquisitive Mind Academy are shared during tutor onboarding.",
       },
       {
         question: "What is the tutor jobs salary for freshers?",

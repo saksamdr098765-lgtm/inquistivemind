@@ -1,9 +1,9 @@
 import BookFreeTrialClient from "./BookFreeTrialClient";
 
 export const metadata = {
-  title: "Book Free Trial Class | Inquisitive Mind Academy",
+  title: "Book a Trial Class | Inquisitive Mind Academy",
   description:
-    "Reserve your free 30-minute live interactive trial class for French (A1-C2), Spoken English, or School Tuition with certified faculty. Zero fees, zero obligation.",
+    "Request a live interactive trial class for French (A1–C2), Spoken English, or School Tuition (Class 1–12) before you enrol.",
   alternates: {
     canonical: "/book-free-trial",
   },
@@ -12,9 +12,9 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Book Free Trial Class | Inquisitive Mind Academy",
+    title: "Book a Trial Class | Inquisitive Mind Academy",
     description:
-      "Reserve your free 30-minute live interactive trial class for French (A1-C2), Spoken English, or School Tuition with certified faculty. Zero fees, zero obligation.",
+      "Request a live interactive trial class for French (A1–C2), Spoken English, or School Tuition (Class 1–12) before you enrol.",
     url: "/book-free-trial",
     siteName: "Inquisitive Mind Academy",
     locale: "en_IN",
@@ -24,15 +24,15 @@ export const metadata = {
         url: "/web-app-manifest-512x512.png",
         width: 1200,
         height: 630,
-        alt: "Book a Free Trial Class at Inquisitive Mind Academy",
+        alt: "Book a Trial Class at Inquisitive Mind Academy",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Book Free Trial Class | Inquisitive Mind Academy",
+    title: "Book a Trial Class | Inquisitive Mind Academy",
     description:
-      "Reserve your free 30-minute live interactive trial class for French (A1-C2), Spoken English, or School Tuition with certified faculty.",
+      "Request a live interactive trial class for French (A1–C2), Spoken English, or School Tuition before you enrol.",
     images: ["/web-app-manifest-512x512.png"],
   },
 };

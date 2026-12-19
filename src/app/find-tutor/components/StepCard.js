@@ -343,7 +343,7 @@ export function ContactForm({ form, update, isTutor = false }) {
         <p className="mt-1 text-xs sm:text-sm md:text-base text-slate-600 max-w-lg mx-auto font-medium px-2">
           {isTutor
             ? "Pick your faculty persona & enter credentials to match with active student inquiries."
-            : "Pick your companion avatar & enter details to match with certified faculty."}
+            : "Pick your companion avatar & enter details to get matched with a suitable tutor."}
         </p>
       </div>
 
@@ -401,7 +401,7 @@ export function ContactForm({ form, update, isTutor = false }) {
             <div className="text-[10px] sm:text-[11px] text-slate-600 truncate mt-0.5">
               {isTutor
                 ? (form.city?.trim() ? `Teaching in ${form.city}` : "Ready to receive matched student inquiries")
-                : (form.email?.trim() || "Ready to unlock certified tutor matches")}
+                : (form.email?.trim() || "Ready to submit your tutor match request")}
             </div>
           </div>
 
@@ -411,7 +411,7 @@ export function ContactForm({ form, update, isTutor = false }) {
             </div>
             <div className="text-[10px] sm:text-[11px] font-black text-green-700 flex items-center gap-1">
               <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-              Verified
+              Ready
             </div>
           </div>
         </div>

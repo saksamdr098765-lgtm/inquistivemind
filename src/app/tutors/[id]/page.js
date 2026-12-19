@@ -87,7 +87,7 @@ export default function TutorProfilePage({ params }) {
             <div className="flex-1 space-y-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
-                  <FaShieldAlt className="text-emerald-500" /> Verified Faculty
+                  <FaShieldAlt className="text-emerald-500" /> Academy Tutor
                 </span>
                 {tutor.experience && (
                   <span className="inline-flex items-center gap-1 text-xs text-amber-900 font-bold bg-amber-50 px-3 py-1 rounded-full border border-amber-200">

@@ -76,7 +76,7 @@ export default function PendingApprovalPage() {
           {/* Estimate Notice */}
           <div className="rounded-xl bg-amber-50/60 border border-amber-100 p-4 text-center">
             <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
-              Most accounts are approved within <span className="font-bold text-amber-700">24 hours</span>. Need quicker access? Contact our support team.
+              Pending accounts are reviewed by our coordination team. Need assistance? Contact our support team.
             </p>
           </div>
 

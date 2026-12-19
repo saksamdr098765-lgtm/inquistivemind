@@ -10,11 +10,10 @@ const siteUrl = getSiteUrl();
 export const metadata = {
   title: "Find Your Expert Tutor | Inquisitive Mind Academy",
   description:
-    "Connect with verified 1-on-1 educators for French, German, Mathematics, Science & English. Online and home tutoring in Chandigarh, Mohali, Panchkula & pan-India.",
+    "Connect with 1-on-1 educators for French, Mathematics, Science & English. Online and home tutoring in Chandigarh, Mohali, Panchkula & pan-India.",
   keywords: [
     "Find a tutor online",
     "French tutor Chandigarh",
-    "German language teacher",
     "CBSE math tutor",
     "Home tutoring Mohali",
     "Inquisitive Mind Academy tutors",
@@ -32,7 +31,7 @@ export const metadata = {
   openGraph: {
     title: "Find Your Expert Tutor | Inquisitive Mind Academy",
     description:
-      "Explore certified educators, compare hourly fees, and schedule your free 1-on-1 trial session.",
+      "Explore educators and request a 1-on-1 trial session matched to your syllabus.",
     type: "website",
     url: `${siteUrl}/tutors`,
   },

@@ -90,11 +90,11 @@ export const questStages = [
 export const goalOptions = [
   {
     title: "Languages",
-    subtitle: "English, French & German Fluency Programs",
+    subtitle: "French & Spoken English Fluency Programs",
     icon: FaLanguage,
     badge: "🔥 Most Popular",
-    powerTag: "Certified Faculty",
-    highlight: "TEF, DELF & IELTS Ready",
+    powerTag: "Matched Tutors",
+    highlight: "TEF, DELF & IELTS Prep",
   },
   {
     title: "Academics",
@@ -118,35 +118,14 @@ export const languageOptions = [
     title: "English",
     icon: FaLanguage,
     badge: "🇬🇧 High Demand",
-    powerTag: "Fluency & IELTS 8.0+",
-    subtitle: "Public speaking, business communication, and competitive English training.",
-  },
-  {
-    title: "German",
-    icon: FaGlobe,
-    badge: "🇩🇪 Global Edge",
-    powerTag: "Goethe A1 to B2",
-    subtitle: "Structure, grammar & conversational German for studies and career in Europe.",
-  },
-  {
-    title: "Spanish",
-    icon: FaGlobe,
-    badge: "🇪🇸 Global Language",
-    powerTag: "DELE / SIELE A1-C1",
-    subtitle: "Master conversational Spanish, business fluency, and official DELE diploma prep.",
-  },
-  {
-    title: "Italian",
-    icon: FaGlobe,
-    badge: "🇮🇹 European Edge",
-    powerTag: "CELI / CILS Prep",
-    subtitle: "Learn Italian grammar, accent, and conversational fluency for travel, studies, and culture.",
+    powerTag: "Fluency & IELTS",
+    subtitle: "Public speaking, business communication, and IELTS preparation.",
   },
   {
     title: "Other Language",
     icon: FaGlobe,
-    badge: "🌍 Custom Language",
-    subtitle: "Learn Japanese, Russian, Arabic, Sanskrit, or another language of your choice.",
+    badge: "🌍 Custom Request",
+    subtitle: "Looking for another language? Share your request and our team will check tutor availability.",
     isCustom: true,
   },
 ];
@@ -366,7 +345,7 @@ export const tutorPreferences = [
   },
   {
     title: "Home Tutoring (tutor visits your home)",
-    subtitle: "Certified faculty visits your home for direct personal attention.",
+    subtitle: "Matched local tutor visits your home across Chandigarh Tricity.",
     badge: "🏠 In-Person",
   },
   {

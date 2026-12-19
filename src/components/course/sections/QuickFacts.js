@@ -14,7 +14,7 @@ export default function QuickFacts({ course }) {
       icon: FaUsers,
       label: "Class Size",
       value: course.classSize || "Small Group",
-      sub: "High speaking time guaranteed",
+      sub: "Small-group speaking focus",
     },
     {
       icon: FaCalendarAlt,

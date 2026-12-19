@@ -43,7 +43,7 @@ export default function Instructor({ course }) {
               </div>
 
               <p className="mt-3 rounded-full border border-yellow-300 bg-yellow-100 px-3 py-0.5 text-xs font-bold text-yellow-900">
-                Certified Faculty
+                Course Faculty
               </p>
             </div>
 

@@ -5,7 +5,7 @@ export const locations = [
     city: "Mohali",
     title: "French Classes in Mohali | Inquisitive Mind Academy",
     shortDescription:
-      "Join live online French classes for Mohali with certified French faculty, small batch sizes, and DELF/TEF/TCF exam preparation for Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70 and nearby areas.",
+      "Join live online French classes for Mohali with DELF/DALF-trained faculty, small batch sizes, and DELF/TEF/TCF exam preparation for Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70 and nearby areas.",
     coverImage: "/locations/french-classes-mohali/cover.webp",
     address: "Live Online Interactive Classes (Serving Mohali & Worldwide)",
     phone: "+91 98552 93752",
@@ -134,7 +134,7 @@ export const locations = [
     city: "Zirakpur",
     title: "French Classes in Zirakpur | Inquisitive Mind Academy",
     shortDescription:
-      "Join live online French classes for Zirakpur with certified French faculty, small batch sizes, and DELF/TEF/TCF exam preparation for VIP Road, Dhakoli, Baltana, Peer Muchalla and nearby areas.",
+      "Join live online French classes for Zirakpur with DELF/DALF-trained faculty, small batch sizes, and DELF/TEF/TCF exam preparation for VIP Road, Dhakoli, Baltana, Peer Muchalla and nearby areas.",
     coverImage: "/locations/french-classes-zirakpur/cover.webp",
     address: "Live Online Interactive Classes (Serving Zirakpur & Worldwide)",
     phone: "+91 98552 93752",
@@ -276,7 +276,7 @@ export const locations = [
   city: "Panchkula",
   title: "French Classes in Panchkula | Inquisitive Mind Academy",
   shortDescription:
-    "Structured live online French coaching for Panchkula learners — school students, working professionals, and exam candidates — with certified faculty and small-batch, one-on-one attention for Sector 5, Sector 9, Sector 20, MDC and nearby sectors.",
+    "Structured live online French coaching for Panchkula learners — school students, working professionals, and exam candidates — with DELF/DALF-trained faculty and small-batch, one-on-one attention for Sector 5, Sector 9, Sector 20, MDC and nearby sectors.",
   coverImage: "/locations/french-classes-panchkula/cover.webp",
   address: "Live Online Interactive Classes (Serving Panchkula & Worldwide)",
   phone: "+91 98552 93752",

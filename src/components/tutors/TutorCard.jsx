@@ -144,10 +144,10 @@ export default function TutorCard({
             </button>
           </div>
 
-          {/* Verified Faculty Pill Overlay (Bottom of Photo) */}
+          {/* Subject Tutor Pill Overlay (Bottom of Photo) */}
           <div className="absolute bottom-2 left-2 bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200/80 px-2 py-0.5 flex items-center gap-1 text-[10px] font-bold text-slate-800 shadow-xs">
             <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-            <span>Verified Faculty</span>
+            <span>Academy Tutor</span>
           </div>
         </div>
 

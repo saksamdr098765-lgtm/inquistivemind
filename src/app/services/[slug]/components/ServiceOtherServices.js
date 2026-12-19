@@ -47,7 +47,7 @@ export default function ServiceOtherServices({ currentSlug }) {
             const firstFeature =
               item.whatsCovered?.[0]?.title ||
               item.trustBadges?.[0] ||
-              "Certified Mentorship";
+              "1-on-1 & Small Group Tutoring";
 
             return (
               <div

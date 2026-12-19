@@ -87,10 +87,10 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
           Request Received
         </span>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Your Free Trial Class is Confirmed!
+          Trial Class Request Submitted!
         </h2>
         <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-          Thank you, <strong>{formData.fullName}</strong>. Our academic team will contact you via WhatsApp at <strong>{formData.whatsappNumber}</strong> within 2 hours to share your Zoom class link and mentor details.
+          Thank you, <strong>{formData.fullName}</strong>. Our coordination team will get back to you via WhatsApp at <strong>{formData.whatsappNumber}</strong> to confirm your trial class timing and tutor details.
         </p>
 
         <div className="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-center gap-3">

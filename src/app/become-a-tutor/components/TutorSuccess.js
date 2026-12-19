@@ -73,8 +73,7 @@ export default function TutorSuccess({ onContinue, form, referenceCode }) {
         </h2>
 
         <p className="mx-auto mt-1 sm:mt-2 max-w-lg text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-medium px-2">
-          Thank you, <strong>{form?.name || "Educator"}</strong>! Your faculty profile has been submitted
-          to our academic onboarding registry. Our faculty coordination desk will review your credentials within 24 hours.
+          Thank you, <strong>{form?.name || "Educator"}</strong>! Your tutor profile has been submitted to our coordination team for review and demo scheduling.
         </p>
 
         {/* HOLOGRAPHIC GOLD FACULTY GUILD PASS (Mobile First) */}
@@ -172,7 +171,7 @@ export default function TutorSuccess({ onContinue, form, referenceCode }) {
             </div>
             <div className="text-xs sm:text-sm font-black text-slate-900">Start Teaching</div>
             <div className="text-[10.5px] sm:text-[11px] text-slate-600 mt-0.5 font-medium">
-              Receive verified student enquiries matched directly to your schedule.
+              Receive matched student enquiries suited to your schedule.
             </div>
           </div>
         </div>

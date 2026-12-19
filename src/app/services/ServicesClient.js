@@ -573,20 +573,20 @@ export default function ServicesClient({ services = [] }) {
 
           <div className="relative max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight">
-              Ready to Accelerate Your French Journey?
+              Ready to Start Learning With a Matched Tutor?
             </h2>
             <p className="mt-3 text-xs sm:text-base text-slate-300 leading-relaxed">
-              Join thousands of successful learners preparing for TEF Canada, DELF exams, or apply as a certified tutor today.
+              Prepare for TEF Canada, DELF, Spoken English, or Maths with live 1-on-1 and small-group tutoring, or apply to teach with us.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <TrackedLink
-                href="/courses"
-                label="Services Footer Browse Courses CTA"
+                href="/find-tutor"
+                label="Services Footer Find Tutor CTA"
                 category="Services CTA"
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-amber-500 px-6 py-3 text-xs sm:text-sm font-extrabold text-slate-950 shadow-md transition-all hover:bg-amber-400 hover:-translate-y-0.5"
               >
-                <span>Browse All Courses</span>
+                <span>Find Your Tutor</span>
                 <FiArrowRight />
               </TrackedLink>
 

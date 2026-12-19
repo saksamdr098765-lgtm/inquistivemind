@@ -27,7 +27,6 @@ const MobileMenu = dynamic(() => import("./navbar/MobileMenu"));
 
 const defaultLinks = [
   { name: "Home", path: "/", icon: FaHome },
-  { name: "Courses", path: "/courses", icon: FaBookOpen },
   { name: "Find Tutor", path: "/find-tutor", icon: FaSearch },
   { name: "Become a Tutor", path: "/become-a-tutor", icon: FaChalkboardTeacher },
   { name: "Blogs", path: "/blogs", icon: BsJournalText },

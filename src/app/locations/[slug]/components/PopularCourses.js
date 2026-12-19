@@ -3,10 +3,12 @@ import { courses } from "@/app/data/courses";
 import { FiArrowRight, FiClock, FiCheckCircle } from "react-icons/fi";
 
 export default function PopularCourses({ location }) {
-  const centerCourses = courses.filter((c) =>
+  const publishedCourses = courses.filter((c) => !c.isDummy);
+  const centerCourses = publishedCourses.filter((c) =>
     (location.courses || []).includes(c.slug)
   );
-  const display = centerCourses.length ? centerCourses : courses.slice(0, 3);
+  const display = centerCourses.length ? centerCourses : publishedCourses.slice(0, 3);
+  if (!display.length) return null;
 
   return (
     <section className="py-16 bg-slate-50 border-b border-slate-100">

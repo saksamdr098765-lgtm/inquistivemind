@@ -67,10 +67,10 @@ export default function Hero({ service }) {
                 <span>{isTeacher ? "Apply as a Tutor Now" : "Request Free Consultation"}</span>
               </a>
               <Link
-                href={isTeacher ? "/services" : "/courses"}
+                href={isTeacher ? "/services" : "/find-tutor"}
                 className="rounded-full border border-slate-300 bg-white px-8 py-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all inline-flex items-center gap-2 shadow-xs"
               >
-                <span>{isTeacher ? "View All Opportunities" : "Browse Courses"}</span>
+                <span>{isTeacher ? "View All Opportunities" : "Find a Tutor"}</span>
                 <FiArrowRight />
               </Link>
             </div>

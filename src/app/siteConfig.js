@@ -71,7 +71,6 @@ const SITE_CONFIG = {
     instagram:
       "https://www.instagram.com/theinquisitivemindacademy?igsh=MWFrY2owbmJnMTJwdA==",
     // youtube: "https://www.youtube.com/@inquisitivemindacademy",
-    // linkedin: "https://www.linkedin.com/company/inquisitivemindacademy",
     whatsapp: "https://wa.me/919855293752"
   },
 };

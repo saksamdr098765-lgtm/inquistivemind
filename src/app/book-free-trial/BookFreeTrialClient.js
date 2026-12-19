@@ -105,10 +105,10 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
           </a>
 
           <Link
-            href="/courses"
+            href="/services"
             className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-full border border-slate-200 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
           >
-            Return to Courses
+            Explore Services
           </Link>
         </div>
       </div>

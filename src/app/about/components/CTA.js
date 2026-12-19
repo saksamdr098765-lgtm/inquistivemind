@@ -57,10 +57,10 @@ export default function CTA() {
 <ScrollTopButton></ScrollTopButton>
 
               <Link
-                href="/courses"
+                href="/services"
                 className="rounded-full border border-slate-300 bg-white px-8 py-4 font-semibold text-slate-700 transition hover:bg-slate-50"
               >
-                Explore Courses
+                Explore Services
               </Link>
 
             </div>

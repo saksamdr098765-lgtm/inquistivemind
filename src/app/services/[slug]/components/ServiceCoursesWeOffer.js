@@ -8,7 +8,9 @@ export default function ServiceCoursesWeOffer({ service }) {
 
   const isTeacher = isTeacherEntity(service);
   const relatedSlugs = Array.isArray(service?.relatedCourses) ? service.relatedCourses : [];
-  const displayCourses = courses.filter((c) => relatedSlugs.includes(c.slug));
+  const displayCourses = courses.filter(
+    (c) => !c.isDummy && relatedSlugs.includes(c.slug)
+  );
 
   // Hide this section rather than falling back to unrelated French courses
   // when a service does not define its own relatedCourses list.

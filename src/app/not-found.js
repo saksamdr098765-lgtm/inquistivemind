@@ -4,7 +4,7 @@ import { FaArrowRight } from "react-icons/fa";
 export const metadata = {
   title: "Page Not Found | Inquisitive Mind Academy",
   description:
-    "The page you requested could not be found. Browse courses, find a tutor, or contact Inquisitive Mind Academy.",
+    "The page you requested could not be found. Browse services, find a tutor, or contact Inquisitive Mind Academy.",
 };
 
 export default function NotFound() {
@@ -20,15 +20,15 @@ export default function NotFound() {
         </h1>
 
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-          The link may have moved or is no longer available. Explore our courses, request a tutor match, or contact our team directly.
+          The link may have moved or is no longer available. Explore our tutoring services, request a tutor match, or contact our team directly.
         </p>
 
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
-            href="/courses"
+            href="/services"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-yellow-500 transition-colors"
           >
-            <span>Explore Courses</span>
+            <span>Explore Services</span>
             <FaArrowRight className="text-xs" />
           </Link>
           <Link

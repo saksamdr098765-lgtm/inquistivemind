@@ -3,11 +3,14 @@ import { courses } from "@/app/data/courses";
 import { FiCheckCircle, FiClock, FiArrowRight } from "react-icons/fi";
 
 export default function RelatedCourses({ relatedCourses = [] }) {
-  const recommended = courses.filter((course) =>
+  // Option B: Exclude placeholder isDummy courses from promotional cards on indexable blogs.
+  const publishedCourses = courses.filter((course) => !course.isDummy);
+  const recommended = publishedCourses.filter((course) =>
     relatedCourses.includes(course.slug)
   );
 
-  const displayCourses = recommended.length > 0 ? recommended : courses.slice(0, 2);
+  const displayCourses = recommended.length > 0 ? recommended : [];
+  if (displayCourses.length === 0) return null;
 
   return (
     <section className="mt-12 sm:mt-16 lg:mt-20">

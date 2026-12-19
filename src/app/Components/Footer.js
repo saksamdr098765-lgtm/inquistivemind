@@ -20,11 +20,12 @@ import TrackedButton from "./tracking/TrackedButton";
 import SITE_CONFIG from "../siteConfig";
 
 const LEARNING_TRACKS = [
-  { name: "French DELF A1–B2", path: "/courses/french-language-program" },
+  { name: "French Classes Chandigarh", path: "/services/french-classes-chandigarh" },
+  { name: "DELF Exam Coaching", path: "/services/delf-coaching-chandigarh" },
   { name: "TEF Canada Coaching", path: "/services/tef-canada-coaching-chandigarh" },
-  { name: "Spoken English Mastery", path: "/courses/english-speaking-mastery" },
-  { name: "CBSE & ICSE Tuition", path: "/courses/academic-excellence-program" },
-  { name: "Book Free Trial Class", path: "/book-free-trial" },
+  { name: "Spoken English Classes", path: "/services/spoken-english-classes-chandigarh" },
+  { name: "Online Maths Tuition", path: "/services/online-maths-tutor" },
+  { name: "Book Trial Class", path: "/book-free-trial" },
 ];
 
 const EXPLORE_HUBS = [

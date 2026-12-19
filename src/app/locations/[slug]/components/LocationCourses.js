@@ -7,7 +7,9 @@ export default function LocationCourses({ location }) {
   if (!location || isTeacherEntity(location)) return null;
 
   const courseSlugs = Array.isArray(location.courses) ? location.courses : [];
-  const displayCourses = courses.filter((c) => courseSlugs.includes(c.slug));
+  const displayCourses = courses.filter(
+    (c) => !c.isDummy && courseSlugs.includes(c.slug)
+  );
 
   if (!displayCourses.length) return null;
 

@@ -31,13 +31,13 @@ const PATHWAYS = [
     badgeLabel: "FRENCH LANGUAGE COURSES",
     icon: FaGlobe,
     flag: "🇫🇷",
-    headline: "Master French with DELF-Certified Faculty",
+    headline: "Master French with Experienced Faculty",
     subtext:
       "From conversational basics to DELF A1–C2 and TEF/TCF Canada immigration prep, learn with structured live batches or 1-on-1 coaching.",
     primaryCta: {
-      text: "Explore French Courses",
-      href: "/courses",
-      label: "Hero CTA - Explore French Courses",
+      text: "Explore French Classes",
+      href: "/services/french-classes-chandigarh",
+      label: "Hero CTA - Explore French Classes",
     },
     secondaryCta: {
       text: "DELF & TEF Prep",
@@ -63,7 +63,7 @@ const PATHWAYS = [
     flag: "🎯",
     headline: "Get Matched with Your Ideal Private Tutor",
     subtext:
-      "Share your target subject, proficiency level, and availability. We hand-match you with vetted, top-rated educators within 24 hours.",
+      "Share your target subject, proficiency level, and availability. We help match you with a suitable tutor and schedule a trial class.",
     primaryCta: {
       text: "Find My Tutor",
       href: "/find-tutor",
@@ -80,7 +80,7 @@ const PATHWAYS = [
       "Flexible timetable tailored to your school or work routine",
     ],
     floatingBadge: {
-      title: "Hand-Matched in 24h",
+      title: "Guided Tutor Matching",
       desc: "Verified Expert Tutors",
       icon: "⭐",
     },
@@ -96,7 +96,7 @@ const PATHWAYS = [
       "Experienced tutors visiting your home across Chandigarh, Mohali & Panchkula for CBSE, ICSE, and foreign language excellence.",
     primaryCta: {
       text: "Explore Home Tuition",
-      href: "/courses/academic-excellence-program",
+      href: "/services/home-tutor-chandigarh",
       label: "Hero CTA - Explore Home Tuition",
     },
     secondaryCta: {
@@ -653,11 +653,11 @@ export default function Hero() {
                         <div className="flex items-center gap-2 min-w-0 flex-1">
                           <FaShieldAlt className="text-emerald-600 shrink-0 text-xs sm:text-sm" />
                           <span className="font-semibold text-[11px] sm:text-xs leading-tight">
-                            Free Trial &amp; Tutor Replacement Guarantee
+                            Trial Class &amp; Tutor Rematch Support
                           </span>
                         </div>
                         <span className="font-bold text-[10px] sm:text-[11px] bg-emerald-200/80 px-2 py-0.5 rounded-full shrink-0">
-                          100% Safe
+                          Matched Support
                         </span>
                       </div>
                     </motion.div>

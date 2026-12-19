@@ -114,9 +114,9 @@ export default function page() {
             "@type": "WebPage",
             "@id": "https://www.inquistivemindacademy.com/find-tutor/#webpage",
             url: "https://www.inquistivemindacademy.com/find-tutor",
-            name: "Find a French & Academic Tutor Online",
+            name: "Find a Live Online or Tricity Home Tutor",
             description:
-              "Connect with experienced French, English, and academic tutors for personalized online learning.",
+              "Share your subject, class or exam goal, and timings to connect with a matched live online tutor across India or home tutor in Chandigarh, Mohali, and Panchkula.",
             isPartOf: {
               "@id": "https://www.inquistivemindacademy.com/#website",
             },

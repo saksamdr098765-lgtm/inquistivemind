@@ -3,7 +3,6 @@ import { getAllCourses, getCourse } from "@/app/data/courses";
 import { getSiteUrl } from "@/lib/siteUrl";
 import SectionRenderer from "@/components/course/SectionRenderer";
 import StickyMobileCTA from "@/components/course/StickyMobileCTA";
-import CourseJsonLd from "@/components/course/CourseJsonLd";
 
 export async function generateStaticParams() {
   const courses = getAllCourses();
@@ -83,9 +82,6 @@ export default async function CoursePage({ params }) {
 
   return (
     <>
-      {/* Course JSON-LD Structured Data */}
-      <CourseJsonLd course={course} />
-
       <main className="relative min-h-screen overflow-hidden overflow-x-clip bg-gradient-to-b from-amber-50/40 via-white to-slate-50/60 text-slate-900">
         {/* Background Architectural Patterns matching Home Page */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(250,204,21,0.18),transparent_70%)]" />

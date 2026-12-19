@@ -33,8 +33,39 @@ export default function ContactPage() {
     "Hi Inquisitive Mind Academy! I would like to enquire about tutoring / demo classes."
   )}`;
 
+  const contactSchema = {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": `${siteUrl}/contact#webpage`,
+    url: `${siteUrl}/contact`,
+    name: "Contact Inquisitive Mind Academy",
+    description:
+      "Contact Inquisitive Mind Academy by phone (+91 98552 93752), WhatsApp, or email (Mon-Sat, 9 AM-8 PM).",
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    about: { "@id": `${siteUrl}/#organization` },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${siteUrl}/contact#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Contact", item: `${siteUrl}/contact` },
+    ],
+  };
+
   return (
     <main className="relative min-h-screen bg-white text-slate-900 pt-24 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(250,204,21,0.12),transparent_65%)]" />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

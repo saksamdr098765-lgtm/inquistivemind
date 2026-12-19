@@ -78,7 +78,7 @@ export default function page() {
       url: "https://www.inquistivemindacademy.com/about",
       name: "About Inquisitive Mind Academy",
       description:
-        "Learn about Inquisitive Mind Academy, our mission, teaching approach, and expert French language educators.",
+        "Learn about Inquisitive Mind Academy, our tutor-matching approach, and live online and Tricity home tutoring across French, Spoken English, and school subjects.",
       isPartOf: {
         "@id": "https://www.inquistivemindacademy.com/#website",
       },

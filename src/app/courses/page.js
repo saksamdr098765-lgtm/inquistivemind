@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { FaGraduationCap, FaCheckCircle, FaWhatsapp, FaArrowRight } from "react-icons/fa";
 import { getAllCourses } from "@/app/data/courses";
-import { getSiteUrl } from "@/lib/siteUrl";
 import CoursesHubClient from "./components/CoursesHubClient";
 import LevelMatcher from "./components/LevelMatcher";
-import HubFAQ, { hubFaqs } from "./components/HubFAQ";
+import HubFAQ from "./components/HubFAQ";
 
 export const metadata = {
   title: "Language & Academic Courses in Chandigarh | Inquisitive Mind Academy",
@@ -52,74 +51,9 @@ export const metadata = {
 
 export default function CoursesHubPage() {
   const allCourses = getAllCourses();
-  const siteUrl = getSiteUrl();
-
-  // Hub JSON-LD Graph
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "EducationalOrganization",
-        "@id": `${siteUrl}/#organization`,
-        name: "Inquisitive Mind Academy",
-        url: siteUrl,
-        logo: `${siteUrl}/web-app-manifest-512x512.png`,
-        description: "Language learning and academic excellence academy serving Chandigarh, Mohali, Panchkula, and Zirakpur.",
-        areaServed: [
-          { "@type": "City", name: "Chandigarh" },
-          { "@type": "City", name: "Mohali" },
-          { "@type": "City", name: "Panchkula" },
-          { "@type": "City", name: "Zirakpur" },
-        ],
-      },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: siteUrl,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Courses",
-            item: `${siteUrl}/courses`,
-          },
-        ],
-      },
-      {
-        "@type": "ItemList",
-        name: "Inquisitive Mind Academy Course Catalog",
-        itemListElement: allCourses.map((course, idx) => ({
-          "@type": "ListItem",
-          position: idx + 1,
-          name: course.title,
-          url: `${siteUrl}/courses/${course.slug}`,
-        })),
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: hubFaqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: faq.a,
-          },
-        })),
-      },
-    ],
-  };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
       <main className="relative min-h-screen overflow-hidden overflow-x-clip bg-gradient-to-b from-amber-50/40 via-white to-slate-50/60 pt-24 pb-20 text-slate-900">
         {/* Background Architectural Patterns matching Home Page */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(250,204,21,0.18),transparent_70%)]" />

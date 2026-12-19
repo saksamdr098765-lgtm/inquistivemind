@@ -166,9 +166,29 @@ export default function RootLayout({ children }) {
           url: "https://www.inquistivemindacademy.com",
           logo: "https://www.inquistivemindacademy.com/web-app-manifest-512x512.png",
           description:
-            "Inquisitive Mind Academy offers 100% live interactive online French classes and 1-on-1 home tutoring across Chandigarh, Mohali, Panchkula, and Zirakpur.",
+            "Inquisitive Mind Academy matches students with tutors for live online classes across India (Maths, Spoken English, and French) and 1-on-1 home tutoring in Chandigarh, Mohali, Panchkula, and Zirakpur.",
           telephone: "+91 98552 93752",
           email: "inquisitivemindacademy@gmail.com",
+          areaServed: [
+            { "@type": "Country", name: "India" },
+            { "@type": "City", name: "Chandigarh" },
+            { "@type": "City", name: "Mohali" },
+            { "@type": "City", name: "Panchkula" },
+            { "@type": "City", name: "Zirakpur" }
+          ],
+          openingHoursSpecification: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            opens: "09:00",
+            closes: "20:00"
+          },
           sameAs: [
             "https://www.instagram.com/theinquisitivemindacademy",
             "https://wa.me/919855293752"
@@ -181,7 +201,7 @@ export default function RootLayout({ children }) {
           name: "Inquisitive Mind Academy",
           alternateName: "IMA",
           description:
-            "Learn French online with expert tutors through live interactive classes, structured courses, and personalized home tutoring at Inquisitive Mind Academy.",
+            "Live online 1-on-1 classes across India and home tutoring in Chandigarh, Mohali, Panchkula, and Zirakpur for Maths, Spoken English, and French.",
           inLanguage: "en-IN",
           publisher: {
             "@id": "https://www.inquistivemindacademy.com/#organization"

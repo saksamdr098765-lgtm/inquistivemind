@@ -44,8 +44,39 @@ export const metadata = {
 };
 
 export default function LocationsPage() {
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_CONFIG.url}/locations#webpage`,
+    url: `${SITE_CONFIG.url}/locations`,
+    name: "Online Classes & Home Tutoring Locations | Inquisitive Mind Academy",
+    description:
+      "Explore live online classes and 1-on-1 home tutoring across Chandigarh, Mohali, Panchkula, and Zirakpur.",
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
+    about: { "@id": `${SITE_CONFIG.url}/#organization` },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${SITE_CONFIG.url}/locations#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "Locations", item: `${SITE_CONFIG.url}/locations` },
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-white relative">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       {/* Core Background Overlays */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.10),transparent_60%)]" />
       <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(to_right,#000_1px,transparent_1px),linear-gradient(to_bottom,#000_1px,transparent_1px)] bg-[size:70px_70px]" />

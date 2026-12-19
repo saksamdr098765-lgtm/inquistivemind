@@ -1,5 +1,29 @@
 import SITE_CONFIG from "@/app/siteConfig";
 
+function getServiceType(service) {
+  if (service.category === "teacher") {
+    return "Tutor Recruitment & Teaching Opportunities";
+  }
+  const slug = service.slug || "";
+  if (/maths/i.test(slug)) return "Online & Home Mathematics Tuition";
+  if (/english/i.test(slug)) return "Spoken English Coaching";
+  if (/french|delf|tef|tcf/i.test(slug)) return "French Language Coaching";
+  return "1-on-1 Home & Live Online Tutoring";
+}
+
+function getAreaServed(service) {
+  if (!Array.isArray(service.areasWeServe) || service.areasWeServe.length === 0) {
+    return [{ "@type": "Country", name: "India" }];
+  }
+  return service.areasWeServe.map((area) => {
+    const label = area?.city || String(area);
+    if (/india|online/i.test(label)) {
+      return { "@type": "Country", name: "India" };
+    }
+    return { "@type": "City", name: label };
+  });
+}
+
 export function getServiceSchema(service) {
   const url = `${SITE_CONFIG.url}/services/${service.slug}`;
 
@@ -39,11 +63,10 @@ export function getServiceSchema(service) {
         : `${SITE_CONFIG.url}${service.coverImage || SITE_CONFIG.ogImage}`,
       url,
       provider: {
-        "@type": "EducationalOrganization",
         "@id": `${SITE_CONFIG.url}/#organization`,
-        name: SITE_CONFIG.name,
       },
-      serviceType: "French Language & Academic Coaching",
+      serviceType: getServiceType(service),
+      areaServed: getAreaServed(service),
     },
 
     // Breadcrumb

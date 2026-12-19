@@ -1,6 +1,16 @@
 import SITE_CONFIG from "@/app/siteConfig";
 
+function toIsoDate(value) {
+  if (!value) return undefined;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return String(value);
+  return parsed.toISOString().split("T")[0];
+}
+
 export function getBlogSchema(blog) {
+  const publishedDate = toIsoDate(blog.publishedAt);
+  const modifiedDate = toIsoDate(blog.lastUpdated || blog.updatedAt || blog.publishedAt);
+
   const schemas = [
     // Blog Article
     {
@@ -22,23 +32,19 @@ export function getBlogSchema(blog) {
           : `${SITE_CONFIG.url}${blog.coverImage || SITE_CONFIG.ogImage}`,
       ],
 
-      datePublished: blog.publishedAt,
-      dateModified: blog.updatedAt || blog.publishedAt,
+      ...(publishedDate ? { datePublished: publishedDate } : {}),
+      ...(modifiedDate ? { dateModified: modifiedDate } : {}),
       inLanguage: "en-IN",
 
       author: {
-        "@type": "Organization",
-        name: blog.author?.name || SITE_CONFIG.name,
-      },
-
-      publisher: {
         "@type": "EducationalOrganization",
         "@id": `${SITE_CONFIG.url}/#organization`,
         name: SITE_CONFIG.name,
-        logo: {
-          "@type": "ImageObject",
-          url: `${SITE_CONFIG.url}${SITE_CONFIG.logo}`,
-        },
+        url: SITE_CONFIG.url,
+      },
+
+      publisher: {
+        "@id": `${SITE_CONFIG.url}/#organization`,
       },
 
       keywords: blog.tags ? blog.tags.join(", ") : "",

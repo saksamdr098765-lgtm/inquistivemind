@@ -33,5 +33,40 @@ export const metadata = {
 };
 
 export default function ServicesPage() {
-  return <ServicesClient services={services} />;
+  const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${SITE_CONFIG.url}/services#webpage`,
+    url: `${SITE_CONFIG.url}/services`,
+    name: "Educational & Career Services | Inquisitive Mind Academy",
+    description:
+      "Live online 1-on-1 French, Spoken English, and Class 6-12 Maths tutoring across India, Tricity home tutoring, and tutor opportunities.",
+    inLanguage: "en-IN",
+    isPartOf: { "@id": `${SITE_CONFIG.url}/#website` },
+    about: { "@id": `${SITE_CONFIG.url}/#organization` },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": `${SITE_CONFIG.url}/services#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_CONFIG.url },
+      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_CONFIG.url}/services` },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <ServicesClient services={services} />
+    </>
+  );
 }

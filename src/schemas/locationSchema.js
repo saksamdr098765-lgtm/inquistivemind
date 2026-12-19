@@ -1,36 +1,30 @@
 import SITE_CONFIG from "@/app/siteConfig";
 
+function getLocationServiceType(location) {
+  const slug = location.slug || "";
+  if (/tutor-jobs|teacher/i.test(slug) || location.category === "teacher") {
+    return "Tutor Recruitment & Teaching Opportunities";
+  }
+  if (/french|delf|tef|tcf/i.test(slug)) {
+    return "French Language Coaching & Home Tuition";
+  }
+  return "Home & Live Online Tuition";
+}
+
 export function getLocationSchema(location) {
   const url = `${SITE_CONFIG.url}/locations/${location.slug}`;
+  const areaServed = [
+    {
+      "@type": "City",
+      name: location.city,
+    },
+    ...(location.areas || []).map((area) => ({
+      "@type": "Place",
+      name: area,
+    })),
+  ];
 
   const schemas = [
-    // Educational Organization
-    {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "@id": `${url}#organization`,
-      name: `${SITE_CONFIG.name} - ${location.city}`,
-      url,
-      sameAs: SITE_CONFIG.url,
-      image: location.coverImage?.startsWith("http")
-        ? location.coverImage
-        : `${SITE_CONFIG.url}${location.coverImage || SITE_CONFIG.ogImage}`,
-      description: location.shortDescription,
-      telephone: location.phone || SITE_CONFIG.phone,
-      email: SITE_CONFIG.email,
-      areaServed: [
-        {
-          "@type": "AdministrativeArea",
-          name: location.city,
-        },
-        ...(location.areas || []).map((area) => ({
-          "@type": "AdministrativeArea",
-          name: area,
-        })),
-      ],
-      priceRange: "₹3,000 - ₹25,000",
-    },
-
     // WebPage
     {
       "@context": "https://schema.org",
@@ -44,7 +38,7 @@ export function getLocationSchema(location) {
         "@id": `${SITE_CONFIG.url}/#website`,
       },
       about: {
-        "@id": `${url}#organization`,
+        "@id": `${SITE_CONFIG.url}/#organization`,
       },
       primaryImageOfPage: {
         "@type": "ImageObject",
@@ -81,33 +75,22 @@ export function getLocationSchema(location) {
       ],
     },
 
-    // Service catalog
+    // Location Service
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      "@id": `${url}#services`,
-      serviceType: "French Language & Educational Coaching",
+      "@id": `${url}#service`,
+      name: location.title,
+      description: location.shortDescription,
+      url,
+      image: location.coverImage?.startsWith("http")
+        ? location.coverImage
+        : `${SITE_CONFIG.url}${location.coverImage || SITE_CONFIG.ogImage}`,
+      serviceType: getLocationServiceType(location),
       provider: {
-        "@id": `${url}#organization`,
+        "@id": `${SITE_CONFIG.url}/#organization`,
       },
-      areaServed: {
-        "@type": "AdministrativeArea",
-        name: location.city,
-      },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "French Language Courses",
-        itemListElement: (location.courses || []).map((courseName) => ({
-          "@type": "Offer",
-          availability: "https://schema.org/InStock",
-          itemOffered: {
-            "@type": "Course",
-            name: courseName
-              .replace(/-/g, " ")
-              .replace(/\b\w/g, (c) => c.toUpperCase()),
-          },
-        })),
-      },
+      areaServed,
     },
   ];
 

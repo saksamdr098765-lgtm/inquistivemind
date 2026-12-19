@@ -121,27 +121,6 @@ export default function page() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "JobPosting",
-            title: "French, German & Academic Language Tutor",
-            description:
-              "Inquisitive Mind Academy is hiring passionate language and academic tutors to teach live online classes.",
-            hiringOrganization: {
-              "@id": "https://www.inquistivemindacademy.com/#organization",
-            },
-            employmentType: "Part-time",
-            jobLocationType: "TELECOMMUTE",
-            applicantLocationRequirements: {
-              "@type": "Country",
-              name: "India",
-            },
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: [
               {
@@ -157,7 +136,7 @@ export default function page() {
                 name: "What subjects can I teach?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "We recruit qualified tutors for French language (A1-C2, TEF/DELF prep), English fluency & IELTS coaching, and Class 1 to 12 academic subjects across CBSE and ICSE curricula.",
+                  text: "We accept applications from tutors for French (A1 to C2, TEF/TCF/DELF), Spoken English & IELTS coaching, and Class 1 to 12 academic subjects across CBSE and ICSE curricula.",
                 },
               },
               {

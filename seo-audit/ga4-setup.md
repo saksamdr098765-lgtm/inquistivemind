@@ -1,3 +1,6 @@
+> **⚠️ LIVE DEBUGVIEW STATUS: NOT TESTED YET**  
+> Live GA4 DebugView verification on `/` -> `/contact` has not been tested on the deployed site yet. `RouteTracker` (`src/app/Components/tracking/RouteTracker.js`) has NOT been altered in Batch 7; run Section 3's DebugView check on the live site first to confirm whether **one** or **two** `page_view` events arrive after client navigation before changing `RouteTracker` or disabling browser history events in GA4 Enhanced Measurement.
+
 # GA4 Event Taxonomy, Key Events & DebugView Verification Guide
 
 **Updated:** 19 December 2026 (`seo/batch-6-tracking-conversion`)  

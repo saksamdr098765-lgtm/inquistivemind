@@ -129,19 +129,20 @@ export default function BecomeTutor() {
     triggerXpGain();
 
     if (step === 7) {
-      await teacherLeadsMutation.mutateAsync(form, {
-        onSuccess: (data) => {
-          trackGenerateLead("become_a_tutor", {
-            audience: "tutor",
-            service_slug: form.subject || undefined,
-          });
-          if (data?.referenceCode) {
-            setReferenceCode(data.referenceCode);
-          }
-        },
-      });
-
-      setStep(8);
+      try {
+        await teacherLeadsMutation.mutateAsync(form, {
+          onSuccess: (data) => {
+            trackGenerateLead("become_a_tutor", {
+              audience: "tutor",
+              service_slug: form.subject || undefined,
+            });
+            if (data?.referenceCode) {
+              setReferenceCode(data.referenceCode);
+            }
+            setStep(8);
+          },
+        });
+      } catch {}
       return;
     }
 
@@ -156,8 +157,8 @@ export default function BecomeTutor() {
     playSuccess();
     triggerXpGain();
     setError("");
-    trackFormStep("become_a_tutor", step + 1, { audience: "tutor" });
     if (step < 7) {
+      trackFormStep("become_a_tutor", step + 1, { audience: "tutor" });
       setTimeout(() => {
         setStep((prev) => prev + 1);
       }, 260);
@@ -355,11 +356,10 @@ export default function BecomeTutor() {
                 <StepCard
                   badge="QUEST 8 • ACADEMIC CREDENTIALS"
                   title="Highest Qualification"
-                  subtitle="Select your highest degree or certified qualification."
+                  subtitle="Select your highest degree or certified qualification, then click Submit Application."
                   options={qualificationOptions}
                   selected={form.qualification}
                   onSelect={(v) => update("qualification", v)}
-                  autoAdvance={(v) => handleAutoAdvance("qualification", v)}
                 />
               )}
 

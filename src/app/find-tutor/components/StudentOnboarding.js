@@ -152,18 +152,20 @@ export default function StudentOnboarding() {
   const studentLeadsMutation = useStudentLeadMutation();
 
   const onContinue = async () => {
-    await studentLeadsMutation.mutateAsync(form, {
-      onSuccess: (data) => {
-        trackGenerateLead("find_tutor", {
-          audience: "student",
-          service_slug: form.language || form.goal || undefined,
-        });
-        if (data?.referenceCode) {
-          setReferenceCode(data.referenceCode);
-        }
-        setStep(8);
-      },
-    });
+    try {
+      await studentLeadsMutation.mutateAsync(form, {
+        onSuccess: (data) => {
+          trackGenerateLead("find_tutor", {
+            audience: "student",
+            service_slug: form.language || form.goal || undefined,
+          });
+          if (data?.referenceCode) {
+            setReferenceCode(data.referenceCode);
+          }
+          setStep(8);
+        },
+      });
+    } catch {}
   };
 
   return (

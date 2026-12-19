@@ -5,7 +5,7 @@ export const metadata = {
   title: "Become a Tutor | Join Inquisitive Mind Academy",
 
   description:
-    "Join Inquisitive Mind Academy as a tutor for French, German, English, or academic subjects. Teach online, set flexible hours, and grow with our educator team.",
+    "Join Inquisitive Mind Academy as a tutor for French, Spoken English, or school subjects (Class 1–12). Teach live online or Tricity home tuition on flexible hours.",
 
   keywords: [
     "Become a Tutor",
@@ -13,7 +13,6 @@ export const metadata = {
     "Online Teaching Jobs",
     "Teach Online",
     "French Tutor Jobs",
-    "German Tutor Jobs",
     "English Tutor Jobs",
     "Academic Tutor Jobs",
     "Home Tutor Jobs",
@@ -36,7 +35,7 @@ export const metadata = {
     title: "Become a Tutor | Inquisitive Mind Academy",
 
     description:
-      "Apply to teach French, German, English, or academic subjects through live online classes with Inquisitive Mind Academy.",
+      "Apply to teach French, Spoken English, or school subjects (Class 1–12) through live online or Tricity home classes with Inquisitive Mind Academy.",
 
     url: "/become-a-tutor",
 
@@ -58,7 +57,7 @@ export const metadata = {
     title: "Become a Tutor",
 
     description:
-      "Join our team of expert tutors across French, German, English, and academic subjects.",
+      "Apply to teach French, Spoken English, and Class 1–12 school subjects.",
 
     images: ["/web-app-manifest-512x512.png"],
   },

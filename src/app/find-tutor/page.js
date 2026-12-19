@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }) {
     title: "Find a Tutor Online | Inquisitive Mind Academy",
 
     description:
-      "Get matched with verified tutors at Inquisitive Mind Academy for French, English, and academic subjects. Live 1-on-1 online classes, personalized guidance, and flexible schedules.",
+      "Get matched with profile-checked tutors at Inquisitive Mind Academy for French, English, and school subjects. Live 1-on-1 online and Tricity home classes.",
 
     keywords: [
       "Find a Tutor",

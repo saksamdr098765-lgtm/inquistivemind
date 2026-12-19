@@ -724,9 +724,9 @@ export const blogs = [
     id: 3,
     slug: "tcf-canada-exam-guide-registration-fees-score-chart",
     title:
-      "TCF Canada Exam Fees in India 2026 (~₹26,000)",
+      "TCF Canada Exam Guide 2026: Fees, Format & Score Chart",
     excerpt:
-      "TCF Canada exam fees in India are around ₹26,000 depending on the centre. Here's the full fee breakdown, registration steps, CLB score chart and exam pattern.",
+      "TCF Canada exam fees in India vary by test centre; check the current fee with your centre. Here are the registration steps, CLB score chart and exam pattern.",
     category: "TEF/TCF Preparation",
     author: {
       name: "Inquisitive Mind Academy Editorial Team",
@@ -770,7 +770,7 @@ export const blogs = [
       title:
         "TCF Canada Exam Fees in India, Score Chart & Guide",
       description:
-        "See TCF Canada exam fees in India, Alliance Française registration steps, adaptive format, CLB 4–9 chart, and prep tips. Book a free consultation.",
+        "See TCF Canada exam details in India, centre registration steps, progressive A1–C2 format, CLB 4–9 chart & prep tips. Book a free consultation.",
       keywords: [
         "TCF exam fees",
         "TCF Canada exam fees",
@@ -1730,7 +1730,7 @@ export const blogs = [
     slug: "delf-exam-guide-levels-fees-pattern-results",
     title: "DELF Exam Fees in India 2026: A1–B2 Cost, Levels & Pattern",
     excerpt:
-      "DELF exam fees in India for 2026 are ₹11,210 (A1/A2) and ₹13,265 (B1/B2) for external candidates. Here are the levels, exam pattern, passing marks, dates and results.",
+      "Alliance Française Delhi 2026 DELF external fees are ₹11,210 (A1/A2) and ₹13,263 (B1/B2) — check your centre for current rates. Levels, pattern, passing marks & dates.",
     category: "DELF Preparation",
     author: {
       name: "Inquisitive Mind Academy Editorial Team",

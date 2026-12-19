@@ -17,28 +17,28 @@ export const HOME_CONTENT = {
     student: {
       eyebrow: "CURIOSITY CONNECTS",
       headline: "Curiosity Connects You With Tutors.", // 5 words
-      subheadline: "Pick what you want to learn — watch verified mentors connect in real time.", // 1 line
+      subheadline: "Pick what you want to learn — get matched with a tutor for your syllabus and schedule.", // 1 line
       primaryCta: {
         text: "Find Your Tutor",
         href: "/find-tutor",
         label: "Hero CTA - Find Tutor",
       },
       secondaryCta: {
-        text: "Book Free Trial",
+        text: "Book Trial Class",
         href: "/book-free-trial",
         label: "Hero Secondary - Free Trial",
       },
       trustBadges: [
-        "Free Demo Evaluation",
-        "100% Vetted Faculty",
-        "Tutor Replacement Guarantee",
+        "Trial Class First",
+        "Profile-Checked Tutors",
+        "Tutor Rematch Support",
       ],
       heroImage: "/classroom1.jpg",
     },
     tutor: {
       eyebrow: "TEACH WITH FREEDOM",
       headline: "Teach On Your Own Terms.", // 5 words
-      subheadline: "Connect with dedicated students and receive guaranteed weekly payouts.", // 1 line
+      subheadline: "Connect with student enquiries and teach live online or Tricity home tuition.", // 1 line
       primaryCta: {
         text: "Become a Tutor",
         href: "/become-a-tutor",
@@ -50,29 +50,29 @@ export const HOME_CONTENT = {
         label: "Hero Secondary - Portal",
       },
       trustBadges: [
-        "0% Commission First 10 Lessons",
-        "Weekly Direct Payouts",
+        "Clear Onboarding Terms",
+        "Online & Tricity Home Roles",
         "Full Schedule Freedom",
       ],
       heroImage: "/classroom.jpg",
     },
-    // The interactive Question Nodes (Students) connecting to Guide Nodes (Tutors)
+    // Illustrative Question Nodes (Students) connecting to Sample Subject Tracks
     mindMapPairs: [
       {
         id: "pair-french",
         subject: "French Language",
         flag: "🇫🇷",
-        question: "Master French for DELF & Canada PR?",
+        question: "Learn French for School, DELF & Canada PR?",
         studentName: "Aarav",
-        studentGoal: "TEF Canada B2",
+        studentGoal: "DELF / TEF / TCF Prep",
         tutor: {
-          name: "French Faculty",
-          role: "Lead French Faculty",
-          credentials: "DELF Certified • 10+ Yrs",
-          rate: "₹750/hr",
+          name: "French Faculty Track",
+          role: "Online & Chandigarh Tricity",
+          credentials: "A1–C2 • DELF / TEF / TCF",
+          rate: "Live 1-on-1 / Small Group",
           characterId: "character-french",
-          badge: "Lead Faculty",
-          matchScore: 99,
+          badge: "French Coaching",
+          matchLabel: "Sample Match",
           link: "/find-tutor?subject=french",
         },
       },
@@ -80,17 +80,17 @@ export const HOME_CONTENT = {
         id: "pair-math",
         subject: "Mathematics",
         flag: "📐",
-        question: "Score 95%+ in Class 10 Boards?",
+        question: "Build Clarity for Class 6–12 Maths & Boards?",
         studentName: "Diya",
-        studentGoal: "CBSE Board Prep",
+        studentGoal: "CBSE / ICSE / State Boards",
         tutor: {
-          name: "Math Mentor",
-          role: "Senior Math Mentor",
-          credentials: "M.Sc. Math • 4+ Yrs",
-          rate: "₹650/hr",
+          name: "Maths Tutor Track",
+          role: "Online & Chandigarh Tricity",
+          credentials: "Class 6–12 • Concept & Boards",
+          rate: "Live 1-on-1",
           characterId: "character-math",
-          badge: "Board Specialist",
-          matchScore: 97,
+          badge: "Maths Tuition",
+          matchLabel: "Sample Match",
           link: "/find-tutor?subject=math",
         },
       },
@@ -100,15 +100,15 @@ export const HOME_CONTENT = {
         flag: "🗣️",
         question: "Speak English with Natural Fluency?",
         studentName: "Kabir",
-        studentGoal: "Corporate Speaking",
+        studentGoal: "Fluency & Communication",
         tutor: {
-          name: "Fluency Coach",
-          role: "Spoken English Coach",
-          credentials: "IELTS 8.5 • 6+ Yrs",
-          rate: "₹600/hr",
+          name: "English Coach Track",
+          role: "Online & Chandigarh Tricity",
+          credentials: "Speaking & IELTS Practice",
+          rate: "Live 1-on-1 / Small Group",
           characterId: "character-english",
-          badge: "Fluency Specialist",
-          matchScore: 98,
+          badge: "Spoken English",
+          matchLabel: "Sample Match",
           link: "/find-tutor?subject=english",
         },
       },
@@ -123,25 +123,25 @@ export const HOME_CONTENT = {
       value: "1-on-1",
       suffix: "",
       label: "Dedicated Focus",
-      detail: "Live Interactive Mentorship",
+      detail: "Live Interactive Classes",
     },
     {
-      value: "Verified",
+      value: "Screened",
       suffix: "",
-      label: "Certified Faculty",
-      detail: "Hand-screened educators",
+      label: "Profile-Checked Tutors",
+      detail: "Reviewed with a teaching demo",
     },
     {
-      value: "100%",
+      value: "Trial",
       suffix: "",
-      label: "Free Demo Class",
-      detail: "Zero commitment evaluation",
+      label: "Trial Class First",
+      detail: "Judge the fit before paying",
     },
     {
-      value: "35+",
+      value: "Multi-Board",
       suffix: "",
-      label: "Syllabi & Certifications",
-      detail: "DELF, CBSE, IELTS, TEF",
+      label: "School & Exam Prep",
+      detail: "DELF, TEF, TCF, CBSE, ICSE",
     },
   ],
 
@@ -151,30 +151,30 @@ export const HOME_CONTENT = {
   howItWorks: {
     studentTrack: {
       eyebrow: "HOW IT WORKS",
-      title: "Three Steps. Instant Connection.", // 4 words
-      subtitle: "From your question to your first class in 24 hours.", // 1 line
+      title: "Three Steps to Start Learning.", // 5 words
+      subtitle: "Share your syllabus, get matched with a tutor, and begin with a trial class.", // 1 line
       steps: [
         {
           number: "01",
           badge: "QUESTION",
-          title: "Post Your Curiosity",
-          description: "Choose your subject, target goal, and preferred timetable in 60 seconds.",
+          title: "Share Your Goal",
+          description: "Choose your subject, class or exam level, and preferred timings.",
           icon: "FaRegCompass",
           nodeType: "question",
         },
         {
           number: "02",
           badge: "CONNECTION",
-          title: "Get Matched in 24h",
-          description: "Our algorithm hand-matches you with vetted educators suited to your pace.",
+          title: "Get Matched With a Tutor",
+          description: "We match you with a tutor aligned to your board, level, and schedule.",
           icon: "FaSearchPlus",
           nodeType: "line",
         },
         {
           number: "03",
           badge: "GROWTH",
-          title: "Learn with Confidence",
-          description: "Experience a free trial class and begin personalized weekly sessions.",
+          title: "Start With a Trial Class",
+          description: "Try a session on a topic you need help with before starting weekly lessons.",
           icon: "FaChartLine",
           nodeType: "guide",
         },
@@ -184,8 +184,8 @@ export const HOME_CONTENT = {
     },
     tutorTrack: {
       eyebrow: "FOR EDUCATORS",
-      title: "Share Knowledge. Earn Confidently.", // 4 words
-      subtitle: "Focus on teaching while we connect you with dedicated learners.", // 1 line
+      title: "Share Knowledge. Teach Flexibly.", // 4 words
+      subtitle: "Focus on teaching while we connect you with student enquiries.", // 1 line
       steps: [
         {
           number: "01",
@@ -197,17 +197,17 @@ export const HOME_CONTENT = {
         },
         {
           number: "02",
-          badge: "VERIFIED",
-          title: "Pass Fast 48h Screening",
-          description: "Complete a quick demo with our academic board to receive your verified badge.",
+          badge: "SCREENING",
+          title: "Profile & Demo Screening",
+          description: "Our team reviews your background and holds a short teaching demo before matching.",
           icon: "FaUserCheck",
           nodeType: "line",
         },
         {
           number: "03",
-          badge: "PAYOUTS",
-          title: "Teach and Earn Weekly",
-          description: "Receive student matches and enjoy guaranteed weekly direct bank deposits.",
+          badge: "TEACHING",
+          title: "Teach on Your Schedule",
+          description: "Receive student matches with payout rates and schedule terms shared during onboarding.",
           icon: "FaCoins",
           nodeType: "guide",
         },
@@ -222,13 +222,13 @@ export const HOME_CONTENT = {
   /* -------------------------------------------------------------------------- */
   bentoFeatures: {
     eyebrow: "PLATFORM PILLARS",
-    title: "Engineered for Fast, Reliable Learning.", // 5 words
-    subtitle: "Every feature connects curiosity with real measurable outcomes.", // 1 line
+    title: "Built for Clear, Personal Learning.", // 5 words
+    subtitle: "Connecting students across India online and across the Tricity at home.", // 1 line
     cards: [
       {
         id: "smart-matching",
-        title: "Intelligent Tutor Matching",
-        subtitle: "Matches syllabus alignment, pace, and schedule in 24 hours.",
+        title: "Subject & Schedule Matching",
+        subtitle: "Matches class, school board or exam track, pace, and preferred timings.",
         icon: "FaMagic",
         tag: "Matching Engine",
         span: "col-span-1 lg:col-span-2",
@@ -236,17 +236,17 @@ export const HOME_CONTENT = {
       },
       {
         id: "verified-tutors",
-        title: "Rigorous 4-Stage Faculty Vetting",
-        subtitle: "Pedagogical demo review, certified credentials, and subject mastery screening.",
+        title: "Profile & Demo Screening",
+        subtitle: "Includes a profile review, subject alignment check, and a teaching demo.",
         icon: "FaShieldAlt",
-        tag: "Faculty Quality",
+        tag: "Tutor Screening",
         span: "col-span-1",
         accent: "from-blue-500/15 via-sky-500/10 to-transparent",
       },
       {
         id: "flexible-format",
         title: "Online & Doorstep Modes",
-        subtitle: "100% live interactive online classes or home tutors in Tricity.",
+        subtitle: "Live interactive online classes across India or home tutors in Tricity.",
         icon: "FaChalkboardTeacher",
         tag: "Flexible Formats",
         span: "col-span-1",
@@ -254,8 +254,8 @@ export const HOME_CONTENT = {
       },
       {
         id: "milestone-tracking",
-        title: "Transparent Progress Analytics",
-        subtitle: "Weekly feedback reports, attendance logs, and test score curves for parents.",
+        title: "Structured Topic Practice",
+        subtitle: "Diagnostic checks, practice exercises, and regular revision towards exams.",
         icon: "FaChartBar",
         tag: "Progress Tracking",
         span: "col-span-1 lg:col-span-2",
@@ -264,18 +264,18 @@ export const HOME_CONTENT = {
       {
         id: "curriculum-coverage",
         title: "DELF, CBSE & Global Syllabi",
-        subtitle: "Covers DELF A1–C2, TEF Canada, CBSE, ICSE, and Spoken English.",
+        subtitle: "Covers French (A1–C2, TEF, TCF), Spoken English, IELTS, and Class 1–12.",
         icon: "FaGraduationCap",
-        tag: "Official Syllabi",
+        tag: "Core Syllabi",
         span: "col-span-1",
         accent: "from-rose-500/15 via-amber-500/10 to-transparent",
       },
       {
         id: "concierge-support",
-        title: "Free Tutor Rematch Guarantee",
-        subtitle: "Don't love your tutor? We rematch you immediately for free.",
+        title: "Tutor Rematch Support",
+        subtitle: "Not the right fit after your trial? Request a rematch with our coordination team.",
         icon: "FaHeadset",
-        tag: "100% Risk-Free",
+        tag: "Rematch Support",
         span: "col-span-1 lg:col-span-2",
         accent: "from-yellow-500/20 via-amber-400/10 to-transparent",
       },
@@ -289,11 +289,11 @@ export const HOME_CONTENT = {
     student: {
       badge: "START LEARNING",
       title: "Looking for the Right Tutor?", // 5 words
-      subtitle: "Hand-matched with verified educators in 24 hours.", // 1 line
+      subtitle: "Matched to your class, board, and preferred timings.", // 1 line
       points: [
-        "100% Free 30-min evaluation session",
-        "Personalized pace, schedule & budget",
-        "Free tutor rematch guarantee",
+        "Start with a trial class before enrolling",
+        "Personalized pace, schedule & learning mode",
+        "Request a tutor rematch if the fit isn't right",
       ],
       buttonText: "Find Your Tutor",
       buttonHref: "/find-tutor",
@@ -302,10 +302,10 @@ export const HOME_CONTENT = {
     tutor: {
       badge: "JOIN AS GUIDE",
       title: "Passionate About Teaching Online?", // 4 words
-      subtitle: "Teach on your terms with weekly guaranteed deposits.", // 1 line
+      subtitle: "Teach live online or Tricity home tuition on your own hours.", // 1 line
       points: [
-        "0% commission on your first 10 lessons",
-        "Weekly direct deposits with zero fee chasing",
+        "Receive student enquiries matched to your subjects",
+        "Clear payout terms shared during onboarding",
         "Complete schedule autonomy",
       ],
       buttonText: "Become a Tutor",
@@ -315,47 +315,13 @@ export const HOME_CONTENT = {
   },
 
   /* -------------------------------------------------------------------------- */
-  /* 7. VIDEO TESTIMONIALS                                                     */
+  /* 7. VIDEO TESTIMONIALS (Hidden pending client verification & consent)       */
   /* -------------------------------------------------------------------------- */
   testimonials: {
-    eyebrow: "STUDENT BREAKTHROUGHS",
-    title: "Watch Real Breakthrough Stories.", // 4 words
-    subtitle: "Click any student story to watch their transformation video.", // 1 line
-    videoStories: [
-      {
-        id: "vid-1",
-        name: "Mansi Sharma",
-        role: "TEF Canada Candidate",
-        result: "B1 → C1 in 6 Months",
-        course: "DELF B2 & TEF Canada",
-        video: "/students/anjali.mp4",
-        thumbnail: "/students/anjali.jpg",
-        quote: "Scored CLB 7 on my first attempt with Sakshi ma'am's speaking drills.",
-        location: "Chandigarh",
-      },
-      {
-        id: "vid-2",
-        name: "Ishika",
-        role: "Study Abroad Candidate",
-        result: "IELTS 7.5 Band Score",
-        course: "IELTS Academic Preparation",
-        video: "/students/rahul.mp4",
-        thumbnail: "/students/rahul.jpg",
-        quote: "My band score jumped from 6.0 to 7.5 in just 8 weeks of mentoring.",
-        location: "Mohali",
-      },
-      {
-        id: "vid-3",
-        name: "Ishita Dutt Sharma",
-        role: "Language Immersion Student",
-        result: "Fluent Conversation Level",
-        course: "Conversational French",
-        video: "/students/sofia.mp4",
-        thumbnail: "/students/sofia.jpg",
-        quote: "Interactive discussions gave me the freedom to speak without translating.",
-        location: "Panchkula",
-      },
-    ],
+    eyebrow: "STUDENT EXPERIENCES",
+    title: "Student Stories.",
+    subtitle: "",
+    videoStories: [],
   },
 
   /* -------------------------------------------------------------------------- */
@@ -364,7 +330,7 @@ export const HOME_CONTENT = {
   faqs: {
     eyebrow: "COMMON QUESTIONS",
     title: "Frequently Asked Questions.", // 3 words
-    subtitle: "Clear answers about tutor matching, safety, and payments.", // 1 line
+    subtitle: "Clear answers about tutor matching, formats, and onboarding.", // 1 line
     categories: [
       { id: "all", label: "All Questions" },
       { id: "students", label: "For Students" },
@@ -376,35 +342,35 @@ export const HOME_CONTENT = {
         category: "students",
         question: "How does the tutor matching process work?",
         answer:
-          "Submit what you want to learn. Our algorithm and coordinator pair you with a verified educator within 24 hours, followed by a free 30-minute evaluation class.",
+          "Submit your subject, class or exam level, and schedule preferences. Our coordination team reviews your request and matches you with a suitable tutor, followed by a trial class before you decide.",
       },
       {
         id: "faq-2",
         category: "students",
-        question: "What if I am not satisfied with my matched tutor?",
+        question: "What if the matched tutor is not the right fit?",
         answer:
-          "We offer a 100% Satisfaction Guarantee. We will rematch you with another educator immediately at zero additional fee.",
+          "Let our coordination team know if the teaching style does not suit you, and we will help arrange a tutor rematch.",
       },
       {
         id: "faq-3",
         category: "students",
         question: "Are classes online or at home?",
         answer:
-          "Both options are supported: 100% live interactive online classes globally, or doorstep home tutoring across Chandigarh, Mohali, Panchkula, and Zirakpur.",
+          "Both options are supported: live interactive online classes across India, or doorstep home tutoring in Chandigarh, Mohali, Panchkula, and nearby Tricity areas.",
       },
       {
         id: "faq-4",
         category: "tutors",
-        question: "How do I become an approved tutor?",
+        question: "How do I apply to become a tutor?",
         answer:
-          "Submit our 5-minute application form. Once our academic board reviews your credentials and a brief 20-minute video demo, your verified profile goes live.",
+          "Submit the online application form with your subjects, qualifications, and availability. Our academic team reviews your profile and conducts a short teaching demo before onboarding.",
       },
       {
         id: "faq-5",
         category: "tutors",
         question: "When and how do tutors receive payouts?",
         answer:
-          "Tutors receive direct bank transfers every week for all conducted and verified teaching hours, with zero fee deductions or chasing.",
+          "Payout structure, per-session or batch rates, and payment schedules are explained clearly during tutor onboarding based on completed teaching sessions.",
       },
     ],
   },
@@ -415,7 +381,7 @@ export const HOME_CONTENT = {
   finalCta: {
     eyebrow: "START TODAY",
     title: "Where Curiosity Meets Its Guide.", // 5 words
-    subtitle: "Personalized 1-on-1 mentorship designed for real fluency and academic mastery.", // 1 line
+    subtitle: "Personalized 1-on-1 tutoring across Maths, Spoken English, and French.", // 1 line
     studentButton: {
       text: "Find Your Tutor",
       href: "/find-tutor",
@@ -425,9 +391,9 @@ export const HOME_CONTENT = {
       href: "/become-a-tutor",
     },
     guaranteeTags: [
-      "100% Free Demo Session",
+      "Trial Class First",
       "No Upfront Lock-in",
-      "Free Rematch Guarantee",
+      "Tutor Rematch Support",
     ],
   },
 };

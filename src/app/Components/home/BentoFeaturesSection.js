@@ -33,7 +33,7 @@ function PillarVisual({ cardId }) {
               <span>Matching Engine</span>
             </span>
             <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-yellow-900 bg-yellow-200/90 px-2 py-0.5 rounded-md">
-              ⚡ 24h Turnaround
+              Syllabus &amp; Schedule
             </span>
           </div>
 
@@ -81,23 +81,23 @@ function PillarVisual({ cardId }) {
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-blue-950">
             <span className="flex items-center gap-1.5">
               <FaCheckCircle className="text-emerald-500 text-[10px]" />
-              <span>Pedagogical Demo</span>
+              <span>Profile Review</span>
             </span>
-            <span className="text-emerald-700 font-bold text-[10px]">Verified</span>
+            <span className="text-emerald-700 font-bold text-[10px]">Step 1</span>
           </div>
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-blue-950">
             <span className="flex items-center gap-1.5">
               <FaCheckCircle className="text-emerald-500 text-[10px]" />
-              <span>Degree & Background</span>
+              <span>Subject Alignment</span>
             </span>
-            <span className="text-emerald-700 font-bold text-[10px]">Verified</span>
+            <span className="text-emerald-700 font-bold text-[10px]">Step 2</span>
           </div>
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-semibold text-blue-950">
             <span className="flex items-center gap-1.5">
               <FaCheckCircle className="text-emerald-500 text-[10px]" />
-              <span>Curriculum Mastery</span>
+              <span>Teaching Demo</span>
             </span>
-            <span className="text-emerald-700 font-bold text-[10px]">Approved</span>
+            <span className="text-emerald-700 font-bold text-[10px]">Step 3</span>
           </div>
         </div>
       );
@@ -128,7 +128,7 @@ function PillarVisual({ cardId }) {
           <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold text-purple-950 mb-2">
             <span>Progress Milestones</span>
             <span className="text-purple-800 bg-purple-100/90 px-2 py-0.5 rounded-md font-semibold text-[9px] sm:text-[10px]">
-              Weekly Parent Updates
+              Topic Practice &amp; Revision
             </span>
           </div>
           <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center text-[9px] sm:text-[10px]">
@@ -161,7 +161,7 @@ function PillarVisual({ cardId }) {
             📚 CBSE / ICSE (1-12)
           </span>
           <span className="rounded-lg bg-white px-2 py-1 text-[10px] font-bold text-slate-800 border border-rose-100 shadow-2xs">
-            🇩🇪 Goethe German
+            📐 Online Maths (Class 6–12)
           </span>
         </div>
       );
@@ -174,14 +174,14 @@ function PillarVisual({ cardId }) {
               🛡️
             </div>
             <div>
-              <div className="text-xs font-bold text-slate-900">Zero-Risk Rematch Guarantee</div>
+              <div className="text-xs font-bold text-slate-900">Tutor Rematch Support</div>
               <div className="text-[10px] sm:text-[11px] text-slate-600 leading-tight">
-                If the teaching style doesn't fit, immediate faculty reassignment at no extra cost.
+                If the teaching style doesn't suit you, request a tutor rematch with our team.
               </div>
             </div>
           </div>
           <span className="rounded-full bg-yellow-200/90 px-2.5 py-0.5 text-[9px] sm:text-[10px] font-extrabold text-yellow-950 shrink-0 self-end sm:self-auto">
-            ⚡ 24h Turnaround
+            Rematch Support
           </span>
         </div>
       );
@@ -274,11 +274,11 @@ export default function BentoFeaturesSection() {
                 <div className="relative z-10 mt-5 pt-3.5 border-t border-slate-100/90 flex items-center justify-between text-xs font-semibold text-slate-700">
                   <div className="flex items-center gap-1.5">
                     <FaCheckCircle className="text-yellow-500 text-xs shrink-0" />
-                    <span className="text-[10px] sm:text-[11px] text-slate-500">Verified Platform Standard</span>
+                    <span className="text-[10px] sm:text-[11px] text-slate-500">1-on-1 &amp; Small Group</span>
                   </div>
 
                   <span className="text-[9px] sm:text-[10px] text-yellow-700 font-bold bg-yellow-100/80 rounded px-2 py-0.5">
-                    100% Quality Assured
+                    Syllabus Aligned
                   </span>
                 </div>
               </motion.div>

@@ -127,9 +127,8 @@ export default function HomeHero() {
   const [audience, setAudience] = useState("student"); // "student" | "tutor"
   const [selectedPairIndex, setSelectedPairIndex] = useState(0);
 
-  // Tutor Earnings Calculator
+  // Preferred Weekly Teaching Hours Slider
   const [weeklyHours, setWeeklyHours] = useState(15);
-  const estimatedEarnings = weeklyHours * 750 * 4;
 
   const heroData = HOME_CONTENT.hero[audience];
   const pairs = HOME_CONTENT.hero.mindMapPairs;
@@ -382,7 +381,7 @@ export default function HomeHero() {
                       </span>
 
                       <span className="text-[11px] sm:text-xs font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        {activePair.tutor.matchScore}% Match Found
+                        {activePair.tutor.matchLabel || "Sample Match"}
                       </span>
                     </div>
 
@@ -396,7 +395,7 @@ export default function HomeHero() {
                             {activePair.tutor.name}
                           </h4>
                           <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
-                            Verified Faculty
+                            Subject Track
                           </span>
                         </div>
 
@@ -405,9 +404,9 @@ export default function HomeHero() {
                         </p>
 
                         <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500">
-                          <span className="font-extrabold text-slate-950">{activePair.tutor.rate}</span>
+                          <span className="font-semibold text-slate-800">{activePair.tutor.credentials}</span>
                           <span>•</span>
-                          <span className="text-emerald-700 font-bold">Free Demo</span>
+                          <span className="text-emerald-700 font-bold">Trial Class</span>
                         </div>
                       </div>
                     </div>
@@ -415,7 +414,7 @@ export default function HomeHero() {
                     {/* 1-Tap Action Button (Full-width on mobile) */}
                     <div className="mt-3.5 pt-3 border-t border-yellow-200/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
                       <span className="text-[11px] font-semibold text-slate-500 hidden sm:inline">
-                        100% Free 30-min evaluation
+                        Trial session on a chosen topic
                       </span>
 
                       <TrackedLink
@@ -424,7 +423,7 @@ export default function HomeHero() {
                         category="Mind Map Hero"
                         className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 transition hover:bg-yellow-500 shadow-md shadow-yellow-400/25 active:scale-95"
                       >
-                        <span>Request Free Demo</span>
+                        <span>Request Trial Match</span>
                         <FaArrowRight className="text-xs" />
                       </TrackedLink>
                     </div>
@@ -468,7 +467,7 @@ export default function HomeHero() {
                   </h3>
 
                   <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Set your hours, connect with pre-screened students, and receive direct weekly bank deposits with zero commission on your first 10 lessons.
+                    Set your preferred hours, receive student enquiries matched to your subjects, and teach live online or home tuition in the Chandigarh Tricity.
                   </p>
 
                   <div className="mt-5 hidden md:block">
@@ -478,18 +477,18 @@ export default function HomeHero() {
                       category="Mind Map Hero"
                       className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-yellow-400 px-7 py-3 text-sm font-bold text-slate-950 shadow-md shadow-yellow-400/25 hover:bg-yellow-500 transition"
                     >
-                      <span>Apply as Tutor in 5 Min</span>
+                      <span>Apply as a Tutor</span>
                       <FaArrowRight className="text-xs" />
                     </TrackedLink>
                   </div>
                 </div>
 
-                {/* Earnings Calculator Card */}
+                {/* Flexible Teaching Availability Card */}
                 <div className="w-full md:w-72 rounded-2xl border border-yellow-200 bg-white p-4 sm:p-5 shadow-sm">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
                       <FaClock className="text-yellow-600" />
-                      <span>Weekly Hours:</span>
+                      <span>Preferred Hours:</span>
                     </span>
                     <span className="text-xs font-black bg-yellow-100 text-yellow-950 px-2.5 py-1 rounded-md">
                       {weeklyHours} hrs/wk
@@ -508,11 +507,10 @@ export default function HomeHero() {
 
                   <div className="mt-4 pt-3 border-t border-slate-100">
                     <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
-                      Estimated Monthly Earnings
+                      Payout &amp; Onboarding
                     </p>
-                    <p className="text-xl sm:text-2xl font-black text-slate-950 mt-0.5">
-                      ₹{estimatedEarnings.toLocaleString("en-IN")}{" "}
-                      <span className="text-xs font-semibold text-slate-500">/ mo</span>
+                    <p className="text-xs font-semibold text-slate-700 mt-1 leading-relaxed">
+                      Rates depend on subject, class level, and mode (online or home) and are shared clearly during onboarding.
                     </p>
                   </div>
                 </div>
@@ -525,7 +523,7 @@ export default function HomeHero() {
                     category="Mind Map Hero"
                     className="w-full flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-yellow-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-md shadow-yellow-400/25 active:scale-95"
                   >
-                    <span>Apply as Tutor in 5 Min</span>
+                    <span>Apply as a Tutor</span>
                     <FaArrowRight className="text-xs" />
                   </TrackedLink>
                 </div>

@@ -21,14 +21,14 @@ const TRACKS = [
     label: "French Language",
     flag: "🇫🇷",
     badge: "Flagship Program",
-    targetAudience: "DELF A1–B2, TEF Canada PR & School French",
+    targetAudience: "DELF A1–B2, TEF/TCF Canada PR & School French",
     weeklyHours: "3–4 Hours / Week",
-    facultyType: "DELF C1/C2 & NCLC Certified Faculty",
+    facultyType: "DELF, TEF & TCF French Tutors",
     milestones: [
       {
         week: "Phase 1: Week 1–2",
         title: "Diagnostic & Phonetics Foundation",
-        desc: "Personal assessment, pronunciation mechanics, everyday essentials & custom study roadmap.",
+        desc: "Level check, pronunciation mechanics, everyday essentials & study plan.",
       },
       {
         week: "Phase 2: Week 3–6",
@@ -38,18 +38,18 @@ const TRACKS = [
       {
         week: "Phase 3: Week 7–10",
         title: "Spontaneous Fluency & Listening",
-        desc: "Live roleplays, audio comprehension workouts, and natural speaking flow without hesitation.",
+        desc: "Live roleplays, audio comprehension workouts, and spoken practice.",
       },
       {
         week: "Phase 4: Week 11+",
-        title: "Official Exam Simulation & Mastery",
-        desc: "Strict DELF/TEF timed mock exams, oral production evaluation, and certified readiness.",
+        title: "Exam Format Practice & Feedback",
+        desc: "Timed DELF/TEF/TCF practice papers, speaking review, and writing corrections.",
       },
     ],
     matchingCriteria: [
-      "Native-level or DELF/DALF certified instructor",
-      "Specialized in immigration (TEF Canada) or academic exams",
-      "Pedagogical focus on spoken confidence from lesson one",
+      "French tutors trained for school, DELF, TEF & TCF syllabi",
+      "Matched to your target exam or conversational goal",
+      "Focus on spoken confidence alongside grammar and reading",
     ],
   },
   {
@@ -57,35 +57,35 @@ const TRACKS = [
     label: "Spoken English & IELTS",
     flag: "🇬🇧",
     badge: "Career & Confidence",
-    targetAudience: "Conversational Fluency, Accent Neutralization & IELTS Band 7.5+",
+    targetAudience: "Conversational Fluency & IELTS Preparation",
     weeklyHours: "3 Hours / Week",
-    facultyType: "TESOL / IELTS 8.5+ Certified Mentors",
+    facultyType: "Spoken English & IELTS Coaches",
     milestones: [
       {
         week: "Phase 1: Week 1–2",
-        title: "Speech Audit & Hesitation Eradication",
-        desc: "Identify pronunciation bottlenecks, grammar traps, and mental translation habits.",
+        title: "Speech Audit & Fluency Baseline",
+        desc: "Identify pronunciation bottlenecks, grammar gaps, and speaking habits.",
       },
       {
         week: "Phase 2: Week 3–6",
         title: "Vocabulary Expansion & Fluidity",
-        desc: "Idiomatic expressions, workplace communication, and live extempore discussion sessions.",
+        desc: "Practical expressions, workplace communication, and live guided discussion sessions.",
       },
       {
         week: "Phase 3: Week 7–10",
-        title: "Debating, Interviews & Nuance",
-        desc: "Structured presentations, group discussions, and persuasive corporate speaking drills.",
+        title: "Interviews & Structured Speaking",
+        desc: "Structured presentations, discussions, and clear everyday speaking practice.",
       },
       {
         week: "Phase 4: Week 11+",
-        title: "Exam Readiness or Career Mastery",
-        desc: "Rigorous IELTS 4-module test drills or professional communication graduation.",
+        title: "Exam or Communication Practice",
+        desc: "Timed IELTS 4-module practice or real-world communication drills.",
       },
     ],
     matchingCriteria: [
-      "Certified English communication trainer",
-      "Experience with school students & corporate professionals",
-      "Accent refinement and hesitation-free speaking methods",
+      "English communication and IELTS-prep tutors",
+      "Experience with school students and working professionals",
+      "Regular speaking practice and written feedback",
     ],
   },
   {
@@ -93,71 +93,71 @@ const TRACKS = [
     label: "CBSE & ICSE Tuition",
     flag: "📚",
     badge: "Grades 1 to 12",
-    targetAudience: "Class 1–12 Maths, Science, Social Sciences & Board Preparation",
+    targetAudience: "Class 1–12 Maths, Science, English & Board Prep",
     weeklyHours: "4–5 Hours / Week",
-    facultyType: "Subject-Matter Specialist & Board Examiners",
+    facultyType: "Board & Subject-Specific Tutors",
     milestones: [
       {
         week: "Phase 1: Week 1–2",
         title: "Concept Diagnostic & Gap Analysis",
-        desc: "Pinpoint weak conceptual foundations and map chapter-by-chapter board syllabus alignment.",
+        desc: "Pinpoint weak chapters and map progress alongside your school syllabus.",
       },
       {
         week: "Phase 2: Week 3–6",
         title: "In-Depth Topic Mastery & Problem Solving",
-        desc: "Step-by-step numerical solving, diagrammatic clarity, and weekly milestone quizzes.",
+        desc: "Step-by-step problem solving, clear working, and topic checks.",
       },
       {
         week: "Phase 3: Week 7–10",
-        title: "NCERT & Exemplar Drills",
-        desc: "High-weightage questions, past 10-year question papers, and speed-writing practice.",
+        title: "NCERT, Textbook & Sample Drills",
+        desc: "Key chapters, board-style questions, and answer-writing practice.",
       },
       {
         week: "Phase 4: Week 11+",
-        title: "Full-Length Board Mock Exams",
-        desc: "Strict timed test papers, answer sheet marking analysis, and final score optimization.",
+        title: "Timed Board Practice Papers",
+        desc: "Timed test papers and error review ahead of school tests and boards.",
       },
     ],
     matchingCriteria: [
-      "Subject-specialist postgraduates (M.Sc / M.A / B.Tech)",
-      "Deep familiarity with CBSE & ICSE marking rubrics",
-      "Regular homework monitoring & weekly parent WhatsApp logs",
+      "Matched by class, school board, and weak chapters",
+      "Aligned with CBSE, ICSE, ISC, and state board syllabi",
+      "Step-by-step checking and regular revision",
     ],
   },
   {
-    id: "german",
-    label: "German & Foreign Langs",
-    flag: "🇩🇪",
-    badge: "Global Education",
-    targetAudience: "Goethe-Zertifikat A1–B1, Spanish (DELE) & Italian (CILS)",
+    id: "maths",
+    label: "Online Maths (6–12)",
+    flag: "📐",
+    badge: "1-on-1 Maths",
+    targetAudience: "Class 6–12 Algebra, Geometry, Trigonometry & Calculus",
     weeklyHours: "3–4 Hours / Week",
-    facultyType: "Goethe-Institut Certified Linguists",
+    facultyType: "Class 6–12 Maths Specialists",
     milestones: [
       {
         week: "Phase 1: Week 1–2",
-        title: "Phonetics & Essential Vocabulary",
-        desc: "Articles (der, die, das), basic sentence structures, everyday greetings, and numbers.",
+        title: "Foundation Check & Weak Chapters",
+        desc: "Identify missing earlier concepts (e.g. Class 9/11 gaps) before stacking new units.",
       },
       {
         week: "Phase 2: Week 3–6",
-        title: "Grammar Core & Modal Verbs",
-        desc: "Nominative, Accusative cases, modal verbs, and structured sentence order rules.",
+        title: "Concept Clarity & Live Problem Solving",
+        desc: "Solve step by step on whiteboard or notebook held to camera with live correction.",
       },
       {
         week: "Phase 3: Week 7–10",
-        title: "Speaking Drills & Daily Life Scenarios",
-        desc: "Shopping, travel, restaurant roleplays, and listening comprehension audio exercises.",
+        title: "Step Marking & Application Problems",
+        desc: "Practice board-format steps, diagrams, units, and word problems.",
       },
       {
         week: "Phase 4: Week 11+",
-        title: "Goethe Exam Simulations",
-        desc: "Lesen, Hören, Schreiben, Sprechen full 4-module simulated testing and certification prep.",
+        title: "Pre-Board & Timed Test Practice",
+        desc: "Full timed mock papers and targeted error review before exams.",
       },
     ],
     matchingCriteria: [
-      "Goethe B2/C1 certified instructor",
-      "Experience guiding students for German university admissions",
-      "Interactive conversational approach with cultural context",
+      "Matched specifically to Class 6–8, 9–10, or 11–12 Maths",
+      "Live 1-on-1 error correction while you solve",
+      "Trial class built around a chapter you find hard",
     ],
   },
 ];
@@ -214,7 +214,7 @@ export default function InteractiveRoadmapBuilder() {
 - Track: ${activeTrack.label} (${activeTrack.targetAudience})
 - Mode: ${activeFormat.title} (${activeFormat.coverage})
 - Timeline: ${activeTimeline.label}
-Please connect me with a certified tutor for a free trial class.`
+Please connect me with a matched tutor for a trial class.`
   );
 
   return (
@@ -243,7 +243,7 @@ Please connect me with a certified tutor for a free trial class.`
           </h2>
 
           <p className="mt-2.5 text-xs sm:text-sm md:text-base text-slate-600 font-normal leading-relaxed max-w-2xl mx-auto px-2">
-            Select your goal, mode, and target pace. Our matching engine pairs your exact syllabus needs with handpicked certified faculty.
+            Select your goal, mode, and target pace to preview a learning roadmap and get matched with a suitable tutor.
           </p>
         </header>
 
@@ -469,7 +469,7 @@ Please connect me with a certified tutor for a free trial class.`
               <div className="flex items-center gap-2 text-xs text-slate-600 text-center sm:text-left">
                 <FaShieldAlt className="text-yellow-600 text-sm shrink-0" />
                 <span>
-                  <strong>100% Free Trial Class</strong> • Free Rematch Guarantee • No Advance Lock-in
+                  <strong>Trial Class First</strong> • Tutor Rematch Support • No Advance Lock-in
                 </span>
               </div>
 

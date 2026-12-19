@@ -1,8 +1,7 @@
 export default function Testimonials({ course }) {
-  // Strict empty-state safety: only render if verified real testimonial data exists
-  if (!course?.testimonials || course.testimonials.length === 0) {
-    return null;
-  }
+  // Hidden in Batch 4: unverified testimonial data must not render without client consent.
+  return null;
+}
 
   return (
     <section className="relative bg-slate-50 py-16 sm:py-20 border-b border-slate-200/60">

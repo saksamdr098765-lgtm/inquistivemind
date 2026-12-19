@@ -3,7 +3,8 @@ import HowItWorksSection from "./Components/home/HowItWorksSection";
 import BentoFeaturesSection from "./Components/home/BentoFeaturesSection";
 import InteractiveRoadmapBuilder from "./Components/home/InteractiveRoadmapBuilder";
 import DualCtaSplitSection from "./Components/home/DualCtaSplitSection";
-import TestimonialsSection from "./Components/home/TestimonialsSection";
+// TestimonialsSection hidden pending verified student consent & documented results (Batch 4)
+// import TestimonialsSection from "./Components/home/TestimonialsSection";
 import FaqSection from "./Components/home/FaqSection";
 import FinalCtaBanner from "./Components/home/FinalCtaBanner";
 import MobileFloatingCta from "./Components/home/MobileFloatingCta";
@@ -126,8 +127,8 @@ export default function Home() {
       {/* 6. Dual CTA Split Section ("Become a Student" & "Become a Tutor") */}
       <DualCtaSplitSection />
 
-      {/* 7. Auto-Playing & Pausable Testimonials Carousel */}
-      <TestimonialsSection />
+      {/* 7. Testimonials hidden until genuine verified student consent & results are confirmed */}
+      {/* <TestimonialsSection /> */}
 
       {/* 8. Accessible FAQ Accordion */}
       <FaqSection />

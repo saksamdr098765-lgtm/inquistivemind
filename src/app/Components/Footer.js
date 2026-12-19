@@ -88,7 +88,7 @@ export default function Footer() {
           </h2>
 
           <p className="mt-3 max-w-xl mx-auto text-xs sm:text-sm md:text-base text-slate-600 font-normal leading-relaxed">
-            Experience our 1-on-1 personalized mentorship firsthand with a 100% complimentary trial class. No card or upfront commitments required.
+            Experience 1-on-1 live tutoring firsthand with a trial class before making any commitment.
           </p>
 
           {/* Action Buttons: Full Width on Mobile, Thumb-Friendly */}
@@ -118,15 +118,15 @@ export default function Footer() {
           <div className="mt-6 pt-5 border-t border-yellow-200/70 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-[11px] sm:text-xs text-slate-600 font-medium">
             <span className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span>⚡ 24h Tutor Match</span>
+              <span>⚡ Guided Tutor Matching</span>
             </span>
             <span className="text-slate-300">•</span>
             <span className="flex items-center gap-1.5">
               <FaShieldAlt className="text-yellow-600 text-xs" />
-              <span>🎁 100% Free Trial</span>
+              <span>🎁 Trial Class First</span>
             </span>
             <span className="text-slate-300">•</span>
-            <span>🔄 Free Rematch Guarantee</span>
+            <span>🔄 Tutor Rematch Support</span>
           </div>
         </div>
 
@@ -157,10 +157,10 @@ export default function Footer() {
                 Empowering students and professionals through live interactive language coaching, official exam prep (DELF, TEF, IELTS), and academic excellence.
               </p>
 
-              {/* Direct WhatsApp Response Pill */}
+              {/* Direct WhatsApp Support Pill */}
               <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs text-emerald-800">
                 <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-[11px] font-bold">Fast Support: Replies within 15 mins</span>
+                <span className="text-[11px] font-bold">WhatsApp Support (Mon–Sat, 9 AM – 8 PM)</span>
               </div>
             </div>
 
@@ -279,7 +279,7 @@ export default function Footer() {
                   category="Footer Careers"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-yellow-800 hover:text-yellow-950 hover:underline"
                 >
-                  <span>Apply to Teach as Verified Faculty</span>
+                  <span>Apply to Teach With Us</span>
                   <FaArrowRight className="text-[10px]" />
                 </TrackedLink>
               </div>

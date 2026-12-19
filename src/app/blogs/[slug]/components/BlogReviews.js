@@ -5,11 +5,9 @@ import { FaStar, FaQuoteLeft, FaCheckCircle } from "react-icons/fa";
 import { FiUser, FiCheck } from "react-icons/fi";
 
 export default function BlogReviews({ blog }) {
-  const reviews = blog?.reviews;
-
-  if (!reviews || !Array.isArray(reviews) || reviews.length === 0) {
-    return null;
-  }
+  // Hidden in Batch 4: unverified review blocks and "Verified Student" labels must not render.
+  return null;
+}
 
   // Calculate average rating dynamically
   const totalRating = reviews.reduce((acc, curr) => acc + (curr.rating || 5), 0);

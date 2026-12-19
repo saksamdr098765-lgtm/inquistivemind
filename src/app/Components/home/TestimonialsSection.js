@@ -11,11 +11,10 @@ import { BsStars } from "react-icons/bs";
 import HOME_CONTENT from "@/app/data/homeContent";
 
 export default function TestimonialsSection() {
-  const [activeVideo, setActiveVideo] = useState(null);
-  const testimonials = HOME_CONTENT.testimonials;
-  const videoStories = testimonials.videoStories;
-
-  return (
+  // Hidden in Batch 4: video stories and student results are unconfirmed placeholders
+  // pending client confirmation and written consent.
+  return null;
+}
     <section
       id="testimonials"
       aria-label="Student Breakthrough Stories"

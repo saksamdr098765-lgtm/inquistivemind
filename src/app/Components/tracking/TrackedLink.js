@@ -20,7 +20,7 @@ export default function TrackedLink({
       action: "link_click",
       category,
       label: computedLabel,
-      value: Date.now(),
+      page_path: typeof window !== "undefined" ? window.location.pathname : undefined,
     });
 
     if (onClick) {

@@ -2,6 +2,7 @@ import Link from "next/link";
 import SITE_CONFIG from "@/app/siteConfig";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiStar, FiArrowRight, FiCheckCircle, FiBriefcase } from "react-icons/fi";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function Hero({ service }) {
   const isTeacher = service.category === "teacher";
@@ -11,9 +12,10 @@ export default function Hero({ service }) {
     "Trial Class First",
   ];
 
+  const pageUrl = `${SITE_CONFIG.url}/services/${service.slug}`;
   const whatsappMsg = isTeacher
-    ? `Hi Inquisitive Mind Academy, I would like to apply as a tutor for ${service.title}.`
-    : `Hi Inquisitive Mind Academy, I am interested in ${service.title}. I would like to request a free consultation.`;
+    ? `Hi, I'm interested in applying for ${service.title}. I found you at ${pageUrl}`
+    : `Hi, I'm interested in ${service.title}. I found you at ${pageUrl}`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
@@ -57,15 +59,21 @@ export default function Hero({ service }) {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <a
+              <TrackedExternalLink
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                trackingType="whatsapp"
+                ctaLocation="service_hero_whatsapp"
+                meta={{
+                  audience: isTeacher ? "tutor" : "student",
+                  service_slug: service.slug,
+                }}
                 className="inline-flex items-center gap-2.5 rounded-full bg-yellow-500 px-8 py-4 text-sm font-bold text-slate-950 hover:bg-yellow-400 transition-all shadow-md hover:shadow-lg"
               >
                 <FaWhatsapp className="text-lg shrink-0 text-slate-950" />
                 <span>{isTeacher ? "Apply as a Tutor Now" : "Request Free Consultation"}</span>
-              </a>
+              </TrackedExternalLink>
               <Link
                 href={isTeacher ? "/services" : "/find-tutor"}
                 className="rounded-full border border-slate-300 bg-white px-8 py-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all inline-flex items-center gap-2 shadow-xs"

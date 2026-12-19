@@ -19,7 +19,7 @@ export default function TrackedButton({
       action: "button_click",
       category,
       label: computedLabel,
-      value: Date.now(),
+      page_path: typeof window !== "undefined" ? window.location.pathname : undefined,
     });
 
     if (onClick) {

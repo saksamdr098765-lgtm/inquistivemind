@@ -3,6 +3,7 @@ import SITE_CONFIG from "@/app/siteConfig";
 import { FiEdit3, FiCheckCircle, FiArrowRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function LocationHowToApply({ location }) {
   if (!location) return null;
@@ -68,9 +69,10 @@ export default function LocationHowToApply({ location }) {
     ? location.howToApply
     : defaultSteps;
 
+  const pageUrl = `${SITE_CONFIG.url}/locations/${location.slug}`;
   const whatsappMsg = isTeacher
-    ? `Hi ${SITE_CONFIG.name}, I want to apply for tutor opportunities in ${location.city}.`
-    : `Hi ${SITE_CONFIG.name}, I want to enquire about classes/tutoring in ${location.city}.`;
+    ? `Hi, I'm interested in applying for ${location.title}. I found you at ${pageUrl}`
+    : `Hi, I'm interested in ${location.title}. I found you at ${pageUrl}`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
@@ -125,15 +127,21 @@ export default function LocationHowToApply({ location }) {
         </div>
 
         <div className="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
-          <a
+          <TrackedExternalLink
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            trackingType="whatsapp"
+            ctaLocation="location_how_to_apply_whatsapp"
+            meta={{
+              audience: isTeacher ? "tutor" : "student",
+              service_slug: location.slug,
+            }}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-amber-500 px-8 py-4 text-base font-extrabold text-slate-950 hover:bg-amber-400 transition-all shadow-md hover:shadow-lg scale-105"
           >
             <FaWhatsapp className="text-xl text-slate-950 shrink-0" />
             <span>Message on WhatsApp</span>
-          </a>
+          </TrackedExternalLink>
           <Link
             href={isTeacher ? "/become-a-tutor" : "/find-tutor"}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-white px-7 py-4 text-base font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-xs"

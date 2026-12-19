@@ -3,6 +3,7 @@ import SITE_CONFIG from "@/app/siteConfig";
 import { isFrenchEntity, isTeacherEntity, stripSiteBrand } from "@/lib/subjectUtils";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiArrowRight } from "react-icons/fi";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function CTA({ location }) {
   if (!location) return null;
@@ -23,9 +24,10 @@ export default function CTA({ location }) {
 
   const description = location.shortDescription;
 
+  const pageUrl = `${SITE_CONFIG.url}/locations/${location.slug}`;
   const whatsappMsg = isTeacher
-    ? `Hi ${SITE_CONFIG.name}, I would like to apply for ${shortTitle}.`
-    : `Hi ${SITE_CONFIG.name}, I would like to book a trial class for ${shortTitle}.`;
+    ? `Hi, I'm interested in applying for ${location.title || shortTitle}. I found you at ${pageUrl}`
+    : `Hi, I'm interested in ${location.title || shortTitle}. I found you at ${pageUrl}`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
@@ -45,15 +47,21 @@ export default function CTA({ location }) {
           </p>
 
           <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
-            <a
+            <TrackedExternalLink
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              trackingType="whatsapp"
+              ctaLocation="location_cta_whatsapp"
+              meta={{
+                audience: isTeacher ? "tutor" : "student",
+                service_slug: location.slug,
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-amber-500 px-8 py-4 text-base font-extrabold text-slate-950 hover:bg-amber-400 transition-all shadow-md hover:shadow-lg scale-105"
             >
               <FaWhatsapp className="text-xl text-slate-950 shrink-0" />
               <span>Message on WhatsApp</span>
-            </a>
+            </TrackedExternalLink>
 
             <Link
               href={isTeacher ? "/become-a-tutor" : "/find-tutor"}

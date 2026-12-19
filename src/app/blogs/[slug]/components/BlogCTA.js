@@ -2,14 +2,20 @@ import Link from "next/link";
 import SITE_CONFIG from "@/app/siteConfig";
 import { FiArrowRight, FiCheck, FiCalendar } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function BlogCTA({
   cta,
+  blog,
   title: propTitle,
   description: propDescription,
 }) {
-  const defaultWhatsappMsg = encodeURIComponent(
-    "Hi Inquisitive Mind Academy! I read your article and would like to book a Free Demo Class."
+  const contextName = cta?.serviceName || blog?.title || SITE_CONFIG.name;
+  const pageUrl = blog?.slug
+    ? `${SITE_CONFIG.url}/blogs/${blog.slug}`
+    : `${SITE_CONFIG.url}/blogs`;
+  const contextualMsg = encodeURIComponent(
+    `Hi, I'm interested in ${contextName}. I found you at ${pageUrl}`
   );
 
   const title = cta?.title || propTitle || "Master French with Certified Tutors";
@@ -18,10 +24,8 @@ export default function BlogCTA({
     propDescription ||
     "Join interactive live classes, DELF & TEF exam prep, and small batch sizes (max 10 students).";
 
-  const bookingLink =
-    cta?.bookingLink ||
-    cta?.whatsappLink ||
-    `https://wa.me/${SITE_CONFIG.whatsapp}?text=${defaultWhatsappMsg}`;
+  const bookingLink = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${contextualMsg}`;
+  const isTutor = /salary|tutor-jobs/i.test(blog?.slug || "");
 
   // Check if explicit serviceLink or href is provided
   const targetHref = cta?.serviceLink || cta?.href;
@@ -78,15 +82,21 @@ export default function BlogCTA({
         {/* Dual Conversion Actions */}
         <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
           {/* Primary Button */}
-          <a
+          <TrackedExternalLink
             href={bookingLink}
             target="_blank"
             rel="noopener noreferrer"
+            trackingType="whatsapp"
+            ctaLocation="blog_cta_whatsapp"
+            meta={{
+              audience: isTutor ? "tutor" : "student",
+              service_slug: blog?.slug,
+            }}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-amber-400 text-center"
           >
             <FaWhatsapp size={18} className="text-slate-950 shrink-0" />
             <span>Message on WhatsApp</span>
-          </a>
+          </TrackedExternalLink>
 
        
             <Link

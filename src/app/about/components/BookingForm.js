@@ -1,8 +1,14 @@
 "use client";
 
 import SITE_CONFIG from "@/app/siteConfig";
-import { trackWhatsAppClick, trackBookDemo, trackFormSubmit, trackPhoneClick } from "@/lib/traking";
-import { useState } from "react";
+import {
+  trackWhatsAppClick,
+  trackBookDemo,
+  trackFormStart,
+  trackGenerateLead,
+  trackPhoneClick,
+} from "@/lib/traking";
+import { useRef, useState } from "react";
 import { FaPhoneAlt } from "react-icons/fa";
 
 export default function BookingForm() {
@@ -11,11 +17,20 @@ export default function BookingForm() {
     phone: "",
     course: "english",
   });
+  const formStartedRef = useRef(false);
 
   const { whatsapp, phone } = SITE_CONFIG;
 
+  const markStarted = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackFormStart("about_demo_form", { audience: "student" });
+    }
+  };
+
   const handleChange = (e) => {
     const { name, value } = e.target;
+    markStarted();
 
     setForm((prev) => ({
       ...prev,
@@ -38,9 +53,9 @@ export default function BookingForm() {
       message
     )}`;
 
-    trackBookDemo(`Course: ${form.course}`);
-    trackWhatsAppClick("book-demo-form");
-    trackFormSubmit("Free Demo Registration", "success");
+    trackBookDemo("about_demo_form", { audience: "student", service_slug: form.course });
+    trackWhatsAppClick("about_demo_form", { audience: "student", service_slug: form.course });
+    trackGenerateLead("about_demo_form", { audience: "student", service_slug: form.course });
 
     window.open(whatsappUrl, "_blank");
   };
@@ -105,15 +120,15 @@ export default function BookingForm() {
           Book Free Demo Class
         </button>
 
-        <button
-          type="button"
-          onClick={() => trackPhoneClick(phone)}
+        <a
+          href={`tel:${phone.replace(/\s+/g, "")}`}
+          onClick={() => trackPhoneClick("about_demo_form", { audience: "student", service_slug: form.course })}
           className="flex flex-wrap items-center justify-center gap-2 pt-2 text-center text-sm text-slate-500 w-full hover:text-slate-900 min-h-[44px]"
         >
           <FaPhoneAlt className="shrink-0 text-yellow-500" />
           <span>Call / WhatsApp:</span>
           <span className="font-semibold text-slate-900">{phone}</span>
-        </button>
+        </a>
       </form>
     </div>
   );

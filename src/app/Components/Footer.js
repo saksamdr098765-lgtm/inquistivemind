@@ -14,7 +14,7 @@ import {
   FaChalkboardTeacher,
 } from "react-icons/fa";
 import { BsStars } from "react-icons/bs";
-import { trackSocialClick, trackPhoneClick } from "@/lib/traking";
+import { trackSocialClick, trackPhoneClick, trackWhatsAppClick } from "@/lib/traking";
 import TrackedLink from "./tracking/TrackedLink";
 import TrackedButton from "./tracking/TrackedButton";
 import SITE_CONFIG from "../siteConfig";
@@ -107,6 +107,7 @@ export default function Footer() {
               href="https://wa.me/919855293752?text=Hello!%20I%20would%20like%20to%20enroll%20for%20a%20free%20trial%20class%20at%20Inquisitive%20Mind%20Academy."
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("footer_cta", { audience: "all" })}
               className="w-full sm:w-auto inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border-2 border-emerald-500 bg-emerald-50 px-6 py-3.5 text-xs sm:text-sm font-bold text-emerald-800 transition hover:bg-emerald-100 active:scale-95"
             >
               <FaWhatsapp className="text-emerald-600 text-base" />
@@ -244,10 +245,9 @@ export default function Footer() {
 
             <div className="mt-4 space-y-3 text-xs sm:text-sm text-slate-600">
               {/* Phone */}
-              <TrackedButton
-                onClick={() => trackPhoneClick(phone)}
-                label={`Phone: ${phone}`}
-                category="Footer Contact"
+              <a
+                href={`tel:${phone.replace(/\s+/g, "")}`}
+                onClick={() => trackPhoneClick("footer_phone", { audience: "all" })}
                 className="flex items-start gap-2.5 text-left w-full rounded-xl p-2 bg-slate-50 border border-slate-200/70 hover:bg-yellow-50 hover:border-yellow-300 transition-all cursor-pointer"
               >
                 <FaPhoneAlt className="text-yellow-600 mt-0.5 shrink-0 text-xs" />
@@ -255,7 +255,7 @@ export default function Footer() {
                   <span className="font-bold text-slate-900 block">{phone}</span>
                   <span className="text-[10px] text-slate-400 font-medium">Mon–Sat, 9:00 AM – 8:00 PM</span>
                 </div>
-              </TrackedButton>
+              </a>
 
               {/* Email */}
               <div className="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-200/70">

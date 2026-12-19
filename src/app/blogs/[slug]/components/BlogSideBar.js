@@ -2,6 +2,7 @@ import SITE_CONFIG from "@/app/siteConfig";
 import Link from "next/link";
 import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight, FiPhone } from "react-icons/fi";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function BlogSidebar({ currentBlog, blogs }) {
   const isTutorBlog = isTeacherEntity(currentBlog) || /salary/i.test(currentBlog?.slug || "");
@@ -125,12 +126,18 @@ export default function BlogSidebar({ currentBlog, blogs }) {
               Need Help Deciding?
             </p>
 
-            <a
-              href={`tel:${SITE_CONFIG.phone}`}
+            <TrackedExternalLink
+              href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
+              trackingType="phone"
+              ctaLocation="blog_sidebar_phone"
+              meta={{
+                audience: isTutorBlog ? "tutor" : "student",
+                service_slug: currentBlog?.slug,
+              }}
               className="mt-1 block text-base font-bold text-slate-900 transition-colors hover:text-amber-800"
             >
               {SITE_CONFIG.phone}
-            </a>
+            </TrackedExternalLink>
           </div>
         </div>
       </div>

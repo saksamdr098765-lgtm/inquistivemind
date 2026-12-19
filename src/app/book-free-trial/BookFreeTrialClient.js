@@ -1,10 +1,16 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useRef, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { FaWhatsapp, FaPhoneAlt, FaCheckCircle, FaUser, FaBookOpen, FaSignal, FaClock } from "react-icons/fa";
 import { getAllCourses } from "@/app/data/courses";
+import {
+  trackFormStart,
+  trackGenerateLead,
+  trackPhoneClick,
+  trackWhatsAppClick,
+} from "@/lib/traking";
 
 function TrialFormInner() {
   const searchParams = useSearchParams();
@@ -25,6 +31,17 @@ function TrialFormInner() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const formStartedRef = useRef(false);
+
+  const markFormStarted = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackFormStart("book_free_trial", {
+        audience: "student",
+        course_slug: formData.course,
+      });
+    }
+  };
 
   const validate = () => {
     const errs = {};
@@ -65,6 +82,15 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
 
   const whatsappUrl = `https://wa.me/919855293752?text=${encodeURIComponent(message)}`;
 
+  trackGenerateLead("book_free_trial", {
+    audience: "student",
+    course_slug: formData.course,
+  });
+  trackWhatsAppClick("book_free_trial_submit", {
+    audience: "student",
+    course_slug: formData.course,
+  });
+
   window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
   setIsSuccess(true);
@@ -98,6 +124,12 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppClick("book_free_trial_success", {
+                audience: "student",
+                course_slug: formData.course,
+              })
+            }
             className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-700 transition shadow-md"
           >
             <FaWhatsapp className="text-base" />
@@ -129,7 +161,7 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+      <form onSubmit={handleSubmit} onFocus={markFormStarted} onChange={markFormStarted} noValidate className="mt-8 space-y-5">
         {/* Full Name */}
         <div>
           <label htmlFor="fullName" className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
@@ -256,6 +288,12 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
             href="https://wa.me/919855293752?text=Hello!%20I%20would%20like%20to%20book%20a%20free%20trial%20class%20at%20Inquisitive%20Mind%20Academy."
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppClick("book_free_trial_direct", {
+                audience: "student",
+                course_slug: formData.course,
+              })
+            }
             className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-emerald-500 bg-emerald-50 px-5 py-2 text-xs sm:text-sm font-semibold text-emerald-800 hover:bg-emerald-100 transition"
           >
             <FaWhatsapp className="text-emerald-600 text-base" />
@@ -264,6 +302,12 @@ My WhatsApp Number: ${formData.whatsappNumber}`;
 
           <a
             href="tel:+919855293752"
+            onClick={() =>
+              trackPhoneClick("book_free_trial_call", {
+                audience: "student",
+                course_slug: formData.course,
+              })
+            }
             className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-slate-200 px-5 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
           >
             <FaPhoneAlt className="text-slate-400 text-xs" />

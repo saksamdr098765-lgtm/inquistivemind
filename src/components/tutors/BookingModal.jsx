@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import SITE_CONFIG from "@/app/siteConfig";
+import {
+  trackFormStart,
+  trackGenerateLead,
+  trackWhatsAppClick,
+} from "@/lib/traking";
 
 export default function BookingModal({
   isOpen = false,
@@ -28,8 +33,16 @@ export default function BookingModal({
   const [learningGoal, setLearningGoal] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const formStartedRef = useRef(false);
 
   if (!isOpen || !tutor) return null;
+
+  const markStarted = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackFormStart("tutor_booking_modal", { audience: "student" });
+    }
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -42,11 +55,16 @@ export default function BookingModal({
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSubmitted(true);
+      trackGenerateLead("tutor_booking_modal", {
+        audience: "student",
+        service_slug: tutor.primarySubject || undefined,
+      });
       toast.success("Free trial demo booked successfully!");
     }, 600);
   };
 
   const handleResetAndClose = () => {
+    formStartedRef.current = false;
     setIsSubmitted(false);
     setStudentName("");
     setStudentPhone("");
@@ -55,6 +73,10 @@ export default function BookingModal({
   };
 
   const handleWhatsAppConfirmation = () => {
+    trackWhatsAppClick("tutor_booking_modal", {
+      audience: "student",
+      service_slug: tutor.primarySubject || undefined,
+    });
     const text = encodeURIComponent(
       `Hello Inquisitive Mind Academy! I have booked a free trial class for ${studentName || "Student"} with ${tutor.name} (${tutor.primarySubject}) for ${selectedDay || "this week"} at ${selectedSlot || "preferred time"}. Please confirm my booking!`
     );
@@ -155,7 +177,7 @@ export default function BookingModal({
               </div>
             ) : (
               /* Booking Form */
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} onFocus={markStarted} className="space-y-4">
                 {/* Preselected Slot Pill */}
                 <div className="flex items-center gap-2 p-3 rounded-2xl bg-yellow-50/80 border border-yellow-200 text-xs font-semibold text-yellow-950">
                   <Calendar className="h-4 w-4 text-yellow-700 shrink-0" />

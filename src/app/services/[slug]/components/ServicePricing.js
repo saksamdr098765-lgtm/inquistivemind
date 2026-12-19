@@ -1,5 +1,6 @@
 import SITE_CONFIG from "@/app/siteConfig";
 import { FiCheck } from "react-icons/fi";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function ServicePricing({ service }) {
   const p = service.pricing;
@@ -55,22 +56,34 @@ export default function ServicePricing({ service }) {
           </div>
 
           <div className="md:col-span-5 flex flex-col gap-3 justify-center border-t md:border-t-0 md:border-l border-slate-100 pt-6 md:pt-0 md:pl-8">
-            <a
+            <TrackedExternalLink
               href={`https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(
-                `Hi Inquisitive Mind Academy, I want to enroll in ${service.title} (${p.fee}).`
+                `Hi, I'm interested in ${service.title}. I found you at ${SITE_CONFIG.url}/services/${service.slug}`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
+              trackingType="whatsapp"
+              ctaLocation="service_pricing_whatsapp"
+              meta={{
+                audience: service.category === "teacher" ? "tutor" : "student",
+                service_slug: service.slug,
+              }}
               className="w-full text-center rounded-full bg-yellow-500 px-6 py-3.5 text-sm font-bold text-slate-950 hover:bg-yellow-400 transition-all shadow-md"
             >
               Enroll Now via WhatsApp
-            </a>
-            <a
-              href={`tel:${SITE_CONFIG.phone}`}
+            </TrackedExternalLink>
+            <TrackedExternalLink
+              href={`tel:${SITE_CONFIG.phone.replace(/\s+/g, "")}`}
+              trackingType="phone"
+              ctaLocation="service_pricing_call"
+              meta={{
+                audience: service.category === "teacher" ? "tutor" : "student",
+                service_slug: service.slug,
+              }}
               className="w-full text-center rounded-full border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all"
             >
               Call Counseling Desk
-            </a>
+            </TrackedExternalLink>
           </div>
         </div>
       </div>

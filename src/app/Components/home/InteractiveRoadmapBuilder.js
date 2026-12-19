@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa";
 import { BsStars } from "react-icons/bs";
 import TrackedLink from "../tracking/TrackedLink";
+import { trackWhatsAppClick } from "@/lib/traking";
 
 const TRACKS = [
   {
@@ -488,6 +489,12 @@ Please connect me with a matched tutor for a trial class.`
                   href={`https://wa.me/919855293752?text=${whatsappMessage}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppClick("home_roadmap_builder", {
+                      audience: "student",
+                      service_slug: activeTrack?.id,
+                    })
+                  }
                   className="w-full sm:w-auto inline-flex min-h-[48px] sm:min-h-[50px] items-center justify-center gap-2 rounded-full border border-emerald-500 bg-emerald-50 px-5 py-3 text-xs sm:text-sm font-bold text-emerald-800 hover:bg-emerald-100 transition active:scale-95"
                 >
                   <FaWhatsapp className="text-emerald-600 text-base" />

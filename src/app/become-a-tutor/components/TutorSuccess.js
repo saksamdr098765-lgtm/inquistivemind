@@ -19,6 +19,7 @@ import {
 import { toast } from "sonner";
 import GameConfetti from "@/app/find-tutor/components/GameConfetti";
 import SITE_CONFIG from "@/app/siteConfig";
+import { trackWhatsAppClick } from "@/lib/traking";
 
 export default function TutorSuccess({ onContinue, form, referenceCode }) {
   const [copied, setCopied] = useState(false);
@@ -182,6 +183,12 @@ export default function TutorSuccess({ onContinue, form, referenceCode }) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppClick("become_a_tutor_success", {
+                audience: "tutor",
+                service_slug: form?.subject || undefined,
+              })
+            }
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-emerald-500 hover:bg-emerald-600 px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-black text-white shadow-md shadow-emerald-500/25 active:scale-[0.98] transition cursor-pointer min-h-[48px] touch-manipulation"
           >
             <FaWhatsapp className="text-base sm:text-lg" />

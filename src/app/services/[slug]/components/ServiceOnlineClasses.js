@@ -3,6 +3,7 @@ import SITE_CONFIG from "@/app/siteConfig";
 import { FiMonitor, FiVideo, FiMapPin, FiClock, FiUsers, FiArrowRight, FiBookOpen } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { isFrenchEntity, isTeacherEntity, stripSiteBrand } from "@/lib/subjectUtils";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function ServiceOnlineClasses({ service }) {
   if (!service) return null;
@@ -72,9 +73,8 @@ export default function ServiceOnlineClasses({ service }) {
     );
   }
 
-  const whatsappMsg =
-    service?.finalCta?.whatsappMsg ||
-    `Hi ${SITE_CONFIG.name}! I am interested in ${shortTitle}.`;
+  const pageUrl = `${SITE_CONFIG.url}/services/${service.slug}`;
+  const whatsappMsg = `Hi, I'm interested in ${service.title || shortTitle}. I found you at ${pageUrl}`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;
 
   const eyebrow = customBlock?.eyebrow || quickInfo.mode || "Class Format & Availability";
@@ -144,15 +144,21 @@ export default function ServiceOnlineClasses({ service }) {
           )}
 
           <div className="mt-8 flex flex-col sm:flex-row items-center gap-4 pt-6 border-t border-amber-200/60">
-            <a
+            <TrackedExternalLink
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              trackingType="whatsapp"
+              ctaLocation="service_online_classes_whatsapp"
+              meta={{
+                audience: "student",
+                service_slug: service.slug,
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-bold text-slate-950 hover:bg-amber-400 transition-all shadow-sm"
             >
               <FaWhatsapp className="text-base" />
               <span>{service?.finalCta?.buttonText || "Message on WhatsApp"}</span>
-            </a>
+            </TrackedExternalLink>
 
             <Link
               href="/find-tutor"

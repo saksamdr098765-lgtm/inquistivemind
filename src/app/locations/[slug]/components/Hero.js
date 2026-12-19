@@ -1,4 +1,6 @@
 import Link from "next/link";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
+import { isTeacherEntity } from "@/lib/subjectUtils";
 import Image from "next/image";
 import {
   FiMapPin,
@@ -50,12 +52,18 @@ export default function Hero({ location }) {
               >
                 Book Free Demo Class
               </Link>
-              <a
-                href={`tel:${location.phone}`}
+              <TrackedExternalLink
+                href={`tel:${(location.phone || "+919855293752").replace(/\s+/g, "")}`}
+                trackingType="phone"
+                ctaLocation="location_hero_call"
+                meta={{
+                  audience: isTeacherEntity(location) ? "tutor" : "student",
+                  service_slug: location.slug,
+                }}
                 className="rounded-full border border-slate-300 bg-white px-8 py-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-all shadow-xs"
               >
                 Call Direct
-              </a>
+              </TrackedExternalLink>
             </div>
           </div>
 

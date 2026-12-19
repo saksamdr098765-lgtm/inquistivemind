@@ -2,6 +2,7 @@ import Link from "next/link";
 import SITE_CONFIG from "@/app/siteConfig";
 import { FiBriefcase, FiBookOpen, FiArrowRight } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 export default function ServiceCTA({ service }) {
   const isTeacher = service?.category === "teacher";
@@ -19,11 +20,13 @@ export default function ServiceCTA({ service }) {
       ? "Share your subjects, areas, and preferred schedule — home tuition, live online, or both."
       : service?.description || "Share your goals and preferred timings to book a free demo class.");
 
-  const defaultWhatsapp = isTeacher
-    ? `Hi ${SITE_CONFIG.name}! I want to apply for ${service?.title || "teaching opportunities"}. Please share the application process.`
-    : `Hi ${SITE_CONFIG.name}! I want to book a free consultation for ${service?.title || "classes"}.`;
-
-  const whatsappMsg = finalCta?.whatsappMsg || defaultWhatsapp;
+  const serviceName = service?.title || SITE_CONFIG.name;
+  const pageUrl = service?.slug
+    ? `${SITE_CONFIG.url}/services/${service.slug}`
+    : `${SITE_CONFIG.url}/services`;
+  const whatsappMsg = isTeacher
+    ? `Hi, I'm interested in applying for ${serviceName}. I found you at ${pageUrl}`
+    : `Hi, I'm interested in ${serviceName}. I found you at ${pageUrl}`;
   const whatsappUrl = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
@@ -46,15 +49,21 @@ export default function ServiceCTA({ service }) {
           {/* Conversion Dual Actions with Visual Hierarchy */}
           <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
             {/* Primary Button: Message on WhatsApp */}
-            <a
+            <TrackedExternalLink
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              trackingType="whatsapp"
+              ctaLocation="service_cta_whatsapp"
+              meta={{
+                audience: isTeacher ? "tutor" : "student",
+                service_slug: service?.slug,
+              }}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-amber-500 px-8 py-4 text-base font-extrabold text-slate-950 hover:bg-amber-400 transition-all shadow-md hover:shadow-lg scale-105"
             >
               <FaWhatsapp className="text-xl text-slate-950 shrink-0" />
               <span>Message on WhatsApp</span>
-            </a>
+            </TrackedExternalLink>
 
             {/* Secondary Button: Find a Tutor / Apply Form */}
             <Link

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FaPhoneAlt, FaWhatsapp, FaEnvelope, FaClock, FaGlobeAsia, FaArrowRight } from "react-icons/fa";
 import SITE_CONFIG from "@/app/siteConfig";
 import { getSiteUrl } from "@/lib/siteUrl";
+import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 
 const siteUrl = getSiteUrl();
 
@@ -91,31 +92,40 @@ export default function ContactPage() {
               <p className="mt-2 text-sm text-slate-600">
                 Speak with our academic coordination team directly during support hours or send your class, subject, and preferred schedule on WhatsApp.
               </p>
-              <a
+              <TrackedExternalLink
                 href={telHref}
+                trackingType="phone"
+                ctaLocation="contact_phone_link"
+                meta={{ audience: "all" }}
                 className="mt-4 inline-block text-lg font-extrabold text-slate-950 hover:text-yellow-700 transition-colors"
               >
                 {SITE_CONFIG.phone}
-              </a>
+              </TrackedExternalLink>
             </div>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <a
+              <TrackedExternalLink
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                trackingType="whatsapp"
+                ctaLocation="contact_whatsapp_cta"
+                meta={{ audience: "all" }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-bold text-white hover:bg-emerald-700 transition-colors"
               >
                 <FaWhatsapp className="text-base" />
                 <span>Message on WhatsApp</span>
-              </a>
-              <a
+              </TrackedExternalLink>
+              <TrackedExternalLink
                 href={telHref}
+                trackingType="phone"
+                ctaLocation="contact_call_button"
+                meta={{ audience: "all" }}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 hover:bg-slate-50 transition-colors"
               >
                 <FaPhoneAlt className="text-xs" />
                 <span>Call Now</span>
-              </a>
+              </TrackedExternalLink>
             </div>
           </div>
 

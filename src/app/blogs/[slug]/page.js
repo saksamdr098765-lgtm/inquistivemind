@@ -130,7 +130,7 @@ export default async function BlogPage({ params }) {
               />
               <FAQSection faq={blog.faq} />
               <BlogReviews blog={blog} />
-              <BlogCTA cta={blog.cta} />
+              <BlogCTA cta={blog.cta} blog={blog} />
               <RelatedCourses relatedCourses={blog.relatedCourses} />
               <ShareButtons blog={blog} />
               <PreviousNext currentBlog={blog} blogs={blogs} />

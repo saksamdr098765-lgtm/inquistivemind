@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import useAuthStore from "@/store/authStore";
 
@@ -23,7 +23,7 @@ import {
 import ProgressTracker from "./ProgressTraker";
 import { validateStep } from "../validation";
 import { useStudentLeadMutation } from "@/app/mutations/leadMutation";
-import { trackFormSubmit } from "@/lib/traking";
+import { trackFormStart, trackFormStep, trackGenerateLead } from "@/lib/traking";
 import { playSuccess, getSoundMuted, setSoundMuted } from "../utils/soundEffects";
 import { FaBolt, FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
@@ -33,6 +33,14 @@ export default function StudentOnboarding() {
   const [referenceCode, setReferenceCode] = useState("");
   const [soundMuted, setSoundMutedState] = useState(false);
   const [showXpGain, setShowXpGain] = useState(false);
+  const formStartedRef = useRef(false);
+
+  const ensureFormStarted = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackFormStart("find_tutor", { audience: "student" });
+    }
+  };
 
   const [form, setForm] = useState({
     goal: "",
@@ -76,6 +84,7 @@ export default function StudentOnboarding() {
   };
 
   const update = (key, value) => {
+    ensureFormStarted();
     setForm((prev) => ({
       ...prev,
       [key]: value,
@@ -107,6 +116,7 @@ export default function StudentOnboarding() {
     setError("");
     playSuccess();
     triggerXpGain();
+    trackFormStep("find_tutor", step + 1, { audience: "student" });
     if (step < 7) {
       setStep((prev) => prev + 1);
     }
@@ -117,6 +127,7 @@ export default function StudentOnboarding() {
     playSuccess();
     triggerXpGain();
     setError("");
+    trackFormStep("find_tutor", step + 1, { audience: "student" });
     if (step < 7) {
       setTimeout(() => {
         setStep((prev) => prev + 1);
@@ -143,7 +154,10 @@ export default function StudentOnboarding() {
   const onContinue = async () => {
     await studentLeadsMutation.mutateAsync(form, {
       onSuccess: (data) => {
-        trackFormSubmit("Find Tutor Student Lead", "success");
+        trackGenerateLead("find_tutor", {
+          audience: "student",
+          service_slug: form.language || form.goal || undefined,
+        });
         if (data?.referenceCode) {
           setReferenceCode(data.referenceCode);
         }

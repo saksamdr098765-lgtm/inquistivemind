@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import useAuthStore from "@/store/authStore";
 
@@ -25,7 +25,7 @@ import ProgressTracker from "@/app/find-tutor/components/ProgressTraker";
 import { validateStep } from "./Validation";
 import { useTeacherLeadMutation } from "@/app/mutations/leadMutation";
 import { FaSpinner, FaBolt, FaArrowLeft, FaArrowRight } from "react-icons/fa";
-import { trackFormSubmit } from "@/lib/traking";
+import { trackFormStart, trackFormStep, trackGenerateLead } from "@/lib/traking";
 import { useSearchParams } from "next/navigation";
 import { playSuccess, getSoundMuted, setSoundMuted } from "@/app/find-tutor/utils/soundEffects";
 
@@ -38,6 +38,14 @@ export default function BecomeTutor() {
   const [soundMuted, setSoundMutedState] = useState(false);
   const [showXpGain, setShowXpGain] = useState(false);
   const teacherLeadsMutation = useTeacherLeadMutation();
+  const formStartedRef = useRef(false);
+
+  const ensureFormStarted = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackFormStart("become_a_tutor", { audience: "tutor" });
+    }
+  };
 
   const [form, setForm] = useState({
     subject: "",
@@ -84,6 +92,7 @@ export default function BecomeTutor() {
   };
 
   const update = (key, value) => {
+    ensureFormStarted();
     setForm((prev) => ({
       ...prev,
       [key]: value,
@@ -122,7 +131,10 @@ export default function BecomeTutor() {
     if (step === 7) {
       await teacherLeadsMutation.mutateAsync(form, {
         onSuccess: (data) => {
-          trackFormSubmit("Tutor Application Lead", "success");
+          trackGenerateLead("become_a_tutor", {
+            audience: "tutor",
+            service_slug: form.subject || undefined,
+          });
           if (data?.referenceCode) {
             setReferenceCode(data.referenceCode);
           }
@@ -134,6 +146,7 @@ export default function BecomeTutor() {
     }
 
     if (step < 8) {
+      trackFormStep("become_a_tutor", step + 1, { audience: "tutor" });
       setStep((prev) => prev + 1);
     }
   };
@@ -143,6 +156,7 @@ export default function BecomeTutor() {
     playSuccess();
     triggerXpGain();
     setError("");
+    trackFormStep("become_a_tutor", step + 1, { audience: "tutor" });
     if (step < 7) {
       setTimeout(() => {
         setStep((prev) => prev + 1);

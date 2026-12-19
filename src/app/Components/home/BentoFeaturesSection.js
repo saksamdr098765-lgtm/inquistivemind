@@ -176,7 +176,7 @@ function PillarVisual({ cardId }) {
             <div>
               <div className="text-xs font-bold text-slate-900">Tutor Rematch Support</div>
               <div className="text-[10px] sm:text-[11px] text-slate-600 leading-tight">
-                If the teaching style doesn't suit you, request a tutor rematch with our team.
+                If the teaching style doesn&apos;t suit you, request a tutor rematch with our team.
               </div>
             </div>
           </div>

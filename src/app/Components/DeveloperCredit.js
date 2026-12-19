@@ -18,8 +18,19 @@ export default function DeveloperCredit() {
     return null;
   }
 
+  const hasStickyBar =
+    pathname === "/" ||
+    pathname?.startsWith("/services") ||
+    pathname?.startsWith("/locations") ||
+    pathname?.startsWith("/blogs");
+
   return (
-    <aside aria-label="Developer Attribution" className="bg-slate-50 border-t border-slate-100 py-3 text-center">
+    <aside
+      aria-label="Developer Attribution"
+      className={`bg-slate-50 border-t border-slate-100 pt-3 text-center ${
+        hasStickyBar ? "pb-20 md:pb-3" : "pb-3"
+      }`}
+    >
       <p className="text-[11px] text-slate-400">
         Engineered with precision for Inquisitive Mind Academy • Crafted by{" "}
         <a

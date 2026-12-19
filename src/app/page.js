@@ -7,7 +7,6 @@ import DualCtaSplitSection from "./Components/home/DualCtaSplitSection";
 // import TestimonialsSection from "./Components/home/TestimonialsSection";
 import FaqSection from "./Components/home/FaqSection";
 import FinalCtaBanner from "./Components/home/FinalCtaBanner";
-import MobileFloatingCta from "./Components/home/MobileFloatingCta";
 import HOME_CONTENT from "./data/homeContent";
 
 export const metadata = {
@@ -135,9 +134,6 @@ export default function Home() {
 
       {/* 9. Final Full-Width High-Impact Closing CTA Banner */}
       <FinalCtaBanner />
-
-      {/* 10. Mobile Sticky Floating Bottom CTA */}
-      <MobileFloatingCta />
 
       {/* Structured Data: FAQPage JSON-LD for Search Engines */}
       <script

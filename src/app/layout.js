@@ -8,6 +8,7 @@ import { Inter, Poppins } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Footer from "./Components/Footer";
 import DeveloperCredit from "./Components/DeveloperCredit";
+import MobileStickyBar from "./Components/MobileStickyBar";
 import AuthProvider from "./Components/AuthProvider";
 import { getSiteUrl } from "@/lib/siteUrl";
 
@@ -135,6 +136,7 @@ export default function RootLayout({ children }) {
     {children}
     <Footer></Footer>
     <DeveloperCredit></DeveloperCredit>
+    <MobileStickyBar />
   </AuthProvider>
 </ReactQueryProvider>
         <Toaster

@@ -71,9 +71,7 @@ export default function AboutAcademy() {
             </p>
 
             <p className="mt-4 text-slate-600 leading-relaxed">
-              Whether you're learning Spoken English, preparing for IELTS,
-              studying French, or improving school subjects, our programs are
-              designed for real measurable progress.
+              Inquisitive Mind Academy is an online academy with no walk-in office — offering live online classes across India and doorstep home tuition across the Tricity (Chandigarh, Mohali, Panchkula, and Zirakpur). Every batch starts with a free trial class.
             </p>
 
             {/* STATS */}
@@ -93,8 +91,8 @@ export default function AboutAcademy() {
 
               <div className="rounded-3xl border border-slate-200 bg-white p-5 hover:border-yellow-200 transition col-span-2 md:col-span-1">
                 <FaAward className="text-2xl text-yellow-500" />
-                <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">Trial</h3>
-                <p className="text-sm text-slate-500">Session Before Enrolling</p>
+                <h3 className="mt-3 text-2xl sm:text-3xl font-bold text-slate-900">Free Trial</h3>
+                <p className="text-sm text-slate-500">Included For Every Batch</p>
               </div>
 
             </div>

@@ -9,7 +9,7 @@ const siteUrl = getSiteUrl();
 export const metadata = {
   title: "Contact Inquisitive Mind Academy | Call or WhatsApp",
   description:
-    "Contact Inquisitive Mind Academy on +91 98552 93752, WhatsApp, or email (Mon–Sat, 9 AM–8 PM) for live online classes and Tricity home tutors.",
+    "Contact Inquisitive Mind Academy on +91 98552 93752, WhatsApp, or email (Mon–Sat, 9 AM–8 PM). Online academy (no walk-in office) with Tricity home tutors.",
   alternates: {
     canonical: `${siteUrl}/contact`,
   },
@@ -41,7 +41,7 @@ export default function ContactPage() {
     url: `${siteUrl}/contact`,
     name: "Contact Inquisitive Mind Academy",
     description:
-      "Contact Inquisitive Mind Academy by phone (+91 98552 93752), WhatsApp, or email (Mon-Sat, 9 AM-8 PM).",
+      "Contact Inquisitive Mind Academy (+91 98552 93752, Mon-Sat 9 AM-8 PM). Online academy with no walk-in office offering online classes across India and Tricity home tuition.",
     inLanguage: "en-IN",
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#organization` },
@@ -78,7 +78,7 @@ export default function ContactPage() {
             Contact Inquisitive Mind Academy
           </h1>
           <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Reach out by phone, WhatsApp, or email for enquiries about live 1-on-1 online classes across India or home tutoring in Chandigarh, Mohali, and Panchkula.
+            Inquisitive Mind Academy is an online academy with no walk-in physical office. Reach out by phone, WhatsApp, or email for live online classes across India or home tuition in the Tricity (Chandigarh, Mohali, Panchkula, and Zirakpur).
           </p>
         </div>
 
@@ -151,7 +151,7 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-start gap-3">
                   <FaGlobeAsia className="mt-1 text-yellow-600 shrink-0" />
-                  <span>Live Online Classes (India) &amp; Home Tutoring in Chandigarh, Mohali &amp; Panchkula</span>
+                  <span>Online Academy (No Walk-In Office) &bull; Online Classes Across India &amp; Tricity Home Tuition (Chandigarh, Mohali, Panchkula &amp; Zirakpur)</span>
                 </div>
               </div>
             </div>
@@ -160,9 +160,9 @@ export default function ContactPage() {
 
         <div className="mt-10 rounded-3xl border border-amber-200 bg-gradient-to-r from-yellow-50/80 via-white to-amber-50/40 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
-            <h2 className="text-xl font-bold text-slate-900">Ready to Start or Book a Trial Class?</h2>
+            <h2 className="text-xl font-bold text-slate-900">Ready for Your Free Trial Class?</h2>
             <p className="mt-1 text-sm text-slate-600">
-              Share your subject, class or exam goal, and preferred timings to request a tutor match or free demo.
+              Every batch starts with a free trial class. Share your subject, class or exam goal, and preferred timings.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">

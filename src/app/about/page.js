@@ -8,7 +8,7 @@ export const metadata = {
   title: "About Us | Inquisitive Mind Academy",
 
   description:
-    "Learn about Inquisitive Mind Academy — our mission, expert tutors, and teaching methodology across French, English, and academic tuition for students of all levels.",
+    "Inquisitive Mind Academy is an online academy with no walk-in office, offering live online classes across India and Tricity home tuition across French, English & Class 1–12.",
 
   keywords: [
     "About Inquisitive Mind Academy",
@@ -78,7 +78,7 @@ export default function page() {
       url: "https://www.inquistivemindacademy.com/about",
       name: "About Inquisitive Mind Academy",
       description:
-        "Learn about Inquisitive Mind Academy, our tutor-matching approach, and live online and Tricity home tutoring across French, Spoken English, and school subjects.",
+        "Inquisitive Mind Academy is an online academy with no walk-in office, offering online classes across India and home tuition across Chandigarh, Mohali, Panchkula, and Zirakpur.",
       isPartOf: {
         "@id": "https://www.inquistivemindacademy.com/#website",
       },

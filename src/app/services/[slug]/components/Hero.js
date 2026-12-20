@@ -10,7 +10,7 @@ export default function Hero({ service }) {
   const trustBadges = service.trustBadges || [
     "Matched Tutors",
     "Live Interactive Classes",
-    "Trial Class First",
+    "Free Trial Class",
   ];
 
   const pageUrl = `${SITE_CONFIG.url}/services/${service.slug}`;

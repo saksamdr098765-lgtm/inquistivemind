@@ -18,7 +18,7 @@ export const metadata = {
   },
 
   description:
-    "Find 1-on-1 online tutors across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF & TEF. Book a free demo.",
+    "Find 1-on-1 online tutors across India and Tricity home tutors for Maths, Spoken English, French, DELF & TEF. Every batch has a free trial class.",
 
   keywords: [
     "Inquisitive Mind Academy",
@@ -79,7 +79,7 @@ export const metadata = {
     title: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
 
     description:
-      "Find 1-on-1 online tutors across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF & TEF. Book a free demo.",
+      "Find 1-on-1 online tutors across India and Tricity home tutors for Maths, Spoken English, French, DELF & TEF. Every batch has a free trial class.",
 
     images: [
       {
@@ -97,7 +97,7 @@ export const metadata = {
     title: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
 
     description:
-      "Find 1-on-1 online tutors across India and home tutors in Chandigarh, Mohali & Panchkula for Maths, Spoken English, French, DELF & TEF. Book a free demo.",
+      "Find 1-on-1 online tutors across India and Tricity home tutors for Maths, Spoken English, French, DELF & TEF. Every batch has a free trial class.",
 
     images: ["/web-app-manifest-512x512.png"],
   },

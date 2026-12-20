@@ -123,7 +123,7 @@ export default function ServicesClient({ services = [] }) {
               </div>
               <div className="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-xs border border-slate-200/80">
                 <FiStar className="text-amber-500 fill-amber-400" />
-                <span>Trial Class Available</span>
+                <span>Free Trial Class</span>
               </div>
             </div>
           </div>

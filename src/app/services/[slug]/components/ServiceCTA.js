@@ -12,13 +12,13 @@ export default function ServiceCTA({ service }) {
     finalCta?.title ||
     (isTeacher
       ? `Apply for ${service?.title || "Tutor Opportunities"}`
-      : `Book a Trial Class — ${service?.title || "Inquisitive Mind Academy"}`);
+      : `Book a Free Trial Class — ${service?.title || "Inquisitive Mind Academy"}`);
 
   const description =
     finalCta?.description ||
     (isTeacher
       ? "Share your subjects, areas, and preferred schedule — home tuition, live online, or both."
-      : service?.description || "Share your goals and preferred timings to book a free demo class.");
+      : service?.description || "Every batch starts with a free trial class. Share your goals and preferred timings.");
 
   const serviceName = service?.title || SITE_CONFIG.name;
   const pageUrl = service?.slug

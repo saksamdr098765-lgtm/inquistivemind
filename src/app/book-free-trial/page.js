@@ -1,9 +1,9 @@
 import BookFreeTrialClient from "./BookFreeTrialClient";
 
 export const metadata = {
-  title: "Book a Trial Class | Inquisitive Mind Academy",
+  title: "Book a Free Trial Class | Inquisitive Mind Academy",
   description:
-    "Request a live interactive trial class for French (A1–C2), Spoken English, or School Tuition (Class 1–12) before you enrol.",
+    "Book a free trial class for French (A1–C2), Spoken English, or School Tuition (Class 1–12). Every batch starts with a free trial class.",
   alternates: {
     canonical: "/book-free-trial",
   },
@@ -12,9 +12,9 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Book a Trial Class | Inquisitive Mind Academy",
+    title: "Book a Free Trial Class | Inquisitive Mind Academy",
     description:
-      "Request a live interactive trial class for French (A1–C2), Spoken English, or School Tuition (Class 1–12) before you enrol.",
+      "Book a free trial class for French (A1–C2), Spoken English, or School Tuition (Class 1–12). Every batch starts with a free trial class.",
     url: "/book-free-trial",
     siteName: "Inquisitive Mind Academy",
     locale: "en_IN",
@@ -30,9 +30,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Book a Trial Class | Inquisitive Mind Academy",
+    title: "Book a Free Trial Class | Inquisitive Mind Academy",
     description:
-      "Request a live interactive trial class for French (A1–C2), Spoken English, or School Tuition before you enrol.",
+      "Book a free trial class for French (A1–C2), Spoken English, or School Tuition. Every batch starts with a free trial class.",
     images: ["/web-app-manifest-512x512.png"],
   },
 };
@@ -49,13 +49,13 @@ export default function BookFreeTrialPage() {
       <div className="relative z-10 px-4">
         <header className="mx-auto max-w-2xl text-center mb-6 sm:mb-8">
           <span className="inline-block rounded-full bg-yellow-400/20 text-yellow-800 border border-yellow-300 px-3.5 py-1 text-xs font-bold uppercase tracking-wider mb-3">
-            Live 1-on-1 • No Payment Required Upfront
+            Every Batch Starts With a Free Trial Class
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">
-            Book a Trial Class
+            Book a Free Trial Class
           </h1>
           <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed max-w-lg mx-auto">
-            Experience a live interactive class across French (A1–C2), Spoken English, or School Tuition (Class 1–12) before you enrol.
+            Book a free trial class across French (A1–C2), Spoken English, or School Tuition (Class 1–12). Every batch starts with a free trial class.
           </p>
         </header>
 

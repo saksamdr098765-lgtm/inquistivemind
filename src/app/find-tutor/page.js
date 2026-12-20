@@ -154,7 +154,7 @@ export default function page() {
                 name: "Do you offer a free trial class?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "We arrange a trial class on a topic you want help with so you can experience our live online classroom and meet your matched tutor before enrolling.",
+                  text: "Every batch starts with a free trial class so you can experience our live classroom and meet your matched tutor before enrolling.",
                 },
               },
               {
@@ -200,7 +200,7 @@ export default function page() {
               🎯 Tailored Matchmaking
             </span>
             <span className="inline-flex items-center gap-1 rounded-full bg-green-50 border border-green-200 px-2.5 py-0.5 sm:px-3 sm:py-1 text-green-800">
-              🎁 Trial Class First
+              🎁 Free Trial Class
             </span>
           </div>
 
@@ -279,9 +279,9 @@ export default function page() {
             <div className="rounded-2xl sm:rounded-[32px] border border-slate-200/80 bg-white/90 p-5 sm:p-6 shadow-md shadow-slate-200/40 backdrop-blur-md flex flex-col justify-between">
               <div>
                 <span className="text-2xl sm:text-3xl font-black text-yellow-500">04</span>
-                <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900">Attend Trial Class</h3>
+                <h3 className="mt-2.5 sm:mt-3 text-base sm:text-lg font-bold text-slate-900">Attend Free Trial Class</h3>
                 <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Try a live 1-on-1 session on a topic you find hard before committing.
+                  Every batch starts with a free trial class before you commit.
                 </p>
               </div>
               <div className="mt-4 sm:mt-6 h-1 w-8 sm:w-10 rounded-full bg-yellow-500" />
@@ -418,7 +418,7 @@ export default function page() {
                 </span>
               </summary>
               <p className="mt-3 text-xs sm:text-sm lg:text-base text-slate-600 leading-relaxed">
-                We arrange a trial class on a topic you want help with so you can experience our live online classroom and meet your matched tutor before enrolling.
+                Every batch starts with a free trial class so you can experience our live classroom and meet your matched tutor before enrolling.
               </p>
             </details>
 

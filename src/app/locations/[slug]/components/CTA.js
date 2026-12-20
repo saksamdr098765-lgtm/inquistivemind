@@ -20,7 +20,7 @@ export default function CTA({ location }) {
 
   const heading = isTeacher
     ? `Apply as a Home or Online Tutor in ${location.city}`
-    : `Book a Trial Class in ${location.city}`;
+    : `Book a Free Trial Class in ${location.city}`;
 
   const description = location.shortDescription;
 

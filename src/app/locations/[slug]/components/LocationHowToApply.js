@@ -55,8 +55,8 @@ export default function LocationHowToApply({ location }) {
         },
         {
           step: "Step 02",
-          title: "Attend a Trial Class First",
-          desc: "Meet the matched tutor in a trial lesson before making any monthly commitment.",
+          title: "Attend a Free Trial Class",
+          desc: "Every batch starts with a free trial class with your matched tutor before enrolling.",
         },
         {
           step: "Step 03",
@@ -86,7 +86,7 @@ export default function LocationHowToApply({ location }) {
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
             {isTeacher
               ? `How To Apply as a Tutor in ${location.city}`
-              : `How To Book a Trial Class in ${location.city}`}
+              : `How To Book a Free Trial Class in ${location.city}`}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600">
             {location.shortDescription}

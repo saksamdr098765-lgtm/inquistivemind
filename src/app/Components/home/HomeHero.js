@@ -406,7 +406,7 @@ export default function HomeHero() {
                         <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500">
                           <span className="font-semibold text-slate-800">{activePair.tutor.credentials}</span>
                           <span>•</span>
-                          <span className="text-emerald-700 font-bold">Trial Class</span>
+                          <span className="text-emerald-700 font-bold">Free Trial Class</span>
                         </div>
                       </div>
                     </div>
@@ -414,7 +414,7 @@ export default function HomeHero() {
                     {/* 1-Tap Action Button (Full-width on mobile) */}
                     <div className="mt-3.5 pt-3 border-t border-yellow-200/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
                       <span className="text-[11px] font-semibold text-slate-500 hidden sm:inline">
-                        Trial session on a chosen topic
+                        Every batch starts with a free trial class
                       </span>
 
                       <TrackedLink
@@ -435,7 +435,7 @@ export default function HomeHero() {
               <div className="mt-4 sm:mt-5 pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-xs text-slate-600">
                 <div className="flex items-center gap-1.5 font-medium">
                   <FaShieldAlt className="text-yellow-600 shrink-0" />
-                  <span>Free demo session before any commitment</span>
+                  <span>Every batch starts with a free trial class</span>
                 </div>
 
                 <TrackedLink

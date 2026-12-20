@@ -9,7 +9,7 @@ export default function ScrollTopButton() {
                onClick={()=>{window.scrollTo({top:0,behavior:"smooth"})}}
                 className="flex items-center justify-center gap-2 rounded-full bg-yellow-500 px-8 py-4 font-semibold text-white transition hover:bg-yellow-600"
               >
-                Book Free Demo
+                Book Free Trial Class
                 <FaArrowRight />
               </button>
   )

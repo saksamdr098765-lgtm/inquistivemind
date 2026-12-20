@@ -26,7 +26,7 @@ const LEARNING_TRACKS = [
   { name: "TEF Canada Coaching", path: "/services/tef-canada-coaching-chandigarh" },
   { name: "Spoken English Classes", path: "/services/spoken-english-classes-chandigarh" },
   { name: "Online Maths Tuition", path: "/services/online-maths-tutor" },
-  { name: "Book Trial Class", path: "/book-free-trial" },
+  { name: "Book Free Trial Class", path: "/book-free-trial" },
 ];
 
 const EXPLORE_HUBS = [
@@ -89,7 +89,7 @@ export default function Footer() {
           </h2>
 
           <p className="mt-3 max-w-xl mx-auto text-xs sm:text-sm md:text-base text-slate-600 font-normal leading-relaxed">
-            Experience 1-on-1 live tutoring firsthand with a trial class before making any commitment.
+            Every batch starts with a free trial class so you can experience our live teaching before enrolling.
           </p>
 
           {/* Action Buttons: Full Width on Mobile, Thumb-Friendly */}
@@ -125,7 +125,7 @@ export default function Footer() {
             <span className="text-slate-300">•</span>
             <span className="flex items-center gap-1.5">
               <FaShieldAlt className="text-yellow-600 text-xs" />
-              <span>🎁 Trial Class First</span>
+              <span>🎁 Free Trial Class</span>
             </span>
             <span className="text-slate-300">•</span>
             <span>🔄 Tutor Rematch Support</span>

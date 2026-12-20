@@ -11,7 +11,7 @@ export default function ServiceHowItWorks({ service }) {
     : [
         { step: "01", title: "Share Your Requirement", desc: "Share your class, subject or target exam, preferred timing, and learning goals." },
         { step: "02", title: "Get Matched With a Tutor", desc: "Get matched with a tutor suited to your syllabus and level." },
-        { step: "03", title: "Start Live Classes", desc: "Attend a trial session and begin regular lessons with guided practice." },
+        { step: "03", title: "Start With a Free Trial Class", desc: "Every batch starts with a free trial class before you begin regular lessons." },
       ];
 
   const steps = service.howItWorks || defaultSteps;

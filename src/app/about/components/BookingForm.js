@@ -63,11 +63,11 @@ export default function BookingForm() {
   return (
     <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-lg sm:p-8">
       <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-        Register For Free Demo
+        Book a Free Trial Class
       </h2>
 
       <p className="mt-2 text-sm leading-6 text-slate-500 sm:text-base">
-        Book your free class and speak with our academic advisors.
+        Every batch starts with a free trial class. Speak with our coordination team.
       </p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
@@ -117,7 +117,7 @@ export default function BookingForm() {
           type="submit"
           className="w-full rounded-xl bg-yellow-400 px-6 py-3.5 font-semibold text-slate-900 transition-colors hover:bg-yellow-500 min-h-[44px]"
         >
-          Book Free Demo Class
+          Book Free Trial Class
         </button>
 
         <a

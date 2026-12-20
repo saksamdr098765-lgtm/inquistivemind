@@ -9,17 +9,17 @@ import {
 const steps = [
   {
     number: "01",
-    title: "Register For Free Demo",
+    title: "Request a Free Trial Class",
     icon: FaUserPlus,
     description:
-      "Fill out the demo registration form and our team will contact you to schedule your free class.",
+      "Fill out the request form and our team will contact you to schedule your free trial class.",
   },
   {
     number: "02",
-    title: "Attend Live Demo Class",
+    title: "Attend Free Trial Class",
     icon: FaVideo,
     description:
-      "Experience our teaching style, interact with trainers, and understand the learning process before joining.",
+      "Every batch starts with a free trial class so you can see the teaching style before joining.",
   },
   {
     number: "03",
@@ -66,7 +66,7 @@ export default function HowItWorks() {
           </h2>
 
           <p className="mt-5 text-lg text-slate-600">
-            Getting started is easy. From your first demo class to achieving your goals,
+            Getting started is easy. From your free trial class to your regular batch,
             we guide you every step of the way.
           </p>
 

@@ -106,7 +106,7 @@ export default function MobileStickyBar() {
           className="inline-flex min-h-[44px] flex-[1.35] items-center justify-center gap-1.5 rounded-xl bg-yellow-400 px-3 py-2 text-xs font-extrabold text-slate-950 shadow-xs hover:bg-yellow-500 active:scale-[0.98] transition whitespace-nowrap"
         >
           <FaCalendarCheck className="text-xs shrink-0" />
-          <span>Book trial class</span>
+          <span>Book free trial class</span>
         </Link>
       </div>
     </div>

@@ -182,6 +182,11 @@ export const services = [
     ],
 
 relatedServices:[
+  "french-a1-classes",
+  "french-a2-classes",
+  "french-b1-classes",
+  "french-b2-classes",
+  "french-c1-c2-classes",
   "delf-coaching-chandigarh",
   "tef-canada-coaching-chandigarh",
   "tcf-canada-coaching-chandigarh",
@@ -816,6 +821,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     ],
 
     relatedServices: [
+      "french-a1-classes",
+      "french-a2-classes",
+      "french-b1-classes",
+      "french-b2-classes",
+      "french-c1-c2-classes",
       "french-classes-chandigarh",
       "tef-canada-coaching-chandigarh",
       "tcf-canada-coaching-chandigarh",
@@ -1042,8 +1052,10 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   ],
 
   relatedServices: [
+    "online-school-tuition",
+    "online-maths-tutor",
+    "maths-science-tutor-chandigarh",
     "french-classes-chandigarh",
-    "home-tutor-jobs-chandigarh",
   ],
 
   relatedBlogs: [
@@ -1726,6 +1738,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     ],
 
     relatedServices: [
+      "online-school-tuition",
       "online-maths-tuition-class-10",
       "online-maths-tuition-class-12",
       "maths-science-tutor-chandigarh",
@@ -3033,7 +3046,1244 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       "online tutor jobs India",
     ],
   },
-}
+},
+
+{
+  slug: "french-a1-classes",
+  category: "student",
+  targetAudience: "For Complete Beginners Starting CEFR A1 & DELF A1 French",
+  ctaType: "enroll",
+  title: "French A1 Classes — Beginner CEFR Level & DELF A1 Guide",
+  subtitle:
+    "Understand What CEFR A1 Covers, How DELF A1 Is Structured, and Start Learning Live Online Across India or With Home Tuition in the Tricity.",
+  description:
+    "Beginner French A1 classes covering Council of Europe A1 skills and DELF A1 exam format. Online academy (no walk-in office) with Tricity home tutors and a free trial class.",
+  coverImage: "/services/french-classes-chandigarh/cover.webp",
+
+  trustBadges: [
+    "CEFR A1 Foundation",
+    "DELF A1 Exam Structure",
+    "Online Across India & Tricity Home Tuition",
+    "Free Trial Class",
+  ],
+
+  briefOverview: {
+    summary:
+      "Level A1 (Breakthrough) is the opening stage of the Council of Europe's Common European Framework of Reference for Languages (CEFR, verified December 20, 2026). It is designed for learners with zero prior French who want to recognise familiar everyday words, exchange basic personal details, and handle slow, clear spoken interaction. Inquisitive Mind Academy is an online academy with no physical walk-in office: we run live online French A1 classes across India alongside doorstep home tuition across Chandigarh, Mohali, Panchkula, and Zirakpur. Every batch starts with a free trial class, and fee plans are shared on enquiry.",
+    highlights: [
+      "Aligned with Council of Europe CEFR A1 Breakthrough descriptors for complete beginners",
+      "Prepares for the official DELF A1 four-paper format administered by France Éducation international",
+      "Available as live online tuition across India and home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur",
+      "Every batch starts with a free trial class; contact us for current fees",
+    ],
+  },
+
+  quickInfo: {
+    mode: "Online (India) & Home Tuition (Tricity)",
+    level: "CEFR A1 (Beginner / Breakthrough)",
+    certification: "Prepares for DELF A1 (FEI)",
+  },
+
+  howItWorks: [
+    {
+      step: "01",
+      title: "Share Your Starting Point",
+      desc: "Tell us you are starting at A1 (school beginner, hobby learner, or planning future DELF exams) along with your preferred timings and online or Tricity home mode.",
+    },
+    {
+      step: "02",
+      title: "Join Your Free Trial Class",
+      desc: "Every batch starts with a free trial class so you can see how basic pronunciation, greetings, and sentence building are introduced live before enrolling.",
+    },
+    {
+      step: "03",
+      title: "Build Core A1 Habits Across All Four Skills",
+      desc: "Move step by step across listening to slow everyday speech, reading short signs and notes, writing simple forms and postcards, and answering personal questions aloud.",
+    },
+    {
+      step: "04",
+      title: "Check Readiness for A2 or Sit DELF A1",
+      desc: "Once you handle basic personal exchanges without hesitation, transition naturally into A2 elementary French or book the DELF A1 diploma when registration opens.",
+    },
+  ],
+
+  whatsCovered: [
+    {
+      title: "CEFR A1 Listening (Slow, Clear Everyday Speech)",
+      desc: "Under the Council of Europe CEFR scale (coe.int, checked December 20, 2026), an A1 learner understands familiar words and very basic phrases concerning themselves, family, and immediate concrete surroundings when speakers talk slowly and clearly.",
+    },
+    {
+      title: "CEFR A1 Reading (Notices, Signs & Simple Cards)",
+      desc: "Learners practise reading familiar names, words, and very simple sentences — for example on everyday public notices, menus, posters, timetables, and short personal cards or basic catalogues.",
+    },
+    {
+      title: "CEFR A1 Spoken Interaction & Production",
+      desc: "Covers interacting in a simple way when the other person repeats or rephrases slowly, asking and answering simple personal questions (where you live, people you know, things you have), and using simple phrases to describe familiar people and places.",
+    },
+    {
+      title: "CEFR A1 Writing (Short Messages & Forms)",
+      desc: "Focuses on writing a short, simple postcard or greeting message — such as holiday notes or thank-you lines — and accurately filling in personal details like name, nationality, and address on everyday registration forms.",
+    },
+    {
+      title: "Official DELF A1 Exam Format & Passing Rule",
+      desc: "Verified against France Éducation international (checked December 11 & December 20, 2026): DELF A1 has four sections graded 25 points each (100 total). Collective written papers run roughly 1 hour 20 minutes (Listening ~20 min, Reading 30 min, Writing 30 min), followed by an individual Speaking test of 5 to 7 minutes (with 10 minutes preparation). Passing requires at least 50/100 overall and at least 5/25 in each paper; DELF diplomas are valid for life and require no prerequisite diploma.",
+    },
+    {
+      title: "How You Know You Are Ready for A2",
+      desc: "You are ready to progress from A1 to A2 when you can introduce yourself and family effortlessly, spell names and numbers cleanly, read basic notices without translating every word, write short concrete messages, and answer everyday questions in full sentences rather than isolated keywords.",
+    },
+  ],
+
+  whyChooseUs: [
+    {
+      title: "Built Around Official CEFR Stage Goals",
+      desc: "Every A1 topic focuses on concrete real-life tasks — greetings, numbers, dates, daily needs, and polite exchanges — matching international CEFR expectations.",
+    },
+    {
+      title: "Online Across India or Doorstep in Tricity",
+      desc: "Learn live from anywhere in India, or arrange home tuition across Chandigarh, Mohali, Panchkula, and Zirakpur through our online academy coordinator.",
+    },
+    {
+      title: "Clear Step Before Exam Coaching",
+      desc: "If your goal is solely test-taking strategy for upcoming DELF sessions, explore our dedicated DELF coaching page alongside A1 classes.",
+    },
+  ],
+
+  pricing: {
+    planName: "French A1 Classes — Fee Enquiry",
+    fee: "Contact for Fees",
+    originalFee: "",
+    duration: "Contact for Batch Schedule",
+    includes: [
+      "Live online across India or home tuition in the Tricity",
+      "Every batch starts with a free trial class",
+      "Covers CEFR A1 skills & DELF A1 exam awareness",
+      "Contact +91 98552 93752 or WhatsApp for current fees",
+    ],
+    discountNote:
+      "Fees vary by class format and online vs Tricity home mode. Contact our team directly for current A1 fees.",
+    pricePageLink: "/contact",
+    pricePageTitle: "Contact Us for Current Fees",
+  },
+
+  tutorCallout: {
+    title: "Teach Beginner French A1?",
+    description:
+      "Partner with Inquisitive Mind Academy to teach beginner French online across India or at home in the Tricity.",
+    buttonText: "Apply as a French Tutor",
+    link: "/services/online-french-tutor-jobs",
+  },
+
+  faq: [
+    {
+      question: "Do I need any prior French knowledge before starting A1 classes?",
+      answer:
+        "No. CEFR A1 (Breakthrough) is specifically built for absolute beginners. You start from alphabet sounds, pronunciation basics, and simple everyday expressions.",
+    },
+    {
+      question: "Is DELF A1 compulsory before appearing for A2 or higher DELF exams?",
+      answer:
+        "No. According to France Éducation international rules verified in our exam audit (checked December 11, 2026), each DELF diploma is independent, so you do not need to pass DELF A1 before registering for A2 or B1.",
+    },
+    {
+      question: "What score is required to pass the DELF A1 exam?",
+      answer:
+        "DELF A1 is scored out of 100 points across Listening (25), Reading (25), Writing (25), and Speaking (25). You need at least 50/100 overall and a minimum of 5/25 in every individual paper to earn the lifetime diploma.",
+    },
+    {
+      question: "Are A1 classes online or do you have a Chandigarh classroom center?",
+      answer:
+        "Inquisitive Mind Academy is an online academy with no walk-in office. We offer live online French A1 classes across India and home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur.",
+    },
+    {
+      question: "How much do classes cost?",
+      answer:
+        "French A1 fees depend on your class level, format, and mode (live online or home tuition in the Tricity). Contact us on +91 98552 93752, WhatsApp, or our Contact page for current fees — every batch starts with a free trial class.",
+    },
+  ],
+
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes", href: "/services/french-a1-classes" },
+    { city: "Chandigarh", center: "Tricity Home Tuition & Online", href: "/services/french-classes-chandigarh" },
+    { city: "Mohali", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-mohali" },
+    { city: "Panchkula & Zirakpur", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-panchkula" },
+  ],
+
+  relatedServices: [
+    "french-a2-classes",
+    "delf-coaching-chandigarh",
+    "french-classes-chandigarh",
+    "french-b1-classes",
+    "tcf-canada-coaching-chandigarh",
+    "tef-canada-coaching-chandigarh",
+  ],
+
+  relatedBlogs: [
+    "delf-exam-guide-levels-fees-pattern-results",
+    "french-classes-fees-in-chandigarh-cost-guide",
+  ],
+
+  references: [
+    {
+      title: "CEFR Common Reference Levels: Global Scale (A1 Breakthrough)",
+      publisher: "Council of Europe (coe.int) — Checked Dec 20, 2026",
+      url: "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    },
+    {
+      title: "DELF Tout Public Structure & Passing Requirements",
+      publisher: "France Éducation international — Checked Dec 11 & Dec 20, 2026",
+      url: "https://www.france-education-international.fr/en/diplome/delf-tout-public",
+    },
+  ],
+
+  finalCta: {
+    title: "Start French A1 With a Free Trial Class",
+    description:
+      "Every batch starts with a free trial class. Tell us whether you prefer live online classes anywhere in India or home tuition in the Tricity.",
+    buttonText: "Book Free Trial Class",
+    whatsappMsg:
+      "Hi Inquisitive Mind Academy! I want to join French A1 classes and book a free trial class.",
+  },
+
+  seo: {
+    title: "French A1 Classes Online — Beginner CEFR & DELF A1",
+    description:
+      "Beginner French A1 classes aligned with Council of Europe CEFR A1 & DELF A1. Online across India & Tricity home tuition. Every batch starts with a free trial class.",
+    keywords: [
+      "a1 french course",
+      "french a1 course",
+      "french a1 classes",
+      "delf a1 coaching",
+      "french a1 level online",
+      "beginner french classes",
+    ],
+  },
+},
+
+{
+  slug: "french-a2-classes",
+  category: "student",
+  targetAudience: "For Elementary Learners Building CEFR A2 & DELF A2 Skills",
+  ctaType: "enroll",
+  title: "French A2 Classes — Elementary CEFR Level & DELF A2 Guide",
+  subtitle:
+    "Move Beyond Isolated Phrases Into Routine Social Conversations With CEFR A2 Alignment, Online Across India and at Home in the Tricity.",
+  description:
+    "Elementary French A2 classes covering Council of Europe A2 descriptors & DELF A2 format. Live online across India, Tricity home tutors, free trial class for every batch.",
+  coverImage: "/services/french-classes-chandigarh/cover.webp",
+
+  trustBadges: [
+    "CEFR A2 Waystage",
+    "DELF A2 Exam Pattern",
+    "Online (India) & Tricity Home",
+    "Free Trial Class",
+  ],
+
+  briefOverview: {
+    summary:
+      "Level A2 (Waystage) sits directly above beginner A1 on the Council of Europe CEFR framework (checked December 20, 2026). At A2, learners handle frequent everyday expressions related to family life, shopping, local geography, work routines, and past or immediate experiences. Inquisitive Mind Academy operates strictly as an online academy with no walk-in branch, coordinating live online French A2 tuition across India alongside doorstep home tuition across Chandigarh, Mohali, Panchkula, and Zirakpur. Every batch starts with a free trial class, and fees are shared when you enquire.",
+    highlights: [
+      "Follows Council of Europe CEFR A2 Waystage targets for routine social communication",
+      "Covers all four skills matching the official DELF A2 examination format (FEI)",
+      "Available live online pan-India and via Tricity home tutors in Chandigarh, Mohali, Panchkula, and Zirakpur",
+      "Every batch starts with a free trial class; contact us directly for current fees",
+    ],
+  },
+
+  quickInfo: {
+    mode: "Online (India) & Home Tuition (Tricity)",
+    level: "CEFR A2 (Elementary / Waystage)",
+    certification: "Prepares for DELF A2 (FEI)",
+  },
+
+  howItWorks: [
+    {
+      step: "01",
+      title: "Confirm Your A1 Base & A2 Goals",
+      desc: "Let us know if you already know A1 basics from school, self-study, or prior classes, and choose online lessons or Tricity home tuition.",
+    },
+    {
+      step: "02",
+      title: "Attend Your Free Trial Class",
+      desc: "Every batch starts with a free trial class so you can check how routine dialogues, past-event sentences, and listening practice are taught.",
+    },
+    {
+      step: "03",
+      title: "Strengthen Practical A2 Communication",
+      desc: "Practise transactional conversations, short personal letters, everyday announcements, and clear descriptions of routines and past experiences.",
+    },
+    {
+      step: "04",
+      title: "Advance Toward B1 Independent French",
+      desc: "Once simple daily exchanges feel natural, step up to B1 intermediate French or sit the lifetime DELF A2 exam.",
+    },
+  ],
+
+  whatsCovered: [
+    {
+      title: "CEFR A2 Listening (Announcements & Immediate Topics)",
+      desc: "According to the Council of Europe CEFR scale (coe.int, verified December 20, 2026), A2 learners catch the main point in short, clear, simple messages and public announcements, and understand phrases directly tied to personal relevance such as family, shopping, and employment.",
+    },
+    {
+      title: "CEFR A2 Reading (Menus, Timetables & Personal Letters)",
+      desc: "Learners find specific, predictable information in everyday material — including advertisements, prospectuses, menus, and schedules — and understand short, straightforward personal letters or emails.",
+    },
+    {
+      title: "CEFR A2 Spoken Interaction & Production",
+      desc: "Builds the ability to communicate during simple, routine tasks requiring a direct exchange of information on familiar activities, handle very short social exchanges, and describe family, living conditions, and past or present work in connected simple terms.",
+    },
+    {
+      title: "CEFR A2 Writing (Notes, Messages & Thanks)",
+      desc: "Develops writing short, simple notes and messages relating to matters of immediate need, plus brief personal letters thanking someone or recounting a recent routine event.",
+    },
+    {
+      title: "Official DELF A2 Exam Pattern & Passing Criteria",
+      desc: "Verified from France Éducation international specifications (checked December 11 & December 20, 2026): DELF A2 carries 100 points across four 25-point sections. Collective papers last roughly 1 hour 40 minutes (Listening ~25 min, Reading 30 min, Writing 45 min), plus an individual Speaking exam of 6 to 8 minutes (with 10 minutes preparation). Passing requires at least 50/100 overall and at least 5/25 in every paper; the diploma is valid for life with no prior DELF A1 requirement.",
+    },
+    {
+      title: "How You Know You Are Ready for B1",
+      desc: "You are ready to move from A2 into B1 intermediate French when you can describe past events and upcoming plans in simple connected sentences, handle everyday errands or directions without scripted hints, and follow the gist of short everyday recordings at natural speed.",
+    },
+  ],
+
+  whyChooseUs: [
+    {
+      title: "Bridges Beginner Words to Real Routine Speech",
+      desc: "Focuses specifically on A2 Waystage independence — handling everyday transactions and past-versus-present exchanges rather than repeating A1 basics.",
+    },
+    {
+      title: "Pan-India Online & Tricity Home Availability",
+      desc: "Join live online classes from any Indian city or match with a home tutor in Chandigarh, Mohali, Panchkula, or Zirakpur.",
+    },
+    {
+      title: "Connected With DELF Coaching & Next Levels",
+      desc: "Continue smoothly into B1 or pair classes with dedicated DELF exam preparation whenever you decide to appear for certification.",
+    },
+  ],
+
+  pricing: {
+    planName: "French A2 Classes — Fee Enquiry",
+    fee: "Contact for Fees",
+    originalFee: "",
+    duration: "Contact for Batch Schedule",
+    includes: [
+      "Live online across India or Tricity home tuition",
+      "Every batch starts with a free trial class",
+      "Aligned with CEFR A2 descriptors & DELF A2 format",
+      "Contact +91 98552 93752 or WhatsApp for current fees",
+    ],
+    discountNote:
+      "Fees depend on format and mode (online or Tricity home tuition). Contact us for exact A2 fees.",
+    pricePageLink: "/contact",
+    pricePageTitle: "Contact Us for Current Fees",
+  },
+
+  tutorCallout: {
+    title: "Teach Elementary & Intermediate French?",
+    description:
+      "Apply to teach French A2 and DELF students live online across India or at home in the Tricity.",
+    buttonText: "Apply as a French Tutor",
+    link: "/services/online-french-tutor-jobs",
+  },
+
+  faq: [
+    {
+      question: "What is the main difference between French A1 and French A2?",
+      answer:
+        "A1 introduces isolated phrases for immediate concrete needs spoken slowly, whereas CEFR A2 enables you to handle direct, routine exchanges about work, shopping, surroundings, and past events in simple connected terms.",
+    },
+    {
+      question: "Do I need a DELF A1 certificate to join A2 classes or take DELF A2?",
+      answer:
+        "No. France Éducation international allows direct registration for DELF A2 without holding DELF A1, and our coordination team helps place you at A2 if you already understand basic A1 French.",
+    },
+    {
+      question: "How is the DELF A2 exam graded and how long is it valid?",
+      answer:
+        "DELF A2 runs ~1 hour 40 minutes for Listening, Reading, and Writing plus 6 to 8 minutes for Speaking (with 10 minutes preparation). You need at least 50/100 overall and 5/25 per paper; the diploma never expires.",
+    },
+    {
+      question: "Do you offer offline classroom batches in Chandigarh or only online and home tuition?",
+      answer:
+        "Inquisitive Mind Academy is an online academy with no walk-in physical centre. You can learn live online from anywhere in India or opt for doorstep home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur.",
+    },
+    {
+      question: "How much do classes cost?",
+      answer:
+        "French A2 fees depend on your format (1-on-1 or batch) and mode (online across India or home tuition in the Tricity). Contact us by phone (+91 98552 93752), WhatsApp, or the Contact page for current fees — every batch starts with a free trial class.",
+    },
+  ],
+
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes", href: "/services/french-a2-classes" },
+    { city: "Chandigarh", center: "Tricity Home Tuition & Online", href: "/services/french-classes-chandigarh" },
+    { city: "Mohali", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-mohali" },
+    { city: "Panchkula & Zirakpur", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-zirakpur" },
+  ],
+
+  relatedServices: [
+    "french-a1-classes",
+    "french-b1-classes",
+    "delf-coaching-chandigarh",
+    "french-classes-chandigarh",
+    "french-b2-classes",
+    "tcf-canada-coaching-chandigarh",
+  ],
+
+  relatedBlogs: [
+    "delf-exam-guide-levels-fees-pattern-results",
+    "french-classes-fees-in-chandigarh-cost-guide",
+  ],
+
+  references: [
+    {
+      title: "CEFR Common Reference Levels: Global Scale (A2 Waystage)",
+      publisher: "Council of Europe (coe.int) — Checked Dec 20, 2026",
+      url: "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    },
+    {
+      title: "DELF Tout Public Structure & Passing Requirements",
+      publisher: "France Éducation international — Checked Dec 11 & Dec 20, 2026",
+      url: "https://www.france-education-international.fr/en/diplome/delf-tout-public",
+    },
+  ],
+
+  finalCta: {
+    title: "Book a Free Trial Class for French A2",
+    description:
+      "Every batch starts with a free trial class. Share whether you want live online sessions across India or home tuition in the Tricity.",
+    buttonText: "Book Free Trial Class",
+    whatsappMsg:
+      "Hi Inquisitive Mind Academy! I want to join French A2 classes and book a free trial class.",
+  },
+
+  seo: {
+    title: "French A2 Classes Online — Elementary CEFR & DELF A2",
+    description:
+      "Elementary French A2 classes based on Council of Europe CEFR A2 & DELF A2 structure. Live online across India & Tricity home tuition with a free trial class.",
+    keywords: [
+      "french a2 classes",
+      "french a2 course",
+      "delf a2 classes online",
+      "delf a2 coaching",
+      "cefr a2 french india",
+    ],
+  },
+},
+
+{
+  slug: "french-b1-classes",
+  category: "student",
+  targetAudience: "For Learners Reaching Independent Intermediate CEFR B1 & DELF B1",
+  ctaType: "enroll",
+  title: "French B1 Classes — Intermediate CEFR Level & DELF B1 Guide",
+  subtitle:
+    "Transition Into Independent French Expression Across Work, Travel & Opinions, Online Across India or at Home in the Tricity.",
+  description:
+    "Intermediate French B1 classes covering Council of Europe B1 descriptors & DELF B1 format. Live online across India, Tricity home tuition, free trial class first.",
+  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
+
+  trustBadges: [
+    "CEFR B1 Threshold",
+    "DELF B1 Format",
+    "Online (India) & Tricity Home",
+    "Free Trial Class",
+  ],
+
+  briefOverview: {
+    summary:
+      "Level B1 (Threshold) marks the entry to the Council of Europe's Independent User band (coe.int, checked December 20, 2026). At B1, learners shift from memorised daily routines to handling unfamiliar situations while travelling, narrating events and hopes, and briefly justifying opinions with reasons. Inquisitive Mind Academy operates purely online with no walk-in office, offering live online French B1 classes across India plus home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur. Every batch begins with a free trial class, and fee details are shared upon enquiry.",
+    highlights: [
+      "Built on Council of Europe CEFR B1 Threshold descriptors for independent communication",
+      "Aligned with official France Éducation international DELF B1 written and speaking structure",
+      "Taught live online across India and at home in Chandigarh, Mohali, Panchkula, and Zirakpur",
+      "Every batch starts with a free trial class; contact us for current B1 fees",
+    ],
+  },
+
+  quickInfo: {
+    mode: "Online (India) & Home Tuition (Tricity)",
+    level: "CEFR B1 (Intermediate / Threshold)",
+    certification: "Prepares for DELF B1 (FEI)",
+  },
+
+  howItWorks: [
+    {
+      step: "01",
+      title: "Share Your Current Level & Target",
+      desc: "Tell us whether you completed A2, are brushing up intermediate French, or targeting DELF B1 / Canada PR preparation next.",
+    },
+    {
+      step: "02",
+      title: "Attend Your Free Trial Class",
+      desc: "Every batch starts with a free trial class so you can see how opinion-building, connected paragraphs, and listening comprehension are taught.",
+    },
+    {
+      step: "03",
+      title: "Practise Independent B1 Skills",
+      desc: "Develop clear understanding of standard work and study topics, write connected texts on familiar subjects, and explain plans and opinions clearly.",
+    },
+    {
+      step: "04",
+      title: "Move Toward B2 or Exam Coaching",
+      desc: "When unscripted interaction and structured reasoning feel steady, step into B2 classes or branch into dedicated DELF, TEF Canada, or TCF Canada coaching.",
+    },
+  ],
+
+  whatsCovered: [
+    {
+      title: "CEFR B1 Listening (Standard Input on Work, School & News)",
+      desc: "Under Council of Europe B1 descriptors (coe.int, checked December 20, 2026), learners understand the main points of clear standard speech on familiar matters regularly met at work, school, or leisure, including the gist of radio or current-affairs clips when delivery is relatively slow and clear.",
+    },
+    {
+      title: "CEFR B1 Reading (Everyday Articles & Personal Narratives)",
+      desc: "Covers understanding texts made mostly of high-frequency everyday or job-related language, along with descriptions of events, feelings, and wishes in personal correspondence.",
+    },
+    {
+      title: "CEFR B1 Spoken Interaction & Unprepared Travel Situations",
+      desc: "Learners practise dealing with most situations likely to arise when travelling in a French-speaking region, entering unprepared into conversations on familiar topics, and connecting phrases to describe dreams, ambitions, and brief explanations for viewpoints.",
+    },
+    {
+      title: "CEFR B1 Writing (Connected Text & Opinion Justifications)",
+      desc: "Trains writing simple connected text on familiar or personal-interest themes, plus personal letters detailing experiences, reactions, and brief reasoning behind choices or plans.",
+    },
+    {
+      title: "Official DELF B1 Exam Pattern & Passing Rule",
+      desc: "Verified against France Éducation international (checked December 11 & December 20, 2026): DELF B1 runs ~1 hour 55 minutes for collective papers (Listening ~25 min, Reading 45 min, Writing 45 min) plus a 15-minute individual Speaking test (with 10 minutes preparation). Each skill carries 25 points (100 total); passing requires 50/100 overall and at least 5/25 per paper. No prerequisite diploma is required, and DELF B1 is valid for life.",
+    },
+    {
+      title: "How You Know You Are Ready for B2",
+      desc: "You are ready for B2 upper-intermediate work when you no longer freeze when a topic shifts outside your daily script, can defend a simple opinion in conversation without switching languages, and write multi-paragraph responses using clear linking words.",
+    },
+  ],
+
+  whyChooseUs: [
+    {
+      title: "Turns Passive Grammar Into Connected Speaking",
+      desc: "Targets the exact Threshold leap from A2 sentences into explaining reasons, telling stories, and staying in French during unfamiliar discussions.",
+    },
+    {
+      title: "Online Pan-India & Tricity Home Options",
+      desc: "Attend live online classes from anywhere in India, or opt for Tricity home tuition across Chandigarh, Mohali, Panchkula, and Zirakpur.",
+    },
+    {
+      title: "Bridge Toward B2, TEF Canada & TCF Canada",
+      desc: "B1 is the essential stepping stone before targeting B2 (NCLC 7 equivalent targets for immigration exams or university prerequisites).",
+    },
+  ],
+
+  pricing: {
+    planName: "French B1 Classes — Fee Enquiry",
+    fee: "Contact for Fees",
+    originalFee: "",
+    duration: "Contact for Batch Schedule",
+    includes: [
+      "Live online across India or Tricity home tuition",
+      "Every batch starts with a free trial class",
+      "Covers CEFR B1 Threshold skills & DELF B1 structure",
+      "Contact +91 98552 93752 or WhatsApp for current fees",
+    ],
+    discountNote:
+      "Fees vary by format (1-on-1 or batch) and online vs Tricity home tuition. Contact us directly for B1 fees.",
+    pricePageLink: "/contact",
+    pricePageTitle: "Contact Us for Current Fees",
+  },
+
+  tutorCallout: {
+    title: "Teach Intermediate & DELF B1 French?",
+    description:
+      "Join Inquisitive Mind Academy as an online or Tricity home French educator for intermediate learners.",
+    buttonText: "Apply as a French Tutor",
+    link: "/services/online-french-tutor-jobs",
+  },
+
+  faq: [
+    {
+      question: "What makes CEFR B1 a turning point for French learners?",
+      answer:
+        "B1 is the first Independent User stage in the Council of Europe CEFR framework. Instead of relying on fixed beginner phrases, you can manage unexpected situations, justify opinions briefly, and read or write connected texts on familiar subjects.",
+    },
+    {
+      question: "Is B1 enough for Canada Express Entry TEF/TCF NCLC 7 points?",
+      answer:
+        "Canadian Express Entry CRS bonus thresholds generally start at NCLC 7 across all four skills, which is widely mapped around upper-intermediate B2 proficiency rather than B1. B1 prepares the core foundation needed before B2 and TEF/TCF exam drills.",
+    },
+    {
+      question: "What is the DELF B1 speaking test format?",
+      answer:
+        "Verified via France Éducation international (checked Dec 11 & Dec 20, 2026): DELF B1 Speaking lasts 15 minutes (with 10 minutes preparation for the third part), graded out of 25 points alongside 75 points for the 1h 55m Listening, Reading, and Writing papers.",
+    },
+    {
+      question: "Where are Inquisitive Mind Academy's classes held?",
+      answer:
+        "We are an online academy with no walk-in office. Classes take place live online across India or via matched home tutors in Chandigarh, Mohali, Panchkula, and Zirakpur.",
+    },
+    {
+      question: "How much do classes cost?",
+      answer:
+        "French B1 fees depend on your class format and learning mode (online across India or Tricity home tuition). Contact us on +91 98552 93752, WhatsApp, or the Contact page for current fees — every batch starts with a free trial class.",
+    },
+  ],
+
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes", href: "/services/french-b1-classes" },
+    { city: "Chandigarh", center: "Tricity Home Tuition & Online", href: "/services/french-classes-chandigarh" },
+    { city: "Mohali", center: "Tricity Home Tuition & Online", href: "/locations/delf-classes-mohali" },
+    { city: "Panchkula & Zirakpur", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-panchkula" },
+  ],
+
+  relatedServices: [
+    "french-a2-classes",
+    "french-b2-classes",
+    "delf-coaching-chandigarh",
+    "tef-canada-coaching-chandigarh",
+    "tcf-canada-coaching-chandigarh",
+    "french-classes-chandigarh",
+  ],
+
+  relatedBlogs: [
+    "delf-exam-guide-levels-fees-pattern-results",
+    "what-is-tef-tcf-exam-comparison-scores-fees",
+  ],
+
+  references: [
+    {
+      title: "CEFR Common Reference Levels: Global Scale (B1 Threshold)",
+      publisher: "Council of Europe (coe.int) — Checked Dec 20, 2026",
+      url: "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    },
+    {
+      title: "DELF Tout Public Structure & Passing Requirements",
+      publisher: "France Éducation international — Checked Dec 11 & Dec 20, 2026",
+      url: "https://www.france-education-international.fr/en/diplome/delf-tout-public",
+    },
+  ],
+
+  finalCta: {
+    title: "Start French B1 With a Free Trial Class",
+    description:
+      "Every batch starts with a free trial class. Learn live online anywhere in India or at home across the Tricity.",
+    buttonText: "Book Free Trial Class",
+    whatsappMsg:
+      "Hi Inquisitive Mind Academy! I want to join French B1 classes and book a free trial class.",
+  },
+
+  seo: {
+    title: "French B1 Classes Online — Intermediate CEFR & DELF B1",
+    description:
+      "Intermediate French B1 classes aligned with Council of Europe CEFR B1 & DELF B1 pattern. Online across India & Tricity home tuition. Free trial class for every batch.",
+    keywords: [
+      "french b1 classes",
+      "delf b1 course",
+      "b1 french online",
+      "delf b1 coaching",
+      "intermediate french classes india",
+    ],
+  },
+},
+
+{
+  slug: "french-b2-classes",
+  category: "student",
+  targetAudience: "For Upper-Intermediate Learners Preparing for CEFR B2 & DELF B2",
+  ctaType: "enroll",
+  title: "French B2 Classes — Upper-Intermediate CEFR & DELF B2 Guide",
+  subtitle:
+    "Develop Fluent Argumentation, Complex Text Comprehension, and DELF B2 Readiness Online Across India or With Tricity Home Tuition.",
+  description:
+    "Upper-intermediate French B2 classes covering Council of Europe B2 descriptors & DELF B2 format. Live online across India, Tricity home tuition, free trial class.",
+  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
+
+  trustBadges: [
+    "CEFR B2 Vantage",
+    "DELF B2 Exam Pattern",
+    "Online (India) & Tricity Home",
+    "Free Trial Class",
+  ],
+
+  briefOverview: {
+    summary:
+      "Level B2 (Vantage) represents upper-intermediate fluency on the Council of Europe CEFR scale (coe.int, checked December 20, 2026). B2 speakers follow complex arguments on concrete and abstract topics, debate pros and cons clearly, and interact with native speakers spontaneously without strain for either person. Inquisitive Mind Academy is an online academy with no walk-in centre, running live online French B2 classes across India alongside doorstep home tuition across Chandigarh, Mohali, Panchkula, and Zirakpur. Every batch starts with a free trial class; contact us for current fees.",
+    highlights: [
+      "Grounded in Council of Europe CEFR B2 Vantage fluency and argumentation benchmarks",
+      "Aligned with official France Éducation international DELF B2 2.5-hour written & 20-min oral structure",
+      "Live online tuition across India plus home tutoring in Chandigarh, Mohali, Panchkula, and Zirakpur",
+      "Every batch starts with a free trial class; contact us for current fee details",
+    ],
+  },
+
+  quickInfo: {
+    mode: "Online (India) & Home Tuition (Tricity)",
+    level: "CEFR B2 (Upper-Intermediate / Vantage)",
+    certification: "Prepares for DELF B2 (FEI)",
+  },
+
+  howItWorks: [
+    {
+      step: "01",
+      title: "Share Your B1 Background & B2 Goal",
+      desc: "Tell us whether you are moving up from B1, preparing for DELF B2 academic/career requirements, or building toward TEF/TCF Canada.",
+    },
+    {
+      step: "02",
+      title: "Join Your Free Trial Class",
+      desc: "Every batch starts with a free trial class so you experience how structured debate, complex reading comprehension, and essay argumentation are coached.",
+    },
+    {
+      step: "03",
+      title: "Master B2 Comprehension & Argumentation",
+      desc: "Practise extended lectures, contemporary articles, formal persuasive writing, and defending reasoned viewpoints spontaneously.",
+    },
+    {
+      step: "04",
+      title: "Step Up to DALF C1 or Dedicated Exam Prep",
+      desc: "When nuanced argumentation feels natural, progress to our combined C1–C2 classes or switch to exam-specific TEF/TCF/DELF coaching.",
+    },
+  ],
+
+  whatsCovered: [
+    {
+      title: "CEFR B2 Listening (Extended Speech & Technical Arguments)",
+      desc: "Per the Council of Europe CEFR descriptors (coe.int, checked December 20, 2026), B2 learners understand extended speech and lectures and follow even complex lines of argument when the topic is reasonably familiar, plus most TV news, current affairs, and standard-dialect films.",
+    },
+    {
+      title: "CEFR B2 Reading (Contemporary Issues & Viewpoint Articles)",
+      desc: "Covers reading articles and reports on contemporary problems in which writers adopt specific attitudes or viewpoints, alongside understanding modern literary prose and technical discussions in your own specialisation.",
+    },
+    {
+      title: "CEFR B2 Spoken Interaction & Debate Fluency",
+      desc: "Learners develop enough fluency and spontaneity to make regular interaction with native speakers practical without strain, taking an active part in discussions while accounting for and sustaining personal views.",
+    },
+    {
+      title: "CEFR B2 Writing (Structured Essays & Reports)",
+      desc: "Trains producing clear, detailed text across a wide range of subjects, writing formal essays or reports that pass on information or give reasons for and against a particular point of view.",
+    },
+    {
+      title: "Official DELF B2 Exam Structure & Scoring",
+      desc: "Verified via France Éducation international (checked December 11 & December 20, 2026): DELF B2 includes 2 hours 30 minutes of collective papers (Listening 30 min, Reading 1 hour, Writing 1 hour) plus a 20-minute individual Speaking test (after 30 minutes preparation). Total is 100 points (25 per section), requiring 50/100 overall and at least 5/25 per paper; the diploma is valid for life.",
+    },
+    {
+      title: "How You Know You Are Ready for C1",
+      desc: "You are ready to move from B2 to C1 when you can read unedited newspapers without frequent dictionary stops, argue both sides of an abstract question smoothly, notice and self-correct your own slips mid-sentence, and sustain structured essays well above short summaries.",
+    },
+  ],
+
+  whyChooseUs: [
+    {
+      title: "Sharpens Debate, Structure & Precision",
+      desc: "Focuses specifically on B2 vantage leap — constructing pros-and-cons arguments and comprehending native-speed media cleanly.",
+    },
+    {
+      title: "Online India-Wide & Home Tuition Across Tricity",
+      desc: "Join live online from anywhere in India or book home tutoring in Chandigarh, Mohali, Panchkula, or Zirakpur.",
+    },
+    {
+      title: "Clear Links to TEF, TCF & DELF Exam Coaching",
+      desc: "Need dedicated mock-test drills for DELF B2 or Express Entry NCLC 7+? Connect straight from B2 classes into our TEF, TCF, or DELF coaching pages.",
+    },
+  ],
+
+  pricing: {
+    planName: "French B2 Classes — Fee Enquiry",
+    fee: "Contact for Fees",
+    originalFee: "",
+    duration: "Contact for Batch Schedule",
+    includes: [
+      "Live online across India or Tricity home tuition",
+      "Every batch starts with a free trial class",
+      "Covers CEFR B2 Vantage skills & DELF B2 structure",
+      "Contact +91 98552 93752 or WhatsApp for current fees",
+    ],
+    discountNote:
+      "Fees depend on class format and online vs Tricity home mode. Contact us for current B2 fees.",
+    pricePageLink: "/contact",
+    pricePageTitle: "Contact Us for Current Fees",
+  },
+
+  tutorCallout: {
+    title: "Teach Upper-Intermediate & B2 French?",
+    description:
+      "Apply to coach advanced-intermediate French students online across India or at home in the Tricity.",
+    buttonText: "Apply as a French Tutor",
+    link: "/services/online-french-tutor-jobs",
+  },
+
+  faq: [
+    {
+      question: "Why is French B2 important for universities and career goals?",
+      answer:
+        "According to France Éducation international, CEFR B2 demonstrates independent command capable of defending viewpoints, following lectures, and writing structured arguments — which commonly aligns with French university admission and upper-intermediate workplace expectations.",
+    },
+    {
+      question: "How long are the written and speaking tests in DELF B2?",
+      answer:
+        "Verified against France Éducation international (checked Dec 11 & Dec 20, 2026): DELF B2 collective papers run 2 hours 30 minutes (Listening 30m, Reading 1h, Writing 1h), and individual Speaking runs 20 minutes preceded by 30 minutes of preparation.",
+    },
+    {
+      question: "How does French B2 connect to TEF Canada and TCF Canada?",
+      answer:
+        "B2 fluency builds the grammar range, speed, and argumentation needed for NCLC 7+ targets on TEF/TCF. For exam-specific scoring charts and module pacing, see our TEF Canada and TCF Canada coaching pages.",
+    },
+    {
+      question: "Do I need a walk-in campus visit to join French B2 classes?",
+      answer:
+        "No. Inquisitive Mind Academy is an online academy with no walk-in office. You attend live online from anywhere in India or arrange doorstep home tuition in Chandigarh, Mohali, Panchkula, or Zirakpur.",
+    },
+    {
+      question: "How much do classes cost?",
+      answer:
+        "French B2 fees depend on format and mode (live online across India or home tuition in the Tricity). Contact us on +91 98552 93752, WhatsApp, or our Contact page for current fees — every batch starts with a free trial class.",
+    },
+  ],
+
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes", href: "/services/french-b2-classes" },
+    { city: "Chandigarh", center: "Tricity Home Tuition & Online", href: "/services/delf-coaching-chandigarh" },
+    { city: "Mohali", center: "Tricity Home Tuition & Online", href: "/locations/delf-classes-mohali" },
+    { city: "Panchkula & Zirakpur", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-panchkula" },
+  ],
+
+  relatedServices: [
+    "french-b1-classes",
+    "french-c1-c2-classes",
+    "delf-coaching-chandigarh",
+    "tef-canada-coaching-chandigarh",
+    "tcf-canada-coaching-chandigarh",
+    "french-classes-chandigarh",
+  ],
+
+  relatedBlogs: [
+    "delf-exam-guide-levels-fees-pattern-results",
+    "tef-canada-exam-guide-registration-fees-score-chart",
+  ],
+
+  references: [
+    {
+      title: "CEFR Common Reference Levels: Global Scale (B2 Vantage)",
+      publisher: "Council of Europe (coe.int) — Checked Dec 20, 2026",
+      url: "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    },
+    {
+      title: "DELF Tout Public Structure & Passing Requirements",
+      publisher: "France Éducation international — Checked Dec 11 & Dec 20, 2026",
+      url: "https://www.france-education-international.fr/en/diplome/delf-tout-public",
+    },
+  ],
+
+  finalCta: {
+    title: "Book a Free Trial Class for French B2",
+    description:
+      "Every batch starts with a free trial class. Join live online across India or with home tuition in the Tricity.",
+    buttonText: "Book Free Trial Class",
+    whatsappMsg:
+      "Hi Inquisitive Mind Academy! I want to join French B2 classes and book a free trial class.",
+  },
+
+  seo: {
+    title: "French B2 Classes — Upper-Intermediate CEFR & DELF B2",
+    description:
+      "French B2 classes covering Council of Europe B2 descriptors & DELF B2 structure. Online across India & Tricity home tuition. Every batch has a free trial class.",
+    keywords: [
+      "french b2 classes",
+      "delf b2 coaching",
+      "b2 french course",
+      "delf b2 preparation online",
+      "upper intermediate french india",
+    ],
+  },
+},
+
+{
+  slug: "french-c1-c2-classes",
+  category: "student",
+  targetAudience: "For Advanced Learners Targeting CEFR C1–C2 & DALF C1 / C2",
+  ctaType: "enroll",
+  title: "French C1 & C2 Classes — Proficient CEFR & DALF Guide",
+  subtitle:
+    "Refine Implicit Comprehension, Academic Synthesis, and Executive Nuance Across CEFR C1 and C2, Online Across India or at Home in the Tricity.",
+  description:
+    "Advanced French C1 & C2 classes covering Council of Europe C1–C2 descriptors & DALF C1/C2 structure. Online across India, Tricity home tutors, free trial class.",
+  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
+
+  trustBadges: [
+    "CEFR C1 & C2 Proficient User",
+    "DALF C1 & C2 Structure",
+    "Online (India) & Tricity Home",
+    "Free Trial Class",
+  ],
+
+  briefOverview: {
+    summary:
+      "Levels C1 (Effective Operational Proficiency) and C2 (Mastery) form the Proficient User band on the Council of Europe CEFR framework (coe.int, checked December 20, 2026). We combine C1 and C2 into a single structured guide because both address learners who already speak French fluently and now focus on implicit meaning, high-level synthesis, and fine stylistic precision rather than basic grammar. Inquisitive Mind Academy is an online academy with no walk-in office, offering live online C1–C2 tuition across India and doorstep home tuition across Chandigarh, Mohali, Panchkula, and Zirakpur. Every batch starts with a free trial class; contact us for current fees.",
+    highlights: [
+      "Covers both Council of Europe CEFR C1 and C2 Proficient User standards in one dedicated guide",
+      "Details official France Éducation international DALF C1 (four-paper) and DALF C2 (two-paper) formats",
+      "Delivered live online across India and at home across Chandigarh, Mohali, Panchkula, and Zirakpur",
+      "Every batch starts with a free trial class; contact us directly for current fees",
+    ],
+  },
+
+  quickInfo: {
+    mode: "Online (India) & Home Tuition (Tricity)",
+    level: "CEFR C1–C2 (Proficient / Mastery)",
+    certification: "Prepares for DALF C1 & C2 (FEI)",
+  },
+
+  howItWorks: [
+    {
+      step: "01",
+      title: "Share Your B2+ Foundation & C1/C2 Objective",
+      desc: "Tell us whether your aim is DALF C1, DALF C2, academic/professional French, or top-band NCLC 9–10+ mastery.",
+    },
+    {
+      step: "02",
+      title: "Start With a Free Trial Class",
+      desc: "Every batch starts with a free trial class so we can align on complex reading synthesis, nuanced oral presentation, and stylistic goals.",
+    },
+    {
+      step: "03",
+      title: "Practise Synthesis, Cohesive Prose & Precision",
+      desc: "Work through demanding authentic texts, implicit tone shifts, structured dossier summaries, and fluent discussions without searching for words.",
+    },
+    {
+      step: "04",
+      title: "Target DALF C1, DALF C2, or Senior Exams",
+      desc: "Confirm readiness for DALF C1/C2 exam papers or pair advanced fluency with our TEF/TCF Canada coaching.",
+    },
+  ],
+
+  whatsCovered: [
+    {
+      title: "CEFR C1 Profile (Effective Operational Proficiency)",
+      desc: "Under Council of Europe descriptors (coe.int, checked December 20, 2026), C1 users understand demanding, longer texts and implicit meaning, express ideas fluently and spontaneously without much obvious searching, use French flexibly across social, academic, and professional settings, and produce clear, well-structured detailed writing using controlled organisational patterns and cohesive devices.",
+    },
+    {
+      title: "CEFR C2 Profile (Mastery & Reconstruction Precision)",
+      desc: "At C2, learners understand virtually everything heard or read with ease, summarise information from different spoken and written sources to reconstruct arguments coherently, and express themselves spontaneously, very fluently, and precisely while differentiating finer shades of meaning even in complex situations.",
+    },
+    {
+      title: "Official DALF C1 Exam Structure & Passing Rule",
+      desc: "Per France Éducation international specifications (checked December 20, 2026): DALF C1 tests four 25-point papers (100 total; 50/100 overall and 5/25 minimum per section). Approximate timings include Listening (~40 min), Reading (50 min on a 1,000–1,100-word text), Writing (2 hours 30 min combining a multi-document synthesis and an argued essay), and Speaking (up to 30 min presentation/discussion after 1 hour preparation).",
+    },
+    {
+      title: "Official DALF C2 Two-Paper Integrated Format",
+      desc: "Unlike DELF A1–C1, DALF C2 integrates skills into two 50-point papers (100 total; passing requires 50/100 overall and at least 10/50 per paper): Compréhension et production orales (30-min presentation and discussion after 1 hour preparation) and Compréhension et production écrites (3 hours 30 min structured writing based on a ~2,000-word file of documents).",
+    },
+    {
+      title: "Moving From B2 to C1, and From C1 to C2",
+      desc: "You are ready for C1 when B2 debate and reading flow comfortably and your focus turns to subtle register, irony, and multi-source synthesis. You step up from C1 to C2 when you no longer plan transitions consciously and want exact lexical nuance across dense ~2,000-word academic or institutional dossiers.",
+    },
+  ],
+
+  whyChooseUs: [
+    {
+      title: "Combined Proficient Track Avoids Thin Redundancy",
+      desc: "Grouping C1 and C2 keeps advanced learners focused on authentic academic, synthesis, and register differences without artificial filler.",
+    },
+    {
+      title: "Live Online India-Wide & Tricity Home Option",
+      desc: "Connect from any city in India or choose home tuition in Chandigarh, Mohali, Panchkula, or Zirakpur.",
+    },
+    {
+      title: "Aligned With Official FEI & CEFR Standards",
+      desc: "Structured directly around official Council of Europe C1–C2 expectations and France Éducation international DALF rules.",
+    },
+  ],
+
+  pricing: {
+    planName: "French C1 & C2 Classes — Fee Enquiry",
+    fee: "Contact for Fees",
+    originalFee: "",
+    duration: "Contact for Batch Schedule",
+    includes: [
+      "Live online across India or Tricity home tuition",
+      "Every batch starts with a free trial class",
+      "Covers CEFR C1–C2 proficiency & DALF exam structure",
+      "Contact +91 98552 93752 or WhatsApp for current fees",
+    ],
+    discountNote:
+      "Fees depend on target level (C1 or C2), format, and mode. Contact us directly for current fees.",
+    pricePageLink: "/contact",
+    pricePageTitle: "Contact Us for Current Fees",
+  },
+
+  tutorCallout: {
+    title: "Teach Advanced C1–C2 / DALF French?",
+    description:
+      "Partner with us to mentor advanced French students online across India or in the Tricity.",
+    buttonText: "Apply as a French Tutor",
+    link: "/services/online-french-tutor-jobs",
+  },
+
+  faq: [
+    {
+      question: "Why are French C1 and C2 combined into one page?",
+      answer:
+        "Both C1 and C2 belong to the Council of Europe's Proficient User tier. Keeping both levels together lets prospective students compare CEFR C1 vs C2 abilities and DALF C1 four-paper vs DALF C2 two-paper structures side by side without thin repetition.",
+    },
+    {
+      question: "How is DALF C2 different in format from DALF C1 and DELF exams?",
+      answer:
+        "While DELF A1–B2 and DALF C1 test Listening, Reading, Writing, and Speaking separately (25 points each, 5/25 floor), DALF C2 merges them into two 50-point integrated papers: Oral Comprehension & Production (30m + 1h prep) and Written Comprehension & Production (3h 30m), each requiring at least 10/50 and 50/100 overall.",
+    },
+    {
+      question: "Can I register directly for DALF C1 or C2 without passing DELF B2?",
+      answer:
+        "Yes. According to France Éducation international rules checked December 11, 2026, each DELF/DALF diploma is independent with no prerequisite certificate required to sit C1 or C2.",
+    },
+    {
+      question: "Are C1 and C2 classes online only?",
+      answer:
+        "Inquisitive Mind Academy is an online academy with no walk-in office. C1 and C2 classes run live online across India, and Tricity learners (Chandigarh, Mohali, Panchkula, Zirakpur) can also enquire about doorstep home tuition.",
+    },
+    {
+      question: "How much do classes cost?",
+      answer:
+        "French C1 and C2 fees depend on your target level, format, and learning mode (live online or home tuition). Contact us on +91 98552 93752, WhatsApp, or our Contact page for current fees — every batch starts with a free trial class.",
+    },
+  ],
+
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes", href: "/services/french-c1-c2-classes" },
+    { city: "Chandigarh", center: "Tricity Home Tuition & Online", href: "/services/delf-coaching-chandigarh" },
+    { city: "Mohali", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-mohali" },
+    { city: "Panchkula & Zirakpur", center: "Tricity Home Tuition & Online", href: "/locations/french-classes-zirakpur" },
+  ],
+
+  relatedServices: [
+    "french-b2-classes",
+    "delf-coaching-chandigarh",
+    "tef-canada-coaching-chandigarh",
+    "tcf-canada-coaching-chandigarh",
+    "french-classes-chandigarh",
+    "french-b1-classes",
+  ],
+
+  relatedBlogs: [
+    "delf-exam-guide-levels-fees-pattern-results",
+    "what-is-tef-tcf-exam-comparison-scores-fees",
+  ],
+
+  references: [
+    {
+      title: "CEFR Common Reference Levels: Global Scale (C1 & C2 Proficient User)",
+      publisher: "Council of Europe (coe.int) — Checked Dec 20, 2026",
+      url: "https://www.coe.int/en/web/common-european-framework-reference-languages/table-1-cefr-3.3-common-reference-levels-global-scale",
+    },
+    {
+      title: "DALF C1 & C2 Examination Format & Passing Thresholds",
+      publisher: "France Éducation international — Checked Dec 11 & Dec 20, 2026",
+      url: "https://www.france-education-international.fr/en/diplome/delf-tout-public",
+    },
+  ],
+
+  finalCta: {
+    title: "Book a Free Trial Class for French C1 or C2",
+    description:
+      "Every batch starts with a free trial class. Connect with us for live online sessions anywhere in India or home tuition in the Tricity.",
+    buttonText: "Book Free Trial Class",
+    whatsappMsg:
+      "Hi Inquisitive Mind Academy! I want to enquire about French C1/C2 classes and a free trial class.",
+  },
+
+  seo: {
+    title: "French C1 & C2 Classes — Advanced CEFR & DALF Guide",
+    description:
+      "French C1 & C2 classes aligned with Council of Europe CEFR C1–C2 & DALF exam structure. Online across India & Tricity home tuition with a free trial class.",
+    keywords: [
+      "dalf exam",
+      "french c1 c2 classes",
+      "dalf c1 preparation",
+      "dalf c2 french india",
+      "advanced french classes online",
+    ],
+  },
+},
+
+{
+  slug: "online-school-tuition",
+  category: "student",
+  targetAudience: "For Class 1–12 Students Across All Boards (Online Across India & Tricity Home)",
+  ctaType: "enroll",
+  title: "Online School Tuition for Class 1–12 — All Boards Across India",
+  subtitle:
+    "Live Online School Tuition Across India With Tricity Home Tuition, Weekly Parent WhatsApp Updates, and a Free Trial Class for Every Batch.",
+  description:
+    "Online school tuition for Class 1 to 12 across CBSE, ICSE and state boards in India, plus Tricity home tuition. Weekly WhatsApp parent updates & a free trial class.",
+  coverImage: "/services/online-maths-tutor/cover.webp",
+
+  trustBadges: [
+    "Class 1–12, All Boards",
+    "Online Across India & Tricity Home",
+    "Weekly WhatsApp Parent Updates",
+    "Free Trial Class",
+  ],
+
+  briefOverview: {
+    summary:
+      "Inquisitive Mind Academy is an online academy with no walk-in office, supporting students from Class 1 to Class 12 across all school boards (CBSE, ICSE, and state boards) through live online classes across India and doorstep home tuition across the Tricity (Chandigarh, Mohali, Panchkula, and Zirakpur). Parents stay informed through weekly progress updates on WhatsApp covering class progress, and every batch starts with a free trial class. Contact us directly for current fee details based on your class, subject, and learning mode.",
+    highlights: [
+      "Covers all classes from Class 1 to 12 across CBSE, ICSE, and state boards",
+      "Live online tuition anywhere in India, plus home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur",
+      "Parents receive weekly progress updates via WhatsApp",
+      "Every batch starts with a free trial class; contact us for current fees",
+    ],
+  },
+
+  quickInfo: {
+    mode: "Online (India) & Home Tuition (Tricity)",
+    level: "Class 1–12 (All Boards)",
+    certification: "Weekly WhatsApp Parent Updates",
+  },
+
+  howItWorks: [
+    {
+      step: "01",
+      title: "Share Class, Board & Learning Mode",
+      desc: "Tell us your child's class (Class 1–12), school board (CBSE, ICSE, or state board), preferred timings, and whether you want live online tuition or Tricity home tuition.",
+    },
+    {
+      step: "02",
+      title: "Attend a Free Trial Class",
+      desc: "Every batch starts with a free trial class so both parent and student can experience the live teaching style before confirming.",
+    },
+    {
+      step: "03",
+      title: "Learn Regularly & Track Weekly Updates",
+      desc: "Continue live online lessons across India or home sessions in the Tricity, with weekly progress updates sent to parents on WhatsApp.",
+    },
+  ],
+
+  whatsCovered: [
+    {
+      title: "Classes 1–12 Across All School Boards",
+      desc: "We support learners from Class 1 through Class 12 across CBSE, ICSE, and state boards, matching each student's school pace and grade expectations.",
+    },
+    {
+      title: "Confirmed Core Tuition Subjects",
+      desc: "Our existing specialist pages cover Mathematics (including Class 9–10 and Class 12 board prep), Science (Class 6–12 Physics, Chemistry, and Biology in Chandigarh/online tracks), Spoken English, and French school curricula.",
+    },
+    {
+      title: "Dedicated Specialist Maths & Board Pages",
+      desc: "Looking specifically for Mathematics support? Explore our Online Maths Tutor hub, Class 9–10 Maths page, and Class 12 Maths page for board-focused coaching details.",
+    },
+    {
+      title: "Weekly WhatsApp Updates for Parents",
+      desc: "Parents receive weekly WhatsApp progress updates so you stay connected to what your child is covering without chasing the tutor.",
+    },
+  ],
+
+  whyChooseUs: [
+    {
+      title: "Online Across India, Home Tuition in Tricity",
+      desc: "As an online academy with no walk-in branch, students anywhere in India learn live online while Chandigarh, Mohali, Panchkula, and Zirakpur families can choose home tuition.",
+    },
+    {
+      title: "Transparent Parent Communication",
+      desc: "Weekly progress updates on WhatsApp keep parents consistently in the loop across Classes 1 to 12.",
+    },
+    {
+      title: "Every Batch Starts With a Free Trial Class",
+      desc: "Check teaching clarity and syllabus alignment in a free trial class before deciding on regular sessions.",
+    },
+  ],
+
+  pricing: {
+    planName: "Online School Tuition — Fee Enquiry",
+    fee: "Contact for Fees",
+    originalFee: "",
+    duration: "Contact for Batch Schedule",
+    includes: [
+      "Class 1–12 across CBSE, ICSE & state boards",
+      "Online classes across India & Tricity home tuition",
+      "Weekly WhatsApp progress updates for parents",
+      "Every batch starts with a free trial class",
+    ],
+    discountNote:
+      "Fees depend on the class, subject, and learning mode (live online or home tuition in the Tricity). Contact us for current fees.",
+    pricePageLink: "/contact",
+    pricePageTitle: "Contact Us for Current Fees",
+  },
+
+  tutorCallout: {
+    title: "Teach Class 1–12 School Subjects?",
+    description:
+      "Apply to teach school students live online across India or via home tuition in the Tricity.",
+    buttonText: "Apply as a Tutor",
+    link: "/services/online-tutor-jobs",
+  },
+
+  faq: [
+    {
+      question: "Which classes and school boards do you support?",
+      answer:
+        "We cover all school grades from Class 1 to Class 12 across all boards, including CBSE, ICSE, and state boards.",
+    },
+    {
+      question: "How are parents updated about their child's progress?",
+      answer:
+        "Progress is reported to parents through weekly WhatsApp updates so you stay informed regularly.",
+    },
+    {
+      question: "Where is tuition available — online or at home?",
+      answer:
+        "Inquisitive Mind Academy is an online academy with no walk-in office. Online classes are available across India, and doorstep home tuition is available across the Tricity (Chandigarh, Mohali, Panchkula, and Zirakpur).",
+    },
+    {
+      question: "Where can I find specific Class 9–10 or Class 12 Maths pages?",
+      answer:
+        "Visit our dedicated Online Maths Tutor (Class 6–12), Class 9 & 10 Online Maths Tuition, and Class 12 Online Maths Tuition pages, or explore our Chandigarh, Mohali, and Panchkula home tuition pages.",
+    },
+    {
+      question: "How much do classes cost?",
+      answer:
+        "School tuition fees depend on your class, subject, and learning mode (online across India or home tuition in the Tricity). Contact us on +91 98552 93752, WhatsApp, or the Contact page for current fees — every batch starts with a free trial class.",
+    },
+  ],
+
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes (Class 1–12)", href: "/services/online-school-tuition" },
+    { city: "Chandigarh", center: "Home Tutor Chandigarh", href: "/services/home-tutor-chandigarh" },
+    { city: "Mohali", center: "Home Tuition Mohali", href: "/locations/home-tuition-mohali" },
+    { city: "Panchkula & Zirakpur", center: "Home Tuition Panchkula & Tricity", href: "/locations/home-tuition-panchkula" },
+  ],
+
+  relatedServices: [
+    "online-maths-tutor",
+    "online-maths-tuition-class-10",
+    "online-maths-tuition-class-12",
+    "home-tutor-chandigarh",
+    "maths-science-tutor-chandigarh",
+    "spoken-english-classes-chandigarh",
+  ],
+
+  relatedBlogs: [
+    "home-tuition-fees-in-chandigarh-cost-guide",
+    "best-online-maths-tutor-in-india-how-to-choose",
+  ],
+
+  finalCta: {
+    title: "Book a Free Trial Class for Class 1–12 Tuition",
+    description:
+      "Every batch starts with a free trial class, with weekly WhatsApp progress updates for parents. Available online across India and at home in the Tricity.",
+    buttonText: "Book Free Trial Class",
+    whatsappMsg:
+      "Hi Inquisitive Mind Academy! I want to enquire about Class 1–12 school tuition and book a free trial class.",
+  },
+
+  seo: {
+    title: "Online School Tuition Class 1–12 — All Boards India",
+    description:
+      "Online school tuition for Class 1–12 (CBSE, ICSE & state boards) across India plus Tricity home tuition. Weekly WhatsApp updates & free trial class for every batch.",
+    keywords: [
+      "online school tuition",
+      "online tuition class 1 to 12",
+      "cbse online tuition india",
+      "icse online tuition",
+      "school tuition online",
+    ],
+  },
+},
 ];
 
 

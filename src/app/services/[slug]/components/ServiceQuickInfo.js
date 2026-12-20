@@ -36,8 +36,7 @@ export default function ServiceQuickInfo({ service }) {
       value: info.certification,
       color: "text-indigo-500",
     },
-   
-  ];
+  ].filter((item) => Boolean(item.value));
 
   return (
     <section className="py-8 bg-white/60 border-y border-slate-100">

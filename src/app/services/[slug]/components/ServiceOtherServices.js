@@ -15,7 +15,16 @@ export default function ServiceOtherServices({ currentSlug }) {
     (s) => s.slug !== currentSlug && isTeacherEntity(s) === currentIsTeacher
   );
   const subjectMatched = sameAudience.filter((s) => isFrenchEntity(s) === currentIsFrench);
-  const otherServices = subjectMatched.length > 0 ? subjectMatched : sameAudience;
+  const baseServices = subjectMatched.length > 0 ? subjectMatched : sameAudience;
+  const preferredOrder = currentService?.relatedServices || [];
+  const otherServices = [...baseServices].sort((a, b) => {
+    const ia = preferredOrder.indexOf(a.slug);
+    const ib = preferredOrder.indexOf(b.slug);
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return 0;
+  });
 
   if (!otherServices.length) return null;
 

@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react'
+import React from 'react'
 import Link from 'next/link'
 import StudentOnboarding from './components/StudentOnboarding'
 import { getSiteUrl } from '@/lib/siteUrl'
@@ -213,9 +213,9 @@ export default function page() {
         </header>
 
         {/* Client Onboarding Multi-Step Form Component */}
-        <Suspense fallback={null}>
+        <div className="min-h-[820px] sm:min-h-[700px]">
           <StudentOnboarding />
-        </Suspense>
+        </div>
 
         {/* Process Steps */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">

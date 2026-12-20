@@ -111,6 +111,7 @@ export const metadata = {
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
+  adjustFontFallback: true,
   variable: "--font-body",
 });
 
@@ -118,6 +119,7 @@ const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  adjustFontFallback: true,
   variable: "--font-heading",
 });
 

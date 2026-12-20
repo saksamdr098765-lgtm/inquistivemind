@@ -5,8 +5,26 @@ import { motion, useInView } from "framer-motion";
 import CountUp from "react-countup";
 import Link from "next/link";
 
-// Unverified student video stories and /students/*.mp4 assets were moved out of public/.
-const stories = [];
+const stories = [
+  {
+    name: "Mansi Sharma",
+    result: "B1 → C1 in 6 Months",
+    video: "/students/anjali.mp4",
+    thumbnail: "/students/anjali.jpg",
+  },
+  {
+    name: "Ishika",
+    result: "IELTS 7.5 Score",
+    video: "/students/rahul.mp4",
+    thumbnail: "/students/rahul.jpg",
+  },
+  {
+    name: "Ishita Dutt Sharma",
+    result: "Fluent Conversation Level",
+    video: "/students/sofia.mp4",
+    thumbnail: "/students/sofia.jpg",
+  },
+];
 
 const stats = [
   {
@@ -172,9 +190,15 @@ export default function SuccessStories() {
               ×
             </button>
 
-            <div className="p-6 text-center text-sm text-slate-300">
-              Preview unavailable.
-            </div>
+            <video
+              controls
+              autoPlay
+              playsInline
+              className="w-full aspect-[9/16] object-cover bg-black"
+            >
+              <source src={activeVideo.video} type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
           </div>
         </div>
       )}

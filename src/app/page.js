@@ -6,6 +6,7 @@ const HowItWorksSection = dynamic(() => import("./Components/home/HowItWorksSect
 const BentoFeaturesSection = dynamic(() => import("./Components/home/BentoFeaturesSection"));
 const InteractiveRoadmapBuilder = dynamic(() => import("./Components/home/InteractiveRoadmapBuilder"));
 const DualCtaSplitSection = dynamic(() => import("./Components/home/DualCtaSplitSection"));
+const TestimonialsSection = dynamic(() => import("./Components/home/TestimonialsSection"));
 const FaqSection = dynamic(() => import("./Components/home/FaqSection"));
 const FinalCtaBanner = dynamic(() => import("./Components/home/FinalCtaBanner"));
 
@@ -126,8 +127,8 @@ export default function Home() {
       {/* 6. Dual CTA Split Section ("Become a Student" & "Become a Tutor") */}
       <DualCtaSplitSection />
 
-      {/* 7. Testimonials hidden until genuine verified student consent & results are confirmed */}
-      {/* <TestimonialsSection /> */}
+      {/* 7. Student Video Stories Section (Restored per client confirmation) */}
+      <TestimonialsSection />
 
       {/* 8. Accessible FAQ Accordion */}
       <FaqSection />

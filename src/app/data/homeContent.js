@@ -315,13 +315,47 @@ export const HOME_CONTENT = {
   },
 
   /* -------------------------------------------------------------------------- */
-  /* 7. VIDEO TESTIMONIALS (Hidden pending client verification & consent)       */
+  /* 7. VIDEO TESTIMONIALS                                                     */
   /* -------------------------------------------------------------------------- */
   testimonials: {
     eyebrow: "STUDENT EXPERIENCES",
-    title: "Student Stories.",
-    subtitle: "",
-    videoStories: [],
+    title: "Watch Student Stories.",
+    subtitle: "Click any student story to watch their video.",
+    videoStories: [
+      {
+        id: "vid-1",
+        name: "Mansi Sharma",
+        role: "TEF Canada Candidate",
+        result: "B1 → C1 in 6 Months",
+        course: "DELF B2 & TEF Canada",
+        video: "/students/anjali.mp4",
+        thumbnail: "/students/anjali.jpg",
+        quote: "Scored CLB 7 on my first attempt with Sakshi ma'am's speaking drills.",
+        location: "Chandigarh",
+      },
+      {
+        id: "vid-2",
+        name: "Ishika",
+        role: "Study Abroad Candidate",
+        result: "IELTS 7.5 Band Score",
+        course: "IELTS Academic Preparation",
+        video: "/students/rahul.mp4",
+        thumbnail: "/students/rahul.jpg",
+        quote: "My band score jumped from 6.0 to 7.5 in just 8 weeks of mentoring.",
+        location: "Mohali",
+      },
+      {
+        id: "vid-3",
+        name: "Ishita Dutt Sharma",
+        role: "Language Immersion Student",
+        result: "Fluent Conversation Level",
+        course: "Conversational French",
+        video: "/students/sofia.mp4",
+        thumbnail: "/students/sofia.jpg",
+        quote: "Interactive discussions gave me the freedom to speak without translating.",
+        location: "Panchkula",
+      },
+    ],
   },
 
   /* -------------------------------------------------------------------------- */

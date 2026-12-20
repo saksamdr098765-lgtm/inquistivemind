@@ -63,7 +63,7 @@ export default function BlogHero({ blog }) {
             {blog.author?.image ? (
               <Image
                 src={blog.author.image}
-                alt={blog.author.name || "Author"}
+                alt={blog.author.name || "Inquisitive Mind Academy logo"}
                 width={56}
                 height={56}
                 className="h-12 w-12 sm:h-14 sm:w-14 rounded-full object-cover object-top ring-2 ring-amber-400/60 shadow-md shrink-0"
@@ -132,6 +132,7 @@ export default function BlogHero({ blog }) {
               width={1600}
               height={900}
               priority
+              sizes="(max-width: 1024px) 100vw, 80vw"
               className="w-full h-auto max-h-[500px] sm:max-h-[600px] object-contain transition-transform duration-700 hover:scale-102"
             />
           </div>

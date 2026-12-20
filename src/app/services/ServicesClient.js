@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -94,44 +95,24 @@ export default function ServicesClient({ services = [] }) {
       <section className="relative pt-12 pb-10 sm:pt-16 sm:pb-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-amber-50/90 px-4 py-1.5 text-xs font-bold text-amber-900 shadow-xs backdrop-blur"
-            >
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-amber-50/90 px-4 py-1.5 text-xs font-bold text-amber-900 shadow-xs backdrop-blur">
               <FiZap className="text-amber-600 fill-amber-400" />
               <span>World-Class Educational & Career Services</span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.15]"
-            >
+            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl leading-[1.15]">
               Master French with Experts.{" "}
               <span className="bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 bg-clip-text text-transparent block sm:inline">
                 Build a Global Career.
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-5 text-sm sm:text-lg text-slate-600 leading-relaxed"
-            >
+            <p className="mt-5 text-sm sm:text-lg text-slate-600 leading-relaxed">
               From TEF Canada & DELF exam preparation to private 1-on-1 tutoring and French teacher job placement, discover structured learning solutions tailored for students and educators.
-            </motion.p>
+            </p>
 
             {/* Quick Metrics Ticker */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-bold text-slate-700"
-            >
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm font-bold text-slate-700">
               <div className="flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-xs border border-slate-200/80">
                 <FiCheckCircle className="text-emerald-500" />
                 <span>Exam-Format Practice</span>
@@ -144,7 +125,7 @@ export default function ServicesClient({ services = [] }) {
                 <FiStar className="text-amber-500 fill-amber-400" />
                 <span>Trial Class Available</span>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -203,9 +184,13 @@ export default function ServicesClient({ services = [] }) {
               {/* Featured Image with Object Contain */}
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-amber-200/80 bg-white p-3 shadow-md flex items-center justify-center">
-                  <img
+                  <Image
                     src={featuredService.coverImage}
                     alt={featuredService.title}
+                    width={700}
+                    height={450}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
                     className="w-full h-auto max-h-64 sm:max-h-72 object-contain rounded-xl transition-transform duration-500 hover:scale-103"
                   />
                 </div>
@@ -373,9 +358,13 @@ export default function ServicesClient({ services = [] }) {
                   <div>
                     {/* Image Box with Object Contain */}
                     <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-amber-500/5 via-slate-900/5 to-sky-500/5 p-3 flex items-center justify-center border-b border-slate-100">
-                      <img
+                      <Image
                         src={service.coverImage}
                         alt={service.title}
+                        width={600}
+                        height={380}
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 33vw"
                         className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
 

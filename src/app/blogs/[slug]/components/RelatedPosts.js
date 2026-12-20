@@ -37,6 +37,8 @@ export default function RelatedPosts({ blogs = [] }) {
                   alt={blog.title}
                   width={700}
                   height={450}
+                  loading="lazy"
+                  sizes="(max-width: 640px) 112px, (max-width: 1024px) 176px, 33vw"
                   className="aspect-square sm:aspect-[16/10] lg:aspect-[16/10] h-full w-full object-contain transition-transform duration-700 group-hover:scale-105"
                 />
 

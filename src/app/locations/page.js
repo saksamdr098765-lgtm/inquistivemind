@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { locations } from "@/app/data/locations";
 import SITE_CONFIG from "@/app/siteConfig";
 import { FiMapPin, FiPhone, FiClock, FiArrowRight, FiCheckCircle } from "react-icons/fi";
@@ -106,9 +107,12 @@ export default function LocationsPage() {
               >
                 {/* Image & Badge */}
                 <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-slate-900/5 p-2 flex items-center justify-center">
-                  <img
+                  <Image
                     src={loc.coverImage}
                     alt={loc.title}
+                    width={700}
+                    height={420}
+                    sizes="(max-width: 768px) 100vw, 50vw"
                     className="h-full w-full object-contain transition-transform duration-500 hover:scale-105"
                   />
                   <div className="absolute top-4 left-4 rounded-full bg-yellow-500 px-3.5 py-1 text-xs font-bold text-slate-950 shadow-md">

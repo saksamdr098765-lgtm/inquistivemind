@@ -77,6 +77,7 @@ export default function Hero({ location }) {
                   width={800}
                   height={450}
                   priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   className="aspect-[16/10] w-full object-contain transition-transform duration-500 hover:scale-102"
                 />
               </div>

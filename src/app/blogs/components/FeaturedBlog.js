@@ -43,6 +43,7 @@ export default function FeaturedBlog({ blog }) {
                 alt={blog.title}
                 fill
                 priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain transition-transform duration-700 group-hover:scale-105"
               />
 

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import SITE_CONFIG from "@/app/siteConfig";
 import { FaWhatsapp } from "react-icons/fa";
@@ -87,9 +88,13 @@ export default function Hero({ service }) {
           {/* Right Cover Image */}
           <div className="lg:col-span-5 flex items-center justify-center">
             <div className="w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-900/5 p-2 sm:p-3 shadow-xl shadow-yellow-500/5 flex items-center justify-center">
-              <img
+              <Image
                 src={service.coverImage}
-                alt={service.title}
+                alt={`${service.title} overview`}
+                width={800}
+                height={500}
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 className="w-full h-auto max-h-[440px] object-contain rounded-2xl"
               />
             </div>

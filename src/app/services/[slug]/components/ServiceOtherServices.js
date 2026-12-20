@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { services } from "@/app/data/services";
 import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
@@ -56,9 +57,13 @@ export default function ServiceOtherServices({ currentSlug }) {
               >
                 <div>
                   <div className="relative h-48 w-full overflow-hidden bg-slate-900/5 p-1.5 flex items-center justify-center">
-                    <img
+                    <Image
                       src={item.coverImage}
                       alt={item.title}
+                      width={600}
+                      height={380}
+                      loading="lazy"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute top-3 left-3">

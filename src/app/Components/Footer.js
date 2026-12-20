@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   FaPhoneAlt,
@@ -139,10 +140,12 @@ export default function Footer() {
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-3">
-                <img
+                <Image
                   src="/icon1.png"
+                  width={44}
+                  height={44}
                   className="h-11 w-11 shrink-0 object-contain rounded-xl border border-yellow-200 shadow-2xs"
-                  alt="Inquisitive Mind Academy Logo"
+                  alt="Inquisitive Mind Academy logo"
                 />
                 <div>
                   <h3 className="text-base sm:text-lg font-black text-slate-950 tracking-tight leading-tight">

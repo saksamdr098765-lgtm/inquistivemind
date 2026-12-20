@@ -1,13 +1,13 @@
+import dynamic from "next/dynamic";
 import HomeHero from "./Components/home/HomeHero";
-import HowItWorksSection from "./Components/home/HowItWorksSection";
-import BentoFeaturesSection from "./Components/home/BentoFeaturesSection";
-import InteractiveRoadmapBuilder from "./Components/home/InteractiveRoadmapBuilder";
-import DualCtaSplitSection from "./Components/home/DualCtaSplitSection";
-// TestimonialsSection hidden pending verified student consent & documented results (Batch 4)
-// import TestimonialsSection from "./Components/home/TestimonialsSection";
-import FaqSection from "./Components/home/FaqSection";
-import FinalCtaBanner from "./Components/home/FinalCtaBanner";
 import HOME_CONTENT from "./data/homeContent";
+
+const HowItWorksSection = dynamic(() => import("./Components/home/HowItWorksSection"));
+const BentoFeaturesSection = dynamic(() => import("./Components/home/BentoFeaturesSection"));
+const InteractiveRoadmapBuilder = dynamic(() => import("./Components/home/InteractiveRoadmapBuilder"));
+const DualCtaSplitSection = dynamic(() => import("./Components/home/DualCtaSplitSection"));
+const FaqSection = dynamic(() => import("./Components/home/FaqSection"));
+const FinalCtaBanner = dynamic(() => import("./Components/home/FinalCtaBanner"));
 
 export const metadata = {
   metadataBase: new URL("https://www.inquistivemindacademy.com"),

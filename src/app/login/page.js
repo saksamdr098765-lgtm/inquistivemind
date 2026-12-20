@@ -119,7 +119,7 @@ export default function LoginPage() {
 
               <img
                 src="/icon1.png"
-                alt="IMA"
+                alt="Inquisitive Mind Academy logo"
                 className="mx-auto h-16 sm:h-20 w-16 sm:w-20 object-contain drop-shadow-xs"
               />
 

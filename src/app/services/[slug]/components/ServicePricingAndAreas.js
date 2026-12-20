@@ -123,6 +123,7 @@ export default function ServicePricingAndAreas({ service }) {
                       src={item.coverImage}
                       alt={item.title}
                       fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-contain transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute top-2.5 left-2.5 rounded-full bg-yellow-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow-xs">

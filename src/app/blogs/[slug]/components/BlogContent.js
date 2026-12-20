@@ -69,7 +69,7 @@ export default function BlogContent({ content, tags, author, reviewedBy }) {
                 <div className="overflow-hidden rounded-xl shadow-xl ring-1 ring-amber-200/60 sm:rounded-3xl bg-slate-900/5 p-1 sm:p-2 flex items-center justify-center">
                   <Image
                     src={block.src}
-                    alt={block.alt || "Article Image"}
+                    alt={block.alt || "Learning guide illustration"}
                     width={1400}
                     height={800}
                     className="h-auto w-full max-h-[600px] object-contain transition-transform duration-500 hover:scale-103"
@@ -153,7 +153,7 @@ export default function BlogContent({ content, tags, author, reviewedBy }) {
             {author.image ? (
               <Image
                 src={author.image}
-                alt={author.name || "Author"}
+                alt={author.name || "Inquisitive Mind Academy logo"}
                 width={64}
                 height={64}
                 className="h-14 w-14 sm:h-16 sm:w-16 rounded-full object-cover object-top ring-2 ring-amber-400/80 shadow-md shrink-0"

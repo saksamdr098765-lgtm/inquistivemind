@@ -155,9 +155,9 @@ export const services = [
           "We focus on small batch sizes, DELF/DALF-trained faculty, and a clear level-by-level curriculum (A1 to C2), with both home and online options — so you get personal attention rather than a large, generic classroom.",
       },
       {
-        question: "What are the French classes fees in Chandigarh?",
+        question: "How much do classes cost?",
         answer:
-          "Fees depend on the mode you choose — online group batches are the most affordable, while 1-on-1 online or home tuition sessions cost more. See our full fees guide for a detailed breakdown by mode and level.",
+          "French class fees depend on your level, batch format (1-on-1 or small group), and mode (live online across India or home tuition in the Tricity). Contact us for current fees — every batch starts with a free trial class.",
       },
       {
         question: "Do you offer French classes in Chandigarh Sector 36 or nearby sectors?",
@@ -384,6 +384,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         answer:
           "Both are equally valid and IRCC-recognized. TCF Canada's progressive A1–C2 format tends to suit beginners, while TEF Canada's fixed-difficulty format tends to suit stronger candidates. We can help you decide based on a quick assessment.",
       },
+      {
+        question: "How much do classes cost?",
+        answer:
+          "TCF Canada coaching fees depend on the class format and learning mode. Contact us for current fees — every batch starts with a free trial class.",
+      },
     ],
 
     areasWeServe: [
@@ -574,6 +579,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         question: "Where can I take the TEF exam in Chandigarh?",
         answer:
           "TEF Canada is conducted through Alliance Française Chandigarh and other CCIP-authorized centers in the Tricity region. We guide students through registration and exam-date selection as part of our coaching.",
+      },
+      {
+        question: "How much do classes cost?",
+        answer:
+          "TEF Canada coaching fees depend on the class format and learning mode. Contact us for current fees — every batch starts with a free trial class.",
       },
     ],
 
@@ -791,6 +801,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         answer:
           `Inquisitive Mind Academy is an online academy offering 100% live interactive classes across India and worldwide, plus 1-on-1 home tutoring across the Tricity region (Chandigarh, Mohali, Panchkula, and Zirakpur). We do not operate a walk-in office or physical center. Call or WhatsApp ${SITE_CONFIG.phone} for batch timings and home tutoring consultations.`,
       },
+      {
+        question: "How much do classes cost?",
+        answer:
+          "DELF coaching fees depend on your target level (A1–B2), class format, and learning mode. Contact us for current fees — every batch starts with a free trial class.",
+      },
     ],
 
     areasWeServe: [
@@ -822,8 +837,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "DELF Coaching in Chandigarh & Online (A1–B2) | Demo",
-      // 51 characters
+      title: "DELF Coaching Chandigarh & Online (A1–B2) | Free Trial",
+      // 54 characters
       description:
         "Join DELF A1, A2, B1 and B2 coaching in Chandigarh and live online with mock tests, speaking practice, and a free level check before you enrol.",
       // 144 characters
@@ -973,9 +988,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         "Start with your child's class, subject and the specific problem, such as weak basics or board exam revision. Then ask for a tutor who teaches that class, attend a trial class, and judge by how clearly the tutor explains and how your child responds. We handle the matching and the profile check, so you only evaluate one or two good fits.",
     },
     {
-      question: "How much does a home tutor cost in Chandigarh?",
+      question: "How much do classes cost?",
       answer:
-        "There is no single rate. Fees depend on the class, subject, tutor experience, home or online mode and how many sessions you take each week, and senior classes and specialist subjects usually cost more than primary classes. Our home tuition fees guide shows how to estimate a monthly figure.",
+        "Home tuition fees depend on the class, subject, and learning mode (home tuition in the Tricity or live online classes). Contact us for current fees — every batch starts with a free trial class.",
     },
     {
       question: "Is home tuition better than coaching classes?",
@@ -1049,8 +1064,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     title: "Home Tutor in Chandigarh | Inquisitive Mind Academy",
     // 51 characters
     description:
-      "Find a home tutor in Chandigarh for Class 1–12, spoken English and French. Share your needs, get matched, and start with a trial class.",
-    // 135 characters
+      "Find a home tutor in Chandigarh for Class 1–12, spoken English and French. Share your needs, get matched, and start with a free trial class.",
+    // 140 characters
     keywords: [
       "home tutor in Chandigarh",
       "home tuition in Chandigarh",
@@ -1214,9 +1229,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         "Look for a class where you speak for most of the session, get corrected immediately, and are taught at your own level. Attend a demo class before committing, and judge by how much you spoke, not by how much you listened.",
     },
     {
-      question: "What is the fee for a spoken English course in Chandigarh?",
+      question: "How much do classes cost?",
       answer:
-        "Fees depend on your level, whether you choose online or home sessions, and whether you take 1-on-1 or small-group classes. Contact us with your level and timings for a fee plan.",
+        "Spoken English fees depend on your level, format (1-on-1 or small group), and mode (live online or Tricity home sessions). Contact us for current fees — every batch starts with a free trial class.",
     },
     {
       question: "Can adults learn spoken English from scratch?",
@@ -1280,8 +1295,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     title: "Spoken English Classes in Chandigarh — Online & Home",
     // 52 characters
     description:
-      "Build daily speaking fluency with Spoken English classes in Chandigarh, live online or via home tutors for students and professionals. Book a demo class.",
-    // 152 characters
+      "Build daily fluency with Spoken English classes in Chandigarh, live online or at home for students and professionals. Book a free trial class.",
+    // 143 characters
     keywords: [
       "spoken English classes in Chandigarh",
       "spoken English classes near me",
@@ -1469,9 +1484,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         "Yes. We match tutors across Chandigarh, Mohali and Panchkula, and offer live online tuition where no nearby tutor is available.",
     },
     {
-      question: "What is the fee for a maths or science tutor?",
+      question: "How much do classes cost?",
       answer:
-        "It depends on the class, subject, mode and sessions per week, with senior classes and board preparation usually costing more. Contact us for a fee plan, or use the formula in our home tuition fees guide to estimate it.",
+        "Maths and Science tuition fees depend on the class, subject, and learning mode (home tuition or live online). Contact us for current fees — every batch starts with a free trial class.",
     },
   ],
 
@@ -1506,8 +1521,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       title: "Maths & Science Tutor Chandigarh | Inquisitive Mind Academy",
       // 59 characters
       description:
-        "Maths, Physics, Chemistry and Biology tutors in Chandigarh for Class 6–12. Home or online 1-on-1 tuition matched to your board, with a trial class.",
-      // 146 characters
+        "Maths, Physics, Chemistry and Biology tutors in Chandigarh for Class 6–12. Home or online 1-on-1 tuition matched to your board, with a free trial class.",
+      // 151 characters
       keywords: [
         "maths tuition in Chandigarh",
         "maths tutor in Chandigarh",
@@ -1667,9 +1682,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
           "There is no single best tutor. The best one is the one who teaches your child's board and class, explains clearly, finds the real gap in a trial class and gives regular practice. Our guide to choosing an online maths tutor lists seven checks to use.",
       },
       {
-        question: "How much does an online maths tutor cost?",
+        question: "How much do classes cost?",
         answer:
-          "Fees depend on the class level, whether you choose 1-on-1 or a small group, and how many sessions you take each week. Senior classes and board preparation usually cost more than middle school. Contact us for a fee plan or use the formula in our fees guide.",
+          "Online maths tuition fees depend on the class level, format (1-on-1 or small group), and learning mode. Contact us for current fees — every batch starts with a free trial class.",
       },
       {
         question: "Can I find a maths tutor near me who also teaches online?",
@@ -1735,8 +1750,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       title: "Online Maths Tutor India (Class 6–12) — Live 1-on-1",
       // 51 characters
       description:
-        "Hire an online maths tutor for Class 6–12 across India. Live 1-on-1 lessons matched to CBSE, ICSE or state boards, weak-chapter focus & trial class first.",
-      // 154 characters
+        "Hire an online maths tutor for Class 6–12 across India. Live 1-on-1 lessons matched to CBSE, ICSE or state boards, weak-chapter focus & free trial class.",
+      // 153 characters
       keywords: [
         "online maths tutor",
         "online maths teacher",
@@ -1938,6 +1953,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         answer:
           "Yes. The tutor can solve on a digital whiteboard, and you can write in your notebook and hold it to the camera for corrections.",
       },
+      {
+        question: "How much do classes cost?",
+        answer:
+          "Class 9 and 10 online maths tuition fees depend on the class, sessions, and learning mode. Contact us for current fees — every batch starts with a free trial class.",
+      },
     ],
 
     areasWeServe: [
@@ -1971,8 +1991,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       title: "Online Maths Tuition Class 9 & 10 — CBSE, ICSE & State",
       // 54 characters
       description:
-        "Online maths tuition for Class 9 and 10 across CBSE, ICSE and state boards. Live 1-on-1 coaching, step-by-step board paper practice & a trial class first.",
-      // 154 characters
+        "Online maths tuition for Class 9 and 10 across CBSE, ICSE and state boards. Live 1-on-1 coaching, step-by-step board paper practice & a free trial class.",
+      // 153 characters
       keywords: [
         "online maths tuition class 10",
         "online maths tutor for class 10",
@@ -2169,6 +2189,11 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
         answer:
           "Senior-class maths needs a tutor with deeper subject knowledge, and board-year lessons are in higher demand. Our fees guide explains the factors, and we quote a fee based on the tutor we match.",
       },
+      {
+        question: "How much do classes cost?",
+        answer:
+          "Class 12 maths tuition fees depend on the level, subjects, and mode (live online or Tricity home tuition). Contact us for current fees — every batch starts with a free trial class.",
+      },
     ],
 
     areasWeServe: [
@@ -2202,8 +2227,8 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       title: "Online Maths Tuition Class 12 — CBSE, ISC & State Boards",
       // 56 characters
       description:
-        "Live 1-on-1 online maths tuition for Class 12 CBSE, ISC and state boards covering calculus, algebra, vectors & pre-board practice. Start with a trial.",
-      // 150 characters
+        "Live 1-on-1 online maths tuition for Class 12 CBSE, ISC and state boards for calculus, algebra, vectors & pre-boards. Start with a free trial class.",
+      // 148 characters
       keywords: [
         "online maths tuition class 12",
         "online maths tutor for class 12",

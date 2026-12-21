@@ -292,6 +292,12 @@ export const blogs = [
     href: "/services/tcf-canada-coaching-chandigarh",
     badge: "Service",
   },
+  {
+    title: "French B2 Classes (Upper-Intermediate)",
+    description: "Build core B2 proficiency needed for CLB 7+ Express Entry targets.",
+    href: "/services/french-b2-classes",
+    badge: "B2 Level",
+  },
 ],
       },
      
@@ -329,7 +335,7 @@ export const blogs = [
   items: [
     {
       title: "French Classes for Mohali — Live Online",
-      description: "DELF/DALF-trained faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
+      description: "Live online French classes with DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
       href: "/locations/french-classes-mohali",
       badge: "Mohali",
     },
@@ -650,6 +656,36 @@ export const blogs = [
             description: "Compare TEF Canada and TCF Canada side by side before picking your exam.",
             href: "/blogs/what-is-tef-tcf-exam-comparison-scores-fees",
             badge: "Blog",
+          },
+          {
+            title: "French A1 Classes",
+            description: "Start beginner French aligned with CEFR A1 and DELF A1.",
+            href: "/services/french-a1-classes",
+            badge: "A1 Level",
+          },
+          {
+            title: "French A2 Classes",
+            description: "Build everyday fluency and prepare for DELF A2.",
+            href: "/services/french-a2-classes",
+            badge: "A2 Level",
+          },
+          {
+            title: "French B1 Classes",
+            description: "Intermediate CEFR B1 classes for independent speaking and DELF B1.",
+            href: "/services/french-b1-classes",
+            badge: "B1 Level",
+          },
+          {
+            title: "French B2 Classes",
+            description: "Upper-intermediate CEFR B2 classes for DELF B2 and university entry.",
+            href: "/services/french-b2-classes",
+            badge: "B2 Level",
+          },
+          {
+            title: "French C1 & C2 Classes",
+            description: "Advanced proficiency classes aligned with CEFR C1–C2 and DALF.",
+            href: "/services/french-c1-c2-classes",
+            badge: "C1–C2 Level",
           },
         ],
       },
@@ -1068,7 +1104,7 @@ export const blogs = [
         items: [
           {
             title: "French Classes for Mohali — Live Online",
-            description: "DELF/DALF-trained faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
+            description: "Live online French classes with DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
             href: "/locations/french-classes-mohali",
             badge: "Mohali",
           },
@@ -1406,6 +1442,12 @@ export const blogs = [
             href: "/blogs/tcf-canada-exam-guide-registration-fees-score-chart",
             badge: "Blog",
           },
+          {
+            title: "French B2 & C1–C2 Level Classes",
+            description: "Prepare your core B2 proficiency ahead of fixed-difficulty TEF Canada papers.",
+            href: "/services/french-b2-classes",
+            badge: "B2 Level",
+          },
         ],
       },
       {
@@ -1452,7 +1494,7 @@ export const blogs = [
         items: [
           {
             title: "French Classes for Mohali — Live Online",
-            description: "DELF/DALF-trained faculty, small batches, and DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
+            description: "Live online French classes with DELF/TEF/TCF exam prep for Phase 7, Phase 8, Sector 62 & nearby.",
             href: "/locations/french-classes-mohali",
             badge: "Mohali",
           },
@@ -2012,7 +2054,7 @@ export const blogs = [
         rows: [
           [
             "Alliance Française de Lucknow",
-            "2027 Adult — DELF A1",
+            { label: "2027 Adult — DELF A1", href: "/services/french-a1-classes" },
             "₹11,330",
             "₹7,670",
             "2027 national rates, published 10 December 2026 (incl. GST; valid across AF India)",
@@ -2021,7 +2063,7 @@ export const blogs = [
           ],
           [
             "Alliance Française de Lucknow",
-            "2027 Adult — DELF A2",
+            { label: "2027 Adult — DELF A2", href: "/services/french-a2-classes" },
             "₹11,330",
             "₹8,145",
             "2027 national rates, published 10 December 2026 (incl. GST)",
@@ -2030,7 +2072,7 @@ export const blogs = [
           ],
           [
             "Alliance Française de Lucknow",
-            "2027 Adult — DELF B1 / B2",
+            { label: "2027 Adult — DELF B1 / B2", href: "/services/french-b1-classes" },
             "₹13,395",
             "₹9,205",
             "2027 national rates, published 10 December 2026 (incl. GST)",
@@ -2039,7 +2081,7 @@ export const blogs = [
           ],
           [
             "Alliance Française de Lucknow",
-            "2027 Adult — DALF C1 / C2",
+            { label: "2027 Adult — DALF C1 / C2", href: "/services/french-c1-c2-classes" },
             "₹14,695",
             "₹10,100 (C1) / ₹10,620 (C2)",
             "2027 national rates, published 10 December 2026 (incl. GST)",
@@ -2090,6 +2132,36 @@ export const blogs = [
             description: "Home tuition and live online French classes from beginner to advanced.",
             href: "/services/french-classes-chandigarh",
             badge: "Service",
+          },
+          {
+            title: "French A1 Classes (DELF A1 Level)",
+            description: "CEFR A1 beginner foundation with interactive speaking and exam orientation.",
+            href: "/services/french-a1-classes",
+            badge: "A1 Level",
+          },
+          {
+            title: "French A2 Classes (DELF A2 Level)",
+            description: "CEFR A2 elementary skills and DELF A2 exam preparation.",
+            href: "/services/french-a2-classes",
+            badge: "A2 Level",
+          },
+          {
+            title: "French B1 Classes (DELF B1 Level)",
+            description: "CEFR B1 intermediate fluency and DELF B1 paper practice.",
+            href: "/services/french-b1-classes",
+            badge: "B1 Level",
+          },
+          {
+            title: "French B2 Classes (DELF B2 Level)",
+            description: "CEFR B2 upper-intermediate writing and DELF B2 exam readiness.",
+            href: "/services/french-b2-classes",
+            badge: "B2 Level",
+          },
+          {
+            title: "French C1 & C2 Classes (DALF)",
+            description: "CEFR C1–C2 advanced academic French and DALF preparation.",
+            href: "/services/french-c1-c2-classes",
+            badge: "C1–C2 Level",
           },
         ],
       },
@@ -2542,6 +2614,12 @@ export const blogs = [
           description: "Home tuition and live online French classes from beginner to advanced.",
           href: "/services/french-classes-chandigarh",
           badge: "Service",
+        },
+        {
+          title: "Online School Tuition (Class 1–12)",
+          description: "Live online classes across India and Tricity home tuition with weekly WhatsApp parent updates.",
+          href: "/services/online-school-tuition",
+          badge: "School Tuition",
         },
       ],
     },

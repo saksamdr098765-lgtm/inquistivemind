@@ -127,7 +127,7 @@ export default function WhyChooseUs() {
           </p>
 
           <Link
-            href="/courses"
+            href="/services"
             className="mt-6 inline-flex items-center justify-center rounded-full bg-yellow-500 px-8 py-3 text-white shadow-md shadow-yellow-200 transition hover:bg-yellow-600"
           >
             Get Started

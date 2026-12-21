@@ -354,8 +354,14 @@ export default function page() {
                   Comprehensive online tuition for Mathematics, Science, and core subjects tailored to CBSE and ICSE curricula with dedicated exam practice.
                 </p>
               </div>
-              <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-yellow-700">
+              <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-semibold text-yellow-700">
                 <span>CBSE &amp; ICSE &bull; Grades 1 to 12</span>
+                <Link
+                  href="/services/online-school-tuition"
+                  className="text-yellow-800 hover:text-yellow-950 underline underline-offset-2"
+                >
+                  Explore School Tuition
+                </Link>
               </div>
             </div>
           </div>

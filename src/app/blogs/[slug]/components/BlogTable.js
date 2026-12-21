@@ -1,5 +1,6 @@
 
 import React from "react";
+import Link from "next/link";
 
 export default function BlogTable({ block, index }) {
   return (
@@ -39,14 +40,23 @@ export default function BlogTable({ block, index }) {
                   className="border-b border-slate-100 px-5 py-4 text-sm text-slate-700"
                 >
                   {cell && typeof cell === "object" && cell.href ? (
-                    <a
-                      href={cell.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-amber-800 underline underline-offset-2 hover:text-amber-600"
-                    >
-                      {cell.label || cell.href}
-                    </a>
+                    cell.href.startsWith("/") ? (
+                      <Link
+                        href={cell.href}
+                        className="font-medium text-amber-800 underline underline-offset-2 hover:text-amber-600"
+                      >
+                        {cell.label || cell.href}
+                      </Link>
+                    ) : (
+                      <a
+                        href={cell.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-amber-800 underline underline-offset-2 hover:text-amber-600"
+                      >
+                        {cell.label || cell.href}
+                      </a>
+                    )
                   ) : (
                     cell
                   )}

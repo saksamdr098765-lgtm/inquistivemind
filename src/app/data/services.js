@@ -1514,6 +1514,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
   relatedServices: [
     "online-maths-tutor",
+    "online-school-tuition",
     "home-tutor-chandigarh",
     "spoken-english-classes-chandigarh",
     "home-tutor-jobs-chandigarh",
@@ -1985,6 +1986,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     relatedServices: [
       "online-maths-tutor",
+      "online-school-tuition",
       "online-maths-tuition-class-12",
       "maths-science-tutor-chandigarh",
     ],
@@ -2221,6 +2223,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
 
     relatedServices: [
       "online-maths-tutor",
+      "online-school-tuition",
       "online-maths-tuition-class-10",
       "maths-science-tutor-chandigarh",
     ],
@@ -3636,9 +3639,9 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   relatedServices: [
     "french-a2-classes",
     "french-b2-classes",
+    "french-c1-c2-classes",
+    "french-a1-classes",
     "delf-coaching-chandigarh",
-    "tef-canada-coaching-chandigarh",
-    "tcf-canada-coaching-chandigarh",
     "french-classes-chandigarh",
   ],
 

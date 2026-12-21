@@ -236,161 +236,158 @@ description:
     targetAudience: "For Canada PR & Immigration Aspirants in Chandigarh",
     ctaType: "enroll",
 title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
-    subtitle: "Structured TCF Canada Preparation for Express Entry, PR & CRS Points — Live Online Classes for Chandigarh Students",
+    subtitle:
+      "Preparation for France Education International (FEI) TCF Canada — Progressive A1 to C2 Practice for Express Entry",
     description:
-      "Join TCF Canada coaching for Chandigarh students with Inquisitive Mind Academy. Expert-led live online batches covering Listening, Speaking, Reading & Writing, mock tests, and a personalized study plan to help you hit your target CLB score for Canada PR.",
+      "TCF Canada coaching from Inquisitive Mind Academy with live online classes across India and Tricity home tuition. Build pacing across FEI's 39 progressive MCQs, 3 written tasks, and 3 oral prompts. Every batch starts with a free trial class.",
     coverImage: "",
 
     trustBadges: [
-      "100% Live Online Classes",
-      "Mock Tests Included",
-      "DELF/DALF-Trained Faculty",
-      "Small Batch Sizes (6–10 Students)",
+      "Live Online Across India",
+      "Tricity Home Tuition Option",
+      "All 4 FEI TCF Canada Modules",
+      "Free Trial Class for Every Batch",
     ],
 
     briefOverview: {
       summary:
-        "Searching for TCF Canada coaching near you in Chandigarh? Inquisitive Mind Academy offers structured, exam-focused TCF Canada preparation through live online batches for students across Chandigarh, Mohali, Panchkula, and Zirakpur — whether you're targeting Express Entry CRS points, a study permit, or Canadian citizenship. Our trainers focus on all four TCF modules with regular mock tests so you walk into the exam center knowing exactly what to expect.",
+        "TCF Canada (Test de connaissance du francais pour le Canada) is administered by France Education International (FEI) and differs sharply from TEF Canada in timing, question order, and score scales. Total test duration is 2 hours 47 minutes across four compulsory sections: Compréhension orale (35 minutes, 39 multiple-choice questions), Compréhension écrite (60 minutes, 39 multiple-choice questions), Expression écrite (60 minutes, 3 tasks), and Expression orale (12 minutes, 3 tasks with a 2-minute prep window for Task 2). Both MCQ papers run in progressive linear difficulty from CEFR A1 to C2 rather than branching dynamically. Listening and Reading are scored out of 699, whereas Writing and Speaking are scored out of 20. Inquisitive Mind Academy delivers structured live online coaching across India and Tricity home tuition, with every batch starting with a free trial class.",
       highlights: [
-        "Dedicated TCF Canada batches — not a generic French class repurposed for exam prep",
-        "Live online classes accessible from anywhere in Chandigarh and the wider Tricity area",
-        "Regular full-length mock tests with detailed score feedback",
-        "Guidance on registration, exam centers, and CLB score targets for your PR goals",
+        "Total FEI exam length: 2h 47m (Listening 35m, Reading 60m, Writing 60m, Speaking 12m)",
+        "Progressive A1–C2 question ordering across 39 Listening and 39 Reading MCQs",
+        "Dual-scale scoring: Listening & Reading /699; Writing & Speaking /20",
+        "IRCC Express Entry maps every skill separately — checked 11 December 2026",
       ],
     },
 
     quickInfo: {
-      duration: "4 Months (Standard Track) / 2 Months (Crash Course)",
-      mode: "100% Live Online",
-      level: "A1 to C2 — Based on Your Target CLB Score",
-      batchSize: "6–10 Students",
-      certification: "Live TCF Canada Exam-Format Coaching",
+      duration: "Set by Starting Level & Goal",
+      mode: "Live Online (India) & Tricity Home Tuition",
+      level: "Progressive CEFR A1–C2",
+      batchSize: "1-on-1 & Group Batches",
+      certification: "FEI TCF Canada Exam Pattern Prep",
     },
 
     howItWorks: [
       {
         step: "01",
-        title: "Free Level Assessment",
-        desc: "Take a quick diagnostic to identify your current French level and the CLB score you're realistically targeting.",
+        title: "Join Your Free Trial Class",
+        desc: "Every batch begins with a free trial class so you experience live teaching across FEI's progressive TCF task sequence before committing.",
       },
       {
         step: "02",
-        title: "Join Your Batch",
-        desc: "Get placed in a live online batch matched to your level and preferred timing.",
+        title: "Check Starting Level vs NCLC Target",
+        desc: "Map where you sit today against IRCC's four independent TCF benchmarks — for instance NCLC 7 (Reading 453–498, Listening 458–502, Writing/Speaking 10–11/20) or NCLC 9 (Reading 524–548, Listening 523–548, Writing/Speaking 14–15/20).",
       },
       {
         step: "03",
-        title: "Structured TCF Preparation",
-        desc: "Work through Listening, Reading, Speaking, and Writing modules with weekly progress checks and mock tests.",
+        title: "Drill FEI Three-Task Writing & Oral Sets",
+        desc: "Train specifically for TCF's three escalating written tasks in 60 minutes and three oral stages in 12 minutes, including handling the 2-minute Task 2 prep slot.",
       },
       {
         step: "04",
-        title: "Exam Booking Support",
-        desc: "Get guidance on registering at your nearest TCF Canada test center and choosing the right exam date.",
+        title: "Verify Centre Bookings Across India",
+        desc: "Plan test dates early at FEI-approved centres (such as Alliance Française de Delhi, as AF Chandigarh's site does not list TCF Canada).",
       },
     ],
 
     whatsCovered: [
       {
-        title: "All Four TCF Canada Modules",
-        desc: "Focused practice on Listening Comprehension, Reading Comprehension, Speaking, and Writing — matched to the exam's actual format.",
+        title: "Listening (35 Min, 39 Progressive MCQs)",
+        desc: "Build endurance across recordings that step smoothly from everyday A1 exchanges to fast C2 broadcasts, training quick distractor elimination.",
       },
       {
-        title: "Full-Length Mock Tests",
-        desc: "Simulated TCF Canada mock tests under timed conditions, with detailed feedback on your CLB-equivalent score.",
+        title: "Reading (60 Min, 39 Progressive MCQs)",
+        desc: "Manage time across short practical notices at A1/A2 up to analytical extracts at B2/C2 while keeping accuracy high on mid-test B1–B2 items.",
       },
       {
-        title: "CLB Score Targeting",
-        desc: "Preparation mapped directly to your required CLB level — whether that's CLB 7 for a solid CRS boost or CLB 9 for maximum points.",
+        title: "Writing (60 Min, Three Escalating Tasks)",
+        desc: "Structure Task 1 (short message), Task 2 (recount/experience), and Task 3 (two-viewpoint synthesis + personal argument) cleanly within one hour.",
       },
       {
-        title: "Speaking & Writing Feedback",
-        desc: "One-on-one correction for the two modules most students struggle to self-assess.",
+        title: "Speaking (12 Min, Three Examiner Tasks)",
+        desc: "Rehearse unscripted Task 1 questions, rapid 2-minute note planning for Task 2 interactive dialogue, and spontaneous Task 3 opinion discussion.",
       },
     ],
 
     whyChooseUs: [
       {
-        title: "Built for Chandigarh Students",
-        desc: "Live online batches timed and structured specifically for students across Chandigarh and the Tricity area — no commute needed.",
+        title: "Focused on FEI Scoring Mechanics",
+        desc: "Because TCF Canada grades Listening/Reading out of 699 and Writing/Speaking out of 20 independently, preparation targets whichever of the four NCLC bands lags behind.",
       },
       {
-        title: "Exam-Focused, Not Generic",
-        desc: "Our TCF batches are built specifically around the exam format, not a general spoken French course.",
+        title: "Flexible Online & Tricity Access",
+        desc: "Attend live online classes from Chandigarh, Mohali, Panchkula, Zirakpur, or anywhere in India, with home tuition also available across the Tricity.",
       },
       {
-        title: "Experienced French Faculty",
-        desc: "Learn from DELF/DALF-trained trainers with a decade of teaching experience across adult and exam-prep learners.",
+        title: "Progressive Test Strategy",
+        desc: "Since computer-based TCF Canada arranges items from A1 to C2 linearly without locking an adaptive ceiling, practice centres on banking reliable marks through B1–B2 before tackling C1–C2 distractors.",
       },
       {
-        title: "Flexible Batch Timings",
-        desc: "Weekday, weekend, and evening batches available for working professionals and students alike.",
+        title: "Fees Shared on Enquiry",
+        desc: "Contact Inquisitive Mind Academy directly for current TCF Canada coaching fees and batch availability; start with a free trial class.",
       },
     ],
 
     pricing: {
       planName: "TCF Canada Coaching Fee",
-      fee: "Contact for Current Batch Fees",
+      fee: "Contact for Fees",
       originalFee: "",
-      duration: "Per Course (4 Months) or Crash Course (2 Months)",
+      duration: "Flexible Scheduling",
       includes: [
-        "All 4 Module Training (Listening, Reading, Speaking, Writing)",
-        "Full-Length Mock Tests",
-        "Personalized Study Plan",
-        "Exam Registration Guidance",
+        "All 4 FEI TCF Canada Modules",
+        "Writing (/20) & Speaking (/20) Feedback",
+        "Free Trial Class for Every Batch",
+        "Online (India) & Tricity Home Option",
       ],
-      discountNote: "Fees vary by batch type and duration. Message us for current pricing and available slots.",
+      discountNote: "Tuition fees vary by starting level, class mode, and schedule. Contact us for current fees.",
       pricePageLink: "/services/tcf-canada-coaching-chandigarh",
       pricePageTitle: "Contact Us for Current Fees & Batch Availability",
     },
 
-    // tutorCallout: {
-    //   title: "Preparing for TEF Instead?",
-    //   description: "Not sure which French exam is right for you? Check out our TEF Canada coaching or compare both exams first.",
-    //   buttonText: "Explore TEF Canada Coaching",
-    //   link: "/services/tef-canada-coaching",
-    // },
-
     faq: [
       {
-        question: "Where can I take TCF Canada coaching in Chandigarh?",
+        question: "How long is the TCF Canada exam and what are its four scores?",
         answer:
-          "Inquisitive Mind Academy offers TCF Canada coaching through live online batches for students across Chandigarh, Mohali, Panchkula, and Zirakpur — you can join from home without needing to travel.",
+          "Checked against France Education International (FEI) and IRCC on 11 December 2026: TCF Canada runs 2 hours 47 minutes total across Listening (35 min, 39 MCQs, scored /699), Reading (60 min, 39 MCQs, scored /699), Writing (60 min, 3 tasks, scored /20), and Speaking (12 min, 3 tasks including 2 min prep, scored /20).",
       },
       {
-        question: "Is TCF Canada accepted for PR?",
+        question: "What TCF Canada scores equal NCLC 7 and NCLC 9 for Express Entry?",
         answer:
-          "Yes, TCF Canada is fully recognized by IRCC and can be used to claim French-language CRS points under Express Entry, alongside TEF Canada.",
+          "Under IRCC's official equivalency chart (checked 11 December 2026), NCLC 7 requires Reading 453–498, Listening 458–502, Writing 10–11/20, and Speaking 10–11/20. NCLC 9 requires Reading 524–548, Listening 523–548, Writing 14–15/20, and Speaking 14–15/20 (549+ maps to NCLC 10).",
       },
       {
-        question: "What CLB score do I need for Canada PR?",
+        question: "Is TCF Canada adaptive, or fixed progressive order?",
         answer:
-          "It depends on your CRS goals — many candidates target at least CLB 7 for a meaningful points boost, while CLB 9 unlocks higher point brackets. Your trainer will help set a realistic target based on your current level.",
+          "FEI designs TCF Canada Listening and Reading in progressive linear order from A1 to C2 across 39 fixed questions. Early slips do not branch into a harder or easier ceiling lock, and all four scores remain valid for 2 years from the issue date for Express Entry.",
       },
       {
-        question: "How long does it take to prepare for TCF Canada?",
+        question: "Where do candidates from Chandigarh sit TCF Canada?",
         answer:
-          "Most students take our 4-month standard track to build proficiency from scratch, though a 2-month crash course is available for candidates who already have a base level of French.",
+          "Test availability and fees vary by authorized FEI centre (for example, Alliance Française de Delhi lists TCF Canada on its site while AF Chandigarh's site does not list TCF). Contact your intended Alliance Française or FEI centre before booking.",
       },
       {
-        question: "Do you offer TCF Canada exam registration guidance?",
+        question: "How can I try classes and check coaching fees?",
         answer:
-          "Yes, we guide students through choosing a nearby test center, understanding the registration process, and picking an exam date that aligns with their PR application timeline.",
-      },
-      {
-        question: "Are online TCF Canada classes effective for exam prep?",
-        answer:
-          "Yes, our live online batches follow the same structured curriculum, mock tests, and one-on-one trainer feedback you'd expect from an in-person class — students across Chandigarh, Mohali, Panchkula, and Zirakpur join these batches from home.",
-      },
-      {
-        question: "Is TCF or TEF better for Canada PR?",
-        answer:
-          "Both are equally valid and IRCC-recognized. TCF Canada's progressive A1–C2 format tends to suit beginners, while TEF Canada's fixed-difficulty format tends to suit stronger candidates. We can help you decide based on a quick assessment.",
+          "Fees depend on starting level and learning mode (live online across India or home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur). Contact us for fees — every batch starts with a free trial class.",
       },
       {
         question: "How much do classes cost?",
         answer:
           "TCF Canada coaching fees depend on the class format and learning mode. Contact us for current fees — every batch starts with a free trial class.",
+      },
+    ],
+
+    references: [
+      {
+        title: "TCF Canada Official Test Structure & Timing",
+        publisher: "France Education International (checked 11 Dec 2026)",
+        url: "https://www.france-education-international.fr/en/test/tcf-canada",
+      },
+      {
+        title: "IRCC Express Entry French Language Equivalency Charts",
+        publisher: "Government of Canada / IRCC (checked 11 Dec 2026)",
+        url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
       },
     ],
 
@@ -443,149 +440,158 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     targetAudience: "For Canada PR & Immigration Aspirants in Chandigarh",
     ctaType: "enroll",
     title: "TEF Canada Coaching Chandigarh | Inquisitive Mind Academy",
-    subtitle: "Structured TEF Canada Preparation for Express Entry, PR & CRS Points — Live Online Classes for Chandigarh Students",
+    subtitle:
+      "Coaching for CCI Paris Île-de-France TEF Canada — 40-Question MCQ Papers, Section A/B Writing & Examiner Role-Play",
     description:
-      "Join TEF Canada coaching for Chandigarh students with Inquisitive Mind Academy. Expert-led live online batches covering Listening, Speaking, Reading & Writing, mock tests, and a personalized study plan to help you hit your target CLB score for Canada PR.",
+      "TEF Canada coaching with Inquisitive Mind Academy via live online classes across India and Tricity home tuition. Practice CCIP's 2h 55m paper pattern, ancien score / 0–699 benchmarks, Section A/B essays, and oral persuasion. Free trial class for every batch.",
     coverImage: "",
 
     trustBadges: [
-      "100% Live Online Classes",
-      "Mock Tests Included",
-      "DELF/DALF-Trained Faculty",
-      "Small Batch Sizes (6–10 Students)",
+      "CCIP TEF Canada Exam Format",
+      "Online Across India",
+      "Tricity Home Tuition Option",
+      "Free Trial Class for Every Batch",
     ],
 
     briefOverview: {
       summary:
-        "Searching for TEF Canada coaching near you in Chandigarh? Inquisitive Mind Academy offers structured, exam-focused TEF Canada preparation through live online batches for students across Chandigarh, Mohali, Panchkula, and Zirakpur — whether you're targeting Express Entry CRS points, a study permit, or Canadian citizenship. Our trainers focus on all four TEF modules with regular mock tests so you walk into the exam center knowing exactly what to expect.",
+        "TEF Canada (Test d'évaluation de français pour le Canada) is designed by CCI Paris Île-de-France (CCIP) with distinct task formats and dual-column scoring. Total active test time is 2 hours 55 minutes: Compréhension écrite (60 minutes, 40 MCQs), Compréhension orale (40 minutes, 40 MCQs), Expression écrite (60 minutes across two mandatory tasks — Section A factual news continuation of at least 80 words and Section B formal argument of at least 200 words), and Expression orale (15 minutes — Section A ~5-minute formal information inquiry and Section B ~10-minute persuasive discussion). Score sheets display the post-December 2023 0–699 scale alongside the Équivalence ancien score column mapped by IRCC for Express Entry. Inquisitive Mind Academy teaches live online across India and offers home tuition in the Tricity, with a free trial class for every batch.",
       highlights: [
-        "Dedicated TEF Canada batches — not a generic French class repurposed for exam prep",
-        "Live online classes accessible from anywhere in Chandigarh and the wider Tricity area",
-        "Regular full-length mock tests with detailed score feedback",
-        "Guidance on registration, exam centers, and CLB score targets for your PR goals",
+        "Total CCIP testing time: 2h 55m (Reading 60m / 40 Qs, Listening 40m / 40 Qs, Writing 60m, Speaking 15m)",
+        "Two contrasting production styles per skill: Section A short/practical vs Section B analytical/persuasive",
+        "Reading & Writing score conversion uses IRCC's Équivalence ancien score and 0–699 equivalents",
+        "Conducted locally in Chandigarh via CCIP-approved centres such as Alliance Française Chandigarh",
       ],
     },
 
     quickInfo: {
-      duration: "4 Months (Standard Track) / 2 Months (Crash Course)",
-      mode: "100% Live Online",
-      level: "A1 to C2 — Based on Your Target CLB Score",
-      batchSize: "6–10 Students",
-      certification: "Live TEF Canada Exam-Format Coaching",
+      duration: "Tailored to Your Target NCLC Band",
+      mode: "Live Online Across India & Tricity Home",
+      level: "CCIP Fixed-Difficulty Exam Prep",
+      batchSize: "1-on-1 & Group Formats",
+      certification: "Express Entry TEF Canada Preparation",
     },
 
     howItWorks: [
       {
         step: "01",
-        title: "Free Level Assessment",
-        desc: "Take a quick diagnostic to identify your current French level and the CLB score you're realistically targeting.",
+        title: "Attend a Free Trial Class",
+        desc: "Every batch opens with a free trial class so you experience live practice on CCIP's Question/Document styles before enrolling.",
       },
       {
         step: "02",
-        title: "Join Your Batch",
-        desc: "Get placed in a live online batch matched to your level and preferred timing.",
+        title: "Audit Each Skill Against IRCC Ancien Score Bands",
+        desc: "Target NCLC 7 (Reading 207–232, Listening 249–279, Writing/Speaking 310–348 ancien score; 434–461 / 428–471 / 456–493 on 0–699) or NCLC 9 (R 248–262, L 298–315, W/S 371–392) independently.",
       },
       {
         step: "03",
-        title: "Structured TEF Preparation",
-        desc: "Work through Listening, Reading, Speaking, and Writing modules with weekly progress checks and mock tests.",
+        title: "Master Section A vs Section B Splits",
+        desc: "Dedicate drills to TEF's strict register shift — keeping Section A journalistic continuation concise (min 80 words) while developing structured counter-arguments in Section B (min 200 words).",
       },
       {
         step: "04",
-        title: "Exam Booking Support",
-        desc: "Get guidance on registering at your nearest TEF Canada test center and choosing the right exam date.",
+        title: "Practise Live 15-Minute Oral Scenarios",
+        desc: "Run timed Section A clarification dialogues (~5 min) followed immediately by Section B persuasive pitches (~10 min) simulating examiner pushback.",
       },
     ],
 
     whatsCovered: [
       {
-        title: "All Four TEF Canada Modules",
-        desc: "Focused practice on Listening, Reading, Speaking, and Writing — matched to TEF's fixed-difficulty exam format.",
+        title: "Reading Comprehension (60 Min, 40 MCQs)",
+        desc: "Tackle authentic administrative memos, workplace emails, graphs, and press editorials tested across CCIP's 60-minute reading paper.",
       },
       {
-        title: "Full-Length Mock Tests",
-        desc: "Simulated TEF Canada mock tests under timed conditions, with detailed feedback on your CLB-equivalent score.",
+        title: "Listening Comprehension (40 Min, 40 MCQs)",
+        desc: "Recognize phone messages, public announcements, and debate audio nuances where tone and implicit stance decide answers.",
       },
       {
-        title: "CLB Score Targeting",
-        desc: "Preparation mapped directly to your required CLB level — whether that's CLB 7 for a solid CRS boost or CLB 9 for maximum points.",
+        title: "Section A & Section B Writing (60 Min)",
+        desc: "Split timing deliberately (about 25 min Section A / 35 min Section B) to maintain journalistic neutrality first and persuasive rhetoric second.",
       },
       {
-        title: "Speaking & Writing Feedback",
-        desc: "One-on-one correction for the two modules most students struggle to self-assess.",
+        title: "Section A & Section B Speaking (15 Min)",
+        desc: "Practice asking structured questions quickly in Section A (~5 min) and handling examiner objections smoothly across Section B (~10 min).",
       },
     ],
 
     whyChooseUs: [
       {
-        title: "Built for Chandigarh Students",
-        desc: "Live online batches timed and structured specifically for students across Chandigarh and the Tricity area — no commute needed.",
+        title: "CCIP Section A/B Specificity",
+        desc: "Unlike TCF's three-task progression, TEF penalizes poor role switching between Section A and Section B. Classes train each format separately.",
       },
       {
-        title: "Exam-Focused, Not Generic",
-        desc: "Our TEF batches are built specifically around the exam's fixed-difficulty format and longer passages, not a general spoken French course.",
+        title: "Clarity on 0–699 vs Ancien Score Columns",
+        desc: "Since Express Entry assesses each skill separately against official IRCC tables, feedback tracks Reading, Listening, Writing, and Speaking individually rather than blending scores.",
       },
       {
-        title: "Experienced French Faculty",
-        desc: "Learn from DELF/DALF-trained trainers with a decade of teaching experience across adult and exam-prep learners.",
+        title: "Online Nationwide & Chandigarh Doorstep Option",
+        desc: "Join live video classes from anywhere in India, or opt for Tricity home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur.",
       },
       {
-        title: "Flexible Batch Timings",
-        desc: "Weekday, weekend, and evening batches available for working professionals and students alike.",
+        title: "Transparent Contact-for-Fees Approach",
+        desc: "Fees depend on batch type and schedule; contact Inquisitive Mind Academy directly for current fees after your free trial class.",
       },
     ],
 
     pricing: {
       planName: "TEF Canada Coaching Fee",
-      fee: "Contact for Current Batch Fees",
+      fee: "Contact for Fees",
       originalFee: "",
-      duration: "Per Course (4 Months) or Crash Course (2 Months)",
+      duration: "Based on Target Level & Schedule",
       includes: [
-        "All 4 Module Training (Listening, Reading, Speaking, Writing)",
-        "Full-Length Mock Tests",
-        "Personalized Study Plan",
-        "Exam Registration Guidance",
+        "All 4 CCIP TEF Canada Papers Covered",
+        "Section A & Section B Timed Feedback",
+        "Free Trial Class for Every Batch",
+        "Online (India) & Tricity Home Option",
       ],
-      discountNote: "Fees vary by batch type and duration. Message us for current pricing and available slots.",
+      discountNote: "Coaching fees vary by mode, level, and schedule. Contact us directly for current fees.",
       pricePageLink: "/services/tef-canada-coaching-chandigarh",
       pricePageTitle: "Contact Us for Current Fees & Batch Availability",
     },
 
     faq: [
       {
-        question: "Where can I take TEF Canada coaching in Chandigarh?",
+        question: "What modules and timings make up TEF Canada?",
         answer:
-          "Inquisitive Mind Academy offers TEF Canada coaching through live online batches for students across Chandigarh, Mohali, Panchkula, and Zirakpur — you can join from home without needing to travel.",
+          "Verified against CCI Paris Île-de-France on 11 December 2026: TEF Canada spans 2 hours 55 minutes total — Compréhension écrite (60 min, 40 MCQs), Compréhension orale (40 min, 40 MCQs), Expression écrite (60 min across min 80-word Section A and min 200-word Section B), and Expression orale (15 min across Section A ~5m and Section B ~10m).",
       },
       {
-        question: "Is TEF Canada accepted for PR?",
+        question: "Which score column does IRCC use on new TEF Canada certificates?",
         answer:
-          "Yes, TEF Canada is fully recognized by IRCC and can be used to claim French-language CRS points under Express Entry, alongside TCF Canada.",
+          "Post-December 2023 TEF certificates show scores from 0–699 alongside the Équivalence ancien score column used in IRCC's Express Entry tables (checked 11 December 2026): NCLC 7 requires ancien score R 207–232, L 249–279, W/S 310–348 (0–699 equivalent: R 434–461, L 434–461, W 428–471, S 456–493).",
       },
       {
-        question: "What CLB score do I need for Canada PR?",
+        question: "How long are TEF Canada scores valid for Express Entry?",
         answer:
-          "It depends on your CRS goals — many candidates target at least CLB 7 for a meaningful points boost, while CLB 9 unlocks higher point brackets. Your trainer will help set a realistic target based on your current level.",
+          "Under IRCC rules (checked 11 December 2026), test results must be under 2 years old from the date results were issued when both creating your Express Entry profile and submitting your PR application.",
       },
       {
-        question: "How long does it take to prepare for TEF Canada?",
+        question: "Where is TEF Canada held in Chandigarh and India?",
         answer:
-          "Most students take our 4-month standard track to build proficiency from scratch, though a 2-month crash course is available for candidates who already have a base level of French.",
+          "TEF Canada runs at CCIP-authorized centres such as Alliance Française de Chandigarh, Delhi, Lucknow, and Hyderabad. Exam fees and retake rules depend on the centre (several AF centres listed ₹26,000 incl. GST for all 4 modules as checked 19 December 2026 — verify directly before booking).",
       },
       {
-        question: "Is TEF or TCF better for Canada PR?",
+        question: "Can I join TEF Canada coaching online or at home?",
         answer:
-          "Both are equally valid and IRCC-recognized. TEF Canada's fixed-difficulty format tends to suit stronger candidates targeting CLB 7+, while TCF Canada's progressive A1–C2 format tends to suit beginners. We can help you decide based on a quick assessment.",
-      },
-      {
-        question: "Where can I take the TEF exam in Chandigarh?",
-        answer:
-          "TEF Canada is conducted through Alliance Française Chandigarh and other CCIP-authorized centers in the Tricity region. We guide students through registration and exam-date selection as part of our coaching.",
+          "Yes — Inquisitive Mind Academy offers live online TEF Canada classes across India, plus home tuition in Chandigarh, Mohali, Panchkula, and Zirakpur. Contact us for fees; every batch starts with a free trial class.",
       },
       {
         question: "How much do classes cost?",
         answer:
           "TEF Canada coaching fees depend on the class format and learning mode. Contact us for current fees — every batch starts with a free trial class.",
+      },
+    ],
+
+    references: [
+      {
+        title: "TEF Canada Candidate Information & Test Structure",
+        publisher: "CCI Paris Île-de-France / Le français des affaires (checked 11 Dec 2026)",
+        url: "https://www.lefrancaisdesaffaires.fr/en/candidate/tef-canada/",
+      },
+      {
+        title: "IRCC Express Entry French Language Equivalency Charts",
+        publisher: "Government of Canada / IRCC (checked 11 Dec 2026)",
+        url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html",
       },
     ],
 

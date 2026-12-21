@@ -38,7 +38,7 @@ export const blogs = [
     publishedAt: "August 20, 2026",
     lastUpdated: "December 19, 2026",
     readingTime: "10 min read",
-    coverImage: "/blogs/what-is-tef-tcf-exam-comparison-scores-fees/cover.webp",
+    coverImage: "",
     featured: false,
     quickInfo: {
       courseName: "TEF/TCF Canada Preparation",
@@ -452,7 +452,7 @@ export const blogs = [
       "tcf-canada-exam-guide-registration-fees-score-chart",
     ],
     readingTime: "8 min read",
-    coverImage: "/blogs/french-classes-fees-in-chandigarh-cost-guide/cover.webp",
+    coverImage: "",
     featured: false,
     quickInfo: {
       courseName: "French Classes Chandigarh — Fee Guide",
@@ -822,7 +822,7 @@ export const blogs = [
       "french-classes-fees-in-chandigarh-cost-guide",
     ],
     readingTime: "9 min read",
-    coverImage: "/blogs/tcf-canada-exam-guide-registration-fees-score-chart/cover.webp",
+    coverImage: "",
     featured: false,
     quickInfo: {
       courseName: "TCF Canada Preparation",
@@ -1194,7 +1194,7 @@ export const blogs = [
       "french-classes-fees-in-chandigarh-cost-guide",
     ],
     readingTime: "9 min read",
-    coverImage: "/blogs/tef-canada-exam-guide-registration-fees-score-chart/cover.webp",
+    coverImage: "",
     featured: false,
     quickInfo: {
       courseName: "TEF Canada Preparation",
@@ -1578,7 +1578,7 @@ export const blogs = [
     lastUpdated: "October 5, 2026",
     relatedBlogs: [],
     readingTime: "8 min read",
-    coverImage: "/blogs/home-tutor-salary-in-chandigarh-how-much-can-you-earn/cover.webp",
+    coverImage: "",
     featured: false,
     quickInfo: {
       courseName: "Home Tutor Jobs — Earnings Guide",
@@ -1889,7 +1889,7 @@ export const blogs = [
       "tcf-canada-exam-guide-registration-fees-score-chart",
     ],
     readingTime: "11 min read",
-    coverImage: "/blogs/delf-exam-guide-levels-fees-pattern-results/cover.webp",
+    coverImage: "",
     featured: true,
     quickInfo: {
       courseName: "DELF A1 to B2 Preparation",
@@ -2385,7 +2385,7 @@ export const blogs = [
     "french-classes-fees-in-chandigarh-cost-guide",
   ],
   readingTime: "8 min read",
-  coverImage: "/blogs/home-tuition-fees-in-chandigarh-cost-guide/cover.webp",
+  coverImage: "",
   featured: true,
   quickInfo: {
     courseName: "Home Tuition — Fees Guide for Parents",

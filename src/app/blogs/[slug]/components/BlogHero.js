@@ -1,5 +1,6 @@
 import SITE_CONFIG from "@/app/siteConfig";
 import Image from "next/image";
+import EditorialCover from "@/app/Components/EditorialCover";
 import {
   FiCalendar,
   FiClock,
@@ -123,8 +124,8 @@ export default function BlogHero({ blog }) {
           </div>
         </div>
 
-        {/* Cover Image */}
-        {blog.coverImage && (
+        {/* Cover Image or Clean Typographic Header */}
+        {blog.coverImage ? (
           <div className="overflow-hidden rounded-2xl sm:rounded-3xl border border-amber-200/60 bg-slate-900/5 p-2 sm:p-4 flex items-center justify-center shadow-2xl shadow-amber-500/10">
             <Image
               src={blog.coverImage}
@@ -134,6 +135,14 @@ export default function BlogHero({ blog }) {
               priority
               sizes="(max-width: 1024px) 100vw, 80vw"
               className="w-full h-auto max-h-[500px] sm:max-h-[600px] object-contain transition-transform duration-700 hover:scale-102"
+            />
+          </div>
+        ) : (
+          <div className="overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl shadow-amber-500/10 max-h-[420px]">
+            <EditorialCover
+              title={blog.title}
+              eyebrow={blog.category || "Learning Guide"}
+              variant="hero"
             />
           </div>
         )}

@@ -3,6 +3,7 @@ import { locations } from "@/app/data/locations";
 import SITE_CONFIG from "@/app/siteConfig";
 import { FiMapPin, FiPhone, FiClock, FiArrowRight, FiCheckCircle } from "react-icons/fi";
 import TrackedLink from "@/app/Components/tracking/TrackedLink";
+import EditorialCover from "@/app/Components/EditorialCover";
 
 export const metadata = {
   title: "Tricity Home, Online Tutors | Inquisitive Mind Academy",
@@ -93,7 +94,7 @@ export default function LocationsPage() {
             Find Classes for Your City
           </h1>
           <p className="mt-4 text-base text-slate-600 sm:text-lg leading-relaxed">
-            Choose from our live interactive online batches or book certified 1-on-1 home tutors across Chandigarh, Mohali, Panchkula, and Zirakpur.
+            Choose from our live interactive online batches or book 1-on-1 home tutors across Chandigarh, Mohali, Panchkula, and Zirakpur.
           </p>
         </div>
 
@@ -106,15 +107,19 @@ export default function LocationsPage() {
                 className="flex flex-col justify-between rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm transition-all duration-300 hover:shadow-xl hover:border-yellow-300"
               >
                 {/* Image & Badge */}
-                <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-slate-900/5 p-2 flex items-center justify-center">
-                  <Image
-                    src={loc.coverImage}
-                    alt={loc.title}
-                    width={700}
-                    height={420}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="h-full w-full object-contain transition-transform duration-500 hover:scale-105"
-                  />
+                <div className="relative h-52 sm:h-60 w-full overflow-hidden bg-slate-900/5 flex items-center justify-center">
+                  {loc.coverImage ? (
+                    <Image
+                      src={loc.coverImage}
+                      alt={loc.title}
+                      width={700}
+                      height={420}
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="h-full w-full object-contain p-2 transition-transform duration-500 hover:scale-105"
+                    />
+                  ) : (
+                    <EditorialCover title={loc.title} eyebrow={`${loc.city} Online & Home`} />
+                  )}
                   <div className="absolute top-4 left-4 rounded-full bg-yellow-500 px-3.5 py-1 text-xs font-bold text-slate-950 shadow-md">
                     ★ {loc.city} Online & Home
                   </div>

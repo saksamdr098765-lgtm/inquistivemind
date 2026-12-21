@@ -3,6 +3,7 @@ import Link from "next/link";
 import { services } from "@/app/data/services";
 import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight, FiCheckCircle, FiBriefcase } from "react-icons/fi";
+import EditorialCover from "@/app/Components/EditorialCover";
 
 export default function ServiceOtherServices({ currentSlug }) {
   const currentService = services.find((s) => s.slug === currentSlug);
@@ -65,16 +66,20 @@ export default function ServiceOtherServices({ currentSlug }) {
                 className="group flex flex-col justify-between rounded-3xl border border-slate-200 bg-slate-50/50 overflow-hidden shadow-xs transition-all duration-300 hover:bg-white hover:border-yellow-300 hover:shadow-lg"
               >
                 <div>
-                  <div className="relative h-48 w-full overflow-hidden bg-slate-900/5 p-1.5 flex items-center justify-center">
-                    <Image
-                      src={item.coverImage}
-                      alt={item.title}
-                      width={600}
-                      height={380}
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
+                  <div className="relative h-48 w-full overflow-hidden bg-slate-900/5 flex items-center justify-center">
+                    {item.coverImage ? (
+                      <Image
+                        src={item.coverImage}
+                        alt={item.title}
+                        width={600}
+                        height={380}
+                        loading="lazy"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="h-full w-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <EditorialCover title={item.title} />
+                    )}
                     <div className="absolute top-3 left-3">
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-bold text-slate-950 shadow-xs">
                         {isTeacher ? <FiBriefcase size={10} /> : <FiBookOpen size={10} />}

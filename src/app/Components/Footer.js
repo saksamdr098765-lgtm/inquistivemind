@@ -141,7 +141,7 @@ export default function Footer() {
             <div>
               <div className="flex items-center gap-3">
                 <Image
-                  src="/icon1.png"
+                  src="/icon1.webp"
                   width={44}
                   height={44}
                   className="h-11 w-11 shrink-0 object-contain rounded-xl border border-yellow-200 shadow-2xs"

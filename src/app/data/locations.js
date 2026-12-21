@@ -6,7 +6,7 @@ export const locations = [
     title: "French Classes in Mohali | Inquisitive Mind Academy",
     shortDescription:
       "Join live online French classes for Mohali with DELF/DALF-trained faculty, small batch sizes, and DELF/TEF/TCF exam preparation for Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70 and nearby areas.",
-    coverImage: "/locations/french-classes-mohali/cover.webp",
+    coverImage: "",
     address: "Live Online Interactive Classes (Serving Mohali & Worldwide)",
     phone: "+91 98552 93752",
     hours: "Mon - Sat: 09:00 AM - 07:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -113,7 +113,7 @@ export const locations = [
     seo: {
       title: "French Classes in Mohali | Inquisitive Mind Academy",
       description:
-        "Live online French classes for Mohali learners across Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Zirakpur & Dera Bassi, with DELF, TEF & TCF prep.",
+        "Live online French classes for Mohali learners across Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Zirakpur and Dera Bassi with DELF, TEF and TCF.",
       keywords: [
         "French classes Mohali",
         "Online French classes Mohali",
@@ -135,7 +135,7 @@ export const locations = [
     title: "French Classes in Zirakpur | Inquisitive Mind Academy",
     shortDescription:
       "Join live online French classes for Zirakpur with DELF/DALF-trained faculty, small batch sizes, and DELF/TEF/TCF exam preparation for VIP Road, Dhakoli, Baltana, Peer Muchalla and nearby areas.",
-    coverImage: "/locations/french-classes-zirakpur/cover.webp",
+    coverImage: "",
     address: "Live Online Interactive Classes (Serving Zirakpur & Worldwide)",
     phone: "+91 98552 93752",
     hours: "Mon - Sat: 09:00 AM - 07:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -277,7 +277,7 @@ export const locations = [
   title: "French Classes in Panchkula | Inquisitive Mind Academy",
   shortDescription:
     "Structured live online French coaching for Panchkula learners — school students, working professionals, and exam candidates — with DELF/DALF-trained faculty and small-batch, one-on-one attention for Sector 5, Sector 9, Sector 20, MDC and nearby sectors.",
-  coverImage: "/locations/french-classes-panchkula/cover.webp",
+  coverImage: "",
   address: "Live Online Interactive Classes (Serving Panchkula & Worldwide)",
   phone: "+91 98552 93752",
   hours: "Mon - Sat: 09:00 AM - 07:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -412,7 +412,7 @@ seo: {
     title: "Home Tutor Jobs in Mohali | Inquisitive Mind Academy",
     shortDescription:
       "Find home tutor jobs in Mohali with Inquisitive Mind Academy. Get matched with students in Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Kharar and Zirakpur for home tuition or online classes, part-time or full-time.",
-    coverImage: "/locations/home-tutor-jobs-mohali/cover.webp",
+    coverImage: "",
     address: "Home Tuition Across Mohali + Live Online Classes",
     phone: "+91 98552 93752",
     hours: "Mon - Sat: 09:00 AM - 07:00 PM | Tutor Applications Open Daily",
@@ -547,7 +547,7 @@ seo: {
     title: "DELF Classes in Mohali | Inquisitive Mind Academy",
     shortDescription:
       "Live online DELF A1 to B2 classes for Mohali learners, with small batches, timed mock papers and speaking practice. Open to learners in Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Kharar and nearby areas.",
-    coverImage: "/locations/delf-classes-mohali/cover.webp",
+    coverImage: "",
     address: "Live Online Interactive Classes (Serving Mohali & Worldwide)",
     phone: SITE_CONFIG.phone,
     hours: "Mon - Fri: 09:00 AM - 07:00 PM | Sat: 09:00 AM - 05:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -697,7 +697,7 @@ seo: {
   // 52 characters
   shortDescription:
     "Home tutors for Panchkula students, with a focus on CBSE and Haryana Board (HBSE) syllabi. Share your sector and class, and we find a tutor close by or set up live online lessons.",
-  coverImage: "/locations/home-tuition-panchkula/cover.webp",
+  coverImage: "",
   address: "Tutors Visit Your Home in Panchkula or Teach Live Online",
   phone: SITE_CONFIG.phone,
   hours: "Mon - Sat: 09:00 AM - 07:00 PM | Evening Sessions Available",
@@ -882,7 +882,7 @@ seo: {
   // 49 characters
   shortDescription:
     "Home tutors for Mohali students across CBSE, ICSE and Punjab Board syllabi. Tell us your phase or sector and your child's subjects, and we match a tutor nearby or set up live online lessons.",
-  coverImage: "/locations/home-tuition-mohali/cover.webp",
+  coverImage: "",
   address: "Tutors Visit Your Home in Mohali or Teach Live Online",
   phone: SITE_CONFIG.phone,
   hours: "Mon - Sat: 09:00 AM - 07:00 PM | Saturday Morning Slots Available",

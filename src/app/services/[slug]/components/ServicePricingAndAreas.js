@@ -5,6 +5,7 @@ import { blogs } from "@/app/data/blogs";
 import { services } from "@/app/data/services";
 import { isFrenchEntity, isTeacherEntity } from "@/lib/subjectUtils";
 import { FiBookOpen, FiArrowRight } from "react-icons/fi";
+import EditorialCover from "@/app/Components/EditorialCover";
 
 export default function ServicePricingAndAreas({ service }) {
   const isTeacher = isTeacherEntity(service);
@@ -118,14 +119,18 @@ export default function ServicePricingAndAreas({ service }) {
                 className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs transition-all duration-300 hover:border-yellow-400 hover:shadow-md"
               >
                 <div>
-                  <div className="relative h-40 w-full overflow-hidden bg-slate-900/5 p-1.5 flex items-center justify-center">
-                    <Image
-                      src={item.coverImage}
-                      alt={item.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-contain transition-transform duration-500 group-hover:scale-105"
-                    />
+                  <div className="relative h-40 w-full overflow-hidden bg-slate-900/5 flex items-center justify-center">
+                    {item.coverImage ? (
+                      <Image
+                        src={item.coverImage}
+                        alt={item.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <EditorialCover title={item.title} eyebrow={badgeText} />
+                    )}
                     <span className="absolute top-2.5 left-2.5 rounded-full bg-yellow-500 px-2.5 py-0.5 text-[10px] font-bold text-slate-950 shadow-xs">
                       {badgeText}
                     </span>

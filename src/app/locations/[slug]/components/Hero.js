@@ -2,6 +2,7 @@ import Link from "next/link";
 import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
 import { isTeacherEntity } from "@/lib/subjectUtils";
 import Image from "next/image";
+import EditorialCover from "@/app/Components/EditorialCover";
 import {
   FiMapPin,
   FiPhone,
@@ -67,9 +68,9 @@ export default function Hero({ location }) {
             </div>
           </div>
 
-          {/* Right Cover Image & Facilities Card */}
+          {/* Right Cover Image / Typographic Header & Facilities Card */}
           <div className="lg:col-span-5 space-y-6">
-            {location.coverImage && (
+            {location.coverImage ? (
               <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-900/5 p-2 sm:p-3 shadow-md flex items-center justify-center">
                 <Image
                   src={location.coverImage}
@@ -79,6 +80,14 @@ export default function Hero({ location }) {
                   priority
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="aspect-[16/10] w-full object-contain transition-transform duration-500 hover:scale-102"
+                />
+              </div>
+            ) : (
+              <div className="rounded-2xl shadow-md">
+                <EditorialCover
+                  title={location.title}
+                  eyebrow={`${location.city || "Tricity"} Online & Home`}
+                  variant="hero"
                 />
               </div>
             )}

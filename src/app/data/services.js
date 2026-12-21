@@ -14,8 +14,7 @@ export const services = [
     subtitle: "Home & Online French Batches — Beginner to Advanced, Near You",
     description:
       "Learn French with an experienced French tutor online or home tuition near you. Small batches, DELF/DALF-trained faculty, and flexible timings — for kids, exam preparation, and working professionals.",
-    coverImage:
-      "/services/french-classes-chandigarh/cover.webp",
+    coverImage: "",
 
     trustBadges: [
       "French Tutor Online & Home Visits",
@@ -240,8 +239,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Structured TCF Canada Preparation for Express Entry, PR & CRS Points — Live Online Classes for Chandigarh Students",
     description:
       "Join TCF Canada coaching for Chandigarh students with Inquisitive Mind Academy. Expert-led live online batches covering Listening, Speaking, Reading & Writing, mock tests, and a personalized study plan to help you hit your target CLB score for Canada PR.",
-    coverImage:
-      "/services/tcf-canada-coaching-chandigarh/cover.webp",
+    coverImage: "",
 
     trustBadges: [
       "100% Live Online Classes",
@@ -448,8 +446,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Structured TEF Canada Preparation for Express Entry, PR & CRS Points — Live Online Classes for Chandigarh Students",
     description:
       "Join TEF Canada coaching for Chandigarh students with Inquisitive Mind Academy. Expert-led live online batches covering Listening, Speaking, Reading & Writing, mock tests, and a personalized study plan to help you hit your target CLB score for Canada PR.",
-    coverImage:
-      "/services/tef-canada-coaching-chandigarh/cover.webp",
+    coverImage: "",
 
     trustBadges: [
       "100% Live Online Classes",
@@ -644,7 +641,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Level-Wise DELF Preparation with Live Online Classes, Mock Papers and Speaking Practice",
     description:
       "Prepare for the DELF exam with level-wise coaching from Inquisitive Mind Academy. Live online batches cover listening, reading, writing and speaking, with timed mock papers, tutor feedback and guidance on exam registration.",
-    coverImage: "/services/delf-coaching-chandigarh/cover.webp",
+    coverImage: "",
 
     trustBadges: [
       "Live Online Batches",
@@ -2266,8 +2263,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Teach French — Home, Online, or Both. Get Matched With Students.",
     description:
       "Apply as a French tutor with Inquisitive Mind Academy and get matched with students across Chandigarh, Mohali, and online. Flexible hours, home or online teaching, and steady student referrals.",
-    coverImage:
-      "/services/french-tutor-jobs-chandigarh/cover.webp",
+    coverImage: "",
 
     trustBadges: [
       "Flexible Teaching Hours",
@@ -2445,8 +2441,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Teach French Online to Students in India & Worldwide. Flexible Hours, Steady Matches.",
     description:
       "Apply as an online French tutor with Inquisitive Mind Academy and get matched with students across India and worldwide. Teach from home on your own schedule — freshers and experienced tutors welcome.",
-    coverImage:
-      "/services/online-french-tutor-jobs/cover.webp",
+    coverImage: "",
 
     trustBadges: [
       "100% Remote — Work From Anywhere",
@@ -2631,7 +2626,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Home Tuition Jobs for All Subjects — Get Matched With Students Near You",
     description:
       "Looking for home tutor jobs in Chandigarh? Apply with Inquisitive Mind Academy and get matched with students and parents looking for home or online tuition in Chandigarh, Mohali, and Panchkula. Set your own hours, choose your subjects and areas, and start teaching part-time, full-time, or on weekends. Freshers and college students are welcome.",
-    coverImage: "/services/home-tutor-jobs-chandigarh/cover.webp",
+    coverImage: "",
 
     trustBadges: [
       "Home & Online Tuition Jobs",
@@ -3058,7 +3053,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Understand What CEFR A1 Covers, How DELF A1 Is Structured, and Start Learning Live Online Across India or With Home Tuition in the Tricity.",
   description:
     "Beginner French A1 classes covering Council of Europe A1 skills and DELF A1 exam format. Online academy (no walk-in office) with Tricity home tutors and a free trial class.",
-  coverImage: "/services/french-classes-chandigarh/cover.webp",
+  coverImage: "",
 
   trustBadges: [
     "CEFR A1 Foundation",
@@ -3270,7 +3265,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Move Beyond Isolated Phrases Into Routine Social Conversations With CEFR A2 Alignment, Online Across India and at Home in the Tricity.",
   description:
     "Elementary French A2 classes covering Council of Europe A2 descriptors & DELF A2 format. Live online across India, Tricity home tutors, free trial class for every batch.",
-  coverImage: "/services/french-classes-chandigarh/cover.webp",
+  coverImage: "",
 
   trustBadges: [
     "CEFR A2 Waystage",
@@ -3481,7 +3476,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Transition Into Independent French Expression Across Work, Travel & Opinions, Online Across India or at Home in the Tricity.",
   description:
     "Intermediate French B1 classes covering Council of Europe B1 descriptors & DELF B1 format. Live online across India, Tricity home tuition, free trial class first.",
-  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
+  coverImage: "",
 
   trustBadges: [
     "CEFR B1 Threshold",
@@ -3692,7 +3687,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Develop Fluent Argumentation, Complex Text Comprehension, and DELF B2 Readiness Online Across India or With Tricity Home Tuition.",
   description:
     "Upper-intermediate French B2 classes covering Council of Europe B2 descriptors & DELF B2 format. Live online across India, Tricity home tuition, free trial class.",
-  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
+  coverImage: "",
 
   trustBadges: [
     "CEFR B2 Vantage",
@@ -3903,7 +3898,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Refine Implicit Comprehension, Academic Synthesis, and Executive Nuance Across CEFR C1 and C2, Online Across India or at Home in the Tricity.",
   description:
     "Advanced French C1 & C2 classes covering Council of Europe C1–C2 descriptors & DALF C1/C2 structure. Online across India, Tricity home tutors, free trial class.",
-  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
+  coverImage: "",
 
   trustBadges: [
     "CEFR C1 & C2 Proficient User",
@@ -4110,7 +4105,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Live Online School Tuition Across India With Tricity Home Tuition, Weekly Parent WhatsApp Updates, and a Free Trial Class for Every Batch.",
   description:
     "Online school tuition for Class 1 to 12 across CBSE, ICSE and state boards in India, plus Tricity home tuition. Weekly WhatsApp parent updates & a free trial class.",
-  coverImage: "/services/online-maths-tutor/cover.webp",
+  coverImage: "",
 
   trustBadges: [
     "Class 1–12, All Boards",

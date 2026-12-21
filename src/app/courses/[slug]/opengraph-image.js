@@ -59,7 +59,7 @@ export default async function Image({ params }) {
                 INQUISITIVE MIND ACADEMY
               </span>
               <span style={{ fontSize: "11px", fontWeight: "700", letterSpacing: "3px", color: "#ca8a04" }}>
-                LANGUAGE & ACADEMIC EXCELLENCE • CHANDIGARH
+                ONLINE ACROSS INDIA • TRICITY HOME TUITION
               </span>
             </div>
           </div>
@@ -117,9 +117,9 @@ export default async function Image({ params }) {
           }}
         >
           <div style={{ display: "flex", gap: "24px", fontSize: "16px", color: "#334155", fontWeight: "600" }}>
-            <span>✓ Certified Mentors</span>
-            <span>✓ Live Interactive Batches</span>
-            <span>✓ Free Trial Demo</span>
+            <span>1-on-1 & Small Groups</span>
+            <span>Live Online & Home Classes</span>
+            <span>Free Trial Class</span>
           </div>
 
           <div
@@ -133,7 +133,7 @@ export default async function Image({ params }) {
               boxShadow: "0 4px 14px rgba(250, 204, 21, 0.4)",
             }}
           >
-            Book Free Trial Class →
+            inquistivemindacademy.com
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import EditorialCover from "@/app/Components/EditorialCover";
 import {
   FiBookOpen,
   FiArrowRight,
@@ -181,19 +182,29 @@ export default function ServicesClient({ services = [] }) {
                 </div>
               </div>
 
-              {/* Featured Image with Object Contain */}
+              {/* Featured Image or Clean Typographic Header */}
               <div className="lg:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-amber-200/80 bg-white p-3 shadow-md flex items-center justify-center">
-                  <Image
-                    src={featuredService.coverImage}
-                    alt={featuredService.title}
-                    width={700}
-                    height={450}
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="w-full h-auto max-h-64 sm:max-h-72 object-contain rounded-xl transition-transform duration-500 hover:scale-103"
-                  />
-                </div>
+                {featuredService.coverImage ? (
+                  <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-amber-200/80 bg-white p-3 shadow-md flex items-center justify-center">
+                    <Image
+                      src={featuredService.coverImage}
+                      alt={featuredService.title}
+                      width={700}
+                      height={450}
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                      className="w-full h-auto max-h-64 sm:max-h-72 object-contain rounded-xl transition-transform duration-500 hover:scale-103"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full max-w-md shadow-md rounded-2xl">
+                    <EditorialCover
+                      title={featuredService.title}
+                      eyebrow={featuredService.targetAudience}
+                      variant="hero"
+                    />
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -356,17 +367,21 @@ export default function ServicesClient({ services = [] }) {
                   className="group flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-xs transition-all duration-300 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1"
                 >
                   <div>
-                    {/* Image Box with Object Contain */}
-                    <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-amber-500/5 via-slate-900/5 to-sky-500/5 p-3 flex items-center justify-center border-b border-slate-100">
-                      <Image
-                        src={service.coverImage}
-                        alt={service.title}
-                        width={600}
-                        height={380}
-                        loading="lazy"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                      />
+                    {/* Image Box or Clean Typographic Cover */}
+                    <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-amber-500/5 via-slate-900/5 to-sky-500/5 flex items-center justify-center border-b border-slate-100">
+                      {service.coverImage ? (
+                        <Image
+                          src={service.coverImage}
+                          alt={service.title}
+                          width={600}
+                          height={380}
+                          loading="lazy"
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <EditorialCover title={service.title} />
+                      )}
 
                       {/* Top Badges Overlay */}
                       <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 max-w-[85%]">

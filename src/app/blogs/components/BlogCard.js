@@ -5,6 +5,7 @@ import {
   FiClock,
 } from "react-icons/fi";
 import TrackedLink from "@/app/Components/tracking/TrackedLink";
+import EditorialCover from "@/app/Components/EditorialCover";
 
 export default function BlogCard({ blog }) {
   return (
@@ -15,16 +16,20 @@ export default function BlogCard({ blog }) {
       className="group flex flex-row lg:flex-col h-full overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-yellow-200 hover:shadow-xl min-h-[44px]"
     >
       {/* Cover Image */}
-      <div className="relative w-32 sm:w-48 lg:w-full shrink-0 overflow-hidden bg-slate-900/5 p-1.5 flex items-center justify-center">
-        <Image
-          src={blog.coverImage}
-          alt={blog.title}
-          width={700}
-          height={450}
-          loading="lazy"
-          sizes="(max-width: 640px) 128px, (max-width: 1024px) 192px, 33vw"
-          className="aspect-square sm:aspect-[16/10] lg:aspect-[16/10] h-full w-full object-contain transition duration-700 group-hover:scale-105"
-        />
+      <div className="relative w-32 sm:w-48 lg:w-full shrink-0 overflow-hidden bg-slate-900/5 flex items-center justify-center aspect-square sm:aspect-[16/10]">
+        {blog.coverImage ? (
+          <Image
+            src={blog.coverImage}
+            alt={blog.title}
+            width={700}
+            height={450}
+            loading="lazy"
+            sizes="(max-width: 640px) 128px, (max-width: 1024px) 192px, 33vw"
+            className="aspect-square sm:aspect-[16/10] lg:aspect-[16/10] h-full w-full object-contain p-1.5 transition duration-700 group-hover:scale-105"
+          />
+        ) : (
+          <EditorialCover title={blog.title} eyebrow={blog.category} />
+        )}
 
         {/* Category badge on desktop/tablet */}
         <span className="hidden sm:inline-block absolute left-3.5 top-3.5 sm:left-4 sm:top-4 rounded-full border border-yellow-100 bg-white/95 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[11px] sm:text-xs font-semibold text-yellow-700 backdrop-blur shadow-xs">

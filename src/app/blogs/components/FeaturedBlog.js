@@ -5,6 +5,7 @@ import {
   FiClock,
 } from "react-icons/fi";
 import TrackedLink from "@/app/Components/tracking/TrackedLink";
+import EditorialCover from "@/app/Components/EditorialCover";
 
 export default function FeaturedBlog({ blog }) {
   if (!blog) return null;
@@ -37,15 +38,19 @@ export default function FeaturedBlog({ blog }) {
         >
           <div className="grid lg:grid-cols-2">
             {/* Image */}
-            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto min-h-[220px] sm:min-h-[300px] bg-slate-900/5 p-3 flex items-center justify-center">
-              <Image
-                src={blog.coverImage}
-                alt={blog.title}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain transition-transform duration-700 group-hover:scale-105"
-              />
+            <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto min-h-[220px] sm:min-h-[300px] bg-slate-900/5 flex items-center justify-center">
+              {blog.coverImage ? (
+                <Image
+                  src={blog.coverImage}
+                  alt={blog.title}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain p-3 transition-transform duration-700 group-hover:scale-105"
+                />
+              ) : (
+                <EditorialCover title={blog.title} eyebrow={blog.category} variant="hero" className="border-0 rounded-none" />
+              )}
 
               {/* Category */}
               <div className="absolute left-3.5 top-3.5 sm:left-6 sm:top-6">

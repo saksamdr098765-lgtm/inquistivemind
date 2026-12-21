@@ -4,6 +4,7 @@ import SITE_CONFIG from "@/app/siteConfig";
 import { FaWhatsapp } from "react-icons/fa";
 import { FiStar, FiArrowRight, FiCheckCircle, FiBriefcase } from "react-icons/fi";
 import TrackedExternalLink from "@/app/Components/tracking/TrackedExternalLink";
+import EditorialCover from "@/app/Components/EditorialCover";
 
 export default function Hero({ service }) {
   const isTeacher = service.category === "teacher";
@@ -85,19 +86,29 @@ export default function Hero({ service }) {
             </div>
           </div>
 
-          {/* Right Cover Image */}
+          {/* Right Cover Image / Typographic Header */}
           <div className="lg:col-span-5 flex items-center justify-center">
-            <div className="w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-900/5 p-2 sm:p-3 shadow-xl shadow-yellow-500/5 flex items-center justify-center">
-              <Image
-                src={service.coverImage}
-                alt={`${service.title} overview`}
-                width={800}
-                height={500}
-                priority
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="w-full h-auto max-h-[440px] object-contain rounded-2xl"
-              />
-            </div>
+            {service.coverImage ? (
+              <div className="w-full overflow-hidden rounded-3xl border border-slate-200 bg-slate-900/5 p-2 sm:p-3 shadow-xl shadow-yellow-500/5 flex items-center justify-center">
+                <Image
+                  src={service.coverImage}
+                  alt={`${service.title} overview`}
+                  width={800}
+                  height={500}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="w-full h-auto max-h-[440px] object-contain rounded-2xl"
+                />
+              </div>
+            ) : (
+              <div className="w-full shadow-xl shadow-yellow-500/5 rounded-2xl">
+                <EditorialCover
+                  title={service.title}
+                  eyebrow={service.targetAudience || (isTeacher ? "Tutor Opportunity" : "Inquisitive Mind Academy")}
+                  variant="hero"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -24,7 +24,7 @@ export const metadata = {
       "Explore 100% live online French language tutoring, TEF/TCF Canada immigration prep, DELF/DALF coaching, and teacher job opportunities.",
     url: `${SITE_CONFIG.url}/services`,
     siteName: SITE_CONFIG.name,
-    images: [{ url: `${SITE_CONFIG.url}/icon1.png`, width: 1200, height: 630 }],
+    images: [{ url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`, width: 1200, height: 630 }],
     type: "website",
   },
   alternates: {

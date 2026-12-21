@@ -8,7 +8,7 @@ export const metadata = {
   title: "About Us | Inquisitive Mind Academy",
 
   description:
-    "Inquisitive Mind Academy is an online academy with no walk-in office, offering live online classes across India and Tricity home tuition across French, English & Class 1–12.",
+    "Inquisitive Mind Academy is an online academy with no walk-in office, offering online classes across India and home tuition in the Chandigarh Tricity.",
 
   keywords: [
     "About Inquisitive Mind Academy",
@@ -35,7 +35,7 @@ export const metadata = {
   openGraph: {
     title: "About Inquisitive Mind Academy",
     description:
-      "Discover our mission, expert tutors, and teaching approach across French, English, and academic tuition — built to help students learn with confidence.",
+      "Inquisitive Mind Academy is an online academy with no walk-in office, offering online classes across India and home tuition in the Chandigarh Tricity.",
 
     url: "/about",
 
@@ -59,7 +59,7 @@ export const metadata = {
     title: "About Inquisitive Mind Academy",
 
     description:
-      "Meet the team behind Inquisitive Mind Academy and our mission to make learning simple, engaging, and effective.",
+      "Inquisitive Mind Academy is an online academy with no walk-in office, offering online classes across India and home tuition in the Chandigarh Tricity.",
 
     images: ["/web-app-manifest-512x512.png"],
   },

@@ -1530,7 +1530,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   },
 
     seo: {
-      title: "Maths & Science Tutor Chandigarh | Inquisitive Mind Academy",
+      title: "Maths, Science Tutor Chandigarh | Inquisitive Mind Academy",
       // 59 characters
       description:
         "Maths, Physics, Chemistry and Biology tutors in Chandigarh for Class 6–12. Home or online 1-on-1 tuition matched to your board, with a free trial class.",
@@ -2001,7 +2001,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     },
 
     seo: {
-      title: "Online Maths Tuition Class 9 & 10 — CBSE, ICSE & State",
+      title: "Online Maths Tuition Class 9–10 — CBSE, ICSE, State",
       // 54 characters
       description:
         "Online maths tuition for Class 9 and 10 across CBSE, ICSE and state boards. Live 1-on-1 coaching, step-by-step board paper practice & a free trial class.",
@@ -2426,7 +2426,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     seo: {
       title: "French Tutor Jobs in Chandigarh | Inquisitive Mind Academy",
       description:
-        "French tutor jobs in Chandigarh — home tuition and online teaching opportunities. Open to freshers and experienced faculty. Flexible hours, steady student matches.",
+        "French tutor jobs in Chandigarh for home tuition and online classes. Open to freshers and experienced faculty with flexible hours and student matches.",
       keywords: [
         "French tutor jobs Chandigarh",
         "French tutor jobs near me",
@@ -3248,7 +3248,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   seo: {
     title: "French A1 Classes Online — Beginner CEFR & DELF A1",
     description:
-      "Beginner French A1 classes aligned with Council of Europe CEFR A1 & DELF A1. Online across India & Tricity home tuition. Every batch starts with a free trial class.",
+      "Beginner French A1 classes aligned with CEFR A1 and DELF A1. Online across India and Tricity home tuition. Every batch starts with a free trial class.",
     keywords: [
       "a1 french course",
       "french a1 course",
@@ -3460,7 +3460,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   seo: {
     title: "French A2 Classes Online — Elementary CEFR & DELF A2",
     description:
-      "Elementary French A2 classes based on Council of Europe CEFR A2 & DELF A2 structure. Live online across India & Tricity home tuition with a free trial class.",
+      "Elementary French A2 classes aligned with CEFR A2 and DELF A2 structure. Live online across India and Tricity home tuition with a free trial class.",
     keywords: [
       "french a2 classes",
       "french a2 course",
@@ -3671,7 +3671,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   seo: {
     title: "French B1 Classes Online — Intermediate CEFR & DELF B1",
     description:
-      "Intermediate French B1 classes aligned with Council of Europe CEFR B1 & DELF B1 pattern. Online across India & Tricity home tuition. Free trial class for every batch.",
+      "Intermediate French B1 classes aligned with CEFR B1 and DELF B1 pattern. Live online across India & Tricity home tuition with a free trial class.",
     keywords: [
       "french b1 classes",
       "delf b1 course",
@@ -3882,7 +3882,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   seo: {
     title: "French B2 Classes — Upper-Intermediate CEFR & DELF B2",
     description:
-      "French B2 classes covering Council of Europe B2 descriptors & DELF B2 structure. Online across India & Tricity home tuition. Every batch has a free trial class.",
+      "French B2 classes aligned with CEFR B2 descriptors and DELF B2 structure. Online across India and Tricity home tuition. Free trial class for every batch.",
     keywords: [
       "french b2 classes",
       "delf b2 coaching",
@@ -4089,7 +4089,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   seo: {
     title: "French C1 & C2 Classes — Advanced CEFR & DALF Guide",
     description:
-      "French C1 & C2 classes aligned with Council of Europe CEFR C1–C2 & DALF exam structure. Online across India & Tricity home tuition with a free trial class.",
+      "French C1 and C2 classes aligned with CEFR C1–C2 and DALF exam structure. Live online across India and Tricity home tuition with a free trial class.",
     keywords: [
       "dalf exam",
       "french c1 c2 classes",
@@ -4274,7 +4274,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
   seo: {
     title: "Online School Tuition Class 1–12 — All Boards India",
     description:
-      "Online school tuition for Class 1–12 (CBSE, ICSE & state boards) across India plus Tricity home tuition. Weekly WhatsApp updates & free trial class for every batch.",
+      "Online school tuition for Class 1–12 across India plus Tricity home tuition. All boards supported, weekly WhatsApp updates and a free trial class.",
     keywords: [
       "online school tuition",
       "online tuition class 1 to 12",

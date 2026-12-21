@@ -113,7 +113,7 @@ export const locations = [
     seo: {
       title: "French Classes in Mohali | Inquisitive Mind Academy",
       description:
-        "Live online French classes for Mohali learners. Covers Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Zirakpur & Dera Bassi. DELF/TEF/TCF exam prep available.",
+        "Live online French classes for Mohali learners across Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Zirakpur & Dera Bassi, with DELF, TEF & TCF prep.",
       keywords: [
         "French classes Mohali",
         "Online French classes Mohali",

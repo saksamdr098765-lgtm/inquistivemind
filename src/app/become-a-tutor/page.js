@@ -5,7 +5,7 @@ export const metadata = {
   title: "Become a Tutor | Join Inquisitive Mind Academy",
 
   description:
-    "Join Inquisitive Mind Academy as a tutor for French, Spoken English, or school subjects (Class 1–12). Teach live online or Tricity home tuition on flexible hours.",
+    "Join Inquisitive Mind Academy as a tutor for French, Spoken English, or Class 1–12 subjects. Teach live online or Tricity home tuition, flexible hours.",
 
   keywords: [
     "Become a Tutor",

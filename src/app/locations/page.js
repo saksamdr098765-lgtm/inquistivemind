@@ -5,9 +5,9 @@ import { FiMapPin, FiPhone, FiClock, FiArrowRight, FiCheckCircle } from "react-i
 import TrackedLink from "@/app/Components/tracking/TrackedLink";
 
 export const metadata = {
-  title: "Online Classes & Home Tutoring Across Tricity & Punjab | Inquisitive Mind Academy",
+  title: "Tricity Home, Online Tutors | Inquisitive Mind Academy",
   description:
-    "Join live online French classes and find certified 1-on-1 home tutors across Chandigarh, Mohali, Panchkula, and Zirakpur with Inquisitive Mind Academy.",
+    "Join live online French classes and find 1-on-1 home tutors across Chandigarh, Mohali, Panchkula, and Zirakpur with Inquisitive Mind Academy.",
   keywords: [
     "French classes online",
     "French tutor Chandigarh",
@@ -19,16 +19,16 @@ export const metadata = {
     canonical: `${SITE_CONFIG.url}/locations`,
   },
   openGraph: {
-    title: "Online Classes & Home Tutoring Across Tricity & Punjab | Inquisitive Mind Academy",
+    title: "Tricity Home, Online Tutors | Inquisitive Mind Academy",
     description:
-      "Join live online French classes and find certified 1-on-1 home tutors across Chandigarh, Mohali, Panchkula, and Zirakpur.",
+      "Join live online French classes and find 1-on-1 home tutors across Chandigarh, Mohali, Panchkula, and Zirakpur.",
     url: `${SITE_CONFIG.url}/locations`,
     siteName: SITE_CONFIG.name,
     locale: "en_IN",
     type: "website",
     images: [
       {
-        url: `${SITE_CONFIG.url}/icon1.png`,
+        url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
         width: 1200,
         height: 630,
         alt: "French Classes and Home Tutoring Locations",
@@ -37,10 +37,10 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Online Classes & Home Tutoring Across Tricity & Punjab | IMA",
+    title: "Tricity Home, Online Tutors | Inquisitive Mind Academy",
     description:
       "Live online French classes and 1-on-1 home tutoring across Chandigarh, Mohali, Panchkula, and Zirakpur.",
-    images: [`${SITE_CONFIG.url}/icon1.png`],
+    images: [`${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`],
   },
 };
 

@@ -6,9 +6,9 @@ import FeaturedBlog from "./components/FeaturedBlog";
 import SITE_CONFIG from "../siteConfig";
 
 export const metadata = {
-  title: "French & Educational Learning Blog | Inquisitive Mind Academy",
+  title: "French, DELF and Tuition Blog | Inquisitive Mind Academy",
   description:
-    "Explore expert French language learning guides, DELF & TEF exam preparation tips, vocabulary hacks, and study abroad insights from Inquisitive Mind Academy.",
+    "Explore French language learning guides, DELF & TEF exam preparation tips, vocabulary hacks, and study abroad insights from Inquisitive Mind Academy.",
   keywords: [
     "French learning blog",
     "Learn French online",
@@ -24,9 +24,9 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "French & Educational Learning Blog | Inquisitive Mind Academy",
+    title: "French, DELF and Tuition Blog | Inquisitive Mind Academy",
     description:
-      "Explore expert French language learning guides, DELF & TEF exam preparation tips, vocabulary hacks, and study abroad insights.",
+      "Explore French language learning guides, DELF & TEF exam preparation tips, vocabulary hacks, and study abroad insights from Inquisitive Mind Academy.",
     url: `${SITE_CONFIG.url}/blogs`,
     siteName: SITE_CONFIG.name,
     images: [
@@ -42,9 +42,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "French & Educational Learning Blog | Inquisitive Mind Academy",
+    title: "French, DELF and Tuition Blog | Inquisitive Mind Academy",
     description:
-      "Explore expert French language learning guides, DELF & TEF exam preparation tips, vocabulary hacks, and study abroad insights.",
+      "Explore French language learning guides, DELF & TEF exam preparation tips, vocabulary hacks, and study abroad insights.",
     images: [SITE_CONFIG.ogImage],
   },
 };

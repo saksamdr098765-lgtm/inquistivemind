@@ -13,7 +13,7 @@ const FinalCtaBanner = dynamic(() => import("./Components/home/FinalCtaBanner"))
 export const metadata = {
   metadataBase: new URL("https://www.inquistivemindacademy.com"),
   title: {
-    default: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
+    default: "Online, Chandigarh Home Tutors | Inquisitive Mind Academy",
     template: "%s | Inquisitive Mind Academy",
   },
 
@@ -76,7 +76,7 @@ export const metadata = {
     url: "/",
     siteName: "Inquisitive Mind Academy",
 
-    title: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
+    title: "Online, Chandigarh Home Tutors | Inquisitive Mind Academy",
 
     description:
       "Find 1-on-1 online tutors across India and Tricity home tutors for Maths, Spoken English, French, DELF & TEF. Every batch has a free trial class.",
@@ -86,7 +86,7 @@ export const metadata = {
         url: "/web-app-manifest-512x512.png",
         width: 1200,
         height: 630,
-        alt: "Inquisitive Mind Academy - Online & Chandigarh Home Tutors",
+        alt: "Inquisitive Mind Academy - Online and Chandigarh Home Tutors",
       },
     ],
   },
@@ -94,7 +94,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title: "Online & Chandigarh Home Tutors | Inquisitive Mind Academy",
+    title: "Online, Chandigarh Home Tutors | Inquisitive Mind Academy",
 
     description:
       "Find 1-on-1 online tutors across India and Tricity home tutors for Maths, Spoken English, French, DELF & TEF. Every batch has a free trial class.",

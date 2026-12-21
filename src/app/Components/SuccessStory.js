@@ -7,22 +7,25 @@ import Link from "next/link";
 
 const stories = [
   {
-    name: "Mansi Sharma",
-    result: "B1 → C1 in 6 Months",
+    name: "Mansi",
+    course: "French Classes",
     video: "/students/anjali.mp4",
-    thumbnail: "/students/anjali.jpg",
+    poster: "/classroom1.jpg",
+    captionsUrl: "/captions/mansi.vtt",
   },
   {
     name: "Ishika",
-    result: "IELTS 7.5 Score",
+    course: "Beginner French",
     video: "/students/rahul.mp4",
-    thumbnail: "/students/rahul.jpg",
+    poster: "/classroom1.jpg",
+    captionsUrl: "/captions/ishika.vtt",
   },
   {
-    name: "Ishita Dutt Sharma",
-    result: "Fluent Conversation Level",
+    name: "Ishita",
+    course: "French & TEF / TCF Preparation",
     video: "/students/sofia.mp4",
-    thumbnail: "/students/sofia.jpg",
+    poster: "/classroom1.jpg",
+    captionsUrl: "/captions/ishita.vtt",
   },
 ];
 
@@ -108,7 +111,7 @@ export default function SuccessStories() {
                 className="relative w-full overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-slate-950 shadow-lg transition-all duration-300 group-hover:-translate-y-1 group-hover:border-yellow-400/80 group-hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 block text-left"
               >
                 <img
-                  src={story.thumbnail || "/logo.jpg"}
+                  src={story.poster || "/classroom1.jpg"}
                   alt={story.name}
                   loading="lazy"
                   className="aspect-[4/5] sm:aspect-[3/4] lg:aspect-[9/14] w-full object-cover object-center transition duration-500 group-hover:scale-105"
@@ -132,17 +135,12 @@ export default function SuccessStories() {
 
                 {/* Bottom Content Card Info */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5 lg:p-6">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-semibold text-white backdrop-blur-md border border-white/20">
-                    <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
-                    Student Transformation
-                  </span>
-
                   <h3 className="mt-2.5 sm:mt-3 text-lg sm:text-xl font-bold text-white tracking-tight leading-snug group-hover:text-yellow-300 transition-colors">
                     {story.name}
                   </h3>
 
                   <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm font-semibold text-sky-300 leading-snug">
-                    {story.result}
+                    {story.course}
                   </p>
                 </div>
               </button>
@@ -162,10 +160,10 @@ export default function SuccessStories() {
 
           <div className="mt-6 sm:mt-7 flex justify-center w-full">
             <Link
-              href="/courses"
+              href="/services"
               className="inline-flex min-h-[48px] sm:min-h-[52px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-yellow-400 px-8 py-3.5 text-sm sm:text-base font-bold text-slate-950 shadow-lg shadow-yellow-400/30 transition-all duration-200 hover:-translate-y-0.5 hover:bg-yellow-500 hover:shadow-xl hover:shadow-yellow-400/40 focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2"
             >
-              <span>Start Your Journey</span>
+              <span>Explore Programs</span>
             </Link>
           </div>
         </div>
@@ -192,11 +190,14 @@ export default function SuccessStories() {
 
             <video
               controls
-              autoPlay
+              preload="none"
+              poster={activeVideo.poster || "/classroom1.jpg"}
+              title={activeVideo.name}
               playsInline
               className="w-full aspect-[9/16] object-cover bg-black"
             >
               <source src={activeVideo.video} type="video/mp4" />
+              <track kind="captions" src={activeVideo.captionsUrl} srcLang="en" label="English" default />
               Your browser does not support the video tag.
             </video>
           </div>

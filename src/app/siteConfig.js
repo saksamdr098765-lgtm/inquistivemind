@@ -42,7 +42,7 @@ const SITE_CONFIG = {
 
   logo: "/web-app-manifest-512x512.png",
   favicon: "/favicon.ico",
-  ogImage: "/web-app-manifest-512x512.png",
+  ogImage: "/opengraph-image",
 
   /* -------------------------------------------------------------------------- */
   /*                                  Contact                                   */

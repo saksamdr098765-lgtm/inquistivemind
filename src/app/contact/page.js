@@ -25,6 +25,28 @@ export const metadata = {
     siteName: SITE_CONFIG.name,
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Contact Inquisitive Mind Academy",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Inquisitive Mind Academy | Call or WhatsApp",
+    description:
+      "Reach Inquisitive Mind Academy by phone, WhatsApp, or email (Mon–Sat, 9 AM–8 PM) for online tuition and home tutoring enquiries.",
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Contact Inquisitive Mind Academy",
+      },
+    ],
   },
 };
 

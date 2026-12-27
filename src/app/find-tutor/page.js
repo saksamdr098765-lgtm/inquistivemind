@@ -52,10 +52,10 @@ export async function generateMetadata({ searchParams }) {
 
       images: [
         {
-          url: "/web-app-manifest-512x512.png",
+          url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "Find a Tutor Online",
+          alt: "Find a Tutor Online | Inquisitive Mind Academy",
         },
       ],
     },
@@ -68,7 +68,14 @@ export async function generateMetadata({ searchParams }) {
       description:
         "Personalized tutoring across French, English, and academic subjects.",
 
-      images: ["/web-app-manifest-512x512.png"],
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: "Find a Tutor Online | Inquisitive Mind Academy",
+        },
+      ],
     },
   };
 }

@@ -39,9 +39,7 @@ export async function generateMetadata({ params }) {
   }
 
   const url = `${SITE_CONFIG.url}/services/${service.slug}`;
-  const image = service.coverImage?.startsWith("http")
-    ? service.coverImage
-    : `${SITE_CONFIG.url}${service.coverImage || SITE_CONFIG.ogImage}`;
+  const ogImage = `/services/${service.slug}/opengraph-image`;
 
   return {
     title: service.seo?.title || service.title,
@@ -56,13 +54,13 @@ export async function generateMetadata({ params }) {
       siteName: SITE_CONFIG.name,
       type: "website",
       locale: "en_IN",
-      images: [{ url: image, width: 1200, height: 630, alt: service.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: service.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: service.seo?.title || service.title,
       description: service.seo?.description || service.description,
-      images: [image],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: service.title }],
     },
   };
 }

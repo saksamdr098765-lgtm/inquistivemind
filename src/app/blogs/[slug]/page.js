@@ -35,9 +35,7 @@ export async function generateMetadata({ params }) {
   }
 
   const url = `${SITE_CONFIG.url}/blogs/${blog.slug}`;
-  const cover = blog.coverImage?.startsWith("http")
-    ? blog.coverImage
-    : `${SITE_CONFIG.url}${blog.coverImage || SITE_CONFIG.ogImage}`;
+  const ogImage = `/blogs/${blog.slug}/opengraph-image`;
 
   return {
     title: blog.seo?.title || blog.title,
@@ -55,13 +53,13 @@ export async function generateMetadata({ params }) {
       publishedTime: blog.publishedAt,
       modifiedTime: blog.updatedAt || blog.publishedAt,
       authors: [blog.author?.name || SITE_CONFIG.name],
-      images: [{ url: cover, width: 1200, height: 630, alt: blog.title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: blog.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: blog.seo?.title || blog.title,
       description: blog.seo?.description || blog.excerpt,
-      images: [cover],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: blog.title }],
     },
   };
 }

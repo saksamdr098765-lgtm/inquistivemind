@@ -21,10 +21,10 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/web-app-manifest-512x512.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Book a Trial Class at Inquisitive Mind Academy",
+        alt: "Book a Free Trial Class | Inquisitive Mind Academy",
       },
     ],
   },
@@ -33,7 +33,14 @@ export const metadata = {
     title: "Book a Free Trial Class | Inquisitive Mind Academy",
     description:
       "Book a free trial class for French (A1–C2), Spoken English, or School Tuition. Every batch starts with a free trial class.",
-    images: ["/web-app-manifest-512x512.png"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Book a Free Trial Class | Inquisitive Mind Academy",
+      },
+    ],
   },
 };
 

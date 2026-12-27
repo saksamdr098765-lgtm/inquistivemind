@@ -45,7 +45,7 @@ export const metadata = {
 
     images: [
       {
-        url: "/web-app-manifest-512x512.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "About Inquisitive Mind Academy",
@@ -61,7 +61,14 @@ export const metadata = {
     description:
       "Inquisitive Mind Academy is an online academy with no walk-in office, offering online classes across India and home tuition in the Chandigarh Tricity.",
 
-    images: ["/web-app-manifest-512x512.png"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "About Inquisitive Mind Academy",
+      },
+    ],
   },
 };
 

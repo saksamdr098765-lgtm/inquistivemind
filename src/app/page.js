@@ -83,10 +83,10 @@ export const metadata = {
 
     images: [
       {
-        url: "/web-app-manifest-512x512.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Inquisitive Mind Academy - Online and Chandigarh Home Tutors",
+        alt: "Inquisitive Mind Academy — Online classes across India and Home tutors in Chandigarh Tricity",
       },
     ],
   },
@@ -99,7 +99,14 @@ export const metadata = {
     description:
       "Find 1-on-1 online tutors across India and Tricity home tutors for Maths, Spoken English, French, DELF & TEF. Every batch has a free trial class.",
 
-    images: ["/web-app-manifest-512x512.png"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Inquisitive Mind Academy — Online classes across India and Home tutors in Chandigarh Tricity",
+      },
+    ],
   },
 
   icons: {

@@ -29,10 +29,10 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
+        url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: "French Classes and Home Tutoring Locations",
+        alt: "Tricity Home, Online Tutors | Inquisitive Mind Academy",
       },
     ],
   },
@@ -41,7 +41,14 @@ export const metadata = {
     title: "Tricity Home, Online Tutors | Inquisitive Mind Academy",
     description:
       "Live online French classes and 1-on-1 home tutoring across Chandigarh, Mohali, Panchkula, and Zirakpur.",
-    images: [`${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`],
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Tricity Home, Online Tutors | Inquisitive Mind Academy",
+      },
+    ],
   },
 };
 

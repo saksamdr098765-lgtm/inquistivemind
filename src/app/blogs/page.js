@@ -34,7 +34,7 @@ export const metadata = {
         url: SITE_CONFIG.ogImage,
         width: 1200,
         height: 630,
-        alt: "Inquisitive Mind Academy Blog",
+        alt: "French, DELF and Tuition Blog | Inquisitive Mind Academy",
       },
     ],
     locale: "en_IN",
@@ -45,7 +45,14 @@ export const metadata = {
     title: "French, DELF and Tuition Blog | Inquisitive Mind Academy",
     description:
       "Explore French language learning guides, DELF & TEF exam preparation tips, vocabulary hacks, and study abroad insights.",
-    images: [SITE_CONFIG.ogImage],
+    images: [
+      {
+        url: SITE_CONFIG.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "French, DELF and Tuition Blog | Inquisitive Mind Academy",
+      },
+    ],
   },
 };
 

@@ -43,10 +43,10 @@ export const metadata = {
 
     images: [
       {
-        url: "/web-app-manifest-512x512.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Become a Tutor",
+        alt: "Become a Tutor | Inquisitive Mind Academy",
       },
     ],
   },
@@ -59,7 +59,14 @@ export const metadata = {
     description:
       "Apply to teach French, Spoken English, and Class 1–12 school subjects.",
 
-    images: ["/web-app-manifest-512x512.png"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Become a Tutor | Inquisitive Mind Academy",
+      },
+    ],
   },
 };
 

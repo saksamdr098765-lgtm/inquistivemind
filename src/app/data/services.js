@@ -14,7 +14,7 @@ export const services = [
     subtitle: "Home & Online French Batches — Beginner to Advanced, Near You",
     description:
       "Learn French with an experienced French tutor online or home tuition near you. Small batches, DELF/DALF-trained faculty, and flexible timings — for kids, exam preparation, and working professionals.",
-    coverImage: "",
+    coverImage: "/services/french-classes-chandigarh/cover.webp",
 
     trustBadges: [
       "French Tutor Online & Home Visits",
@@ -240,7 +240,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       "Preparation for France Education International (FEI) TCF Canada — Progressive A1 to C2 Practice for Express Entry",
     description:
       "TCF Canada coaching from Inquisitive Mind Academy with live online classes across India and Tricity home tuition. Build pacing across FEI's 39 progressive MCQs, 3 written tasks, and 3 oral prompts. Every batch starts with a free trial class.",
-    coverImage: "",
+    coverImage: "/services/tcf-canada-coaching-chandigarh/cover.webp",
 
     trustBadges: [
       "Live Online Across India",
@@ -444,7 +444,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       "Coaching for CCI Paris Île-de-France TEF Canada — 40-Question MCQ Papers, Section A/B Writing & Examiner Role-Play",
     description:
       "TEF Canada coaching with Inquisitive Mind Academy via live online classes across India and Tricity home tuition. Practice CCIP's 2h 55m paper pattern, ancien score / 0–699 benchmarks, Section A/B essays, and oral persuasion. Free trial class for every batch.",
-    coverImage: "",
+    coverImage: "/services/tef-canada-coaching-chandigarh/cover.webp",
 
     trustBadges: [
       "CCIP TEF Canada Exam Format",
@@ -647,7 +647,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Level-Wise DELF Preparation with Live Online Classes, Mock Papers and Speaking Practice",
     description:
       "Prepare for the DELF exam with level-wise coaching from Inquisitive Mind Academy. Live online batches cover listening, reading, writing and speaking, with timed mock papers, tutor feedback and guidance on exam registration.",
-    coverImage: "",
+    coverImage: "/services/delf-coaching-chandigarh/cover.webp",
 
     trustBadges: [
       "Live Online Batches",
@@ -2259,6 +2259,112 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
       ],
     },
   },
+  {
+  slug: "online-english-speaking-course",
+  category: "student",
+  targetAudience: "For Working Professionals, Job Seekers & Homemakers Across India",
+  ctaType: "enroll",
+  title: "Online English Speaking Course in India — Live Classes",
+  subtitle: "Live English Speaking Classes Online for Work, Interviews and Daily Conversation.",
+  description: "Join a live online English speaking course from anywhere in India, with speaking practice matched to your level and goal. Start with a free trial class.",
+  coverImage: "/services/online-english-speaking-course/cover.webp",
+  trustBadges: ["Live Online Across India", "1-on-1 & Small Groups", "Evening & Weekend Timings", "Free Trial Class"],
+  briefOverview: {
+    summary: "Many learners understand English but hesitate while speaking. These live English speaking classes online give you time to talk, get corrected and try again, with a focus on your own goal: office meetings, job interviews or everyday confidence.",
+    highlights: ["Speaking practice in every session", "Beginner to advanced levels", "Interview and workplace practice", "Learn from home anywhere in India"],
+  },
+  quickInfo: { duration: "Flexible — Ongoing", mode: "100% Live Online", level: "Beginner to Advanced", batchSize: "1-on-1 & Small Groups", certification: "Progress Reviews With Your Tutor" },
+  howItWorks: [
+    { step: "01", title: "Share Your Goal", desc: "Tell us why you want to improve and when you are free." },
+    { step: "02", title: "Attend a Free Trial", desc: "Check your level and see how the tutor teaches." },
+    { step: "03", title: "Practise Every Week", desc: "Speak, receive corrections and review your progress." },
+  ],
+  whatsCovered: [
+    { title: "Daily Conversation", desc: "Introductions, phone calls and everyday situations." },
+    { title: "Workplace English", desc: "Meetings, presentations and polite requests." },
+    { title: "Interview Practice", desc: "Self-introduction, common questions and mock interviews." },
+    { title: "Pronunciation & Grammar", desc: "Clear sounds and correct sentences, practised through speech." },
+  ],
+  whyChooseUs: [
+    { title: "Built Around Speaking", desc: "You practise aloud instead of only listening." },
+    { title: "Matched to Your Goal", desc: "Practice differs for a job seeker, a professional and a homemaker." },
+    { title: "Timings That Fit", desc: "Ask for evening or weekend slots." },
+  ],
+  pricing: { planName: "Online English Speaking Course", fee: "Contact for Fee Plan", originalFee: "", duration: "Monthly", includes: ["Live online classes", "Speaking feedback", "Free trial class"], discountNote: "Fees depend on level, format and sessions per week.", pricePageLink: "/contact", pricePageTitle: "Contact Us for Current Fees" },
+  tutorCallout: { title: "Are You an English Tutor?", description: "Teach spoken English live online.", buttonText: "Apply as a Tutor", link: "/services/online-tutor-jobs" },
+  faq: [
+    { question: "Which is the best online English speaking course in India?", answer: "The best fit is one where you speak often, get corrected and study at your level. Use a trial class to check all three." },
+    { question: "Can I learn to speak English online?", answer: "Yes. Speaking is practised through live conversation, so regular online classes and daily practice work well." },
+    { question: "Can homemakers join?", answer: "Yes. Tell us your free hours and we look for a matching slot." },
+    { question: "How long does it take to speak confidently?", answer: "It depends on your starting level and practice. Many learners need a few months of regular speaking." },
+    { question: "What are the course fees?", answer: `Fees depend on format and sessions per week. Call or WhatsApp ${SITE_CONFIG.phone}.` },
+  ],
+  relatedServices: ["spoken-english-classes-chandigarh", "online-school-tuition", "online-tutor-jobs"],
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes", href: "/services/online-english-speaking-course" },
+    { city: "Tricity", center: "Home & Online Sessions", href: "/services/spoken-english-classes-chandigarh" },
+  ],
+  relatedBlogs: [],
+  finalCta: { title: "Book Your Free English Speaking Trial", description: "Tell us your goal and preferred timing.", buttonText: "Book Free Trial Class", whatsappMsg: "Hi Inquisitive Mind Academy! I want to join the online English speaking course." },
+  seo: {
+    title: "Online English Speaking Course India | Live Classes",
+    description: "Live English speaking classes online across India for work, interviews and daily conversation. 1-on-1 or small groups. Book a free trial class.",
+    keywords: ["online English speaking course", "English speaking classes online", "online spoken English classes India", "English communication classes online", "best online English speaking course in India"],
+  },
+},
+{
+  slug: "online-science-tutor",
+  category: "student",
+  targetAudience: "For Class 9–12 Students Across India",
+  ctaType: "enroll",
+  title: "Online Science Tutor — Physics, Chemistry & Biology",
+  subtitle: "Live Online Tuition for Class 9 to 12, Matched to Your Board.",
+  description: "Find an online science tutor for Class 9 to 12. Live lessons in Physics, Chemistry and Biology, matched to your class and board, with a free trial class.",
+  coverImage: "/services/online-science-tutor/cover.webp",
+  trustBadges: ["Class 9–12", "Physics, Chemistry & Biology", "Live Online Lessons", "Free Trial Class"],
+  briefOverview: {
+    summary: "Share your class, board and difficult chapters, and we look for a tutor who teaches that syllabus. Lessons are live, so doubts in numericals, equations and diagrams are corrected as you work.",
+    highlights: ["Science for Class 9 and 10", "Physics, Chemistry and Biology for Class 11 and 12", "Board-aligned revision", "Trial class before you commit"],
+  },
+  quickInfo: { duration: "Ongoing", mode: "100% Live Online", level: "Class 9–12", batchSize: "1-on-1", certification: "Board-Aligned Support" },
+  howItWorks: [
+    { step: "01", title: "Share Class & Board", desc: "Add the subject and weak chapters." },
+    { step: "02", title: "Try a Lesson", desc: "Use a chapter you find difficult." },
+    { step: "03", title: "Learn & Revise", desc: "Take regular lessons with practice questions." },
+  ],
+  whatsCovered: [
+    { title: "Class 9 & 10 Science", desc: "Concepts, numericals, equations and diagrams." },
+    { title: "Class 11 & 12 Physics", desc: "Derivations and step-by-step numericals." },
+    { title: "Class 11 & 12 Chemistry", desc: "Physical, organic and inorganic chemistry." },
+    { title: "Biology", desc: "Processes, terms and labelled diagrams." },
+  ],
+  whyChooseUs: [
+    { title: "Subject Matching", desc: "The tutor is matched to your subject and class." },
+    { title: "Live Doubt Solving", desc: "Mistakes are explained at the step they happen." },
+    { title: "Flexible Timings", desc: "Ask for slots around school hours." },
+  ],
+  pricing: { planName: "Online Science Tuition", fee: "Contact for Fee Plan", originalFee: "", duration: "Monthly", includes: ["Live lessons", "Practice questions", "Free trial class"], discountNote: "Fees depend on class, subject and sessions per week.", pricePageLink: "/contact", pricePageTitle: "Contact Us for Current Fees" },
+  tutorCallout: { title: "Are You a Science Tutor?", description: "Teach Class 9–12 students online.", buttonText: "Apply as a Tutor", link: "/services/online-tutor-jobs" },
+  faq: [
+    { question: "How do I choose an online science tutor?", answer: "Check the class and board fit, then judge how clearly the tutor explains a hard chapter in the trial." },
+    { question: "Can I get a separate online physics tutor?", answer: "Yes, you can request one subject. Availability depends on class, board and timing." },
+    { question: "Is online chemistry tuition useful?", answer: "It helps when lessons are live and you solve equations and numericals yourself." },
+    { question: "Is online tuition good for Class 10?", answer: "It can be, with regular lessons, written practice and feedback." },
+    { question: "What are the fees?", answer: `Call or WhatsApp ${SITE_CONFIG.phone} for a quote for your class and subject.` },
+  ],
+  relatedServices: ["online-maths-tutor", "online-school-tuition", "maths-science-tutor-chandigarh"],
+  areasWeServe: [
+    { city: "Online Across India", center: "Live Online Classes", href: "/services/online-science-tutor" },
+    { city: "Tricity", center: "Maths & Science Home Tutors", href: "/services/maths-science-tutor-chandigarh" },
+  ],
+  relatedBlogs: ["home-tuition-fees-in-chandigarh-cost-guide"],
+  finalCta: { title: "Book a Free Science Trial Class", description: "Share your class, board and difficult chapter.", buttonText: "Request a Science Tutor", whatsappMsg: "Hi Inquisitive Mind Academy! I want an online science tutor. Class: __, Board: __, Subject: __." },
+  seo: {
+    title: "Online Science Tutor for Class 9–12 | Free Trial",
+    description: "Online science, physics, chemistry and biology tuition for Class 9–12. Live lessons matched to your class and board. Book a free trial class.",
+    keywords: ["online science tutor", "online physics tutor", "online chemistry tutor", "online tuition for class 10 CBSE", "online science tuition for class 10"],
+  },
+},
 
   // ==========================================
   // TEACHER / TUTOR SERVICES (Jobs & Hiring)
@@ -2272,7 +2378,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Teach French — Home, Online, or Both. Get Matched With Students.",
     description:
       "Apply as a French tutor with Inquisitive Mind Academy and get matched with students across Chandigarh, Mohali, and online. Flexible hours, home or online teaching, and steady student referrals.",
-    coverImage: "",
+    coverImage: "/services/french-tutor-jobs-chandigarh/cover.webp",
 
     trustBadges: [
       "Flexible Teaching Hours",
@@ -2450,7 +2556,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Teach French Online to Students in India & Worldwide. Flexible Hours, Steady Matches.",
     description:
       "Apply as an online French tutor with Inquisitive Mind Academy and get matched with students across India and worldwide. Teach from home on your own schedule — freshers and experienced tutors welcome.",
-    coverImage: "",
+    coverImage: "/services/online-french-tutor-jobs/cover.webp",
 
     trustBadges: [
       "100% Remote — Work From Anywhere",
@@ -2635,7 +2741,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     subtitle: "Home Tuition Jobs for All Subjects — Get Matched With Students Near You",
     description:
       "Looking for home tutor jobs in Chandigarh? Apply with Inquisitive Mind Academy and get matched with students and parents looking for home or online tuition in Chandigarh, Mohali, and Panchkula. Set your own hours, choose your subjects and areas, and start teaching part-time, full-time, or on weekends. Freshers and college students are welcome.",
-    coverImage: "",
+    coverImage: "/services/home-tutor-jobs-chandigarh/cover.webp",
 
     trustBadges: [
       "Home & Online Tuition Jobs",
@@ -3062,7 +3168,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Understand What CEFR A1 Covers, How DELF A1 Is Structured, and Start Learning Live Online Across India or With Home Tuition in the Tricity.",
   description:
     "Beginner French A1 classes covering Council of Europe A1 skills and DELF A1 exam format. Online academy (no walk-in office) with Tricity home tutors and a free trial class.",
-  coverImage: "",
+  coverImage: "/services/french-classes-chandigarh/cover.webp",
 
   trustBadges: [
     "CEFR A1 Foundation",
@@ -3274,7 +3380,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Move Beyond Isolated Phrases Into Routine Social Conversations With CEFR A2 Alignment, Online Across India and at Home in the Tricity.",
   description:
     "Elementary French A2 classes covering Council of Europe A2 descriptors & DELF A2 format. Live online across India, Tricity home tutors, free trial class for every batch.",
-  coverImage: "",
+  coverImage: "/services/french-classes-chandigarh/cover.webp",
 
   trustBadges: [
     "CEFR A2 Waystage",
@@ -3485,7 +3591,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Transition Into Independent French Expression Across Work, Travel & Opinions, Online Across India or at Home in the Tricity.",
   description:
     "Intermediate French B1 classes covering Council of Europe B1 descriptors & DELF B1 format. Live online across India, Tricity home tuition, free trial class first.",
-  coverImage: "",
+  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
 
   trustBadges: [
     "CEFR B1 Threshold",
@@ -3696,7 +3802,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Develop Fluent Argumentation, Complex Text Comprehension, and DELF B2 Readiness Online Across India or With Tricity Home Tuition.",
   description:
     "Upper-intermediate French B2 classes covering Council of Europe B2 descriptors & DELF B2 format. Live online across India, Tricity home tuition, free trial class.",
-  coverImage: "",
+  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
 
   trustBadges: [
     "CEFR B2 Vantage",
@@ -3907,7 +4013,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Refine Implicit Comprehension, Academic Synthesis, and Executive Nuance Across CEFR C1 and C2, Online Across India or at Home in the Tricity.",
   description:
     "Advanced French C1 & C2 classes covering Council of Europe C1–C2 descriptors & DALF C1/C2 structure. Online across India, Tricity home tutors, free trial class.",
-  coverImage: "",
+  coverImage: "/services/delf-coaching-chandigarh/cover.webp",
 
   trustBadges: [
     "CEFR C1 & C2 Proficient User",
@@ -4114,7 +4220,7 @@ title: "TCF Canada Coaching Chandigarh | Inquisitive Mind Academy",
     "Live Online School Tuition Across India With Tricity Home Tuition, Weekly Parent WhatsApp Updates, and a Free Trial Class for Every Batch.",
   description:
     "Online school tuition for Class 1 to 12 across CBSE, ICSE and state boards in India, plus Tricity home tuition. Weekly WhatsApp parent updates & a free trial class.",
-  coverImage: "",
+  coverImage: "/services/online-maths-tutor/cover.webp",
 
   trustBadges: [
     "Class 1–12, All Boards",

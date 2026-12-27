@@ -6,7 +6,7 @@ export const locations = [
     title: "French Classes in Mohali | Inquisitive Mind Academy",
     shortDescription:
       "Join live online French classes for Mohali with DELF/DALF-trained faculty, small batch sizes, and DELF/TEF/TCF exam preparation for Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70 and nearby areas.",
-    coverImage: "",
+    coverImage: "/locations/french-classes-mohali/cover.webp",
     address: "Live Online Interactive Classes (Serving Mohali & Worldwide)",
     phone: "+91 98552 93752",
     hours: "Mon - Sat: 09:00 AM - 07:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -135,7 +135,7 @@ export const locations = [
     title: "French Classes in Zirakpur | Inquisitive Mind Academy",
     shortDescription:
       "Join live online French classes for Zirakpur with DELF/DALF-trained faculty, small batch sizes, and DELF/TEF/TCF exam preparation for VIP Road, Dhakoli, Baltana, Peer Muchalla and nearby areas.",
-    coverImage: "",
+    coverImage: "/locations/french-classes-zirakpur/cover.webp",
     address: "Live Online Interactive Classes (Serving Zirakpur & Worldwide)",
     phone: "+91 98552 93752",
     hours: "Mon - Sat: 09:00 AM - 07:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -277,7 +277,7 @@ export const locations = [
   title: "French Classes in Panchkula | Inquisitive Mind Academy",
   shortDescription:
     "Structured live online French coaching for Panchkula learners — school students, working professionals, and exam candidates — with DELF/DALF-trained faculty and small-batch, one-on-one attention for Sector 5, Sector 9, Sector 20, MDC and nearby sectors.",
-  coverImage: "",
+  coverImage: "/locations/french-classes-panchkula/cover.webp",
   address: "Live Online Interactive Classes (Serving Panchkula & Worldwide)",
   phone: "+91 98552 93752",
   hours: "Mon - Sat: 09:00 AM - 07:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -412,7 +412,7 @@ seo: {
     title: "Home Tutor Jobs in Mohali | Inquisitive Mind Academy",
     shortDescription:
       "Find home tutor jobs in Mohali with Inquisitive Mind Academy. Get matched with students in Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Kharar and Zirakpur for home tuition or online classes, part-time or full-time.",
-    coverImage: "",
+    coverImage: "/locations/home-tutor-jobs-mohali/cover.webp",
     address: "Home Tuition Across Mohali + Live Online Classes",
     phone: "+91 98552 93752",
     hours: "Mon - Sat: 09:00 AM - 07:00 PM | Tutor Applications Open Daily",
@@ -547,7 +547,7 @@ seo: {
     title: "DELF Classes in Mohali | Inquisitive Mind Academy",
     shortDescription:
       "Live online DELF A1 to B2 classes for Mohali learners, with small batches, timed mock papers and speaking practice. Open to learners in Phase 3B2, Phase 7, Phase 8, Sector 62, Sector 70, Kharar and nearby areas.",
-    coverImage: "",
+    coverImage: "/locations/delf-classes-mohali/cover.webp",
     address: "Live Online Interactive Classes (Serving Mohali & Worldwide)",
     phone: SITE_CONFIG.phone,
     hours: "Mon - Fri: 09:00 AM - 07:00 PM | Sat: 09:00 AM - 05:00 PM | Live Online Batches: 07:00 AM - 10:00 PM IST",
@@ -697,7 +697,7 @@ seo: {
   // 52 characters
   shortDescription:
     "Home tutors for Panchkula students, with a focus on CBSE and Haryana Board (HBSE) syllabi. Share your sector and class, and we find a tutor close by or set up live online lessons.",
-  coverImage: "",
+  coverImage: "/locations/home-tuition-panchkula/cover.webp",
   address: "Tutors Visit Your Home in Panchkula or Teach Live Online",
   phone: SITE_CONFIG.phone,
   hours: "Mon - Sat: 09:00 AM - 07:00 PM | Evening Sessions Available",
@@ -882,7 +882,7 @@ seo: {
   // 49 characters
   shortDescription:
     "Home tutors for Mohali students across CBSE, ICSE and Punjab Board syllabi. Tell us your phase or sector and your child's subjects, and we match a tutor nearby or set up live online lessons.",
-  coverImage: "",
+  coverImage: "/locations/home-tuition-mohali/cover.webp",
   address: "Tutors Visit Your Home in Mohali or Teach Live Online",
   phone: SITE_CONFIG.phone,
   hours: "Mon - Sat: 09:00 AM - 07:00 PM | Saturday Morning Slots Available",
@@ -1066,9 +1066,49 @@ seo: {
     direction: "",
   },
 },
+{
+  slug: "home-tuition-zirakpur",
+  city: "Zirakpur",
+  title: "Home Tuition in Zirakpur | Inquisitive Mind Academy",
+  shortDescription: "Request a home tutor in Zirakpur for school subjects, English or French. We match by class, board and area, with live online lessons as an option.",
+  coverImage: "/locations/home-tuition-zirakpur/cover.webp",
+  address: "Tutors Visit Your Home in Zirakpur or Teach Live Online",
+  phone: SITE_CONFIG.phone,
+  hours: "Mon - Sat: 09:00 AM - 07:00 PM",
+  offersVisits: true,
+  isOnlineOnly: false,
+  centralHub: [
+    { title: "Request a Home Tutor", desc: "Class 1–12 tutors across the Tricity", href: "/services/home-tutor-chandigarh", badge: "Service", buttonText: "Request a Tutor" },
+    { title: "Online Science Tutor", desc: "Live lessons for Class 9–12", href: "/services/online-science-tutor", badge: "Online", buttonText: "Explore Science" },
+    { title: "English Speaking Course", desc: "Live online speaking practice", href: "/services/online-english-speaking-course", badge: "Online", buttonText: "Explore English" },
+    { title: "French Classes in Zirakpur", desc: "Live online French batches", href: "/locations/french-classes-zirakpur", badge: "Location", buttonText: "Explore French" },
+  ],
+  areas: ["VIP Road", "Dhakoli", "Baltana", "Peer Muchalla", "Patiala Road", "Ghazipur", "Lohgarh"],
+  courses: ["academic-excellence-program", "english-speaking-mastery", "french-language-program"],
+  features: ["Home or Live Online Lessons", "Matched by Area, Class & Board", "Request a Female Tutor", "Free Trial Class"],
+  whyChoose: [
+    { title: "Matched to Your Area", description: "Share your locality so we can look for a tutor who can travel to you." },
+    { title: "Board-Based Matching", description: "Tell us if your child studies CBSE, ICSE or a state board." },
+    { title: "Online Backup", description: "If no suitable tutor is nearby, you can learn live online." },
+  ],
+  faq: [
+    { question: "How do I find a home tutor near me in Zirakpur?", answer: "Send your class, subject, area and timings. We check for a suitable tutor." },
+    { question: "Can I request a female home tutor in Zirakpur?", answer: "Yes. We try to match your preference, subject to availability." },
+    { question: "Do you cover VIP Road, Dhakoli and Baltana?", answer: "Yes, we take requests from these areas. A home visit depends on tutor availability." },
+    { question: "What are home tuition fees in Zirakpur?", answer: `Fees depend on class, subject, mode and sessions. Call or WhatsApp ${SITE_CONFIG.phone}.` },
+  ],
+  seo: {
+    title: "Home Tuition in Zirakpur | Home Tutor, Free Trial",
+    description: "Home tutors in Zirakpur for school subjects, English and French. Matched near VIP Road, Dhakoli and Baltana. Start with a free trial class.",
+    keywords: ["home tuition in Zirakpur", "home tutor in Zirakpur", "female home tutor in Zirakpur", "maths tutor in Zirakpur"],
+  },
+  googleMaps: { iframe: "", direction: "" },
+},
 
 ];
 
 export function getLocation(slug) {
   return locations.find((location) => location.slug === slug);
 }
+
+

@@ -138,7 +138,7 @@ export default function BlogHero({ blog }) {
             />
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl shadow-amber-500/10 max-h-[420px]">
+          <div className="overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl shadow-amber-500/10">
             <EditorialCover
               title={blog.title}
               eyebrow={blog.category || "Learning Guide"}

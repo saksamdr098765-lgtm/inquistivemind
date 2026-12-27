@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { FiBookOpen } from "react-icons/fi";
 
 export default function EditorialCover({
   title,
@@ -11,10 +12,10 @@ export default function EditorialCover({
 
   return (
     <div
-      className={`relative w-full h-full overflow-hidden flex flex-col justify-end bg-gradient-to-br from-amber-50 via-white to-yellow-50/90 text-slate-900 select-none ${
+      className={`relative w-full h-full overflow-hidden flex flex-col justify-center bg-gradient-to-br from-amber-50 via-white to-yellow-100/70 text-slate-900 select-none ${
         isHero
-          ? "aspect-[16/10] p-6 sm:p-8 rounded-2xl border border-amber-200/70"
-          : "p-4 sm:p-5"
+          ? "min-h-[200px] sm:min-h-[240px] p-6 sm:p-10 rounded-2xl border border-amber-200/80"
+          : "min-h-[140px] p-4 sm:p-5"
       } ${className}`}
     >
       {/* Subtle geometric SVG background */}
@@ -50,24 +51,35 @@ export default function EditorialCover({
         className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-300"
       />
 
-      <div className="relative z-10 flex flex-col gap-1.5">
-        <span
-          className={`font-bold uppercase tracking-wider text-amber-800 ${
-            isHero ? "text-xs sm:text-sm" : "text-[10px]"
-          }`}
-        >
-          {eyebrow || "Inquisitive Mind Academy"}
-        </span>
+      <div className="relative z-10 flex flex-col gap-2">
+        <div className="inline-flex items-center gap-2 self-start rounded-full border border-amber-200/90 bg-white/90 px-2.5 py-1 shadow-2xs">
+          <FiBookOpen className="text-amber-700 shrink-0 text-xs" />
+          <span
+            className={`font-bold uppercase tracking-wider text-amber-900 ${
+              isHero ? "text-[11px] sm:text-xs" : "text-[10px]"
+            }`}
+          >
+            {eyebrow || "Inquisitive Mind Academy"}
+          </span>
+        </div>
 
         <p
           className={`font-extrabold tracking-tight text-slate-900 leading-snug ${
             isHero
-              ? "text-lg sm:text-2xl lg:text-[26px] line-clamp-3"
+              ? "text-xl sm:text-2xl lg:text-3xl line-clamp-3 max-w-3xl"
               : "text-xs sm:text-sm line-clamp-2"
           }`}
         >
           {title}
         </p>
+
+        <span
+          className={`font-medium text-slate-500 ${
+            isHero ? "text-xs sm:text-sm" : "text-[11px]"
+          }`}
+        >
+          Inquisitive Mind Academy
+        </span>
       </div>
     </div>
   );

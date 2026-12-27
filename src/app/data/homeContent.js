@@ -319,8 +319,8 @@ export const HOME_CONTENT = {
   /* -------------------------------------------------------------------------- */
   testimonials: {
     eyebrow: "STUDENT EXPERIENCES",
-    title: "Student Video Feedback",
-    subtitle: "Press play on any video to listen directly to students sharing their class experience.",
+    title: "Watch Student Stories.",
+    subtitle: "Click any student story to watch their video.",
     videoStories: [
       {
         id: "vid-1",
@@ -330,7 +330,7 @@ export const HOME_CONTENT = {
         caption:
           "Mansi shares her experience learning French grammar and pronunciation with Sakshi ma'am.",
         video: "/students/anjali.mp4",
-        poster: "/classroom1.jpg",
+        thumbnail: "/students/anjali.jpg",
         captionsUrl: "/captions/mansi.vtt",
         transcript:
           "Mansi talks about learning French with Sakshi ma'am at Inquisitive Mind Academy, highlighting grammar concepts, pronunciation practice, personalized exercises, and doubt clearing.",
@@ -343,7 +343,7 @@ export const HOME_CONTENT = {
         caption:
           "Ishika speaks about starting beginner French lessons with flexible timings tailored to her level.",
         video: "/students/rahul.mp4",
-        poster: "/classroom1.jpg",
+        thumbnail: "/students/rahul.jpg",
         captionsUrl: "/captions/ishika.vtt",
         transcript:
           "Ishika opens with a French greeting ('Bonjour à tous, j'espère que vous allez bien') and speaks about learning beginner French with Sakshi ma'am, noting French-to-French teaching and flexible timings.",
@@ -356,7 +356,7 @@ export const HOME_CONTENT = {
         caption:
           "Ishita reviews her interactive French classes and recommends them for French and TEF/TCF learners.",
         video: "/students/sofia.mp4",
-        poster: "/classroom1.jpg",
+        thumbnail: "/students/sofia.jpg",
         captionsUrl: "/captions/ishita.vtt",
         transcript:
           "Ishita shares her feedback on learning French with Sakshi ma'am, focusing on clear explanations, interactive sessions, building a foundation, and recommending the classes for TEF and TCF aspirants.",

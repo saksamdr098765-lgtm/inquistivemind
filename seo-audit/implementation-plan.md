@@ -68,6 +68,13 @@
   - **Part 3 Internal Linking:** Added contextual links (including clickable links inside the DELF 2027 fee table in `BlogTable.js` + `interlinking` blocks in `blogs.js`) to all 5 French CEFR level pages, linked `/services/online-school-tuition` across home/maths service pages, `/find-tutor`, and `home-tuition-fees` blog, fixed `WhyChooseUs.js` `/courses` -> `/services`, and cleaned leftover unconfirmed wording in blog interlinking cards. Every Batch 8b page now has `11–15` inbound internal links (`0` orphans across all `44` sitemap URLs).
   - **Part 4 Redirects:** Applied `31` single-hop `301` redirects in `next.config.mjs` (all 10 `/courses/*`, singular `/course/<slug>` direct to final `/services/*` targets, aliases, `/courses`, `/prices`, `/prices/*`, `/course` -> `/services`, fallback `/course/:slug*`). Verified `31/31` pass single-hop `301 -> 200` with zero chains/loops or links pointing to redirecting URLs.
   - **Part 5 Locations (Skipped):** Left all four location areas (`Mohali`, `Panchkula`, `Zirakpur`, `Chandigarh`) untouched because no per-area facts were supplied.
+- **Batch 10 (`seo/batch-10-share-images`) — DONE:**
+  - Fast-forwarded local `main` to `seo/batch-9-cleanup` (`95f0051`, unpushed) per owner approval, then branched `seo/batch-10-share-images`.
+  - Created shared `1200x630` `ImageResponse` renderer (`src/lib/ogImageTemplate.js`) using repo brand colours (`#ffffff`, `#fef08a`, `#facc15`, `#0f172a`, `#854d0e`) and `src/app/icon1.png`.
+  - Added root `src/app/opengraph-image.js` (`/opengraph-image`) containing only `"Inquisitive Mind Academy"` and `"Online classes across India · Home tutors in Chandigarh Tricity"`, and updated `SITE_CONFIG.ogImage = "/opengraph-image"`.
+  - Added per-page dynamic `opengraph-image.js` routes with `generateStaticParams` for `/services/[slug]/opengraph-image`, `/locations/[slug]/opengraph-image`, and `/blogs/[slug]/opengraph-image` (showing only the page title + `"Inquisitive Mind Academy"` + logo; zero existing `.webp` covers reused because all contain baked-in text claims/bullets/phone numbers/dates).
+  - Updated `openGraph.images` and `twitter.images` (`card: "summary_large_image"`, `width: 1200`, `height: 630`, `alt`) across `layout.js`, `/`, `/about`, `/contact`, `/find-tutor`, `/book-free-trial`, `/become-a-tutor`, `/services`, `/locations`, `/blogs`, and dynamic `[slug]` pages using relative URLs resolved via `metadataBase` (`https://www.inquistivemindacademy.com`).
+  - Verified all `47` `sitemap.xml` URLs and all `39` unique share image routes (`200 OK`, `image/png`, exact `1200x630`, `112.6–130.9 KB`), inspected generated PNGs visually, and confirmed clean `npm run build` (`130/130` static/SSG outputs).
 
 ---
 

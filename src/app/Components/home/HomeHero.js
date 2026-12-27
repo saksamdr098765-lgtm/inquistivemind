@@ -261,174 +261,164 @@ export default function HomeHero() {
                   <span>1. Select Your Target Subject</span>
                 </p>
 
-                {/* Mobile Tabs View (< md) */}
-                <div className="grid grid-cols-3 gap-2 md:hidden">
-                  {pairs.map((pair, idx) => {
-                    const isSelected = selectedPairIndex === idx;
+                {/* Unified Responsive 12-Col Layout (Mobile Stack -> Desktop 3-Col Grid) */}
+                <div className="md:grid md:grid-cols-12 md:gap-6 md:items-center">
+                  {/* Left: Mobile Tabs (< md) + Desktop Cards (>= md) */}
+                  <div className="md:col-span-5">
+                    {/* Mobile Tabs View (< md) */}
+                    <div className="grid grid-cols-3 gap-2 md:hidden">
+                      {pairs.map((pair, idx) => {
+                        const isSelected = selectedPairIndex === idx;
 
-                    return (
-                      <button
-                        key={pair.id}
-                        type="button"
-                        onClick={() => setSelectedPairIndex(idx)}
-                        className={`flex min-h-[48px] flex-col items-center justify-center rounded-2xl border p-2 text-center transition-all cursor-pointer active:scale-95 ${
-                          isSelected
-                            ? "bg-gradient-to-b from-yellow-100 via-amber-50 to-white border-2 border-yellow-400 text-slate-950 shadow-md font-bold"
-                            : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-yellow-50"
-                        }`}
-                      >
-                        <span className="text-lg">{pair.flag}</span>
-                        <span className="text-[11px] font-bold truncate mt-0.5 max-w-full">
-                          {pair.subject.split(" ")[0]}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Desktop Grid View (>= md) */}
-                <div className="hidden md:grid md:grid-cols-12 gap-6 items-center">
-                  {/* Left: Expanded Question Cards */}
-                  <div className="md:col-span-5 space-y-2.5">
-                    {pairs.map((pair, idx) => {
-                      const isSelected = selectedPairIndex === idx;
-
-                      return (
-                        <button
-                          key={pair.id}
-                          type="button"
-                          onClick={() => setSelectedPairIndex(idx)}
-                          className={`w-full text-left p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 cursor-pointer ${
-                            isSelected
-                              ? "bg-gradient-to-r from-yellow-50 via-amber-50/50 to-white border-2 border-yellow-400 text-slate-950 shadow-md scale-[1.02]"
-                              : "bg-white border-slate-200/80 text-slate-700 hover:bg-yellow-50/60 hover:border-yellow-300"
-                          }`}
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span className="text-2xl shrink-0">{pair.flag}</span>
-                            <div className="min-w-0">
-                              <h4 className="text-xs sm:text-sm font-bold truncate leading-tight text-slate-950">
-                                {pair.subject}
-                              </h4>
-                              <p className="text-[11px] truncate mt-0.5 text-slate-500">
-                                {pair.question}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div
-                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black transition-all ${
+                        return (
+                          <button
+                            key={pair.id}
+                            type="button"
+                            onClick={() => setSelectedPairIndex(idx)}
+                            className={`flex min-h-[48px] flex-col items-center justify-center rounded-2xl border p-2 text-center transition-all cursor-pointer active:scale-95 ${
                               isSelected
-                                ? "bg-yellow-400 text-slate-950 shadow-xs animate-pulse"
-                                : "bg-slate-100 text-slate-500"
+                                ? "bg-gradient-to-b from-yellow-100 via-amber-50 to-white border-2 border-yellow-400 text-slate-950 shadow-md font-bold"
+                                : "bg-slate-50/80 border-slate-200 text-slate-700 hover:bg-yellow-50"
                             }`}
                           >
-                            ?
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Center: Desktop Animated Beam */}
-                  <div className="md:col-span-2 flex flex-col items-center justify-center">
-                    <div className="h-10 w-10 rounded-full bg-gradient-to-r from-yellow-400 to-amber-400 flex items-center justify-center text-slate-950 shadow-md shadow-yellow-400/30">
-                      <FaBolt className="text-sm animate-bounce" />
+                            <span className="text-lg">{pair.flag}</span>
+                            <span className="text-[11px] font-bold truncate mt-0.5 max-w-full">
+                              {pair.subject.split(" ")[0]}
+                            </span>
+                          </button>
+                        );
+                      })}
                     </div>
-                    <span className="text-[9px] font-extrabold uppercase tracking-widest text-yellow-700 mt-1">
-                      Matched
-                    </span>
-                    <div className="w-16 h-0.5 bg-gradient-to-r from-yellow-400 to-amber-500 mt-2 relative">
-                      <span className="absolute -top-1 right-0 h-2.5 w-2.5 rounded-full bg-amber-500 animate-ping" />
+
+                    {/* Desktop Cards View (>= md) */}
+                    <div className="hidden md:block space-y-2.5">
+                      {pairs.map((pair, idx) => {
+                        const isSelected = selectedPairIndex === idx;
+
+                        return (
+                          <button
+                            key={pair.id}
+                            type="button"
+                            onClick={() => setSelectedPairIndex(idx)}
+                            className={`w-full text-left p-3.5 rounded-2xl border transition-all duration-300 flex items-center justify-between gap-3 cursor-pointer ${
+                              isSelected
+                                ? "bg-gradient-to-r from-yellow-50 via-amber-50/50 to-white border-2 border-yellow-400 text-slate-950 shadow-md scale-[1.02]"
+                                : "bg-white border-slate-200/80 text-slate-700 hover:bg-yellow-50/60 hover:border-yellow-300"
+                            }`}
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="text-2xl shrink-0">{pair.flag}</span>
+                              <div className="min-w-0">
+                                <h4 className="text-xs sm:text-sm font-bold truncate leading-tight text-slate-950">
+                                  {pair.subject}
+                                </h4>
+                                <p className="text-[11px] truncate mt-0.5 text-slate-500">
+                                  {pair.question}
+                                </p>
+                              </div>
+                            </div>
+
+                            <div
+                              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-black transition-all ${
+                                isSelected
+                                  ? "bg-yellow-400 text-slate-950 shadow-xs animate-pulse"
+                                  : "bg-slate-100 text-slate-500"
+                              }`}
+                            >
+                              ?
+                            </div>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  {/* Right: Matched Guide Card Placeholder on Desktop */}
-                  <div className="md:col-span-5">
-                    {/* Rendered below through shared component */}
-                  </div>
-                </div>
-              </div>
+                  {/* Center: Mobile Pill (< md) + Desktop Beam (>= md) */}
+                  <div className="md:col-span-2 flex flex-col items-center justify-center my-3 md:my-0">
+                    <div className="flex md:hidden items-center gap-2 rounded-full bg-yellow-100/90 border border-yellow-300 px-3 py-1 text-[10px] font-bold text-yellow-950 shadow-xs">
+                      <FaBolt className="text-yellow-600 text-[10px] animate-bounce" />
+                      <span>Curiosity Matched to Guide</span>
+                      <FaBolt className="text-yellow-600 text-[10px] animate-bounce" />
+                    </div>
 
-              {/* Mobile Animated Connection Indicator (< md) */}
-              <div className="flex md:hidden items-center justify-center my-3">
-                <div className="flex items-center gap-2 rounded-full bg-yellow-100/90 border border-yellow-300 px-3 py-1 text-[10px] font-bold text-yellow-950 shadow-xs">
-                  <FaBolt className="text-yellow-600 text-[10px] animate-bounce" />
-                  <span>Curiosity Matched to Guide</span>
-                  <FaBolt className="text-yellow-600 text-[10px] animate-bounce" />
-                </div>
-              </div>
-
-              {/* =================================================== */}
-              {/* MATCHED GUIDE CARD: DISPLAYED DIRECTLY IN VIEW     */}
-              {/* Visible in 1 screen without scrolling!             */}
-              {/* =================================================== */}
-              <div className="md:-mt-[195px] md:ml-auto md:w-[41.6666%]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activePair.id}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.22 }}
-                    className="rounded-2xl border-2 border-yellow-400 bg-gradient-to-br from-yellow-50/80 via-white to-amber-50/40 p-4 sm:p-5 shadow-lg shadow-yellow-500/10 relative"
-                  >
-                    {/* Top Match Badge */}
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-yellow-950 bg-yellow-200/90 px-2.5 py-0.5 rounded-md">
-                        <BsStars className="text-yellow-700" />
-                        {activePair.tutor.badge}
+                    <div className="hidden md:flex flex-col items-center justify-center">
+                      <div className="h-10 w-10 rounded-full bg-gradient-to-r from-yellow-400 to-amber-400 flex items-center justify-center text-slate-950 shadow-md shadow-yellow-400/30">
+                        <FaBolt className="text-sm animate-bounce" />
+                      </div>
+                      <span className="text-[9px] font-extrabold uppercase tracking-widest text-yellow-700 mt-1">
+                        Matched
                       </span>
-
-                      <span className="text-[11px] sm:text-xs font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">
-                        {activePair.tutor.matchLabel || "Sample Match"}
-                      </span>
+                      <div className="w-16 h-0.5 bg-gradient-to-r from-yellow-400 to-amber-500 mt-2 relative">
+                        <span className="absolute -top-1 right-0 h-2.5 w-2.5 rounded-full bg-amber-500 animate-ping" />
+                      </div>
                     </div>
+                  </div>
 
-                    {/* Tutor Profile Details with Illustrated Character */}
-                    <div className="flex items-center gap-3">
-                      <TutorCharacterAvatar characterId={activePair.tutor.characterId} />
+                  {/* Right: Matched Guide Card (Visible immediately, aligned in grid) */}
+                  <div className="md:col-span-5 relative z-10">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={activePair.id}
+                        initial={{ opacity: 0, scale: 0.98 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.2 }}
+                        className="rounded-2xl border-2 border-yellow-400 bg-gradient-to-br from-yellow-50/80 via-white to-amber-50/40 p-4 sm:p-5 shadow-lg shadow-yellow-500/10 relative"
+                      >
+                        {/* Top Match Badge */}
+                        <div className="flex items-center justify-between gap-2 mb-3">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-yellow-950 bg-yellow-200/90 px-2.5 py-0.5 rounded-md">
+                            <BsStars className="text-yellow-700 shrink-0" />
+                            {activePair.tutor.badge}
+                          </span>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-1">
-                          <h4 className="text-sm sm:text-base font-bold text-slate-900 truncate">
-                            {activePair.tutor.name}
-                          </h4>
-                          <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
-                            Subject Track
+                          <span className="text-[11px] sm:text-xs font-black text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full shrink-0">
+                            {activePair.tutor.matchLabel || "Sample Match"}
                           </span>
                         </div>
 
-                        <p className="text-xs text-slate-600 font-medium truncate">
-                          {activePair.tutor.role}
-                        </p>
+                        {/* Tutor Profile Details with Illustrated Character */}
+                        <div className="flex items-center gap-3">
+                          <TutorCharacterAvatar characterId={activePair.tutor.characterId} />
 
-                        <div className="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500">
-                          <span className="font-semibold text-slate-800">{activePair.tutor.credentials}</span>
-                          <span>•</span>
-                          <span className="text-emerald-700 font-bold">Free Trial Class</span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-1.5">
+                              <h4 className="text-sm sm:text-base font-bold text-slate-900 truncate">
+                                {activePair.tutor.name}
+                              </h4>
+                              <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">
+                                Subject Track
+                              </span>
+                            </div>
+
+                            <p className="text-xs text-slate-600 font-medium truncate">
+                              {activePair.tutor.role}
+                            </p>
+
+                            <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500">
+                              <span className="font-semibold text-slate-800">{activePair.tutor.credentials}</span>
+                              <span>•</span>
+                              <span className="text-emerald-700 font-bold">Free Trial Class</span>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
 
-                    {/* 1-Tap Action Button (Full-width on mobile) */}
-                    <div className="mt-3.5 pt-3 border-t border-yellow-200/80 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                      <span className="text-[11px] font-semibold text-slate-500 hidden sm:inline">
-                        Every batch starts with a free trial class
-                      </span>
-
-                      <TrackedLink
-                        href={activePair.tutor.link}
-                        label={`Mind Map CTA: ${activePair.tutor.name}`}
-                        category="Mind Map Hero"
-                        className="w-full sm:w-auto inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-yellow-400 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-950 transition hover:bg-yellow-500 shadow-md shadow-yellow-400/25 active:scale-95"
-                      >
-                        <span>Request Trial Match</span>
-                        <FaArrowRight className="text-xs" />
-                      </TrackedLink>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                        {/* 1-Tap Action Button (Clean full-width single-line pill on all viewports) */}
+                        <div className="mt-4 pt-3 border-t border-yellow-200/80">
+                          <TrackedLink
+                            href={activePair.tutor.link}
+                            label={`Mind Map CTA: ${activePair.tutor.name}`}
+                            category="Mind Map Hero"
+                            className="w-full inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-yellow-400 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-yellow-500 shadow-md shadow-yellow-400/25 active:scale-95"
+                          >
+                            <span>Request Trial Match</span>
+                            <FaArrowRight className="text-xs shrink-0" />
+                          </TrackedLink>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
               </div>
 
               {/* Bottom Guarantee Reassurance */}

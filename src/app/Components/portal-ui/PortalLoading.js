@@ -1,13 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { FaGraduationCap, FaShieldAlt, FaChalkboardTeacher } from "react-icons/fa";
 
-export default function PortalLoading({
-  type,
-  title,
-  subtitle,
-}) {
+export default function PortalLoading({ type, title, subtitle }) {
   const pathname = usePathname();
 
   const isAdmin = type === "admin" || (!type && pathname?.startsWith("/admin-panel"));
@@ -16,54 +11,42 @@ export default function PortalLoading({
 
   let displayTitle = title;
   let displaySubtitle = subtitle;
-  let Icon = FaGraduationCap;
-  let badgeText = "Portal";
+  let label = "Portal";
 
   if (isAdmin) {
-    displayTitle = displayTitle || "Loading Admin Panel...";
-    displaySubtitle = displaySubtitle || "Preparing administrative controls and management data";
-    Icon = FaShieldAlt;
-    badgeText = "Admin Panel";
+    displayTitle = displayTitle || "Loading Admin Console";
+    displaySubtitle = displaySubtitle || "Preparing academy records and controls.";
+    label = "Admin";
   } else if (isTeacher) {
-    displayTitle = displayTitle || "Loading Teacher Portal...";
-    displaySubtitle = displaySubtitle || "Preparing your teaching dashboard, classes, and batches";
-    Icon = FaChalkboardTeacher;
-    badgeText = "Teacher Portal";
+    displayTitle = displayTitle || "Loading Teacher Hub";
+    displaySubtitle = displaySubtitle || "Preparing your batches, classes, and roster.";
+    label = "Faculty";
   } else if (isStudent) {
-    displayTitle = displayTitle || "Loading Student Portal...";
-    displaySubtitle = displaySubtitle || "Preparing your course materials, batches, and live classes";
-    Icon = FaGraduationCap;
-    badgeText = "Student Portal";
+    displayTitle = displayTitle || "Loading Student Hub";
+    displaySubtitle = displaySubtitle || "Preparing your courses, batches, and notes.";
+    label = "Student";
   } else {
-    displayTitle = displayTitle || "Loading Inquisitive Mind...";
-    displaySubtitle = displaySubtitle || "Please wait while we prepare your learning experience";
-    Icon = FaGraduationCap;
-    badgeText = "Inquisitive Mind Academy";
+    displayTitle = displayTitle || "Loading Workspace";
+    displaySubtitle = displaySubtitle || "Please wait a moment.";
+    label = "Inquisitive Mind Academy";
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50/80 p-4">
-      <div className="flex flex-col items-center gap-4 text-center max-w-sm">
-        {/* Animated Brand Spinner with Center Icon */}
-        <div className="relative flex h-16 w-16 items-center justify-center">
-          <div className="absolute inset-0 rounded-full border-4 border-amber-100" />
-          <div className="h-16 w-16 rounded-full border-4 border-amber-500 border-t-transparent animate-spin" />
-          <div className="absolute flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-400 to-amber-500 text-slate-950 font-bold shadow-xs">
-            <Icon className="text-sm" />
-          </div>
+    <div className="flex min-h-[70vh] w-full items-center justify-center bg-[#F8FAFC] px-4 py-12">
+      <div className="flex max-w-xs flex-col items-center text-center">
+        <div className="relative flex h-12 w-12 items-center justify-center">
+          <div className="h-12 w-12 animate-spin rounded-full border-2 border-slate-200 border-t-yellow-500" />
+          <img
+            src="/icon1.webp"
+            alt=""
+            className="absolute h-6 w-6 rounded object-contain"
+          />
         </div>
-
-        <div>
-          <span className="inline-block text-[10px] uppercase font-extrabold tracking-widest text-amber-600 mb-1">
-            {badgeText}
-          </span>
-          <h3 className="text-lg font-extrabold text-slate-900 tracking-tight">
-            {displayTitle}
-          </h3>
-          <p className="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
-            {displaySubtitle}
-          </p>
-        </div>
+        <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-yellow-700">
+          {label}
+        </p>
+        <h3 className="mt-1 text-sm font-semibold text-slate-900">{displayTitle}</h3>
+        <p className="mt-0.5 text-xs text-slate-500">{displaySubtitle}</p>
       </div>
     </div>
   );

@@ -1,37 +1,34 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  FaCheckCircle,
-  FaTimesCircle,
-  FaInfoCircle,
-  FaClock,
-  FaGlobe,
-  FaEye,
-  FaEyeSlash,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaMapMarkerAlt,
-  FaCalendarAlt,
-  FaBriefcase,
-  FaExternalLinkAlt,
-  FaFileAlt,
-  FaShieldAlt,
-  FaTrash,
-  FaSpinner,
-  FaHandshake,
-  FaGraduationCap,
-  FaUserGraduate,
-  FaLaptop,
-  FaCalendarCheck,
-  FaQuoteLeft,
-  FaHistory,
-  FaBookOpen,
-  FaCheck,
-  FaSlidersH,
-} from "react-icons/fa";
+  CheckCircle2,
+  XCircle,
+  Info,
+  Clock,
+  Globe,
+  Eye,
+  EyeOff,
+  Mail,
+  Phone,
+  MapPin,
+  Calendar,
+  Briefcase,
+  ExternalLink,
+  FileText,
+  Shield,
+  Trash2,
+  Loader2,
+  Handshake,
+  GraduationCap,
+  User,
+  Laptop,
+  History,
+  BookOpen,
+  SlidersHorizontal,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   useAdminReviewTutorApplicationMutation,
@@ -44,6 +41,7 @@ import {
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
+import PortalTabs from "@/app/Components/portal-ui/PortalTabs";
 import DeleteConfirmModal from "@/app/Components/portal-ui/DeleteConfirmModal";
 
 const readableFieldLabels = {
@@ -71,9 +69,8 @@ export default function TutorApplicationDetailView({
 }) {
   const router = useRouter();
   const [app, setApp] = useState(application);
-  const [activeTab, setActiveTab] = useState("review"); // 'review' | 'publish'
+  const [activeTab, setActiveTab] = useState("review");
 
-  // Delete modal state
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const deleteMutation = useAdminDeleteTutorApplicationMutation(() => {
     setIsDeleteOpen(false);
@@ -84,50 +81,42 @@ export default function TutorApplicationDetailView({
     }
   });
 
-  // Review decision states
   const [reviewNote, setReviewNote] = useState("");
-  const [actionType, setActionType] = useState(null); // 'info_requested' | 'rejected' | null
+  const [actionType, setActionType] = useState(null);
   const [actionMessage, setActionMessage] = useState("");
-  const [pendingAction, setPendingAction] = useState(null); // tracks 'approved' | 'under_review' | 'info_requested' | 'rejected'
+  const [pendingAction, setPendingAction] = useState(null);
 
-  // Publication state
-  const [headline, setHeadline] = useState("");
-  const [rateMin, setRateMin] = useState(500);
-  const [rateMax, setRateMax] = useState(1500);
-  const [allowedFields, setAllowedFields] = useState([
-    "fullName",
-    "city",
-    "subject",
-    "experience",
-    "qualification",
-    "studentLevel",
-    "mode",
-    "bio",
-    "availability",
-    "timeSlot",
-    "profileImage",
-    "headline",
-    "hourlyRate",
-    "rating",
-  ]);
-
-  useEffect(() => {
-    if (application) {
-      setApp(application);
-      if (application.teacher) {
-        setHeadline(application.teacher.headline || "");
-        setRateMin(application.teacher.hourlyRate?.min || 500);
-        setRateMax(application.teacher.hourlyRate?.max || 1500);
-        if (application.teacher.allowedPublicFields?.length) {
-          setAllowedFields(application.teacher.allowedPublicFields);
-        }
-      } else {
-        setHeadline(`${application.subject || "Academic"} Instructor`);
-        setRateMin(500);
-        setRateMax(1500);
-      }
-    }
-  }, [application]);
+  const [headline, setHeadline] = useState(
+    () =>
+      application?.teacher?.headline ||
+      `${application?.subject || "Academic"} Instructor`
+  );
+  const [rateMin, setRateMin] = useState(
+    () => application?.teacher?.hourlyRate?.min || 500
+  );
+  const [rateMax, setRateMax] = useState(
+    () => application?.teacher?.hourlyRate?.max || 1500
+  );
+  const [allowedFields, setAllowedFields] = useState(() =>
+    application?.teacher?.allowedPublicFields?.length
+      ? application.teacher.allowedPublicFields
+      : [
+          "fullName",
+          "city",
+          "subject",
+          "experience",
+          "qualification",
+          "studentLevel",
+          "mode",
+          "bio",
+          "availability",
+          "timeSlot",
+          "profileImage",
+          "headline",
+          "hourlyRate",
+          "rating",
+        ]
+  );
 
   const reviewMutation = useAdminReviewTutorApplicationMutation(app?._id, (res) => {
     if (res?.application) {
@@ -145,7 +134,7 @@ export default function TutorApplicationDetailView({
     setActionMessage("");
   });
 
-  const publishMutation = useAdminPublishTeacherMutation(app?.teacher?._id, (res) => {
+  const publishMutation = useAdminPublishTeacherMutation(app?.teacher?._id, () => {
     const updated = {
       ...app,
       teacher: { ...app.teacher, isPublished: true },
@@ -154,7 +143,7 @@ export default function TutorApplicationDetailView({
     if (onApplicationUpdated) onApplicationUpdated(updated);
   });
 
-  const unpublishMutation = useAdminUnpublishTeacherMutation(app?.teacher?._id, (res) => {
+  const unpublishMutation = useAdminUnpublishTeacherMutation(app?.teacher?._id, () => {
     const updated = {
       ...app,
       teacher: { ...app.teacher, isPublished: false },
@@ -165,7 +154,7 @@ export default function TutorApplicationDetailView({
 
   const publicSettingsMutation = useAdminUpdateTeacherPublicSettingsMutation(
     app?.teacher?._id,
-    (res) => {
+    () => {
       if (onApplicationUpdated) onApplicationUpdated(app);
     }
   );
@@ -229,244 +218,176 @@ export default function TutorApplicationDetailView({
 
   if (!app) return null;
 
+  const isPublished = Boolean(app.teacher?.isPublished);
+
   return (
-    <div className="space-y-6">
-      {/* ======================================================== */}
-      {/* 1. TOP APPLICANT DOSSIER BANNER CARD                     */}
-      {/* ======================================================== */}
-      <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-amber-50 via-white to-amber-50/60 border border-amber-200/90 shadow-2xs">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          {/* Avatar & Main Info */}
-          <div className="flex items-start sm:items-center gap-4 min-w-0">
-            <div className="flex h-14 w-14 sm:h-16 sm:w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-slate-950 font-black text-xl sm:text-2xl shadow-xs border border-amber-300">
-              {app.fullName?.charAt(0)?.toUpperCase() || "T"}
+    <div className="space-y-5">
+      {/* Applicant Summary Header */}
+      <div className="flex flex-col gap-4 border-b border-slate-100 pb-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-start gap-3.5 min-w-0">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-yellow-200 bg-yellow-50 text-lg font-semibold text-yellow-900">
+            {app.fullName?.charAt(0)?.toUpperCase() || "T"}
+          </div>
+
+          <div className="min-w-0 space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-semibold text-slate-900 leading-tight break-words">
+                {app.fullName}
+              </h3>
+              <PortalBadge variant={app.status} size="sm">
+                {app.status}
+              </PortalBadge>
+              <span
+                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                  isPublished
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-slate-200 bg-slate-50 text-slate-500"
+                }`}
+              >
+                {isPublished ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
+                {isPublished ? "Live" : "Private"}
+              </span>
+              <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
+                #{app._id?.slice(-6)?.toUpperCase()}
+              </span>
             </div>
 
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h3 className="text-lg sm:text-xl font-black text-slate-900 leading-snug break-words">
-                  {app.fullName}
-                </h3>
-                <PortalBadge variant={app.status}>{app.status}</PortalBadge>
-                {app.teacher?.isPublished ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                    <FaEye className="text-[10px]" /> Live on Directory
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                    <FaEyeSlash className="text-[10px]" /> Private Profile
-                  </span>
-                )}
-                <span className="text-[10px] font-mono text-slate-400 bg-white px-2 py-0.5 rounded-md border border-slate-200/80">
-                  ID: #{app._id?.slice(-6)?.toUpperCase()}
-                </span>
-              </div>
-
-              {/* Quick Contact & Location Chips */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600 mt-2">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+              <a
+                href={`mailto:${app.email}`}
+                className="inline-flex items-center gap-1.5 hover:text-slate-900 break-all sm:break-normal"
+              >
+                <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <span>{app.email}</span>
+              </a>
+              {app.phone && (
                 <a
-                  href={`mailto:${app.email}`}
-                  className="flex items-center gap-1.5 font-semibold text-slate-700 hover:text-amber-600 transition break-all sm:break-normal"
-                  title="Click to email tutor"
+                  href={`tel:${app.phone}`}
+                  className="inline-flex items-center gap-1.5 font-mono hover:text-slate-900"
                 >
-                  <FaEnvelope className="text-amber-500 text-xs shrink-0" />
-                  <span>{app.email}</span>
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <span>{app.phone}</span>
                 </a>
-
-                {app.phone && (
-                  <a
-                    href={`tel:${app.phone}`}
-                    className="flex items-center gap-1.5 font-semibold font-mono text-slate-700 hover:text-amber-600 transition"
-                    title="Click to call tutor"
-                  >
-                    <FaPhoneAlt className="text-amber-500 text-xs shrink-0" />
-                    <span>{app.phone}</span>
-                  </a>
-                )}
-
-                {app.city && (
-                  <span className="flex items-center gap-1.5 text-slate-500 font-medium">
-                    <FaMapMarkerAlt className="text-amber-500 text-xs shrink-0" />
-                    <span>{app.city}</span>
-                  </span>
-                )}
-
-                <span className="flex items-center gap-1.5 text-slate-400 text-[11px]">
-                  <FaCalendarAlt className="text-slate-400 text-xs shrink-0" />
-                  <span>Applied: {new Date(app.createdAt).toLocaleDateString()}</span>
+              )}
+              {app.city && (
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <span>{app.city}</span>
                 </span>
-              </div>
+              )}
+              <span className="inline-flex items-center gap-1.5">
+                <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <span>Applied {new Date(app.createdAt).toLocaleDateString()}</span>
+              </span>
             </div>
           </div>
+        </div>
 
-          {/* Quick Header Tools & Navigation */}
-          <div className="flex items-center gap-2.5 justify-start lg:justify-end text-xs flex-wrap shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-amber-200/50">
-            {app.status === "approved" && (
-              <Link
-                href="/admin-panel/matching"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black transition shadow-xs cursor-pointer"
-                title="Match approved tutor with student requirements"
-              >
-                <FaHandshake className="text-sm" />
-                <span>Match Students</span>
-              </Link>
-            )}
-
-            {isModal && (
-              <Link
-                href={`/admin-panel/tutor-applications/${app._id}`}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold transition"
-                title="Open in dedicated full page"
-              >
-                <span>Full Page View</span>
-                <FaExternalLinkAlt className="text-[10px]" />
-              </Link>
-            )}
-
-            <button
-              type="button"
-              disabled={deleteMutation.isPending}
-              onClick={() => setIsDeleteOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold transition cursor-pointer disabled:opacity-60"
-              title="Delete Application"
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {app.status === "approved" && (
+            <Link
+              href="/admin-panel/matching"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
             >
-              {deleteMutation.isPending ? (
-                <FaSpinner className="animate-spin text-xs" />
-              ) : (
-                <FaTrash className="text-xs" />
-              )}
-              <span>Delete</span>
-            </button>
-          </div>
+              <Handshake className="h-3.5 w-3.5" />
+              <span>Match students</span>
+            </Link>
+          )}
+          {isModal && (
+            <Link
+              href={`/admin-panel/tutor-applications/${app._id}`}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+            >
+              <span>Full page</span>
+              <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+            </Link>
+          )}
+          <PortalButton
+            variant="dangerOutline"
+            size="sm"
+            icon={Trash2}
+            disabled={deleteMutation.isPending}
+            onClick={() => setIsDeleteOpen(true)}
+          >
+            Delete
+          </PortalButton>
         </div>
       </div>
 
-      {/* ======================================================== */}
-      {/* 2. RESPONSIVE TAB SWITCHER                               */}
-      {/* ======================================================== */}
-      <div className="flex border-b border-slate-200 gap-4 sm:gap-8 overflow-x-auto no-scrollbar">
-        <button
-          type="button"
-          onClick={() => setActiveTab("review")}
-          className={`pb-3.5 font-black text-xs sm:text-sm transition-all border-b-2 flex items-center gap-2 shrink-0 cursor-pointer ${
-            activeTab === "review"
-              ? "border-amber-500 text-amber-700"
-              : "border-transparent text-slate-500 hover:text-slate-800"
-          }`}
-        >
-          <FaFileAlt className="text-sm" />
-          <span>Application &amp; Review Dossier</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab("publish")}
-          className={`pb-3.5 font-black text-xs sm:text-sm transition-all border-b-2 flex items-center gap-2 shrink-0 cursor-pointer ${
-            activeTab === "publish"
-              ? "border-amber-500 text-amber-700"
-              : "border-transparent text-slate-500 hover:text-slate-800"
-          }`}
-        >
-          <FaGlobe className="text-sm" />
-          <span>Public Directory Profile</span>
-          {app.teacher?.isPublished ? (
-            <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-              Live
-            </span>
-          ) : (
-            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-              Private
-            </span>
-          )}
-        </button>
-      </div>
-
-      {/* ======================================================== */}
-      {/* 3. TAB 1: APPLICATION & CREDENTIALS REVIEW               */}
-      {/* ======================================================== */}
-      {activeTab === "review" && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-          {/* ---------------------------------------------------- */}
-          {/* LEFT COLUMN: Teacher Dossier (8 cols on desktop)    */}
-          {/* ---------------------------------------------------- */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-5 sm:space-y-6 min-w-0">
-            {/* Subject Specialization Highlight Card */}
-            <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-amber-50/70 border border-amber-200/90 shadow-2xs space-y-2">
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
-                <FaBookOpen className="text-amber-600 text-xs" />
-                Teaching Subject Specialization
+      {/* Tabs */}
+      <PortalTabs
+        activeTab={activeTab}
+        onChange={setActiveTab}
+        tabs={[
+          { id: "review", label: "Application Dossier", icon: FileText },
+          {
+            id: "publish",
+            label: "Public Directory",
+            icon: Globe,
+            badge: (
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
+                  isPublished
+                    ? "bg-emerald-50 text-emerald-700 border border-emerald-200/70"
+                    : "bg-slate-100 text-slate-500"
+                }`}
+              >
+                {isPublished ? "Live" : "Private"}
               </span>
-              <div className="text-base sm:text-xl font-black text-amber-950 break-words leading-tight">
-                {app.subject || "Not specified"}
+            ),
+          },
+        ]}
+      />
+
+      {/* Tab 1: Review */}
+      {activeTab === "review" && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
+          <div className="space-y-4 lg:col-span-7 xl:col-span-8 min-w-0">
+            {/* Key credentials grid */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-yellow-200/80 bg-yellow-50/40 p-3.5 sm:col-span-2">
+                <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-yellow-800">
+                  <BookOpen className="h-3.5 w-3.5" />
+                  Primary Subject
+                </p>
+                <p className="mt-1 text-base font-semibold text-slate-900">
+                  {app.subject || "Not specified"}
+                </p>
               </div>
+
+              {[
+                { icon: GraduationCap, label: "Qualification", value: app.qualification || "Not specified" },
+                { icon: Briefcase, label: "Experience", value: app.experience || "Not specified" },
+                { icon: User, label: "Target Student Level", value: app.studentLevel || "All student levels" },
+                { icon: Laptop, label: "Teaching Mode", value: app.mode || "Online Classes" },
+              ].map(({ icon: Icon, label, value }) => (
+                <div
+                  key={label}
+                  className="rounded-xl border border-slate-200/80 bg-slate-50/40 p-3.5"
+                >
+                  <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                    <Icon className="h-3.5 w-3.5 text-slate-400" />
+                    {label}
+                  </p>
+                  <p className="mt-1 text-sm font-medium text-slate-900 break-words">{value}</p>
+                </div>
+              ))}
             </div>
 
-            {/* Academic Credentials & Experience Cards (2x2 Grid) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-              {/* Academic Qualification */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
-                <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <FaGraduationCap className="text-amber-500 text-sm" />
-                  Academic Qualification
-                </span>
-                <p className="text-xs sm:text-sm font-bold text-slate-900 break-words leading-relaxed">
-                  {app.qualification || "Not specified"}
-                </p>
-              </div>
-
-              {/* Teaching Experience */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
-                <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <FaBriefcase className="text-amber-500 text-sm" />
-                  Teaching Experience
-                </span>
-                <p className="text-xs sm:text-sm font-bold text-slate-900 break-words leading-relaxed">
-                  {app.experience || "Not specified"}
-                </p>
-              </div>
-
-              {/* Target Student Level */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
-                <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <FaUserGraduate className="text-amber-500 text-sm" />
-                  Target Student Level
-                </span>
-                <p className="text-xs sm:text-sm font-bold text-slate-900 break-words leading-relaxed">
-                  {app.studentLevel || "All student levels"}
-                </p>
-              </div>
-
-              {/* Teaching Mode */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2">
-                <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                  <FaLaptop className="text-amber-500 text-sm" />
-                  Teaching Mode
-                </span>
-                <p className="text-xs sm:text-sm font-bold text-slate-900 break-words leading-relaxed">
-                  {app.mode || "Online Classes"}
-                </p>
-              </div>
-            </div>
-
-            {/* Schedule & Availability Section */}
-            <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-4">
-              <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                <FaCalendarCheck className="text-amber-500" />
-                <span>Teaching Schedule &amp; Time Slots</span>
+            {/* Availability */}
+            <div className="rounded-xl border border-slate-200/80 bg-white p-4 space-y-3">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Schedule & Availability
               </h4>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-                {/* Available Days */}
-                <div className="space-y-2">
-                  <span className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
-                    <FaCalendarAlt className="text-amber-500 text-xs" /> Available Days
-                  </span>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <p className="mb-1.5 text-xs font-medium text-slate-600">Available Days</p>
                   <div className="flex flex-wrap gap-1.5">
-                    {app.availability && app.availability.length > 0 ? (
+                    {app.availability?.length ? (
                       app.availability.map((day) => (
                         <span
                           key={day}
-                          className="px-2.5 py-1 rounded-xl bg-amber-50 text-amber-950 font-bold text-xs border border-amber-200/80 shadow-2xs"
+                          className="rounded-md border border-yellow-200 bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-900"
                         >
                           {day}
                         </span>
@@ -476,18 +397,14 @@ export default function TutorApplicationDetailView({
                     )}
                   </div>
                 </div>
-
-                {/* Preferred Time Slots */}
-                <div className="space-y-2">
-                  <span className="text-xs font-bold text-slate-500 flex items-center gap-1.5">
-                    <FaClock className="text-amber-500 text-xs" /> Preferred Time Slots
-                  </span>
+                <div>
+                  <p className="mb-1.5 text-xs font-medium text-slate-600">Preferred Slots</p>
                   <div className="flex flex-wrap gap-1.5">
-                    {app.timeSlot && app.timeSlot.length > 0 ? (
+                    {app.timeSlot?.length ? (
                       app.timeSlot.map((slot) => (
                         <span
                           key={slot}
-                          className="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs border border-slate-200 shadow-2xs"
+                          className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-700"
                         >
                           {slot}
                         </span>
@@ -500,35 +417,31 @@ export default function TutorApplicationDetailView({
               </div>
             </div>
 
-            {/* Teacher Bio & Motivation */}
+            {/* Bio */}
             {app.bio && (
-              <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-amber-50/40 border border-amber-200/80 shadow-2xs space-y-2">
-                <span className="text-xs font-black uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
-                  <FaQuoteLeft className="text-amber-600 text-xs" />
-                  Teacher Statement &amp; Introduction
-                </span>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic break-words whitespace-pre-line pl-1">
-                  "{app.bio}"
+              <div className="rounded-xl border border-slate-200/80 bg-white p-4 space-y-1.5">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  Statement & Introduction
+                </h4>
+                <p className="whitespace-pre-line text-sm text-slate-700 leading-relaxed break-words">
+                  {app.bio}
                 </p>
               </div>
             )}
 
-            {/* Internal Review History Timeline */}
-            {app.reviewNotes && app.reviewNotes.length > 0 && (
-              <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-2xs space-y-3">
-                <h4 className="font-black text-slate-900 text-xs uppercase tracking-wider text-slate-500 flex items-center gap-2">
-                  <FaHistory className="text-amber-500" />
-                  <span>Internal Review History ({app.reviewNotes.length})</span>
+            {/* Review History */}
+            {app.reviewNotes?.length > 0 && (
+              <div className="rounded-xl border border-slate-200/80 bg-white p-4 space-y-3">
+                <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <History className="h-3.5 w-3.5" />
+                  Review History ({app.reviewNotes.length})
                 </h4>
-                <div className="space-y-2 pt-1">
+                <div className="divide-y divide-slate-100">
                   {app.reviewNotes.map((n, i) => (
-                    <div
-                      key={i}
-                      className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"
-                    >
-                      <p className="text-slate-800 font-semibold break-words">{n.note}</p>
-                      <p className="text-[10px] text-slate-400 font-medium">
-                        Recorded on {new Date(n.createdAt).toLocaleString()}
+                    <div key={i} className="py-2.5 first:pt-0 last:pb-0 text-xs">
+                      <p className="font-medium text-slate-800 break-words">{n.note}</p>
+                      <p className="mt-0.5 text-[11px] text-slate-400">
+                        {new Date(n.createdAt).toLocaleString()}
                       </p>
                     </div>
                   ))}
@@ -537,79 +450,56 @@ export default function TutorApplicationDetailView({
             )}
           </div>
 
-          {/* ---------------------------------------------------- */}
-          {/* RIGHT COLUMN: Review Console & Actions (4-5 cols)   */}
-          {/* ---------------------------------------------------- */}
-          <div className="lg:col-span-5 xl:col-span-4 space-y-5 lg:sticky lg:top-4 min-w-0">
-            {/* Review Decision Console Card */}
-            <div className="p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-slate-900 text-white shadow-xl border border-slate-800 space-y-5">
-              {/* Console Header */}
-              <div className="flex items-center justify-between pb-3.5 border-b border-slate-800 gap-2">
-                <div>
-                  <h4 className="font-black text-sm sm:text-base text-white flex items-center gap-2">
-                    <FaShieldAlt className="text-amber-400" /> Review Decision Console
-                  </h4>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    Current: <strong className="text-amber-300 capitalize">{app.status}</strong>
-                  </p>
+          {/* Right column: Decision Console */}
+          <div className="space-y-4 lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20 min-w-0">
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-4">
+              <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 pb-3">
+                <div className="flex items-center gap-2">
+                  <Shield className="h-4 w-4 text-slate-700" />
+                  <h4 className="text-sm font-semibold text-slate-900">Review Decision</h4>
                 </div>
-
-                {app.status === "approved" && (
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold border border-emerald-500/30 flex items-center gap-1 shrink-0">
-                    <FaCheckCircle className="text-xs" /> Approved
-                  </span>
-                )}
+                <PortalBadge variant={app.status} size="sm">
+                  {app.status}
+                </PortalBadge>
               </div>
 
-              {/* 4 Decision Action Buttons in 2x2 Grid */}
-              <div className="grid grid-cols-2 gap-2.5">
-                {/* Approve Button */}
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   disabled={reviewMutation.isPending || app.status === "approved"}
                   onClick={() => handleReviewAction("approved")}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl font-bold text-xs transition-all gap-1.5 border ${
+                  className={`flex flex-col items-center justify-center gap-1 rounded-lg border p-3 text-xs font-medium transition-colors ${
                     app.status === "approved"
-                      ? "bg-emerald-800/40 text-emerald-300 border-emerald-700/50 cursor-default opacity-80"
-                      : "bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-500 shadow-md cursor-pointer disabled:opacity-75 active:scale-98"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-700 cursor-default"
+                      : "border-emerald-600 bg-emerald-600 text-white hover:bg-emerald-700 cursor-pointer"
                   }`}
                 >
                   {reviewMutation.isPending && pendingAction === "approved" ? (
-                    <FaSpinner className="animate-spin text-base text-white" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <FaCheckCircle className="text-base" />
+                    <CheckCircle2 className="h-4 w-4" />
                   )}
-                  <span>
-                    {reviewMutation.isPending && pendingAction === "approved"
-                      ? "Approving..."
-                      : "Approve Tutor"}
-                  </span>
+                  <span>Approve</span>
                 </button>
 
-                {/* Under Review Button */}
                 <button
                   type="button"
                   disabled={reviewMutation.isPending || app.status === "under_review"}
                   onClick={() => handleReviewAction("under_review")}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl font-bold text-xs transition-all gap-1.5 border ${
+                  className={`flex flex-col items-center justify-center gap-1 rounded-lg border p-3 text-xs font-medium transition-colors ${
                     app.status === "under_review"
-                      ? "bg-sky-800/40 text-sky-300 border-sky-700/50 cursor-default opacity-80"
-                      : "bg-sky-700 hover:bg-sky-600 text-white border-sky-600 shadow-md cursor-pointer disabled:opacity-75 active:scale-98"
+                      ? "border-sky-200 bg-sky-50 text-sky-700 cursor-default"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-sky-50 hover:border-sky-300 hover:text-sky-800 cursor-pointer"
                   }`}
                 >
                   {reviewMutation.isPending && pendingAction === "under_review" ? (
-                    <FaSpinner className="animate-spin text-base text-white" />
+                    <Loader2 className="h-4 w-4 animate-spin" />
                   ) : (
-                    <FaClock className="text-base" />
+                    <Clock className="h-4 w-4" />
                   )}
-                  <span>
-                    {reviewMutation.isPending && pendingAction === "under_review"
-                      ? "Updating..."
-                      : "Under Review"}
-                  </span>
+                  <span>Under Review</span>
                 </button>
 
-                {/* Request Info Button */}
                 <button
                   type="button"
                   disabled={reviewMutation.isPending}
@@ -617,17 +507,16 @@ export default function TutorApplicationDetailView({
                     setActionType(actionType === "info_requested" ? null : "info_requested");
                     setActionMessage(app.infoRequestedMessage || "");
                   }}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl font-bold text-xs transition-all gap-1.5 border cursor-pointer active:scale-98 ${
+                  className={`flex flex-col items-center justify-center gap-1 rounded-lg border p-3 text-xs font-medium transition-colors cursor-pointer ${
                     actionType === "info_requested"
-                      ? "bg-amber-400 text-slate-950 border-amber-300 ring-2 ring-amber-300 font-extrabold"
-                      : "bg-slate-800 hover:bg-slate-700 text-amber-400 border-slate-700"
+                      ? "border-yellow-500 bg-yellow-400 text-slate-950 font-semibold"
+                      : "border-slate-200 bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-300"
                   }`}
                 >
-                  <FaInfoCircle className="text-base" />
+                  <Info className="h-4 w-4" />
                   <span>Request Info</span>
                 </button>
 
-                {/* Reject Button */}
                 <button
                   type="button"
                   disabled={reviewMutation.isPending}
@@ -635,112 +524,84 @@ export default function TutorApplicationDetailView({
                     setActionType(actionType === "rejected" ? null : "rejected");
                     setActionMessage(app.rejectionReason || "");
                   }}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl font-bold text-xs transition-all gap-1.5 border cursor-pointer active:scale-98 ${
+                  className={`flex flex-col items-center justify-center gap-1 rounded-lg border p-3 text-xs font-medium transition-colors cursor-pointer ${
                     actionType === "rejected"
-                      ? "bg-rose-500 text-white border-rose-400 ring-2 ring-rose-400 font-extrabold"
-                      : "bg-slate-800 hover:bg-slate-700 text-rose-400 border-slate-700"
+                      ? "border-rose-600 bg-rose-600 text-white font-semibold"
+                      : "border-slate-200 bg-white text-rose-600 hover:bg-rose-50 hover:border-rose-300"
                   }`}
                 >
-                  <FaTimesCircle className="text-base" />
+                  <XCircle className="h-4 w-4" />
                   <span>Reject</span>
                 </button>
               </div>
 
-              {/* Contextual Action Input (Missing info or rejection reason) */}
               {actionType && (
-                <div className="p-3.5 rounded-2xl bg-slate-800 border border-slate-700 space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold text-amber-300">
+                <div className="space-y-2.5 rounded-lg border border-slate-200 bg-white p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-xs font-medium text-slate-800">
                       {actionType === "info_requested"
-                        ? "Specify Missing Documents or Info:"
-                        : "State Reason for Rejection:"}
+                        ? "Missing documents or details"
+                        : "Reason for rejection"}
                     </label>
                     <button
                       type="button"
                       onClick={() => setActionType(null)}
-                      className="text-slate-400 hover:text-white text-xs font-semibold cursor-pointer"
+                      className="text-xs text-slate-500 hover:text-slate-900 cursor-pointer"
                     >
                       Cancel
                     </button>
                   </div>
 
                   <textarea
-                    rows={2}
+                    rows={3}
                     value={actionMessage}
                     onChange={(e) => setActionMessage(e.target.value)}
                     placeholder={
                       actionType === "info_requested"
-                        ? "e.g. Please send degree certificate & government ID..."
-                        : "e.g. Currently not accepting tutors for this subject..."
+                        ? "Specify which documents or information are needed..."
+                        : "Provide a clear reason for rejecting this application..."
                     }
-                    className="w-full text-xs p-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-400/30"
                   />
 
-                  <button
-                    type="button"
+                  <PortalButton
+                    variant={actionType === "info_requested" ? "primary" : "danger"}
+                    size="sm"
+                    isLoading={reviewMutation.isPending && pendingAction === actionType}
                     disabled={reviewMutation.isPending || !actionMessage.trim()}
                     onClick={() => handleReviewAction(actionType)}
-                    className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs transition cursor-pointer flex items-center justify-center gap-2 ${
-                      actionType === "info_requested"
-                        ? "bg-amber-400 hover:bg-amber-300 text-slate-950 font-black"
-                        : "bg-rose-600 hover:bg-rose-500 text-white"
-                    }`}
+                    className="w-full"
                   >
-                    {reviewMutation.isPending && pendingAction === actionType ? (
-                      <>
-                        <FaSpinner className="animate-spin text-xs" />
-                        <span>
-                          {actionType === "info_requested"
-                            ? "Sending Request..."
-                            : "Rejecting Application..."}
-                        </span>
-                      </>
-                    ) : (
-                      <span>
-                        Confirm {actionType === "info_requested" ? "Information Request" : "Rejection"}
-                      </span>
-                    )}
-                  </button>
+                    Confirm {actionType === "info_requested" ? "Info Request" : "Rejection"}
+                  </PortalButton>
                 </div>
               )}
 
-              {/* Internal Admin Note */}
-              <div className="space-y-1.5 pt-1">
-                <label className="text-xs font-bold text-slate-400 block">
-                  Internal Team Note (Private)
+              <div className="space-y-1.5 border-t border-slate-200/80 pt-3">
+                <label className="block text-xs font-medium text-slate-600">
+                  Internal Note (Private)
                 </label>
                 <textarea
                   value={reviewNote}
                   onChange={(e) => setReviewNote(e.target.value)}
-                  placeholder="Add private review or interview notes for this tutor..."
+                  placeholder="Optional private interview or vetting note..."
                   rows={2}
-                  className="w-full text-xs p-2.5 rounded-xl bg-slate-800/90 border border-slate-700 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400"
+                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-400/30"
                 />
               </div>
             </div>
 
-            {/* Approved Tutor Next Steps Card */}
             {app.status === "approved" && (
-              <div className="p-4 sm:p-5 rounded-2xl sm:rounded-3xl bg-amber-50 border border-amber-300/80 shadow-2xs space-y-3">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-400 text-slate-950 font-black text-sm">
-                    <FaHandshake />
-                  </div>
-                  <div>
-                    <h5 className="font-extrabold text-sm text-slate-900 leading-tight">
-                      Ready for Student Matching
-                    </h5>
-                    <p className="text-[11px] text-amber-800 font-medium">
-                      Tutor is qualified and available.
-                    </p>
-                  </div>
-                </div>
-
+              <div className="rounded-xl border border-yellow-200/80 bg-yellow-50/50 p-4 space-y-2.5">
+                <p className="text-xs font-semibold text-slate-900">Ready for matching</p>
+                <p className="text-[11px] text-slate-600">
+                  This tutor is approved and eligible to be matched with student requirements.
+                </p>
                 <Link
                   href="/admin-panel/matching"
-                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-slate-950 font-black text-xs shadow-xs transition"
+                  className="inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
                 >
-                  <FaHandshake />
+                  <Handshake className="h-3.5 w-3.5" />
                   <span>Open Matching Console</span>
                 </Link>
               </div>
@@ -749,218 +610,152 @@ export default function TutorApplicationDetailView({
         </div>
       )}
 
-      {/* ======================================================== */}
-      {/* 4. TAB 2: PUBLIC DIRECTORY PROFILE                       */}
-      {/* ======================================================== */}
+      {/* Tab 2: Public Directory */}
       {activeTab === "publish" && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           {app.status !== "approved" ? (
-            <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-amber-50 border border-amber-200 text-center space-y-3">
-              <FaInfoCircle className="text-3xl text-amber-600 mx-auto" />
-              <h4 className="font-black text-slate-900 text-base sm:text-lg">
-                Application Must Be Approved First
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-8 text-center space-y-2.5">
+              <Info className="mx-auto h-6 w-6 text-slate-400" />
+              <h4 className="text-sm font-semibold text-slate-900">
+                Approve application first
               </h4>
-              <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Tutors must be verified and approved on Tab 1 before a public directory profile can
-                be activated and configured.
+              <p className="mx-auto max-w-sm text-xs text-slate-500">
+                Tutors must be approved on the Application Dossier tab before configuring public directory visibility.
               </p>
-              <button
-                type="button"
-                onClick={() => setActiveTab("review")}
-                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs transition cursor-pointer shadow-xs"
-              >
-                Return to Application Review
-              </button>
+              <div className="pt-1">
+                <PortalButton size="sm" onClick={() => setActiveTab("review")}>
+                  Return to Review
+                </PortalButton>
+              </div>
             </div>
           ) : (
-            <div className="space-y-6">
-              {/* Directory Visibility Toggle Banner */}
+            <>
               <div
-                className={`p-5 sm:p-6 rounded-2xl sm:rounded-3xl border transition-all ${
-                  app.teacher?.isPublished
-                    ? "bg-emerald-50/80 border-emerald-300"
-                    : "bg-slate-50 border-slate-200"
+                className={`flex flex-col gap-3 rounded-xl border p-4 sm:flex-row sm:items-center sm:justify-between ${
+                  isPublished
+                    ? "border-emerald-200 bg-emerald-50/50"
+                    : "border-slate-200 bg-slate-50/60"
                 }`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`h-2.5 w-2.5 rounded-full ${
-                          app.teacher?.isPublished
-                            ? "bg-emerald-500 animate-pulse"
-                            : "bg-slate-400"
-                        }`}
-                      />
-                      <h4 className="font-black text-slate-900 text-base">
-                        Directory Visibility:{" "}
-                        <span
-                          className={
-                            app.teacher?.isPublished ? "text-emerald-700" : "text-slate-600"
-                          }
-                        >
-                          {app.teacher?.isPublished ? "Published (Live)" : "Private (Hidden)"}
-                        </span>
-                      </h4>
-                    </div>
-                    <p className="text-xs text-slate-600 max-w-xl leading-relaxed">
-                      {app.teacher?.isPublished
-                        ? "This tutor is currently visible on the public /tutors directory and eligible for matching recommendations."
-                        : "This tutor's public profile is private. Students cannot see them in directory searches until explicitly published."}
-                    </p>
-                  </div>
+                <div className="min-w-0">
+                  <h4 className="text-sm font-semibold text-slate-900">
+                    Directory Visibility:{" "}
+                    <span className={isPublished ? "text-emerald-700" : "text-slate-600"}>
+                      {isPublished ? "Published (Live)" : "Private (Hidden)"}
+                    </span>
+                  </h4>
+                  <p className="mt-0.5 text-xs text-slate-500 max-w-xl">
+                    {isPublished
+                      ? "Visible on the public tutor directory and eligible for recommendations."
+                      : "Hidden from public search until explicitly published."}
+                  </p>
+                </div>
 
-                  <div className="flex items-center gap-2 flex-wrap shrink-0">
-                    {app.teacher?.isPublished && app.teacher?._id && (
-                      <Link
-                        href={`/tutors/${app.teacher._id}`}
-                        target="_blank"
-                        className="px-3.5 py-2 rounded-xl bg-white border border-emerald-300 text-emerald-800 hover:bg-emerald-100 font-bold text-xs transition flex items-center gap-1.5"
-                      >
-                        <FaExternalLinkAlt className="text-[10px]" /> View Profile
-                      </Link>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={handleTogglePublish}
-                      disabled={publishMutation.isPending || unpublishMutation.isPending}
-                      className={`px-4 py-2.5 rounded-xl font-black text-xs transition flex items-center gap-1.5 shadow-xs cursor-pointer ${
-                        app.teacher?.isPublished
-                          ? "bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100"
-                          : "bg-emerald-600 text-white hover:bg-emerald-700"
-                      }`}
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  {isPublished && app.teacher?._id && (
+                    <Link
+                      href={`/tutors/${app.teacher._id}`}
+                      target="_blank"
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
                     >
-                      {publishMutation.isPending || unpublishMutation.isPending ? (
-                        <>
-                          <FaSpinner className="animate-spin text-xs" />
-                          <span>
-                            {app.teacher?.isPublished ? "Unpublishing..." : "Publishing..."}
-                          </span>
-                        </>
-                      ) : app.teacher?.isPublished ? (
-                        <>
-                          <FaEyeSlash /> Unpublish / Make Private
-                        </>
-                      ) : (
-                        <>
-                          <FaGlobe /> Publish to Public Directory
-                        </>
-                      )}
-                    </button>
-                  </div>
+                      <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                      <span>Preview</span>
+                    </Link>
+                  )}
+                  <PortalButton
+                    variant={isPublished ? "dangerOutline" : "primary"}
+                    size="sm"
+                    icon={isPublished ? EyeOff : Globe}
+                    isLoading={publishMutation.isPending || unpublishMutation.isPending}
+                    onClick={handleTogglePublish}
+                  >
+                    {isPublished ? "Make Private" : "Publish Profile"}
+                  </PortalButton>
                 </div>
               </div>
 
-              {/* Directory Customization Form (Responsive 2-Column Grid) */}
-              <form onSubmit={handleSavePublicSettings} className="space-y-6">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-                  {/* Left Column: Headline & Rates */}
-                  <div className="lg:col-span-5 space-y-4">
-                    <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-4">
-                      <h5 className="font-black text-xs uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                        <FaSlidersH className="text-amber-500" />
-                        <span>Public Directory Specs</span>
-                      </h5>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Public Headline / Tagline
-                        </label>
-                        <PortalInput
-                          value={headline}
-                          onChange={(e) => setHeadline(e.target.value)}
-                          placeholder="e.g. Certified French Instructor | 5+ Years Experience"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3 pt-1">
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Min Hourly Rate (₹)
-                          </label>
-                          <PortalInput
-                            type="number"
-                            value={rateMin}
-                            onChange={(e) => setRateMin(Number(e.target.value))}
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-bold text-slate-700 mb-1">
-                            Max Hourly Rate (₹)
-                          </label>
-                          <PortalInput
-                            type="number"
-                            value={rateMax}
-                            onChange={(e) => setRateMax(Number(e.target.value))}
-                          />
-                        </div>
-                      </div>
+              <form onSubmit={handleSavePublicSettings} className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 space-y-4 lg:col-span-5">
+                    <h5 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <SlidersHorizontal className="h-3.5 w-3.5" />
+                      Directory Specs
+                    </h5>
+                    <PortalInput
+                      label="Public Headline"
+                      value={headline}
+                      onChange={(e) => setHeadline(e.target.value)}
+                      placeholder="e.g. Certified French Instructor | 5+ Years"
+                    />
+                    <div className="grid grid-cols-2 gap-3">
+                      <PortalInput
+                        label="Min Rate (₹/hr)"
+                        type="number"
+                        value={rateMin}
+                        onChange={(e) => setRateMin(Number(e.target.value))}
+                      />
+                      <PortalInput
+                        label="Max Rate (₹/hr)"
+                        type="number"
+                        value={rateMax}
+                        onChange={(e) => setRateMax(Number(e.target.value))}
+                      />
                     </div>
                   </div>
 
-                  {/* Right Column: Allowlist Permissions */}
-                  <div className="lg:col-span-7 space-y-4">
-                    <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-3">
-                      <div className="flex items-center justify-between pb-1">
-                        <h5 className="font-black text-xs uppercase tracking-wider text-slate-700">
-                          Allowed Public Profile Fields
-                        </h5>
-                        <span className="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-                          {allowedFields.length} permitted
-                        </span>
-                      </div>
-
-                      <p className="text-[11px] text-slate-500 leading-normal">
-                        Only checked fields will be visible to students on the public website. Unchecked fields remain strictly confidential to the admin team.
-                      </p>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                        {Object.entries(readableFieldLabels).map(([fieldKey, label]) => {
-                          const isChecked = allowedFields.includes(fieldKey);
-                          return (
-                            <label
-                              key={fieldKey}
-                              className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-xs font-semibold cursor-pointer transition select-none ${
-                                isChecked
-                                  ? "bg-amber-50/80 border-amber-300 text-amber-950 font-bold shadow-2xs"
-                                  : "bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100"
-                              }`}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                onChange={() => toggleFieldPermission(fieldKey)}
-                                className="rounded text-amber-500 focus:ring-amber-400 h-3.5 w-3.5"
-                              />
-                              <span className="truncate">{label}</span>
-                            </label>
-                          );
-                        })}
-                      </div>
+                  <div className="rounded-xl border border-slate-200/80 bg-white p-4 space-y-3 lg:col-span-7">
+                    <div className="flex items-center justify-between gap-2">
+                      <h5 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        Public Field Permissions
+                      </h5>
+                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 tabular-nums">
+                        {allowedFields.length} enabled
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500">
+                      Only checked fields appear on the public website.
+                    </p>
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                      {Object.entries(readableFieldLabels).map(([fieldKey, label]) => {
+                        const isChecked = allowedFields.includes(fieldKey);
+                        return (
+                          <label
+                            key={fieldKey}
+                            className={`flex min-h-[40px] cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-xs transition-colors select-none ${
+                              isChecked
+                                ? "border-yellow-300 bg-yellow-50/70 font-medium text-slate-900"
+                                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                            }`}
+                          >
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() => toggleFieldPermission(fieldKey)}
+                              className="h-4 w-4 rounded accent-yellow-500 shrink-0"
+                            />
+                            <span className="truncate">{label}</span>
+                          </label>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-2">
+                <div className="flex justify-end">
                   <PortalButton
                     type="submit"
                     disabled={publicSettingsMutation.isPending}
                     isLoading={publicSettingsMutation.isPending}
-                    className="w-full"
                   >
-                    Save Public Profile Settings
+                    Save Public Settings
                   </PortalButton>
                 </div>
               </form>
-            </div>
+            </>
           )}
         </div>
       )}
 
-      {/* ======================================================== */}
-      {/* 5. DELETE CONFIRMATION MODAL                             */}
-      {/* ======================================================== */}
       <DeleteConfirmModal
         isOpen={isDeleteOpen}
         onClose={() => setIsDeleteOpen(false)}

@@ -1,348 +1,292 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useCreateCourseMutation, useUpdateCourseMutation } from "@/app/mutations/coursesMutations";
-import Input from "@/app/student-profile/components/profile/Input";
-import Select from "@/app/student-profile/components/profile/Select";
-import TextArea from "@/app/student-profile/components/profile/TextArea";
-import { createCourseSchema, updateCourseSchema } from "@/schemas/createCourseSchema";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  FaBookOpen,
-  FaAlignLeft,
-  FaMoneyBillWave,
-  FaClock,
-  FaLayerGroup,
-  FaSave,
-} from "react-icons/fa";
-import { SlControlPause } from "react-icons/sl";
+  ArrowLeft,
+  BookOpen,
+  IndianRupee,
+  Clock,
+  Layers,
+  Save,
+} from "lucide-react";
 
+import {
+  useCreateCourseMutation,
+  useUpdateCourseMutation,
+} from "@/app/mutations/coursesMutations";
+import {
+  createCourseSchema,
+  updateCourseSchema,
+} from "@/schemas/createCourseSchema";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalCard from "@/app/Components/portal-ui/PortalCard";
+import PortalInput from "@/app/Components/portal-ui/PortalInput";
+import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
+import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
+import PortalButton from "@/app/Components/portal-ui/PortalButton";
 
+export default function AddCourseForm({ mode, initialData }) {
+  const router = useRouter();
+  const isEdit = mode === "edit";
+  const schema = isEdit ? updateCourseSchema : createCourseSchema;
 
-
-export default function AddCourseForm({mode,initialData}) {
-    const isEdit=mode==="edit"
-   const schema = isEdit
-  ? updateCourseSchema
-  : createCourseSchema;
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm({
-    resolver:zodResolver(schema),
-    mode:"onBlur",
-  defaultValues: {
-  title: initialData?.title ?? "",
-  shortDescription: initialData?.shortDescription ?? "",
-  description: initialData?.description ?? "",
-  price: initialData?.price ?? 0,
-  durationInMonths: initialData?.durationInMonths ?? "",
-  level: initialData?.level ?? "beginner",
-  status: initialData?.status ?? "draft",
-  category: initialData?.category ?? "",
-  language: initialData?.language ?? "English",
-  enrollmentOpen: initialData?.enrollmentOpen ?? true,
-},
+    resolver: zodResolver(schema),
+    mode: "onBlur",
+    defaultValues: {
+      title: initialData?.title ?? "",
+      shortDescription: initialData?.shortDescription ?? "",
+      description: initialData?.description ?? "",
+      price: initialData?.price ?? 0,
+      durationInMonths: initialData?.durationInMonths ?? "",
+      level: initialData?.level ?? "beginner",
+      status: initialData?.status ?? "draft",
+      category: initialData?.category ?? "",
+      language: initialData?.language ?? "English",
+      enrollmentOpen: initialData?.enrollmentOpen ?? true,
+    },
   });
+
   useEffect(() => {
-  if (isEdit && initialData) {
-    reset({
-      title: initialData.title,
-      shortDescription: initialData.shortDescription,
-      description: initialData.description,
-      price: initialData.price,
-      durationInMonths: initialData.durationInMonths,
-      level: initialData.level,
-      status: initialData.status,
-      category: initialData.category,
-      language: initialData.language,
-      enrollmentOpen: initialData.enrollmentOpen,
-    });
-  }
-}, [initialData, isEdit, reset]);
+    if (isEdit && initialData) {
+      reset({
+        title: initialData.title,
+        shortDescription: initialData.shortDescription,
+        description: initialData.description,
+        price: initialData.price,
+        durationInMonths: initialData.durationInMonths,
+        level: initialData.level,
+        status: initialData.status,
+        category: initialData.category,
+        language: initialData.language,
+        enrollmentOpen: initialData.enrollmentOpen,
+      });
+    }
+  }, [initialData, isEdit, reset]);
 
-  const updateCourseMutation=useUpdateCourseMutation()
- const createCourseMutation=useCreateCourseMutation(reset)
+  const updateCourseMutation = useUpdateCourseMutation();
+  const createCourseMutation = useCreateCourseMutation(reset);
+
   const onSubmit = async (data) => {
- 
- const formData = new FormData();
+    const formData = new FormData();
+    formData.append("title", data.title);
+    formData.append("shortDescription", data.shortDescription);
+    formData.append("description", data.description);
+    formData.append("price", data.price);
+    formData.append("durationInMonths", data.durationInMonths);
+    formData.append("level", data.level);
+    formData.append("status", data.status);
+    formData.append("category", data.category);
+    formData.append("language", data.language);
+    formData.append("enrollmentOpen", data.enrollmentOpen);
 
-  formData.append("title", data.title);
-  formData.append(
-    "shortDescription",
-    data.shortDescription
-  );
-  formData.append("description", data.description);
-  formData.append("price", data.price);
-  formData.append(
-    "durationInMonths",
-    data.durationInMonths
-  );
-  formData.append("level", data.level);
-  formData.append("status", data.status);
-  formData.append("category", data.category);
-formData.append("language", data.language);
+    if (data.thumbnail) {
+      formData.append("image", data.thumbnail);
+    }
 
-formData.append(
-  "enrollmentOpen",
-  data.enrollmentOpen
-);
-
-
-
-  if (data.thumbnail) {
-    formData.append(
-      "image",
-      data.thumbnail
-    );}
-    // mutation here
-
-     if (isEdit) {
-    
-    await updateCourseMutation.mutateAsync({
-      id: initialData._id,
-      data: formData,
-    });
-  } else {
-    await createCourseMutation.mutateAsync(formData);
-  }
+    if (isEdit) {
+      await updateCourseMutation.mutateAsync({
+        id: initialData._id,
+        data: formData,
+      });
+    } else {
+      await createCourseMutation.mutateAsync(formData);
+    }
   };
+
+  const isPending =
+    createCourseMutation.isPending || updateCourseMutation.isPending;
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit,(error)=>console.log(error))}
-      className="space-y-4 sm:space-y-6 max-w-7xl mx-auto"
+      onSubmit={handleSubmit(onSubmit, (error) => console.log(error))}
+      className="mx-auto max-w-4xl space-y-5 pb-10"
     >
-      {/* Hero Header Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
+      <PortalPageHeader
+        title={isEdit ? "Edit Course" : "Create New Course"}
+        description={
+          isEdit
+            ? "Update curriculum details, pricing, status, and thumbnail image."
+            : "Configure title, descriptions, pricing, level, and thumbnail image."
+        }
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Courses", href: "/admin-panel/courses" },
+          { label: isEdit ? "Edit Course" : "New Course" },
+        ]}
+        actions={
+          <PortalButton
+            type="button"
+            variant="outline"
+            size="sm"
+            icon={ArrowLeft}
+            onClick={() => router.push("/admin-panel/courses")}
+          >
+            Back to courses
+          </PortalButton>
+        }
+      />
 
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Catalog Management
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            {isEdit ? "Edit Course Details" : "Create New Course"}
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Configure course title, pricing, modules, difficulty level, and thumbnail assets.
-          </p>
-        </div>
-      </motion.div>
-      {/* Basic Information */}
-
-      <div>
-        <h2 className="mb-4 text-xl font-bold text-slate-800">
-          Basic Information
-        </h2>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <Input
-            label="Course Title"
-            placeholder="Spoken English Mastery"
-            icon={<FaBookOpen />}
+      <PortalCard header="Basic information">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <PortalInput
+            label="Course title"
+            placeholder="e.g. Spoken French A1"
+            icon={BookOpen}
             {...register("title")}
-            error={errors.title}
+            error={errors.title?.message}
+            containerClassName="md:col-span-2"
           />
 
-          
+          <PortalInput
+            label="Category"
+            placeholder="e.g. French Language"
+            icon={BookOpen}
+            {...register("category")}
+            error={errors.category?.message}
+          />
+
+          <PortalInput
+            label="Language"
+            placeholder="e.g. French / English"
+            {...register("language")}
+            error={errors.language?.message}
+          />
         </div>
-        <div className="grid gap-6 md:grid-cols-2 mt-6">
-  <Input
-    label="Category"
-    placeholder="English Speaking"
-    icon={<FaBookOpen />}
-    {...register("category")}
-    error={errors.category}
-  />
+      </PortalCard>
 
-  <Input
-    label="Language"
-    placeholder="English"
-    icon={<FaBookOpen />}
-    {...register("language")}
-    error={errors.language}
-  />
-</div>
-      </div>
+      <PortalCard header="Descriptions">
+        <div className="space-y-4">
+          <PortalTextArea
+            label="Short description"
+            placeholder="Brief course summary..."
+            rows={2}
+            {...register("shortDescription")}
+            error={errors.shortDescription?.message}
+          />
 
-      {/* Descriptions */}
+          <PortalTextArea
+            label="Full description"
+            placeholder="Detailed course overview, outcomes, and syllabus..."
+            rows={5}
+            {...register("description")}
+            error={errors.description?.message}
+          />
+        </div>
+      </PortalCard>
 
-      <div className="space-y-6">
-        <TextArea
-          label="Short Description"
-          placeholder="Short course summary..."
-          {...register("shortDescription")}
-          error={errors.shortDescription}
-        />
-
-        <TextArea
-          label="Description"
-          placeholder="Detailed course description..."
-          {...register("description")}
-          rows={6}
-          error={errors.description}
-        />
-      </div>
-
-      {/* Pricing & Duration */}
-
-      <div>
-        <h2 className="mb-4 text-xl font-bold text-slate-800">
-          Pricing & Duration
-        </h2>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <Input
+      <PortalCard header="Pricing & duration">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <PortalInput
             type="number"
             label="Price (₹)"
             placeholder="5000"
-            icon={<FaMoneyBillWave />}
+            icon={IndianRupee}
             {...register("price")}
-            error={errors.price}
+            error={errors.price?.message}
           />
 
-          <Input
+          <PortalInput
             type="number"
-            label="Duration (Months)"
+            label="Duration (months)"
             placeholder="3"
-            icon={<FaClock />}
+            icon={Clock}
             {...register("durationInMonths")}
-            error={errors.durationInMonths}
+            error={errors.durationInMonths?.message}
           />
         </div>
-      </div>
+      </PortalCard>
 
-      {/* Course Settings */}
-
-      <div>
-        <h2 className="mb-4 text-xl font-bold text-slate-800">
-          Course Settings
-        </h2>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <Select
+      <PortalCard header="Course settings">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <PortalSelect
             label="Level"
-            error={errors.level}
-            icon={<FaLayerGroup />}
+            error={errors.level?.message}
+            icon={Layers}
             {...register("level")}
             options={[
-              {
-                label: "Beginner",
-                value: "beginner",
-              },
-              {
-                label: "Intermediate",
-                value: "intermediate",
-              },
-              {
-                label: "Advanced",
-                value: "advanced",
-              },
+              { label: "Beginner", value: "beginner" },
+              { label: "Intermediate", value: "intermediate" },
+              { label: "Advanced", value: "advanced" },
             ]}
           />
- <Select
-  label="Enrollment Open"
-  {...register("enrollmentOpen", {
-    setValueAs: (value) => value === "true",
-  })}
-  options={[
-    { label: "Yes", value: "true" },
-    { label: "No", value: "false" },
-  ]}
-/>
-          <Select
+
+          <PortalSelect
+            label="Enrollment open"
+            {...register("enrollmentOpen", {
+              setValueAs: (value) => value === "true",
+            })}
+            options={[
+              { label: "Yes", value: "true" },
+              { label: "No", value: "false" },
+            ]}
+          />
+
+          <PortalSelect
             label="Status"
-            error={errors.status}
+            error={errors.status?.message}
             {...register("status")}
             options={[
-              {
-                label: "Draft",
-                value: "draft",
-              },
-              {
-                label: "Published",
-                value: "published",
-              },
-              {
-                label: "Archived",
-                value: "archived",
-              },
+              { label: "Draft", value: "draft" },
+              { label: "Published", value: "published" },
+              { label: "Archived", value: "archived" },
             ]}
           />
         </div>
-      </div>
+      </PortalCard>
 
-      {/* Thumbnail */}
+      <PortalCard header="Thumbnail">
+        <div className="space-y-4">
+          {isEdit && initialData?.thumbnail?.url && (
+            <div className="inline-block overflow-hidden rounded-lg border border-slate-200 bg-slate-50 p-1">
+              <img
+                src={initialData.thumbnail.url}
+                alt={initialData.title}
+                className="h-40 w-auto max-w-full rounded-md object-contain"
+              />
+            </div>
+          )}
 
-      <div>
-        <h2 className="mb-4 text-xl font-bold text-slate-800">
-          Thumbnail
-        </h2>
-{isEdit && initialData?.thumbnail?.url && (
-  <div className="mb-4">
-    <img
-      src={initialData.thumbnail.url}
-      alt={initialData.title}
-      className="h-44 w-auto max-w-full rounded-lg object-contain bg-slate-100 p-1 border border-slate-200"
-    />
-  </div>
-)}
+          <PortalInput
+            type="file"
+            label="Course thumbnail"
+            error={errors.thumbnail?.message}
+            className="file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-200"
+            {...register("thumbnail")}
+          />
+        </div>
+      </PortalCard>
 
-        <Input
-          type="file"
-          label="Course Thumbnail"
-          error={errors.thumbnail}
-         {...register("thumbnail")}
-        />
-      </div>
-
-      {/* Submit */}
-
-      <div className="flex justify-end">
-      <button
-  type="submit"
-  disabled={
-    createCourseMutation.isPending ||
-    updateCourseMutation.isPending
-  }
- className="
-  flex items-center gap-2
-  rounded-2xl
-  bg-yellow-500
-  px-6 py-3
-  font-semibold
-  text-white
-  shadow-lg shadow-yellow-500/20
-  transition-all duration-300
-  hover:bg-yellow-600
-  hover:shadow-xl hover:shadow-yellow-500/30
-  focus:outline-none
-  focus:ring-4 focus:ring-yellow-300
-  disabled:opacity-50
-  disabled:cursor-not-allowed
-"
->
-
-<FaSave></FaSave>
-
-  {createCourseMutation.isPending ||
-  updateCourseMutation.isPending
-    ? isEdit
-      ? "Updating..."
-      : "Creating..."
-    : isEdit
-      ? "Update Course"
-      : "Create Course"}
-</button>
+      <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 sm:flex-row sm:items-center">
+        <PortalButton
+          type="button"
+          variant="outline"
+          onClick={() => router.push("/admin-panel/courses")}
+        >
+          Cancel
+        </PortalButton>
+        <PortalButton
+          type="submit"
+          icon={Save}
+          isLoading={isPending}
+          disabled={isPending}
+        >
+          {isPending
+            ? isEdit
+              ? "Updating..."
+              : "Creating..."
+            : isEdit
+            ? "Update course"
+            : "Create course"}
+        </PortalButton>
       </div>
     </form>
   );

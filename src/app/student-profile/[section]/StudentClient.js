@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Dashboard from "../components/Dashboard";
 import Courses from "../components/Courses";
@@ -9,6 +9,7 @@ import Batches from "../components/Batches";
 import Settings from "../components/Settings";
 import Profile from "../components/Profile";
 import StudentLoading from "../components/StudentLoading";
+import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 
 import useMe from "@/Hooks/useMe";
 import useAuthStore from "@/store/authStore";
@@ -32,10 +33,14 @@ export default function StudentPortal({ section }) {
 
   return (
     <>
-      {section === "dashboard" && <Dashboard user={user} />}
+      {section === "dashboard" && <Dashboard user={user} profile={profile} />}
       {section === "profile" && <Profile user={user} profile={profile} />}
       {section === "courses" && <Courses />}
-      {section === "classes" && <LiveClasses />}
+      {section === "classes" && (
+        <Suspense fallback={<PortalSkeleton type="card" />}>
+          <LiveClasses />
+        </Suspense>
+      )}
       {section === "batches" && <Batches />}
       {section === "settings" && <Settings />}
     </>

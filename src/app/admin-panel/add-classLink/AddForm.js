@@ -1,25 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowLeft, Video, Calendar, Save, Type } from "lucide-react";
 
-import Input from "@/app/student-profile/components/profile/Input";
-import Select from "@/app/student-profile/components/profile/Select";
-
-import {
-  FaUsers,
-  FaVideo,
-  FaCalendarAlt,
-  FaSave,
-  FaHeading,
-} from "react-icons/fa";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalCard from "@/app/Components/portal-ui/PortalCard";
+import PortalInput from "@/app/Components/portal-ui/PortalInput";
+import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
+import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
+import PortalButton from "@/app/Components/portal-ui/PortalButton";
 import { createClassLinkSchema } from "@/schemas/classLinkSchema";
 import { useAddClassLinkMutation } from "@/app/mutations/classLinkMutation";
 
-
-
 export default function AddForm({ batchId }) {
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -28,277 +24,159 @@ export default function AddForm({ batchId }) {
   } = useForm({
     resolver: zodResolver(createClassLinkSchema),
     mode: "onBlur",
-   defaultValues: {
-  title: "",
-  meetingLink: "",
-  meetingDate: "",
-  description: "",
-  durationMinutes: 60,
-  status: "scheduled",
-  platform: "zoom",
-  attendanceEnabled: "false",
-  // recordingUrl: "",
-  // classNumber: 1,
-}
+    defaultValues: {
+      title: "",
+      meetingLink: "",
+      meetingDate: "",
+      description: "",
+      durationMinutes: 60,
+      status: "scheduled",
+      platform: "zoom",
+      attendanceEnabled: "false",
+    },
   });
 
-  const createClassLinkMutation =
-    useAddClassLinkMutation(reset);
+  const createClassLinkMutation = useAddClassLinkMutation(reset);
 
   const onSubmit = async (data) => {
-  
-   const payload = {
-  ...data,
-  attendanceEnabled:
-    data.attendanceEnabled === "true",
-};
+    const payload = {
+      ...data,
+      attendanceEnabled: data.attendanceEnabled === "true",
+    };
 
-await createClassLinkMutation.mutateAsync({
-  id: batchId,
-  data: payload,
-});
-
+    await createClassLinkMutation.mutateAsync({
+      id: batchId,
+      data: payload,
+    });
     reset();
   };
 
+  const isPending = isSubmitting || createClassLinkMutation.isPending;
+
   return (
     <form
-      onSubmit={handleSubmit(
-        onSubmit,
-        (errors) => console.log(errors)
-      )}
-      className="space-y-8"
+      onSubmit={handleSubmit(onSubmit, (err) => console.log(err))}
+      className="mx-auto max-w-4xl space-y-5 pb-10"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6 mb-8"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Live Session
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Schedule Live Class
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Add a new live class link and schedule details for your batch students.
-          </p>
+      <PortalPageHeader
+        title="Schedule Live Class"
+        description="Post a meeting link, schedule date and duration, and share agenda notes with students."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Courses", href: "/admin-panel/courses" },
+          { label: "New Class Link" },
+        ]}
+        actions={
+          <PortalButton
+            type="button"
+            variant="outline"
+            size="sm"
+            icon={ArrowLeft}
+            onClick={() => router.back()}
+          >
+            Back
+          </PortalButton>
+        }
+      />
+
+      <PortalCard header="Class information">
+        <PortalInput
+          label="Class title"
+          placeholder="e.g. DELF A1 Speaking Session"
+          icon={Type}
+          {...register("title")}
+          error={errors.title?.message}
+        />
+      </PortalCard>
+
+      <PortalCard header="Meeting details">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <PortalInput
+            type="datetime-local"
+            label="Meeting date & time"
+            icon={Calendar}
+            {...register("meetingDate")}
+            error={errors.meetingDate?.message}
+          />
+          <PortalInput
+            label="Meeting link"
+            placeholder="https://zoom.us/j/123456"
+            icon={Video}
+            {...register("meetingLink")}
+            error={errors.meetingLink?.message}
+          />
+          <PortalInput
+            type="number"
+            label="Duration (minutes)"
+            placeholder="60"
+            {...register("durationMinutes", { valueAsNumber: true })}
+            error={errors.durationMinutes?.message}
+          />
+          <PortalSelect
+            label="Platform"
+            {...register("platform")}
+            error={errors.platform?.message}
+            options={[
+              { label: "Zoom", value: "zoom" },
+              { label: "Google Meet", value: "google-meet" },
+              { label: "Microsoft Teams", value: "teams" },
+              { label: "Custom", value: "custom" },
+            ]}
+          />
         </div>
-      </motion.div>
+      </PortalCard>
 
-      {/* Basic Information */}
+      <PortalCard header="Settings & agenda">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <PortalSelect
+              label="Status"
+              {...register("status")}
+              error={errors.status?.message}
+              options={[
+                { label: "Scheduled", value: "scheduled" },
+                { label: "Live", value: "live" },
+                { label: "Completed", value: "completed" },
+                { label: "Cancelled", value: "cancelled" },
+              ]}
+            />
+            <PortalSelect
+              label="Attendance tracking"
+              {...register("attendanceEnabled")}
+              error={errors.attendanceEnabled?.message}
+              options={[
+                { label: "Enabled", value: "true" },
+                { label: "Disabled", value: "false" },
+              ]}
+            />
+          </div>
 
-   <div>
-  <h2 className="mb-4 text-xl font-bold text-slate-800">
-    Class Information
-  </h2>
+          <PortalTextArea
+            label="Additional information"
+            placeholder="Class agenda, prep notes, or instructions..."
+            rows={4}
+            {...register("description")}
+            error={errors.description?.message}
+          />
+        </div>
+      </PortalCard>
 
-  <div className="grid gap-6 md:grid-cols-2">
-
-    <Input
-      label="Class Title"
-      placeholder="IELTS Speaking Session"
-      icon={<FaHeading />}
-      {...register("title")}
-      error={errors.title}
-    />
-
-    {/* <Input
-      type="number"
-      label="Class Number"
-      placeholder="1"
-      icon={<FaUsers />}
-      {...register("classNumber", {
-        valueAsNumber: true,
-      })}
-      error={errors.classNumber}
-    /> */}
-
-  </div>
-</div>
-
-      {/* Meeting Details */}
-
-   <div>
-  <h2 className="mb-4 text-xl font-bold text-slate-800">
-    Meeting Details
-  </h2>
-
-  <div className="grid gap-6 md:grid-cols-2">
-
-    <Input
-      type="datetime-local"
-      label="Meeting Date & Time"
-      icon={<FaCalendarAlt />}
-      {...register("meetingDate")}
-      error={errors.meetingDate}
-    />
-
-    <Input
-      label="Meeting Link"
-      placeholder="https://zoom.us/j/123456"
-      icon={<FaVideo />}
-      {...register("meetingLink")}
-      error={errors.meetingLink}
-    />
-
-    <Input
-      type="number"
-      label="Duration (Minutes)"
-      placeholder="60"
-      {...register("durationMinutes", {
-        valueAsNumber: true,
-      })}
-      error={errors.durationMinutes}
-    />
-
-    <Select
-      label="Platform"
-      {...register("platform")}
-      error={errors.platform}
-      options={[
-        {
-          label: "Zoom",
-          value: "zoom",
-        },
-        {
-          label: "Google Meet",
-          value: "google-meet",
-        },
-        {
-          label: "Microsoft Teams",
-          value: "teams",
-        },
-        {
-          label: "Custom",
-          value: "custom",
-        },
-      ]}
-    />
-
-  </div>
-</div>
-<div>
-  <h2 className="mb-4 text-xl font-bold text-slate-800">
-    Class Settings
-  </h2>
-
-  <div className="grid gap-6 md:grid-cols-2">
-
-    <Select
-      label="Status"
-      {...register("status")}
-      error={errors.status}
-      options={[
-        {
-          label: "Scheduled",
-          value: "scheduled",
-        },
-        {
-          label: "Live",
-          value: "live",
-        },
-        {
-          label: "Completed",
-          value: "completed",
-        },
-        {
-          label: "Cancelled",
-          value: "cancelled",
-        },
-      ]}
-    />
-
-    <Select
-      label="Attendance Tracking"
-      {...register("attendanceEnabled")}
-      error={errors.attendanceEnabled}
-      options={[
-        {
-          label: "Enabled",
-          value: "true",
-        },
-        {
-          label: "Disabled",
-          value: "false",
-        },
-      ]}
-    />
-
-  </div>
-</div>
-{/* <div>
-  <h2 className="mb-4 text-xl font-bold text-slate-800">
-    Recording (Optional)
-  </h2>
-
-  <Input
-    label="Recording URL"
-    placeholder="https://bunny.net/video/..."
-    icon={<FaVideo />}
-    {...register("recordingUrl")}
-    error={errors.recordingUrl}
-  />
-</div> */}
-      {/* Description */}
-
-    <div>
-  <h2 className="mb-4 text-xl font-bold text-slate-800">
-    Additional Information
-  </h2>
-
-  <textarea
-    {...register("description")}
-    placeholder="Class agenda, notes, instructions..."
-    className="
-      min-h-[120px]
-      w-full
-      rounded-2xl
-      border
-      border-slate-300
-      p-4
-      outline-none
-      focus:border-[#D6451B]
-    "
-  />
-
-  {errors.description && (
-    <p className="mt-1 text-sm text-red-500">
-      {errors.description.message}
-    </p>
-  )}
-</div>
-
-      {/* Submit */}
-
-      <div className="flex justify-end">
-        <button
-          type="submit"
-          disabled={
-            isSubmitting ||
-            createClassLinkMutation.isPending
-          }
-          className="
-            flex items-center gap-2
-            rounded-2xl
-            bg-amber-500
-            px-6 py-3
-            font-semibold
-            text-white
-            transition
-            hover:bg-yellow-500
-            disabled:opacity-50
-          "
+      <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 sm:flex-row sm:items-center">
+        <PortalButton
+          type="button"
+          variant="outline"
+          onClick={() => router.back()}
         >
-          <FaSave />
-
-          {isSubmitting ||
-          createClassLinkMutation.isPending
-            ? "Creating..."
-            : "Create Class Link"}
-        </button>
+          Cancel
+        </PortalButton>
+        <PortalButton
+          type="submit"
+          icon={Save}
+          isLoading={isPending}
+          disabled={isPending}
+        >
+          {isPending ? "Creating..." : "Create class link"}
+        </PortalButton>
       </div>
     </form>
   );

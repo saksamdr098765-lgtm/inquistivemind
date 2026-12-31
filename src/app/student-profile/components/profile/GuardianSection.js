@@ -1,42 +1,29 @@
 "use client";
 
-import {
-  FaUser,
-  FaPhoneAlt,
-  FaEnvelope,
-  FaUsers,
-} from "react-icons/fa";
-
+import { Users, User, Phone, Mail } from "lucide-react";
 import Input from "./Input";
 import Select from "./Select";
 
-export default function GuardianSection({
-  errors,
-  register,
-}) {
+export default function GuardianSection({ errors, register }) {
   return (
-    <section className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 lg:p-8 shadow-sm transition-all duration-300 hover:shadow-md">
-      {/* Header */}
-      <div className="mb-4 sm:mb-6 flex items-start gap-3 sm:gap-4">
-        <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-indigo-100 text-base sm:text-lg text-indigo-600">
-          <FaUsers />
+    <section className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600">
+          <Users className="h-4 w-4" />
         </div>
-
         <div>
-          <h2 className="text-lg sm:text-2xl font-bold text-slate-900">
+          <h2 className="text-sm sm:text-[15px] font-semibold text-slate-900">
             Guardian Information
           </h2>
-
-          <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-slate-500">
-            Enter the details of your parent or guardian for official communication.
+          <p className="mt-0.5 text-xs text-slate-500">
+            Parent or guardian details for official academy communication.
           </p>
         </div>
       </div>
 
-      {/* Form */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input
-          icon={<FaUser />}
+          icon={<User className="h-4 w-4" />}
           label="Father's Name"
           placeholder="Enter father's name"
           error={errors.guardian?.fatherName}
@@ -44,7 +31,7 @@ export default function GuardianSection({
         />
 
         <Input
-          icon={<FaUser />}
+          icon={<User className="h-4 w-4" />}
           label="Mother's Name"
           placeholder="Enter mother's name"
           error={errors.guardian?.motherName}
@@ -52,7 +39,7 @@ export default function GuardianSection({
         />
 
         <Input
-          icon={<FaUsers />}
+          icon={<Users className="h-4 w-4" />}
           label="Guardian Name"
           placeholder="Enter guardian name"
           error={errors.guardian?.guardianName}
@@ -76,7 +63,7 @@ export default function GuardianSection({
         />
 
         <Input
-          icon={<FaPhoneAlt />}
+          icon={<Phone className="h-4 w-4" />}
           label="Guardian Phone"
           placeholder="Enter phone number"
           error={errors.guardian?.phone}
@@ -84,7 +71,7 @@ export default function GuardianSection({
         />
 
         <Input
-          icon={<FaEnvelope />}
+          icon={<Mail className="h-4 w-4" />}
           label="Guardian Email"
           placeholder="Enter email address"
           error={errors.guardian?.email}

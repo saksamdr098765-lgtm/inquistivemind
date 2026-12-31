@@ -2,35 +2,27 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import {
-  FaSearch,
-  FaUserTie,
-  FaEye,
-  FaEyeSlash,
-  FaChevronRight,
-  FaExternalLinkAlt,
-  FaTrash,
-} from "react-icons/fa";
+import { Search, Eye, EyeOff, Trash2, ChevronRight, RotateCcw } from "lucide-react";
 import useDebounce from "@/Hooks/useDebounce";
 import { useAdminTutorApplications } from "@/Hooks/useAdminTutorApplications";
 import { useAdminDeleteTutorApplicationMutation } from "@/app/mutations/AdminMutations";
 import TutorApplicationDetailView from "./components/TutorApplicationDetailView";
 
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalTable from "@/app/Components/portal-ui/PortalTable";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
 import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
-import PortalButton from "@/app/Components/portal-ui/PortalButton";
+import PortalPagination from "@/app/Components/portal-ui/PortalPagination";
 import DeleteConfirmModal from "@/app/Components/portal-ui/DeleteConfirmModal";
 import Modal from "@/app/Components/ui/Modals";
 
 const statusFilterOptions = [
-  { label: "All Statuses", value: "" },
-  { label: "Pending Review", value: "pending" },
-  { label: "Under Review", value: "under_review" },
-  { label: "Info Requested", value: "info_requested" },
+  { label: "All statuses", value: "" },
+  { label: "Pending review", value: "pending" },
+  { label: "Under review", value: "under_review" },
+  { label: "Info requested", value: "info_requested" },
   { label: "Approved", value: "approved" },
   { label: "Rejected", value: "rejected" },
 ];
@@ -54,11 +46,9 @@ export default function TutorApplicationsPage() {
   const applications = data?.applications || [];
   const pagination = data?.pagination || {};
 
-  // Selected application for desktop review modal
   const [selectedApp, setSelectedApp] = useState(null);
-
-  // Deletion modal state
   const [deletingApp, setDeletingApp] = useState(null);
+
   const deleteMutation = useAdminDeleteTutorApplicationMutation(() => {
     setDeletingApp(null);
     if (selectedApp?._id === deletingApp?._id) {
@@ -73,7 +63,6 @@ export default function TutorApplicationsPage() {
     }
   };
 
-  // Navigate to dedicated page on mobile (< 768px), or open modal on desktop
   const handleOpenReview = (app) => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
       router.push(`/admin-panel/tutor-applications/${app._id}`);
@@ -82,20 +71,30 @@ export default function TutorApplicationsPage() {
     }
   };
 
+  const hasFilters = Boolean(search || status || subject);
+
+  const resetFilters = () => {
+    setSearch("");
+    setStatus("");
+    setSubject("");
+    setPage(1);
+  };
+
   const columns = [
     {
       header: "Applicant",
       key: "fullName",
-      headerClassName: "min-w-[220px]",
-      cellClassName: "min-w-[220px]",
+      headerClassName: "min-w-[210px]",
       render: (app) => (
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-100 font-black text-amber-900 border border-amber-300 text-sm shadow-2xs">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-yellow-200 bg-yellow-50 text-xs font-semibold text-yellow-900">
             {app.fullName?.charAt(0)?.toUpperCase() || "T"}
           </div>
-          <div className="min-w-0 flex-1">
-            <p className="font-bold text-slate-900 leading-snug truncate" title={app.fullName}>{app.fullName}</p>
-            <p className="text-xs text-slate-400 mt-0.5 truncate">
+          <div className="min-w-0">
+            <p className="truncate font-medium text-slate-900" title={app.fullName}>
+              {app.fullName}
+            </p>
+            <p className="truncate text-[11px] text-slate-500">
               {app.city ? `${app.city} • ` : ""}
               {new Date(app.createdAt).toLocaleDateString()}
             </p>
@@ -106,45 +105,47 @@ export default function TutorApplicationsPage() {
     {
       header: "Contact",
       key: "contact",
-      headerClassName: "min-w-[200px]",
-      cellClassName: "min-w-[200px]",
+      headerClassName: "min-w-[190px]",
       render: (app) => (
-        <div className="text-xs space-y-0.5 min-w-0">
+        <div className="min-w-0 text-xs">
           <a
             href={`mailto:${app.email}`}
             onClick={(e) => e.stopPropagation()}
-            className="font-semibold text-slate-700 hover:text-amber-600 block truncate"
+            className="block truncate font-medium text-slate-700 hover:text-yellow-700"
             title={app.email}
           >
             {app.email}
           </a>
-          <p className="text-slate-400 font-mono">{app.phone || "No phone"}</p>
+          <p className="mt-0.5 text-[11px] text-slate-400 font-mono">
+            {app.phone || "No phone"}
+          </p>
         </div>
       ),
     },
     {
-      header: "Subject & Level",
+      header: "Subject",
       key: "subject",
-      headerClassName: "min-w-[180px]",
-      cellClassName: "min-w-[180px]",
       render: (app) => (
-        <div className="space-y-1">
-          <span className="inline-block px-2.5 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold break-words max-w-full">
-            {app.subject}
+        <div className="space-y-0.5">
+          <span className="inline-block rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-800">
+            {app.subject || "—"}
           </span>
-          <p className="text-xs text-slate-500 line-clamp-1" title={app.studentLevel}>{app.studentLevel || "All levels"}</p>
+          <p className="truncate text-[11px] text-slate-500 max-w-[150px]">
+            {app.studentLevel || "All levels"}
+          </p>
         </div>
       ),
     },
     {
-      header: "Mode & Experience",
+      header: "Mode",
       key: "mode",
-      headerClassName: "min-w-[160px] whitespace-nowrap",
-      cellClassName: "min-w-[160px]",
+      headerClassName: "whitespace-nowrap",
       render: (app) => (
         <div className="text-xs">
-          <p className="font-semibold text-slate-700 whitespace-nowrap">{app.mode || "Online"}</p>
-          <p className="text-slate-400 line-clamp-1" title={app.experience}>{app.experience || "Not specified"}</p>
+          <p className="font-medium text-slate-700 whitespace-nowrap">{app.mode || "Online"}</p>
+          <p className="truncate text-[11px] text-slate-400 max-w-[130px]">
+            {app.experience || "Not specified"}
+          </p>
         </div>
       ),
     },
@@ -152,25 +153,27 @@ export default function TutorApplicationsPage() {
       header: "Status",
       key: "status",
       headerClassName: "whitespace-nowrap",
-      cellClassName: "whitespace-nowrap",
-      render: (app) => <PortalBadge variant={app.status}>{app.status}</PortalBadge>,
+      render: (app) => (
+        <PortalBadge variant={app.status} size="sm">
+          {app.status}
+        </PortalBadge>
+      ),
     },
     {
-      header: "Public Profile",
+      header: "Directory",
       key: "isPublished",
       headerClassName: "whitespace-nowrap",
-      cellClassName: "whitespace-nowrap",
       render: (app) => {
         const isPub = app.teacher?.isPublished;
         return (
           <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border whitespace-nowrap ${
+            className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium whitespace-nowrap ${
               isPub
-                ? "bg-emerald-50 text-emerald-700 border-emerald-300"
-                : "bg-slate-100 text-slate-500 border-slate-200"
+                ? "border-emerald-200/80 bg-emerald-50 text-emerald-700"
+                : "border-slate-200 bg-slate-50 text-slate-500"
             }`}
           >
-            {isPub ? <FaEye className="text-xs" /> : <FaEyeSlash className="text-xs" />}
+            {isPub ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
             {isPub ? "Published" : "Private"}
           </span>
         );
@@ -183,15 +186,16 @@ export default function TutorApplicationsPage() {
       headerClassName: "whitespace-nowrap text-right",
       cellClassName: "whitespace-nowrap text-right",
       render: (app) => (
-        <div className="flex items-center justify-end gap-1.5 whitespace-nowrap">
+        <div className="flex items-center justify-end gap-1.5">
           <button
+            type="button"
             onClick={(e) => {
               e.stopPropagation();
               handleOpenReview(app);
             }}
-            className="px-3.5 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs transition shadow-2xs cursor-pointer whitespace-nowrap"
+            className="inline-flex h-8 items-center rounded-lg border border-yellow-500/40 bg-yellow-400 px-3 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300 cursor-pointer"
           >
-            Review &amp; Manage
+            Review
           </button>
           <button
             type="button"
@@ -199,89 +203,85 @@ export default function TutorApplicationsPage() {
               e.stopPropagation();
               setDeletingApp(app);
             }}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 border border-rose-200 transition cursor-pointer"
-            title="Delete Application"
+            aria-label={`Delete application for ${app.fullName}`}
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
           >
-            <FaTrash className="text-xs" />
+            <Trash2 className="h-3.5 w-3.5" />
           </button>
         </div>
       ),
     },
   ];
 
-  // Mobile First Custom Card Renderer (< 1024px)
   const renderMobileCard = (app) => (
     <div
       onClick={() => router.push(`/admin-panel/tutor-applications/${app._id}`)}
       className="space-y-3 cursor-pointer"
     >
-      {/* Header: Avatar, Name, Date, Status */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-tr from-amber-400 to-yellow-300 text-slate-950 font-black text-base shadow-xs">
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-yellow-200 bg-yellow-50 text-sm font-semibold text-yellow-900">
             {app.fullName?.charAt(0)?.toUpperCase() || "T"}
           </div>
           <div className="min-w-0">
-            <h4 className="font-extrabold text-slate-900 text-sm sm:text-base leading-snug truncate">
+            <h4 className="truncate text-sm font-semibold text-slate-900">
               {app.fullName}
             </h4>
-            <p className="text-xs text-slate-500 mt-0.5 truncate">
+            <p className="truncate text-xs text-slate-500">
               {app.city ? `${app.city} • ` : ""}
               {new Date(app.createdAt).toLocaleDateString()}
             </p>
           </div>
         </div>
-        <PortalBadge variant={app.status}>{app.status}</PortalBadge>
+        <PortalBadge variant={app.status} size="sm">
+          {app.status}
+        </PortalBadge>
       </div>
 
-      {/* Metadata Chips */}
-      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80 text-xs font-bold">
-          📚 {app.subject}
-        </span>
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">
-          🌐 {app.mode || "Online"}
+      <div className="flex flex-wrap gap-1.5 text-xs">
+        {app.subject && (
+          <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700">
+            {app.subject}
+          </span>
+        )}
+        <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+          {app.mode || "Online"}
         </span>
         {app.experience && (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 border border-sky-200/70 text-xs font-semibold">
-            💼 {app.experience}
+          <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
+            {app.experience}
+          </span>
+        )}
+        {app.teacher?.isPublished ? (
+          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
+            <Eye className="h-3 w-3" /> Published
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-slate-500">
+            <EyeOff className="h-3 w-3" /> Private
           </span>
         )}
       </div>
 
-      {/* Contact & Publication Info */}
-      <div className="text-xs text-slate-600 space-y-1 pt-1 border-t border-slate-100">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-slate-500 truncate max-w-[200px]">{app.email}</span>
-          {app.teacher?.isPublished ? (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-              <FaEye className="text-[9px]" /> Live
-            </span>
-          ) : (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
-              <FaEyeSlash className="text-[9px]" /> Private
-            </span>
-          )}
+      <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs">
+        <div className="min-w-0">
+          <p className="truncate text-slate-600">{app.email}</p>
+          <p className="text-[11px] text-slate-400 font-mono">{app.phone || "No phone"}</p>
         </div>
-      </div>
-
-      {/* Action Footer */}
-      <div className="flex items-center justify-between pt-1 gap-2">
-        <span className="text-xs text-slate-400 truncate">{app.phone || "No phone"}</span>
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               setDeletingApp(app);
             }}
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition"
-            title="Delete Application"
+            aria-label={`Delete application for ${app.fullName}`}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
           >
-            <FaTrash className="text-xs" />
+            <Trash2 className="h-3.5 w-3.5" />
           </button>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs shadow-2xs">
-            Review <FaChevronRight className="text-[9px]" />
+          <span className="inline-flex h-9 items-center gap-1 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3 text-xs font-semibold text-slate-950">
+            Review <ChevronRight className="h-3.5 w-3.5" />
           </span>
         </div>
       </div>
@@ -289,43 +289,40 @@ export default function TutorApplicationsPage() {
   );
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 border border-amber-200 text-lg">
-              <FaUserTie />
+    <div className="space-y-5">
+      <PortalPageHeader
+        title="Tutor Applications"
+        description="Review incoming teacher applications, approve verified educators, and control directory visibility."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Tutor Applications" },
+        ]}
+        meta={
+          typeof pagination.total === "number" ? (
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 tabular-nums">
+              {pagination.total}
             </span>
-            Tutor Applications
-          </h1>
-          <p className="text-sm font-medium text-slate-500 mt-1">
-            Review incoming teacher applications, approve verified educators, and manage public directory visibility.
-          </p>
-        </div>
-      </div>
+          ) : null
+        }
+      />
 
-      {/* Filters Card */}
-      <PortalCard className="relative overflow-hidden">
-        {isFetching && (
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 animate-pulse z-10" />
-        )}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="relative">
-            <PortalInput
-              placeholder="Search by name, email, subject, city..."
-              value={search}
-              isLoading={isFetching && Boolean(search)}
-              onChange={(e) => {
-                setSearch(e.target.value);
-                setPage(1);
-              }}
-              className="pl-9"
-            />
-            <FaSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm" />
-          </div>
+      {/* Filter toolbar */}
+      <PortalCard padding="p-3.5 sm:p-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <PortalInput
+            icon={Search}
+            placeholder="Search name, email, city..."
+            value={search}
+            isLoading={isFetching && Boolean(search)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            containerClassName="sm:col-span-2"
+          />
 
           <PortalSelect
+            aria-label="Filter by status"
             value={status}
             isLoading={isFetching}
             onChange={(e) => {
@@ -340,19 +337,32 @@ export default function TutorApplicationsPage() {
             ))}
           </PortalSelect>
 
-          <PortalInput
-            placeholder="Filter by subject (e.g. French, Math)..."
-            value={subject}
-            isLoading={isFetching && Boolean(subject)}
-            onChange={(e) => {
-              setSubject(e.target.value);
-              setPage(1);
-            }}
-          />
+          <div className="flex items-center gap-2">
+            <PortalInput
+              placeholder="Filter subject (e.g. French)"
+              value={subject}
+              isLoading={isFetching && Boolean(subject)}
+              onChange={(e) => {
+                setSubject(e.target.value);
+                setPage(1);
+              }}
+              containerClassName="flex-1"
+            />
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                title="Reset filters"
+                aria-label="Reset filters"
+                className="flex h-[42px] sm:h-[38px] w-[42px] sm:w-[38px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
         </div>
       </PortalCard>
 
-      {/* Main Table & Mobile Cards Container */}
       <PortalTable
         columns={columns}
         data={applications}
@@ -362,63 +372,31 @@ export default function TutorApplicationsPage() {
         renderMobileCard={renderMobileCard}
         selectedRowId={selectedApp?._id}
         emptyTitle="No tutor applications found"
-        emptyDescription="No tutor applications match your filters."
+        emptyDescription="No tutor applications match your current filters."
       />
 
-      {/* Pagination Footer */}
-      {applications.length > 0 && pagination.totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-          <p className="text-xs font-semibold text-slate-500 text-center sm:text-left">
-            Showing Page <span className="text-slate-900 font-bold">{pagination.page}</span> of{" "}
-            <span className="text-slate-900 font-bold">{pagination.totalPages}</span> ({pagination.total} total applications)
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-1.5 sm:gap-2">
-            <PortalButton
-              variant="outline"
-              size="sm"
-              disabled={!pagination.hasPreviousPage}
-              onClick={() => setPage((prev) => prev - 1)}
-            >
-              Previous
-            </PortalButton>
-
-            {Array.from({ length: Math.min(pagination.totalPages, 5) }, (_, i) => i + 1).map((pageNum) => (
-              <button
-                key={pageNum}
-                onClick={() => setPage(pageNum)}
-                className={`h-8 w-8 sm:h-9 sm:w-9 rounded-xl text-xs font-bold transition-all ${
-                  page === pageNum
-                    ? "bg-amber-400 text-slate-950 font-extrabold shadow-xs"
-                    : "border border-slate-200 text-slate-700 hover:bg-slate-50"
-                }`}
-              >
-                {pageNum}
-              </button>
-            ))}
-
-            <PortalButton
-              variant="outline"
-              size="sm"
-              disabled={!pagination.hasNextPage}
-              onClick={() => setPage((prev) => prev + 1)}
-            >
-              Next
-            </PortalButton>
-          </div>
-        </div>
+      {applications.length > 0 && (
+        <PortalPagination
+          page={pagination.page || page}
+          totalPages={pagination.totalPages || 1}
+          totalItems={pagination.total}
+          itemLabel="applications"
+          hasPreviousPage={pagination.hasPreviousPage}
+          hasNextPage={pagination.hasNextPage}
+          onPageChange={setPage}
+        />
       )}
 
-      {/* Desktop Review & Publication Modal */}
       {selectedApp && (
         <Modal
           isOpen={Boolean(selectedApp)}
           onClose={() => setSelectedApp(null)}
           size="2xl"
-          title={`Tutor Application: ${selectedApp.fullName}`}
-          subtitle={`Submitted on ${new Date(selectedApp.createdAt).toLocaleDateString()} • Ref: ${selectedApp._id.slice(-6).toUpperCase()}`}
+          title={selectedApp.fullName}
+          subtitle={`Submitted ${new Date(selectedApp.createdAt).toLocaleDateString()} • Ref ${selectedApp._id.slice(-6).toUpperCase()}`}
         >
           <TutorApplicationDetailView
+            key={selectedApp._id}
             application={selectedApp}
             onApplicationUpdated={(updated) => setSelectedApp(updated)}
             onApplicationDeleted={() => {
@@ -430,7 +408,6 @@ export default function TutorApplicationsPage() {
         </Modal>
       )}
 
-      {/* Delete Confirmation Modal */}
       <DeleteConfirmModal
         isOpen={Boolean(deletingApp)}
         onClose={() => setDeletingApp(null)}

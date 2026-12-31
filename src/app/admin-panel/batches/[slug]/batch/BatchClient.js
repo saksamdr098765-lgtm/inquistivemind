@@ -1,997 +1,575 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
-  FaUsers,
-  FaChalkboardTeacher,
-  FaBookOpen,
-  FaLink,
-  FaPlus,
-  FaEdit,
-  FaTrash,
-  FaExternalLinkAlt,
-  FaFilePdf,
-  FaSpinner,
-  FaBullhorn,
-} from "react-icons/fa";
-import { useRouter, useSearchParams } from "next/navigation";
+  BookOpen,
+  Link2,
+  Megaphone,
+  Plus,
+  Trash2,
+  ExternalLink,
+  FileText,
+  Loader2,
+  Video,
+  Pin,
+  ArrowLeft,
+  Pencil,
+} from "lucide-react";
+
 import { useAdminGetAllNotes } from "@/Hooks/useAdminGetNotes";
-import Modal from "@/app/Components/ui/Modals";
-import PdfViewer from "@/Utils/pdfViewer";
 import { usedeleteNotesMutation } from "@/app/mutations/notesMutation";
 import { useAdminGetAllLinks } from "@/Hooks/useAdminGetClassLinks";
 import { formatISTDateTime } from "@/Utils/formatDate";
 import { useDeleteClassLinkMutation } from "@/app/mutations/classLinkMutation";
 import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
-import { useAdminGetAllBatches } from "@/Hooks/useAdminGetBatches";
 import { useAdminGetBatche } from "@/Hooks/useAdminGetBatch";
 import { useAnnouncementByBatchId } from "@/Hooks/useAnnouncementByBatchId";
 import { useDeleteAnnouncementtMutation } from "@/app/mutations/AnnouncementMutation";
+
+import Modal from "@/app/Components/ui/Modals";
+import PdfViewer from "@/Utils/pdfViewer";
 import { NotesSkeleton } from "@/app/Skeletons/NotesSkeleton";
 import { AnnouncementsSkeleton } from "@/app/Skeletons/AnnouncementSkeleton";
 import { ClassLinksSkeleton } from "@/app/Skeletons/ClassesSkeleton";
-import Loading from "@/app/Components/ui/Loading";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalStatCard from "@/app/Components/portal-ui/PortalStatCard";
+import PortalTabs from "@/app/Components/portal-ui/PortalTabs";
+import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
+import PortalButton from "@/app/Components/portal-ui/PortalButton";
+import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
+import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 
 export default function BatchDetailsPage() {
-    const searchParams=useSearchParams()
-    const batchId=searchParams.get("batchId")
-       const [activeTab, setActiveTab] = useState("notes");
-    const {data:notes,isLoading:notesLoading}=useAdminGetAllNotes(batchId,activeTab)
-    const {data:classLinks,isLoading:classLoading}=useAdminGetAllLinks(batchId,activeTab)
-  const {data:batch,isLoading:batchLoading}=useAdminGetBatche(batchId)
-  const {data:announcements,isLoading:annoucementLoading}=useAnnouncementByBatchId(batchId,activeTab)
-    const [pdfOpen,setPdfOpen]=useState(false)
-    const [pdfUrl,setPdfUrl]=useState("")
- 
-    const router=useRouter()
-    const deleteNoteMutation=usedeleteNotesMutation()
-    const deleteClassLinkMutation=useDeleteClassLinkMutation()
-    const deleteAnnoucementMutation=useDeleteAnnouncementtMutation()
- if(batchLoading) return <Loading></Loading> 
+  const params = useParams();
+  const slug = params?.slug;
+  const searchParams = useSearchParams();
+  const batchId = searchParams.get("batchId");
+  const [activeTab, setActiveTab] = useState("notes");
+  const [pdfOpen, setPdfOpen] = useState(false);
+  const [pdfUrl, setPdfUrl] = useState("");
+
+  const { data: notes, isLoading: notesLoading } = useAdminGetAllNotes(
+    batchId,
+    activeTab
+  );
+  const { data: classLinks, isLoading: classLoading } = useAdminGetAllLinks(
+    batchId,
+    activeTab
+  );
+  const { data: batch, isLoading: batchLoading } = useAdminGetBatche(batchId);
+  const { data: announcements, isLoading: annoucementLoading } =
+    useAnnouncementByBatchId(batchId, activeTab);
+
+  const router = useRouter();
+  const deleteNoteMutation = usedeleteNotesMutation();
+  const deleteClassLinkMutation = useDeleteClassLinkMutation();
+  const deleteAnnoucementMutation = useDeleteAnnouncementtMutation();
+
+  if (batchLoading) return <PortalSkeleton type="profile" />;
+
+  const safeNotes = notes || [];
+  const safeLinks = classLinks || [];
+  const safeAnnouncements = announcements || [];
+
+  const tabs = [
+    { id: "notes", label: "Notes", icon: BookOpen, count: safeNotes.length },
+    { id: "links", label: "Class Links", icon: Link2, count: safeLinks.length },
+    {
+      id: "announcements",
+      label: "Updates",
+      icon: Megaphone,
+      count: safeAnnouncements.length,
+    },
+  ];
 
   return (
-    <div className="py-28">
-<div className="mx-auto max-w-7xl space-y-6 px-4  sm:px-6 lg:px-8">
-      {/* Hero */}
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        className="
-          rounded-[32px]
-       
-            bg-gradient-to-r
-          from-amber-500
-          to-yellow-500
-          p-8
-          text-white
-          shadow-xl
-        "
-      >
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <span className="rounded-full bg-white/20 px-4 py-2 text-sm">
-              Batch Details
-            </span>
-
-            <h1 className="mt-5 text-4xl font-bold">
-              {batch?.name}
-            </h1>
-
-            <p className="mt-3 text-orange-100">
-              {batch?.description}
-            </p>
+    <div className="space-y-5 pb-10">
+      <PortalPageHeader
+        title={batch?.name || "Batch Details"}
+        description={
+          batch?.description ||
+          "Manage study notes, online class links, and announcements for this batch."
+        }
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Courses", href: "/admin-panel/courses" },
+          {
+            label: "Batches",
+            href: slug ? `/admin-panel/batches/${slug}` : "/admin-panel/courses",
+          },
+          { label: batch?.name || "Details" },
+        ]}
+        meta={
+          batch?.status ? (
+            <PortalBadge variant={batch.status} size="sm">
+              {capitalizeFirstLetter(batch.status)}
+            </PortalBadge>
+          ) : null
+        }
+        actions={
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            {slug && (
+              <PortalButton
+                variant="outline"
+                size="sm"
+                icon={ArrowLeft}
+                onClick={() => router.push(`/admin-panel/batches/${slug}`)}
+                className="flex-1 sm:flex-none"
+              >
+                Batches
+              </PortalButton>
+            )}
+            {slug && batchId && (
+              <PortalButton
+                variant="primary"
+                size="sm"
+                icon={Pencil}
+                onClick={() =>
+                  router.push(
+                    `/admin-panel/batches/${slug}/edit-batch?batchId=${batchId}`
+                  )
+                }
+                className="flex-1 sm:flex-none"
+              >
+                Edit batch
+              </PortalButton>
+            )}
           </div>
-
-          <span
-            className={`
-              rounded-full
-              bg-white/20
-              px-5 py-3
-              font-semibold 
-               ${
-              batch?.status === "active"
-                ? "bg-white text-green-600"
-                : "bg-red-50 text-red-600"
-            }
-            `}
-          >
-            {capitalizeFirstLetter(batch?.status)}
-          </span>
-        </div>
-      </motion.div>
+        }
+      />
 
       {/* Stats */}
-
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-      
-
-        <StatCard
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <PortalStatCard
           title="Notes"
-          value={notes?.length}
-          icon={<FaBookOpen />}
-          color="bg-blue-50 text-blue-600"
+          value={safeNotes.length}
+          icon={<BookOpen className="h-4 w-4" />}
+          colorScheme="blue"
         />
-
-        <StatCard
-          title="Class Links"
-          value={classLinks?.length}
-          icon={<FaLink />}
-          color="bg-orange-50 text-[#D6451B]"
+        <PortalStatCard
+          title="Class links"
+          value={safeLinks.length}
+          icon={<Link2 className="h-4 w-4" />}
+          colorScheme="yellow"
         />
-        <StatCard
-  title="Announcements"
-  value={announcements?.length || 0}
-  icon={<FaBullhorn />}
-  color="bg-purple-50 text-purple-600"
-/>
+        <PortalStatCard
+          title="Announcements"
+          value={safeAnnouncements.length}
+          icon={<Megaphone className="h-4 w-4" />}
+          colorScheme="slate"
+        />
       </div>
 
       {/* Tabs */}
+      <PortalTabs tabs={tabs} activeTab={activeTab} onChange={setActiveTab} />
 
- 
-  <div className="rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm">
-    <div className="grid grid-cols-3 gap-1">
-
-      <button
-        onClick={() => setActiveTab("notes")}
-        className={`flex flex-col items-center justify-center gap-1 rounded-xl py-3 text-xs font-semibold transition-all sm:flex-row sm:text-sm ${
-          activeTab === "notes"
-            ? "bg-yellow-500 text-white shadow-md"
-            : "text-slate-600 hover:bg-slate-50"
-        }`}
-      >
-        <FaBookOpen className="text-sm" />
-        <span>Notes</span>
-      </button>
-
-      <button
-        onClick={() => setActiveTab("links")}
-        className={`flex flex-col items-center justify-center gap-1 rounded-xl py-3 text-xs font-semibold transition-all sm:flex-row sm:text-sm ${
-          activeTab === "links"
-            ? "bg-yellow-500 text-white shadow-md"
-            : "text-slate-600 hover:bg-slate-50"
-        }`}
-      >
-        <FaLink className="text-sm" />
-        <span>Links</span>
-      </button>
-
-      <button
-        onClick={() => setActiveTab("announcements")}
-        className={`flex flex-col items-center justify-center gap-1 rounded-xl py-3 text-xs font-semibold transition-all sm:flex-row sm:text-sm ${
-          activeTab === "announcements"
-            ? "bg-yellow-500 text-white shadow-md"
-            : "text-slate-600 hover:bg-slate-50"
-        }`}
-      >
-        <FaBullhorn className="text-sm" />
-        <span>Updates</span>
-      </button>
-
-
-  </div>
-</div>
-
-      {/* Notes */}
-
-  {!notesLoading && activeTab === "notes" && (
-  <>
-    {/* Header */}
-
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
-      <div>
-
-        <h2 className="text-2xl font-bold sm:text-3xl">
-          Notes
-        </h2>
-
-        <p className="mt-1 text-sm text-slate-500 sm:text-base">
-          Manage study materials for this batch
-        </p>
-
-      </div>
-
-      <button
-        onClick={() => {
-          router.push(
-            `/admin-panel/add-notes?batchId=${batchId}`
-          );
-        }}
-        className="
-          flex w-full items-center justify-center gap-2
-          rounded-2xl bg-yellow-500
-          px-5 py-3 text-white
-          sm:w-auto
-        "
-      >
-        <FaPlus />
-        Add Note
-      </button>
-
-    </div>
-
-    {/* Notes Grid / Empty State */}
-
-    {notes.length === 0 ? (
-      <div
-        className="
-          mt-6 flex flex-col items-center justify-center
-          rounded-3xl border border-dashed border-slate-300
-          bg-white px-6 py-16 text-center shadow-sm
-        "
-      >
-        <div
-          className="
-            flex h-16 w-16 items-center justify-center
-            rounded-2xl bg-orange-50
-          "
-        >
-          <FaFilePdf className="text-3xl text-yellow-500" />
-        </div>
-
-        <h3 className="mt-5 text-xl font-bold text-slate-900">
-          No Notes Available
-        </h3>
-
-        <p className="mt-2 max-w-md text-sm text-slate-500">
-          There are no study materials for this batch yet. Click the
-          <span className="font-medium text-[#D6451B]"> Add Note </span>
-          button to upload the first note.
-        </p>
-
-        <button
-          onClick={() =>
-            router.push(`/admin-panel/add-notes?batchId=${batchId}`)
-          }
-          className="
-            mt-6 flex items-center gap-2
-            rounded-2xl bg-[#D6451B]
-            px-5 py-3 text-white
-            hover:opacity-90
-          "
-        >
-          <FaPlus />
-          Add First Note
-        </button>
-      </div>
-    ) : (
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
-
-        {notes.map((note) => (
-
-          <div
-            key={note._id}
-            className="
-              group overflow-hidden
-              rounded-3xl border border-slate-200
-              bg-white p-4 shadow-sm
-              transition-all duration-300
-              hover:-translate-y-1
-              hover:border-[#D6451B]
-              hover:shadow-xl
-              sm:p-5
-            "
-          >
-
-            {/* Header */}
-
-            <div className="flex items-start justify-between gap-3">
-
-              <div className="min-w-0 flex-1">
-
-                <div className="flex flex-wrap items-center gap-2">
-
-                  <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-semibold text-[#D6451B]">
-                    Note #{note?.noteNumber || "-"}
-                  </span>
-
-                  <span
-                    className={`
-                      rounded-full px-3 py-1 text-xs font-semibold
-                      ${
-                        note?.visibility === "public"
-                          ? "bg-green-50 text-green-600"
-                          : "bg-red-50 text-red-600"
-                      }
-                    `}
-                  >
-                    {note?.visibility}
-                  </span>
-
-                </div>
-
-                <h3 className="mt-3 text-base font-bold text-slate-900 sm:text-lg">
-                  {note?.title}
-                </h3>
-
-                <p className="mt-2 text-sm text-slate-500 line-clamp-3">
-                  {note?.description ||
-                    "No description available"}
-                </p>
-
-              </div>
-
-              {/* Actions */}
-
-              <div className="flex shrink-0 gap-2">
-
-                {/* <button
-                  className="
-                    flex h-9 w-9 items-center justify-center
-                    rounded-xl bg-orange-50
-                    text-[#D6451B]
-                    hover:bg-orange-100
-                  "
-                >
-                  <FaEdit />
-                </button> */}
-
-                <button
-                  onClick={() => {
-                    deleteNoteMutation.mutate(note._id);
-                  }}
-                  disabled={deleteNoteMutation.isPending}
-                  className="
-                    flex h-9 w-9 items-center justify-center
-                    rounded-xl bg-red-50
-                    text-red-600
-                    hover:bg-red-100
-                  "
-                >
-                  {deleteNoteMutation.isPending &&
-                  deleteNoteMutation.variables ===
-                    note._id ? (
-                    <FaSpinner className="animate-spin" />
-                  ) : (
-                    <FaTrash />
-                  )}
-                </button>
-
-              </div>
-
-            </div>
-
-            {/* Stats */}
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-
-              <div className="rounded-2xl bg-slate-50 p-3">
-
+      {/* NOTES TAB */}
+      {activeTab === "notes" &&
+        (notesLoading ? (
+          <NotesSkeleton />
+        ) : (
+          <div className="space-y-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Study notes
+                </h2>
                 <p className="text-xs text-slate-500">
-                  Type
-                </p>
-
-                <p className="font-semibold uppercase">
-                  {note?.type}
-                </p>
-
-              </div>
-
-              <div className="rounded-2xl bg-slate-50 p-3">
-
-                <p className="text-xs text-slate-500">
-                  Size
-                </p>
-
-                <p className="font-semibold">
-                  {note?.file?.size
-                    ? `${(
-                        note.file.size /
-                        1024 /
-                        1024
-                      ).toFixed(2)} MB`
-                    : "-"}
-                </p>
-
-              </div>
-
-            </div>
-
-            {/* File Section */}
-
-            <div
-              className="
-                mt-5 flex flex-col gap-4
-                rounded-2xl border border-slate-100
-                bg-slate-50 p-4
-                sm:flex-row sm:items-center sm:justify-between
-              "
-            >
-
-              <div className="flex min-w-0 items-center gap-3">
-
-                <div
-                  className="
-                    flex h-12 w-12 shrink-0
-                    items-center justify-center
-                    rounded-2xl bg-red-100
-                  "
-                >
-                  <FaFilePdf className="text-xl text-red-500" />
-                </div>
-
-                <div className="min-w-0">
-
-                  <p className="truncate font-medium">
-                    {note?.file?.originalName ||
-                      "Attachment"}
-                  </p>
-
-                  <p className="text-xs text-slate-500">
-                    {new Date(
-                      note.createdAt
-                    ).toLocaleDateString("en-IN")}
-                  </p>
-
-                </div>
-
-              </div>
-
-              <button
-                onClick={() => {
-                  setPdfUrl(note?.file?.url);
-                  setPdfOpen(true);
-                }}
-                className="
-                  w-full rounded-xl
-                  bg-blue-50 px-4 py-2
-                  text-sm font-medium
-                  text-blue-600
-                  hover:bg-blue-100
-                  sm:w-auto
-                "
-              >
-                View
-              </button>
-
-            </div>
-
-          </div>
-
-        ))}
-
-      </div>
-    )}
-  </>
-)}
-{notesLoading && <NotesSkeleton></NotesSkeleton>}
-      {/* Class Links */}
-
-   {!classLoading && activeTab === "links" && (
-  <div >
-    
-    {/* Header */}
-
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
-      <div>
-        <h2 className="text-2xl font-bold sm:text-3xl">
-          Class Links
-        </h2>
-
-        <p className="mt-1 text-sm text-slate-500 sm:text-base">
-          Manage online meetings and recordings
-        </p>
-      </div>
-
-      <button
-        onClick={() =>
-          router.push(
-            `/admin-panel/add-classLink?batchId=${batchId}`
-          )
-        }
-        className="
-          flex w-full items-center justify-center gap-2
-          rounded-xl bg-yellow-500
-          px-5 py-3 text-white
-          sm:w-auto
-        "
-      >
-        <FaPlus />
-        Add Link
-      </button>
-
-    </div>
-
-    {/* Content */}
-
-    <div className="mt-6 space-y-4 sm:mt-8">
-
-      {classLinks?.length > 0 ? (
-        classLinks.map((link) => (
-          <div
-            key={link._id}
-            className="
-              rounded-2xl border border-slate-200
-              bg-white p-4 shadow-sm
-              transition-all duration-300
-              hover:border-[#D6451B]
-              hover:shadow-lg
-            "
-          >
-            {/* Top Section */}
-
-            <div>
-
-              <div className="flex flex-wrap gap-2">
-
-                <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-[#D6451B]">
-                  Class #{link.classNumber || "-"}
-                </span>
-
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                    link.status === "live"
-                      ? "bg-green-100 text-green-700"
-                      : link.status === "completed"
-                      ? "bg-blue-100 text-blue-700"
-                      : link.status === "cancelled"
-                      ? "bg-red-100 text-red-700"
-                      : "bg-slate-100 text-slate-700"
-                  }`}
-                >
-                  {link.status}
-                </span>
-
-              </div>
-
-              <h3 className="mt-3 break-words text-lg font-bold text-slate-900">
-                {link.title}
-              </h3>
-
-              <p className="mt-2 text-sm text-slate-500 line-clamp-3">
-                {link.description || "No description provided"}
-              </p>
-
-            </div>
-
-            {/* Stats */}
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-
-              <div className="rounded-xl bg-slate-50 p-3">
-                <p className="text-xs text-slate-500">
-                  Meeting Date
-                </p>
-
-                <p className="mt-1 text-sm font-semibold">
-                  {formatISTDateTime(link.meetingDate)}
+                  Upload and manage PDF materials for this batch.
                 </p>
               </div>
-
-              <div className="rounded-xl bg-slate-50 p-3">
-                <p className="text-xs text-slate-500">
-                  Platform
-                </p>
-
-                <p className="mt-1 text-sm font-semibold capitalize">
-                  {link.platform}
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-slate-50 p-3">
-                <p className="text-xs text-slate-500">
-                  Duration
-                </p>
-
-                <p className="mt-1 text-sm font-semibold">
-                  {link.durationMinutes} min
-                </p>
-              </div>
-
-              <div className="rounded-xl bg-slate-50 p-3">
-                <p className="text-xs text-slate-500">
-                  Attendance
-                </p>
-
-                <p className="mt-1 text-sm font-semibold">
-                  {link.attendanceEnabled
-                    ? "Enabled"
-                    : "Disabled"}
-                </p>
-              </div>
-
-            </div>
-
-            {/* Edit/Delete */}
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-
-              {/* <button
-                className="
-                  flex items-center justify-center gap-2
-                  rounded-xl bg-orange-50 py-3
-                  text-[#D6451B]
-                  transition hover:bg-orange-100
-                "
-              >
-                <FaEdit />
-                Edit
-              </button> */}
-
-              <button
+              <PortalButton
+                size="sm"
+                icon={Plus}
                 onClick={() =>
-                  deleteClassLinkMutation.mutate(link._id)
+                  router.push(`/admin-panel/add-notes?batchId=${batchId}`)
                 }
-                disabled={deleteClassLinkMutation.isPending}
-                className="
-                  flex items-center justify-center gap-2
-                  rounded-xl bg-red-50 py-3
-                  text-red-600
-                  transition hover:bg-red-100
-                "
               >
-                {deleteClassLinkMutation.isPending &&
-                deleteClassLinkMutation.variables === link._id ? (
-                  <>
-                    <FaSpinner className="animate-spin" />
-                    Deleting...
-                  </>
-                ) : (
-                  <>
-                    <FaTrash />
-                    Delete
-                  </>
-                )}
-              </button>
-
+                Add note
+              </PortalButton>
             </div>
 
-            {/* Footer */}
-
-            <div className="mt-5 border-t border-slate-200 pt-5">
-
-              <div className="flex flex-col gap-3 sm:flex-row">
-
-                <a
-                  href={link.meetingLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="
-                    flex flex-1 items-center justify-center gap-2
-                    rounded-xl bg-green-50
-                    px-4 py-3
-                    text-sm font-medium text-green-700
-                    hover:bg-green-100
-                  "
-                >
-                  <FaExternalLinkAlt />
-                  Join Meeting
-                </a>
-
-                {link.recordingUrl && (
-                  <a
-                    href={link.recordingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="
-                      flex flex-1 items-center justify-center gap-2
-                      rounded-xl bg-blue-50
-                      px-4 py-3
-                      text-sm font-medium text-blue-700
-                      hover:bg-blue-100
-                    "
+            {safeNotes.length === 0 ? (
+              <div className="rounded-xl border border-slate-200/80 bg-white">
+                <PortalEmptyState
+                  icon={FileText}
+                  title="No notes uploaded yet"
+                  description="Upload study materials for students in this batch."
+                  actionText="Add first note"
+                  onAction={() =>
+                    router.push(`/admin-panel/add-notes?batchId=${batchId}`)
+                  }
+                />
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {safeNotes.map((note) => (
+                  <div
+                    key={note._id}
+                    className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
                   >
-                    🎥 Recording
-                  </a>
-                )}
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1 space-y-2">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-md border border-yellow-200 bg-yellow-50 px-2 py-0.5 text-[11px] font-medium text-yellow-900">
+                              Note #{note?.noteNumber || "-"}
+                            </span>
+                            <PortalBadge
+                              variant={
+                                note?.visibility === "public"
+                                  ? "active"
+                                  : "closed"
+                              }
+                              size="sm"
+                            >
+                              {note?.visibility || "private"}
+                            </PortalBadge>
+                          </div>
+                          <h3 className="break-words text-sm sm:text-[15px] font-semibold text-slate-900">
+                            {note?.title}
+                          </h3>
+                          <p className="line-clamp-3 text-xs leading-relaxed text-slate-500">
+                            {note?.description || "No description available."}
+                          </p>
+                        </div>
 
-              </div>
+                        <button
+                          type="button"
+                          onClick={() => deleteNoteMutation.mutate(note._id)}
+                          disabled={deleteNoteMutation.isPending}
+                          aria-label={`Delete note ${note?.title}`}
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer"
+                        >
+                          {deleteNoteMutation.isPending &&
+                          deleteNoteMutation.variables === note._id ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Trash2 className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      </div>
 
-            </div>
+                      <div className="mt-4 grid grid-cols-2 gap-2.5">
+                        <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-2.5">
+                          <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                            Type
+                          </p>
+                          <p className="mt-0.5 text-xs font-semibold uppercase text-slate-800">
+                            {note?.type || "—"}
+                          </p>
+                        </div>
+                        <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-2.5">
+                          <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                            Size
+                          </p>
+                          <p className="mt-0.5 text-xs font-semibold tabular-nums text-slate-800">
+                            {note?.file?.size
+                              ? `${(note.file.size / 1024 / 1024).toFixed(2)} MB`
+                              : "—"}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
 
-          </div>
-        ))
-      ) : (
-        <div className="rounded-2xl border border-dashed border-slate-300 py-12 text-center">
+                    <div className="mt-4 flex flex-col gap-3 rounded-lg border border-slate-200/70 bg-slate-50/70 p-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600">
+                          <FileText className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="truncate text-xs font-medium text-slate-800">
+                            {note?.file?.originalName || "Attachment"}
+                          </p>
+                          <p className="text-[11px] text-slate-400">
+                            {new Date(note.createdAt).toLocaleDateString("en-IN")}
+                          </p>
+                        </div>
+                      </div>
 
-          <h3 className="text-lg font-semibold">
-            No Class Links Yet
-          </h3>
-
-          <p className="mt-2 text-sm text-slate-500">
-            Create your first online class link.
-          </p>
-
-          <button
-            onClick={() =>
-              router.push(
-                `/admin-panel/add-classLink?batchId=${batchId}`
-              )
-            }
-            className="
-              mt-5 rounded-xl
-              bg-yellow-500
-              px-5 py-3
-              text-white
-            "
-          >
-            Add Link
-          </button>
-
-        </div>
-      )}
-
-    </div>
-
-  </div>
-)} {classLoading && <ClassLinksSkeleton></ClassLinksSkeleton>}
-{ !annoucementLoading && activeTab === "announcements" && (
-  <div >
-
-    {/* Header */}
-
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
-      <div>
-
-        <h2 className="text-2xl sm:text-3xl font-bold">
-          Announcements
-        </h2>
-
-        <p className="mt-1 sm:mt-2 text-sm sm:text-base text-slate-500">
-          Important updates, notices and reminders for students
-        </p>
-
-      </div>
-
-      <button
-        onClick={() =>
-          router.push(
-            `/admin-panel/add-announcement?batchId=${batchId}`
-          )
-        }
-        className="
-          flex w-full sm:w-auto items-center justify-center gap-2
-          rounded-xl sm:rounded-2xl
-          bg-yellow-500
-          px-4 py-3 sm:px-5
-          text-white
-          transition hover:opacity-90
-        "
-      >
-        <FaPlus />
-        Add Announcement
-      </button>
-
-    </div>
-
-    {announcements?.length > 0 ? (
-
-      <div className="mt-6 sm:mt-8 space-y-4">
-
-        {announcements?.map((announcement) => (
-
-          <div
-            key={announcement._id}
-            className="
-              group relative overflow-hidden
-              rounded-2xl sm:rounded-3xl
-              border border-slate-200
-              bg-white
-              p-4 sm:p-5
-              shadow-sm
-              transition-all duration-300
-              hover:border-[#D6451B]
-              hover:shadow-lg
-            "
-          >
-
-            {/* Accent */}
-
-            <div className="absolute left-0 top-0 h-full w-1 bg-[#D6451B]" />
-
-            <div className="flex flex-col sm:flex-row gap-4">
-
-              {/* Icon */}
-
-              <div
-                className="
-                  flex h-12 w-12 sm:h-14 sm:w-14 shrink-0
-                  items-center justify-center
-                  rounded-xl sm:rounded-2xl
-                  bg-orange-100
-                  text-[#D6451B]
-                "
-              >
-                <FaBullhorn className="text-lg sm:text-xl" />
-              </div>
-
-              {/* Content */}
-
-              <div className="flex-1 min-w-0">
-
-                {/* Meta */}
-
-                <div className="flex flex-wrap items-center gap-2">
-
-                  {announcement?.pinned && (
-                    <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700">
-                      📌 Pinned
-                    </span>
-                  )}
-
-                  <span
-                    className={`
-                      rounded-full px-3 py-1 text-xs font-semibold
-                      ${
-                        announcement?.type === "system"
-                          ? "bg-purple-100 text-purple-700"
-                          : announcement?.type === "course"
-                          ? "bg-blue-100 text-blue-700"
-                          : "bg-green-100 text-green-700"
-                      }
-                    `}
-                  >
-                    {announcement?.type}
-                  </span>
-
-                  <span className="text-xs text-slate-500">
-                    {formatISTDateTime(
-                      announcement?.createdAt
-                    )}
-                  </span>
-
-                </div>
-
-                {/* Title */}
-
-                <h3 className="mt-3 text-lg sm:text-xl font-bold text-slate-900 break-words">
-                  {announcement?.title}
-                </h3>
-
-                {/* Message */}
-
-                <p className="mt-3 text-sm sm:text-base whitespace-pre-wrap leading-relaxed text-slate-600">
-                  {announcement?.message}
-                </p>
-
-                {/* Footer */}
-
-                <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-t border-slate-100 pt-4">
-
-                  <div>
-
-                    <p className="text-xs text-slate-500">
-                      Posted By
-                    </p>
-
-                    <p className="font-medium text-slate-700 break-words">
-                      {announcement?.createdBy?.fullName ||
-                        "Admin"}
-                    </p>
-
+                      <PortalButton
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          setPdfUrl(note?.file?.url);
+                          setPdfOpen(true);
+                        }}
+                        className="w-full sm:w-auto"
+                      >
+                        View PDF
+                      </PortalButton>
+                    </div>
                   </div>
-
-                  <div className="flex gap-2">
-{/* 
-                    <button
-                      className="
-                        flex h-10 w-10 items-center justify-center
-                        rounded-xl bg-orange-50
-                        text-[#D6451B]
-                        transition hover:bg-orange-100
-                      "
-                    >
-                      <FaEdit />
-                    </button> */}
-
-                    <button
-                      onClick={() =>
-                        deleteAnnoucementMutation.mutate(
-                          announcement._id
-                        )
-                      }
-                      disabled={
-                        deleteAnnoucementMutation.isPending
-                      }
-                      className="
-                        flex h-10 w-10 items-center justify-center
-                        rounded-xl bg-red-50
-                        text-red-600
-                        transition hover:bg-red-100
-                      "
-                    >
-                      {deleteAnnoucementMutation.isPending &&
-                      deleteAnnoucementMutation.variables ===
-                        announcement._id ? (
-                        <FaSpinner className="animate-spin" />
-                      ) : (
-                        <FaTrash />
-                      )}
-                    </button>
-
-                  </div>
-
-                </div>
-
+                ))}
               </div>
-
-            </div>
-
+            )}
           </div>
-
         ))}
 
-      </div>
+      {/* CLASS LINKS TAB */}
+      {activeTab === "links" &&
+        (classLoading ? (
+          <ClassLinksSkeleton />
+        ) : (
+          <div className="space-y-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Class links
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Manage live session links and recordings for this batch.
+                </p>
+              </div>
+              <PortalButton
+                size="sm"
+                icon={Plus}
+                onClick={() =>
+                  router.push(`/admin-panel/add-classLink?batchId=${batchId}`)
+                }
+              >
+                Add link
+              </PortalButton>
+            </div>
 
-    ) : (
+            {safeLinks.length === 0 ? (
+              <div className="rounded-xl border border-slate-200/80 bg-white">
+                <PortalEmptyState
+                  icon={Link2}
+                  title="No class links yet"
+                  description="Schedule your first online class link for this batch."
+                  actionText="Add link"
+                  onAction={() =>
+                    router.push(`/admin-panel/add-classLink?batchId=${batchId}`)
+                  }
+                />
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {safeLinks.map((link) => (
+                  <div
+                    key={link._id}
+                    className="rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-md border border-yellow-200 bg-yellow-50 px-2 py-0.5 text-[11px] font-medium text-yellow-900">
+                            Class #{link.classNumber || "-"}
+                          </span>
+                          <PortalBadge variant={link.status} size="sm">
+                            {link.status}
+                          </PortalBadge>
+                        </div>
+                        <h3 className="mt-2 break-words text-sm sm:text-base font-semibold text-slate-900">
+                          {link.title}
+                        </h3>
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                          {link.description || "No description provided."}
+                        </p>
+                      </div>
 
-      <div className="flex flex-col items-center justify-center py-12 sm:py-16">
+                      <button
+                        type="button"
+                        onClick={() => deleteClassLinkMutation.mutate(link._id)}
+                        disabled={deleteClassLinkMutation.isPending}
+                        aria-label={`Delete class link ${link.title}`}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer"
+                      >
+                        {deleteClassLinkMutation.isPending &&
+                        deleteClassLinkMutation.variables === link._id ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
 
-        <div
-          className="
-            flex h-16 w-16 sm:h-20 sm:w-20
-            items-center justify-center
-            rounded-full bg-orange-100
-          "
-        >
-          <FaBullhorn className="text-2xl sm:text-3xl text-[#D6451B]" />
-        </div>
+                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                      <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-2.5">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                          Date &amp; time
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium text-slate-800">
+                          {formatISTDateTime(link.meetingDate)}
+                        </p>
+                      </div>
+                      <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-2.5">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                          Platform
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium capitalize text-slate-800">
+                          {link.platform || "—"}
+                        </p>
+                      </div>
+                      <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-2.5">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                          Duration
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium tabular-nums text-slate-800">
+                          {link.durationMinutes} min
+                        </p>
+                      </div>
+                      <div className="rounded-lg border border-slate-100 bg-slate-50/70 p-2.5">
+                        <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                          Status
+                        </p>
+                        <p className="mt-0.5 text-xs font-medium capitalize text-slate-800">
+                          {link.status || "scheduled"}
+                        </p>
+                      </div>
+                    </div>
 
-        <h3 className="mt-5 text-lg sm:text-xl font-semibold text-slate-700">
-          No Announcements Yet
-        </h3>
+                    <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-3.5 sm:flex-row">
+                      <a
+                        href={link.meetingLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Join meeting
+                      </a>
+                      {link.recordingUrl && (
+                        <a
+                          href={link.recordingUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                        >
+                          <Video className="h-3.5 w-3.5 text-slate-400" />
+                          View recording
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
 
-        <p className="mt-2 max-w-md text-center text-sm sm:text-base text-slate-500">
-          Create your first announcement to notify students.
-        </p>
+      {/* ANNOUNCEMENTS TAB */}
+      {activeTab === "announcements" &&
+        (annoucementLoading ? (
+          <AnnouncementsSkeleton />
+        ) : (
+          <div className="space-y-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h2 className="text-base font-semibold text-slate-900">
+                  Announcements
+                </h2>
+                <p className="text-xs text-slate-500">
+                  Notices, updates, and reminders sent to this batch.
+                </p>
+              </div>
+              <PortalButton
+                size="sm"
+                icon={Plus}
+                onClick={() =>
+                  router.push(
+                    `/admin-panel/add-announcement?batchId=${batchId}`
+                  )
+                }
+              >
+                Add announcement
+              </PortalButton>
+            </div>
 
-      </div>
+            {safeAnnouncements.length === 0 ? (
+              <div className="rounded-xl border border-slate-200/80 bg-white">
+                <PortalEmptyState
+                  icon={Megaphone}
+                  title="No announcements yet"
+                  description="Post an announcement to notify students in this batch."
+                  actionText="Add announcement"
+                  onAction={() =>
+                    router.push(
+                      `/admin-panel/add-announcement?batchId=${batchId}`
+                    )
+                  }
+                />
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {safeAnnouncements.map((announcement) => (
+                  <div
+                    key={announcement._id}
+                    className="relative overflow-hidden rounded-xl border border-slate-200/80 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+                  >
+                    {announcement?.pinned && (
+                      <div className="absolute left-0 top-0 h-full w-1 bg-yellow-400" />
+                    )}
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 flex-1 gap-3">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-700">
+                          <Megaphone className="h-4 w-4" />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {announcement?.pinned && (
+                              <span className="inline-flex items-center gap-1 rounded-md border border-yellow-200 bg-yellow-50 px-2 py-0.5 text-[10px] font-semibold text-yellow-900">
+                                <Pin className="h-2.5 w-2.5" />
+                                Pinned
+                              </span>
+                            )}
+                            <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium capitalize text-slate-600">
+                              {announcement?.type || "update"}
+                            </span>
+                            <span className="text-[11px] text-slate-400">
+                              {formatISTDateTime(announcement?.createdAt)}
+                            </span>
+                          </div>
+                          <h3 className="break-words text-sm sm:text-[15px] font-semibold text-slate-900">
+                            {announcement?.title}
+                          </h3>
+                          <p className="whitespace-pre-wrap break-words text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                            {announcement?.message}
+                          </p>
+                          <p className="pt-1 text-[11px] text-slate-400">
+                            Posted by{" "}
+                            <span className="font-medium text-slate-600">
+                              {announcement?.createdBy?.fullName || "Admin"}
+                            </span>
+                          </p>
+                        </div>
+                      </div>
 
-    )}
+                      <button
+                        type="button"
+                        onClick={() =>
+                          deleteAnnoucementMutation.mutate(announcement._id)
+                        }
+                        disabled={deleteAnnoucementMutation.isPending}
+                        aria-label={`Delete announcement ${announcement?.title}`}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 cursor-pointer"
+                      >
+                        {deleteAnnoucementMutation.isPending &&
+                        deleteAnnoucementMutation.variables ===
+                          announcement._id ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="h-3.5 w-3.5" />
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
 
-  </div>
-)} { annoucementLoading && <AnnouncementsSkeleton></AnnouncementsSkeleton>}
-    </div>
-    <Modal
-     isOpen={pdfOpen}
-      onClose={() => setPdfOpen(false)}>
-      <PdfViewer url={pdfUrl}></PdfViewer>
-      
-
-    </Modal>
-    </div>
-  );
-}
-
-function StatCard({
-  title,
-  value,
-  icon,
-  color,
-}) {
-  return (
-    <motion.div
-      whileHover={{ y: -5 }}
-      className="
-        rounded-[30px]
-        border border-slate-200
-        bg-white
-        p-6
-        shadow-lg
-      "
-    >
-      <div
-        className={`
-          flex h-14 w-14 items-center
-          justify-center rounded-2xl
-          text-2xl ${color}
-        `}
+      <Modal
+        isOpen={pdfOpen}
+        onClose={() => setPdfOpen(false)}
+        title="Document Viewer"
+        size="xl"
       >
-        {icon}
-      </div>
-
-      <h2 className="mt-6 text-4xl font-bold">
-        {value}
-      </h2>
-
-      <p className="mt-2 text-slate-500">
-        {title}
-      </p>
-    </motion.div>
+        <PdfViewer url={pdfUrl} />
+      </Modal>
+    </div>
   );
 }

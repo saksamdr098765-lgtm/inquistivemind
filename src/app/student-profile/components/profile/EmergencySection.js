@@ -1,44 +1,29 @@
 "use client";
 
-import {
-  FaUser,
-  FaPhoneAlt,
-  FaUserShield,
-} from "react-icons/fa";
-
+import { ShieldAlert, User, Phone } from "lucide-react";
 import Input from "./Input";
 import Select from "./Select";
 
-export default function EmergencySection({
-  errors,
-  register,
-  profileUpdateMutation,
-  handleCancel,
-  isSubmitting = false,
-}) {
+export default function EmergencySection({ errors, register }) {
   return (
-    <section className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 lg:p-8 shadow-sm transition-all duration-300 hover:shadow-md">
-      {/* Header */}
-      <div className="mb-4 sm:mb-6 flex items-start gap-3 sm:gap-4">
-        <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-red-100 text-base sm:text-lg text-red-600">
-          <FaUserShield />
+    <section className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-rose-50 text-rose-600">
+          <ShieldAlert className="h-4 w-4" />
         </div>
-
         <div>
-          <h2 className="text-lg sm:text-2xl font-bold text-slate-900">
+          <h2 className="text-sm sm:text-[15px] font-semibold text-slate-900">
             Emergency Contact
           </h2>
-
-          <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-slate-500">
-            This person will be contacted if there's an emergency involving you.
+          <p className="mt-0.5 text-xs text-slate-500">
+            Who to reach in case of an urgent situation.
           </p>
         </div>
       </div>
 
-      {/* Form */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input
-          icon={<FaUser />}
+          icon={<User className="h-4 w-4" />}
           label="Contact Name"
           placeholder="Enter full name"
           error={errors.emergencyContact?.name}
@@ -46,7 +31,7 @@ export default function EmergencySection({
         />
 
         <Input
-          icon={<FaPhoneAlt />}
+          icon={<Phone className="h-4 w-4" />}
           label="Phone Number"
           placeholder="Enter phone number"
           error={errors.emergencyContact?.phone}

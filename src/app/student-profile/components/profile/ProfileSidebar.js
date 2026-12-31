@@ -1,9 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { FaCamera, FaCheck, FaTimes, FaSpinner } from "react-icons/fa";
+import { Camera, Check, X, Loader2 } from "lucide-react";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
+
+function getInitials(name) {
+  if (!name || typeof name !== "string") return "U";
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "U";
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+}
 
 export default function ProfileSidebar({
   user,
@@ -15,14 +22,10 @@ export default function ProfileSidebar({
   const [preview, setPreview] = useState("");
 
   useEffect(() => {
-    if (!selectedFile) {
-      setPreview("");
-      return;
-    }
-    const url = URL.createObjectURL(selectedFile);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [selectedFile]);
+    return () => {
+      if (preview) URL.revokeObjectURL(preview);
+    };
+  }, [preview]);
 
   const handleChange = (e) => {
     const file = e.target.files?.[0];
@@ -31,10 +34,13 @@ export default function ProfileSidebar({
       alert("Image size must be less than 5MB");
       return;
     }
+    if (preview) URL.revokeObjectURL(preview);
     setSelectedFile(file);
+    setPreview(URL.createObjectURL(file));
   };
 
   const handleCancel = () => {
+    if (preview) URL.revokeObjectURL(preview);
     setSelectedFile(null);
     setPreview("");
   };
@@ -47,109 +53,152 @@ export default function ProfileSidebar({
     });
   };
 
+  const imageSrc =
+    preview ||
+    user?.profileImage?.url ||
+    (typeof user?.profileImage === "string" ? user.profileImage : "");
+  const initials = getInitials(user?.fullName || user?.name);
+
+  const isTeacher = user?.role === "teacher";
+  const isAdmin = user?.role === "admin";
+
+  const infoRows = isAdmin
+    ? [
+        { label: "Role", value: "Administrator" },
+        { label: "Account Status", value: user?.status || "Active" },
+      ]
+    : isTeacher
+    ? [
+        { label: "Subject", value: profile?.subject || "Not set" },
+        { label: "Experience", value: profile?.experience || "Not set" },
+        { label: "Mode", value: profile?.mode || "Not set" },
+        { label: "Directory", value: profile?.isPublished ? "Public" : "Private" },
+      ]
+    : [
+        { label: "Student ID", value: profile?.studentId || "Not Assigned" },
+        { label: "Current Batch", value: profile?.batch?.name || "Not Assigned" },
+        {
+          label: "Primary Course",
+          value: profile?.enrolledCourses?.[0]?.title || "No Active Course",
+        },
+        {
+          label: "Assigned Trainer",
+          value: profile?.batch?.teacher?.user?.fullName || "Not Assigned",
+        },
+        {
+          label: "Admission Date",
+          value: profile?.admissionDate
+            ? new Date(profile.admissionDate).toLocaleDateString("en-IN")
+            : "—",
+        },
+      ];
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-      className="overflow-hidden rounded-2xl sm:rounded-[28px] border border-slate-200/90 bg-white shadow-xs"
-    >
-      {/* Website Yellow Gradient Top Banner */}
-      <div className="relative h-20 sm:h-28 bg-gradient-to-r from-yellow-400 to-yellow-500">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,.3),transparent_60%)]" />
-      </div>
+    <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="h-1.5 w-full bg-yellow-400" />
 
-      {/* Avatar Container */}
-      <div className="-mt-10 sm:-mt-14 px-4 sm:px-6">
-        <div className="relative mx-auto w-fit">
-          <img
-            src={preview || user?.profileImage?.url || "/student.jpg"}
-            alt={user?.fullName}
-            className="h-24 w-24 sm:h-32 sm:w-32 shrink-0 rounded-full border-4 border-white object-cover object-top shadow-md"
-          />
-
-          {!selectedFile ? (
-            <>
-              <label
-                htmlFor="profileImage"
-                className="absolute bottom-0 right-0 flex h-8 w-8 sm:h-10 sm:w-10 cursor-pointer items-center justify-center rounded-full bg-yellow-400 text-slate-900 font-bold shadow-md shadow-yellow-200 transition-all hover:bg-yellow-500 hover:scale-110"
-                title="Upload Profile Picture"
-              >
-                <FaCamera className="text-xs sm:text-sm" />
-              </label>
-
-              <input
-                id="profileImage"
-                type="file"
-                accept="image/*"
-                hidden
-                onChange={handleChange}
+      <div className="p-5">
+        <div className="flex flex-col items-center text-center">
+          <div className="relative">
+            {imageSrc ? (
+              <img
+                src={imageSrc}
+                alt={user?.fullName || "Profile photo"}
+                className="h-20 w-20 rounded-full border border-slate-200 object-cover object-top"
               />
-            </>
-          ) : (
-            <div className="absolute bottom-0 right-0 flex gap-1">
-              <button
-                type="button"
-                onClick={handleUpload}
-                disabled={isUploading}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md transition-all hover:scale-105 disabled:opacity-50"
-              >
-                {isUploading ? <FaSpinner className="animate-spin text-xs" /> : <FaCheck className="text-xs" />}
-              </button>
+            ) : (
+              <div className="flex h-20 w-20 items-center justify-center rounded-full border border-yellow-300 bg-yellow-100 text-xl font-semibold text-yellow-900">
+                {initials}
+              </div>
+            )}
 
-              <button
-                type="button"
-                onClick={handleCancel}
-                disabled={isUploading}
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-500 text-white shadow-md transition-all hover:scale-105"
-              >
-                <FaTimes className="text-xs" />
-              </button>
-            </div>
-          )}
-        </div>
+            {!selectedFile ? (
+              <>
+                <label
+                  htmlFor="profileImage"
+                  className="absolute -bottom-0.5 -right-0.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-white bg-slate-900 text-white shadow-xs transition-colors hover:bg-yellow-400 hover:text-slate-950"
+                  title="Upload profile picture"
+                >
+                  <Camera className="h-3.5 w-3.5" />
+                </label>
 
-        {/* Name and Level */}
-        <div className="mt-3 sm:mt-4 text-center">
-          <h3 className="text-lg sm:text-xl font-bold text-slate-900">{user?.fullName || "Student"}</h3>
-          <p className="mt-0.5 text-xs text-slate-400 font-medium truncate">{user?.email}</p>
+                <input
+                  id="profileImage"
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={handleChange}
+                />
+              </>
+            ) : (
+              <div className="absolute -bottom-1 -right-2 flex gap-1">
+                <button
+                  type="button"
+                  onClick={handleUpload}
+                  disabled={isUploading}
+                  aria-label="Confirm upload"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-white bg-emerald-600 text-white shadow-xs transition-colors hover:bg-emerald-700 disabled:opacity-50 cursor-pointer"
+                >
+                  {isUploading ? (
+                    <Loader2 className="h-3 w-3 animate-spin" />
+                  ) : (
+                    <Check className="h-3 w-3" />
+                  )}
+                </button>
 
-          <div className="mt-2.5 sm:mt-3 inline-block">
-            <PortalBadge variant="yellow">{profile?.languageLevel || "Beginner"}</PortalBadge>
+                <button
+                  type="button"
+                  onClick={handleCancel}
+                  disabled={isUploading}
+                  aria-label="Cancel upload"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-white bg-rose-600 text-white shadow-xs transition-colors hover:bg-rose-700 cursor-pointer"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            )}
+          </div>
+
+          <h3 className="mt-3 text-base font-semibold text-slate-900 break-words max-w-full">
+            {user?.fullName || (isAdmin ? "Administrator" : isTeacher ? "Instructor" : "Student")}
+          </h3>
+          <p className="mt-0.5 text-xs text-slate-500 break-all max-w-full">
+            {user?.email}
+          </p>
+
+          <div className="mt-2.5 flex flex-wrap justify-center gap-1.5">
+            {isAdmin ? (
+              <PortalBadge variant="yellow" size="sm">Admin</PortalBadge>
+            ) : isTeacher ? (
+              <>
+                <PortalBadge variant={user?.approvalStatus || "approved"} size="sm">
+                  {user?.approvalStatus || "approved"}
+                </PortalBadge>
+                {profile?.isPublished !== undefined && (
+                  <PortalBadge variant={profile.isPublished ? "active" : "default"} size="sm">
+                    {profile.isPublished ? "Public" : "Private"}
+                  </PortalBadge>
+                )}
+              </>
+            ) : (
+              <PortalBadge variant="yellow" size="sm">
+                {profile?.languageLevel || "Beginner"}
+              </PortalBadge>
+            )}
           </div>
         </div>
 
-        {/* Info Items List */}
-        <div className="relative mt-4 sm:mt-6 space-y-2 sm:space-y-2.5 pb-4 sm:pb-6">
-          <Info title="Student ID" value={profile?.studentId || "Not Assigned"} />
-          <Info title="Current Batch" value={profile?.batch?.name || "Not Assigned"} />
-          <Info
-            title="Primary Course"
-            value={profile?.enrolledCourses?.[0]?.title || "No Active Course"}
-          />
-          <Info
-            title="Assigned Trainer"
-            value={profile?.batch?.teacher?.user?.fullName || "Not Assigned"}
-          />
-          <Info
-            title="Admission Date"
-            value={
-              profile?.admissionDate
-                ? new Date(profile.admissionDate).toLocaleDateString("en-IN")
-                : "-"
-            }
-          />
-        </div>
+        <dl className="mt-5 divide-y divide-slate-100 border-t border-slate-100">
+          {infoRows.map((row) => (
+            <div key={row.label} className="flex items-center justify-between gap-3 py-2.5 text-xs">
+              <dt className="shrink-0 font-medium text-slate-500">{row.label}</dt>
+              <dd className="min-w-0 truncate text-right font-medium text-slate-900">
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </motion.div>
-  );
-}
-
-function Info({ title, value }) {
-  return (
-    <div className="rounded-xl sm:rounded-2xl border border-slate-100 bg-slate-50/70 p-2.5 sm:p-3 flex justify-between items-center text-xs">
-      <span className="text-slate-400 font-semibold uppercase text-[10px] sm:text-xs">{title}</span>
-      <span className="font-bold text-slate-800 truncate max-w-[130px] sm:max-w-[150px]">{value}</span>
     </div>
   );
 }

@@ -1,23 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import {
-  FaLock,
-  FaBell,
-  FaGlobe,
-  FaMoon,
-  FaSave,
-  FaSignOutAlt,
-  FaUserShield,
-} from "react-icons/fa";
-import { useLogoutMutation, useUpdatePasswordMutation } from "@/app/mutations/AuthenticationMutations";
-import CommingSoon from "@/app/Components/ui/CommingSoon";
+import { Lock, Moon, Save, LogOut } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+
+import {
+  useLogoutMutation,
+  useUpdatePasswordMutation,
+} from "@/app/mutations/AuthenticationMutations";
+import CommingSoon from "@/app/Components/ui/CommingSoon";
 import { updatePasswordSchema } from "@/schemas/updatePasswordSchema";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
+import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
 
 export default function Settings() {
@@ -59,152 +56,129 @@ export default function Settings() {
     }));
   };
 
-  const handleLogout = () => {
-    logoutMutation.mutate();
-  };
-
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-4 sm:space-y-6">
-      {/* Executive Hero Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6"
+    <div className="mx-auto max-w-4xl space-y-5 pb-10">
+      <PortalPageHeader
+        title="Settings"
+        description="Manage your account password, preferences, and active session."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Settings" },
+        ]}
+      />
+
+      <PortalCard
+        header="Security & password"
+        description="Update your administrator account password."
       >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Preferences & Security
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Account Settings
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Manage your account preferences, security settings, and password.
-          </p>
-        </div>
-      </motion.div>
-
-      {/* Change Password Card */}
-      <PortalCard header="Security & Password Change" padding="p-4 sm:p-6">
-        <form onSubmit={handleSubmit(onPasswordSubmit)} className="space-y-4 sm:space-y-5">
-          <div className="grid gap-4 sm:gap-5 sm:grid-cols-2">
+        <form onSubmit={handleSubmit(onPasswordSubmit)} className="space-y-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <PortalInput
-              label="Current Password"
+              label="Current password"
               type="password"
-              icon={FaLock}
+              icon={Lock}
               placeholder="Enter current password"
               error={errors.currentPassword?.message}
               {...register("currentPassword")}
             />
             <div className="hidden sm:block" />
-
             <PortalInput
-              label="New Password"
+              label="New password"
               type="password"
-              icon={FaLock}
+              icon={Lock}
               placeholder="Enter new password"
               error={errors.newPassword?.message}
               {...register("newPassword")}
             />
-
             <PortalInput
-              label="Confirm New Password"
+              label="Confirm new password"
               type="password"
-              icon={FaLock}
+              icon={Lock}
               placeholder="Confirm new password"
               error={errors.confirmPassword?.message}
               {...register("confirmPassword")}
             />
           </div>
 
-          <div className="pt-2">
+          <div className="pt-1">
             <PortalButton
               type="submit"
               size="sm"
-              icon={FaSave}
+              icon={Save}
               isLoading={isSubmitting || updatePasswordMutation.isPending}
               disabled={isSubmitting || updatePasswordMutation.isPending}
               className="w-full sm:w-auto"
             >
-              Update Password
+              Update password
             </PortalButton>
           </div>
         </form>
       </PortalCard>
 
-      {/* Notifications */}
-      <PortalCard header="Notification Settings" className="relative" padding="p-4 sm:p-6">
+      <PortalCard
+        header="Notification preferences"
+        className="relative overflow-hidden"
+      >
         <CommingSoon />
-        <div className="space-y-2.5 sm:space-y-3">
+        <div className="space-y-2.5">
           <Switch
-            title="Email Notifications"
+            title="Email notifications"
             value={settings.emailNotifications}
             onClick={() => handleToggle("emailNotifications")}
           />
           <Switch
-            title="SMS Notifications"
+            title="SMS notifications"
             value={settings.smsNotifications}
             onClick={() => handleToggle("smsNotifications")}
           />
         </div>
       </PortalCard>
 
-      {/* Preferences */}
-      <PortalCard header="Preferences" className="relative" padding="p-4 sm:p-6">
+      <PortalCard header="Display preferences" className="relative overflow-hidden">
         <CommingSoon />
-        <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
-          <div>
-            <label className="mb-1.5 block text-xs sm:text-sm font-bold text-slate-800">
-              Language
-            </label>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <PortalSelect
+            label="Language"
+            value={settings.language}
+            disabled
+            onChange={(e) =>
+              setSettings({ ...settings, language: e.target.value })
+            }
+          >
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Punjabi</option>
+          </PortalSelect>
 
-            <select
-              value={settings.language}
-              onChange={(e) =>
-                setSettings({
-                  ...settings,
-                  language: e.target.value,
-                })
-              }
-              className="w-full rounded-xl sm:rounded-2xl border border-slate-200 px-4 py-2.5 text-xs sm:text-sm outline-none transition focus:border-yellow-400"
-            >
-              <option>English</option>
-              <option>Hindi</option>
-              <option>Punjabi</option>
-            </select>
-          </div>
-
-          <div className="flex items-center justify-between rounded-xl sm:rounded-2xl border border-slate-200 p-3 sm:p-4">
-            <div>
-              <div className="flex items-center gap-2">
-                <FaMoon className="text-yellow-600" />
-                <h3 className="font-bold text-xs sm:text-sm text-slate-800">Dark Mode</h3>
+          <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+            <div className="flex items-center gap-2.5">
+              <Moon className="h-4 w-4 text-slate-500" />
+              <div>
+                <p className="text-xs font-medium text-slate-800">Dark mode</p>
+                <p className="text-[11px] text-slate-400">Planned</p>
               </div>
-              <p className="mt-0.5 text-xs text-slate-400">Coming Soon</p>
             </div>
-
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+            <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-medium text-slate-500">
               Soon
             </span>
           </div>
         </div>
       </PortalCard>
 
-      {/* Account Session & Sign Out */}
-      <PortalCard header="Account Management" padding="p-4 sm:p-6">
-        <div className="flex flex-col sm:flex-row gap-3">
-          <PortalButton
-            variant="danger"
-            size="sm"
-            icon={FaSignOutAlt}
-            onClick={handleLogout}
-            className="w-full sm:w-auto"
-          >
-            Logout
-          </PortalButton>
-        </div>
+      <PortalCard
+        header="Session"
+        description="Sign out from your current administrator session."
+      >
+        <PortalButton
+          variant="dangerOutline"
+          size="sm"
+          icon={LogOut}
+          isLoading={logoutMutation.isPending}
+          onClick={() => logoutMutation.mutate()}
+          className="w-full sm:w-auto"
+        >
+          Sign out
+        </PortalButton>
       </PortalCard>
     </div>
   );
@@ -212,18 +186,20 @@ export default function Settings() {
 
 function Switch({ title, value, onClick }) {
   return (
-    <div className="flex items-center justify-between rounded-xl sm:rounded-2xl border border-slate-200/80 bg-slate-50/60 p-3 sm:p-4">
-      <span className="text-xs sm:text-sm font-semibold text-slate-800">{title}</span>
+    <div className="flex items-center justify-between rounded-lg border border-slate-200/80 bg-slate-50/60 px-3.5 py-3">
+      <span className="text-xs font-medium text-slate-800">{title}</span>
       <button
         type="button"
+        disabled
+        aria-pressed={value}
         onClick={onClick}
-        className={`relative h-6 sm:h-7 w-11 sm:w-13 shrink-0 rounded-full transition-all duration-200 focus:outline-none ${
+        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${
           value ? "bg-yellow-400" : "bg-slate-300"
-        }`}
+        } opacity-60 cursor-not-allowed`}
       >
         <span
-          className={`absolute top-0.5 sm:top-1 h-5 w-5 rounded-full bg-white shadow-xs transition-all duration-200 ${
-            value ? "left-5 sm:left-7" : "left-0.5 sm:left-1"
+          className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+            value ? "translate-x-5" : "translate-x-0.5"
           }`}
         />
       </button>

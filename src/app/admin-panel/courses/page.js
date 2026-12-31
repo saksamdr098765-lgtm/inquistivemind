@@ -1,18 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  FaBookOpen,
-  FaPlus,
-  FaUsers,
-  FaClock,
-  FaEdit,
-  FaTrash,
-  FaEye,
-  FaGraduationCap,
-  FaSpinner,
-} from "react-icons/fa";
+  BookOpen,
+  Plus,
+  Users,
+  Layers,
+  Pencil,
+  Trash2,
+  Eye,
+  GraduationCap,
+} from "lucide-react";
 
 import { useAdminGetAllCourses } from "@/Hooks/useAdminGetCourses";
 import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
@@ -20,93 +19,91 @@ import { useAdminGetStats } from "@/Hooks/useAdminGetStats";
 import { useDeleteCourseMutation } from "@/app/mutations/coursesMutations";
 
 import CoursesSkeleton from "@/app/Skeletons/CourseSkeleton";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalStatCard from "@/app/Components/portal-ui/PortalStatCard";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
 import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
+import DeleteConfirmModal from "@/app/Components/portal-ui/DeleteConfirmModal";
 
 export default function Courses() {
   const router = useRouter();
   const { data: courses, isLoading: courseLoading } = useAdminGetAllCourses();
   const { data: stats, isLoading: statsLoading } = useAdminGetStats();
   const deleteCourse = useDeleteCourseMutation();
+  const [deletingCourse, setDeletingCourse] = useState(null);
+
+  const confirmDelete = () => {
+    if (!deletingCourse?._id) return;
+    deleteCourse.mutate(deletingCourse._id, {
+      onSettled: () => setDeletingCourse(null),
+    });
+  };
 
   if (courseLoading || statsLoading) return <CoursesSkeleton />;
 
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto">
-      {/* Executive Hero Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Catalog Management
+    <div className="space-y-5">
+      <PortalPageHeader
+        title="Courses"
+        description="Manage curriculum modules, pricing, enrollment availability, and associated batches."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Courses" },
+        ]}
+        meta={
+          <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 tabular-nums">
+            {courses?.length || 0}
           </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Manage Academy Courses
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Organize modules, pricing, enrollment status, and course materials.
-          </p>
-        </div>
+        }
+        actions={
+          <PortalButton
+            variant="primary"
+            size="sm"
+            icon={Plus}
+            onClick={() => router.push("/admin-panel/add-course")}
+          >
+            Add course
+          </PortalButton>
+        }
+      />
 
-        <PortalButton
-          variant="secondary"
-          size="sm"
-          icon={FaPlus}
-          onClick={() => router.push("/admin-panel/add-course")}
-          className="w-full sm:w-auto"
-        >
-          Add New Course
-        </PortalButton>
-      </motion.div>
-
-      {/* Course Stats Grid (2x2 on Mobile, 4-col on Desktop) */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <PortalStatCard
-          title="Active Courses"
+          title="Total courses"
           value={stats?.totalCourses}
-          icon={<FaBookOpen />}
+          icon={<BookOpen className="h-4 w-4" />}
           colorScheme="yellow"
         />
         <PortalStatCard
-          title="Enrolled Students"
+          title="Students"
           value={stats?.totalStudents}
-          icon={<FaUsers />}
+          icon={<Users className="h-4 w-4" />}
           colorScheme="emerald"
         />
         <PortalStatCard
-          title="Active Trainers"
+          title="Teachers"
           value={stats?.totalTeachers}
-          icon={<FaGraduationCap />}
-          colorScheme="orange"
+          icon={<GraduationCap className="h-4 w-4" />}
+          colorScheme="blue"
         />
         <PortalStatCard
-          title="Active Batches"
+          title="Batches"
           value={stats?.totalBatches}
-          icon={<FaClock />}
-          colorScheme="violet"
+          icon={<Layers className="h-4 w-4" />}
+          colorScheme="slate"
         />
       </div>
 
-      {/* Courses Cards Grid */}
       {courses && courses.length > 0 ? (
-        <div className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {courses.map((course) => (
-            <motion.div
+            <div
               key={course._id}
-              whileHover={{ y: -5 }}
-              transition={{ duration: 0.2 }}
-              className="overflow-hidden rounded-2xl sm:rounded-[28px] border border-slate-200/90 bg-white shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all duration-150 hover:border-slate-300 hover:shadow-[0_4px_12px_rgba(15,23,42,0.06)]"
             >
               <div>
-                {/* Thumbnail */}
-                <div className="relative h-40 sm:h-48 overflow-hidden bg-gradient-to-br from-yellow-400 to-amber-500">
+                <div className="relative h-40 overflow-hidden border-b border-slate-100 bg-slate-100">
                   {course?.thumbnail?.url ? (
                     <img
                       src={course.thumbnail.url}
@@ -114,108 +111,138 @@ export default function Courses() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center">
-                      <FaBookOpen className="text-4xl sm:text-5xl text-slate-950/50" />
+                    <div className="flex h-full items-center justify-center bg-yellow-50/70">
+                      <BookOpen className="h-10 w-10 text-yellow-600/70" />
                     </div>
                   )}
 
-                  <span className="absolute left-3 top-3 sm:left-4 sm:top-4 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] sm:text-xs font-bold text-yellow-800 border border-yellow-300">
+                  <span className="absolute left-3 top-3 rounded-md border border-slate-200/80 bg-white/95 px-2 py-0.5 text-[11px] font-medium text-slate-700 backdrop-blur-xs">
                     {course?.category || "Course"}
                   </span>
 
-                  <div className="absolute right-3 top-3 sm:right-4 sm:top-4">
-                    <PortalBadge variant={course?.enrollmentOpen ? "active" : "blocked"}>
+                  <div className="absolute right-3 top-3">
+                    <PortalBadge
+                      variant={course?.enrollmentOpen ? "active" : "blocked"}
+                      size="sm"
+                    >
                       {course?.enrollmentOpen ? "Open" : "Closed"}
                     </PortalBadge>
                   </div>
                 </div>
 
-                {/* Course Content */}
-                <div className="p-4 sm:p-5 space-y-3 sm:space-y-4">
-                  <h3 className="line-clamp-2 text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-                    {capitalizeFirstLetter(course?.title)}
-                  </h3>
+                <div className="space-y-3.5 p-4">
+                  <div className="space-y-1">
+                    <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-slate-900">
+                      {capitalizeFirstLetter(course?.title)}
+                    </h3>
+                    <p className="line-clamp-2 min-h-[32px] text-xs leading-relaxed text-slate-500">
+                      {course?.shortDescription || "No description provided."}
+                    </p>
+                  </div>
 
-                  <p className="line-clamp-2 text-xs text-slate-500 min-h-[32px]">
-                    {course?.shortDescription}
-                  </p>
-
-                  <div className="grid grid-cols-2 gap-2.5 sm:gap-3 pt-1 sm:pt-2">
-                    <div className="rounded-xl sm:rounded-2xl bg-yellow-50/60 p-2.5 sm:p-3 border border-yellow-200/60">
-                      <p className="text-[10px] sm:text-[11px] font-bold uppercase text-yellow-800">Price</p>
-                      <p className="mt-0.5 font-extrabold text-slate-900 text-sm sm:text-base">₹{course?.price}</p>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5">
+                      <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                        Price
+                      </p>
+                      <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900">
+                        ₹{course?.price ?? 0}
+                      </p>
                     </div>
 
-                    <div className="rounded-xl sm:rounded-2xl bg-slate-50 p-2.5 sm:p-3 border border-slate-100">
-                      <p className="text-[10px] sm:text-[11px] font-semibold uppercase text-slate-400">Duration</p>
-                      <p className="mt-0.5 font-bold text-slate-800 text-sm sm:text-base">
-                        {course?.durationInMonths} Months
+                    <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5">
+                      <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                        Duration
+                      </p>
+                      <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-800">
+                        {course?.durationInMonths} mo
                       </p>
                     </div>
                   </div>
 
-                  <div className="space-y-1.5 sm:space-y-2 pt-2 border-t border-slate-100 text-xs">
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-400 font-medium">Difficulty Level</span>
-                      <span className="font-semibold text-slate-700 capitalize">{course?.level}</span>
+                  <div className="space-y-1.5 border-t border-slate-100 pt-3 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-400">Level</span>
+                      <span className="font-medium capitalize text-slate-700">
+                        {course?.level || "—"}
+                      </span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-400 font-medium">Language</span>
-                      <span className="font-semibold text-slate-700">{course?.language}</span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-400">Language</span>
+                      <span className="font-medium text-slate-700">
+                        {course?.language || "—"}
+                      </span>
                     </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-slate-400 font-medium">Publish Status</span>
-                      <PortalBadge variant={course?.status}>{course?.status}</PortalBadge>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-400">Status</span>
+                      <PortalBadge variant={course?.status} size="sm">
+                        {course?.status}
+                      </PortalBadge>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="p-3 sm:p-4 border-t border-slate-100 bg-slate-50/50 flex gap-2">
+              <div className="flex items-center gap-2 border-t border-slate-100 bg-slate-50/60 p-3">
                 <button
-                  onClick={() => router.push(`/admin-panel/batches/${course?.slug}`)}
-                  className="flex-1 min-h-[38px] sm:min-h-[42px] flex items-center justify-center gap-1.5 rounded-xl bg-blue-50 text-blue-700 font-bold text-xs hover:bg-blue-100 transition-colors"
-                  title="View Batches"
-                >
-                  <FaEye /> View Batches
-                </button>
-
-                <button
+                  type="button"
                   onClick={() =>
-                    router.push(`/admin-panel/courses/edit-course?courseId=${course?._id}`)
+                    router.push(`/admin-panel/batches/${course?.slug}`)
                   }
-                  className="flex-1 min-h-[38px] sm:min-h-[42px] flex items-center justify-center gap-1.5 rounded-xl bg-yellow-50 text-yellow-800 border border-yellow-200 font-bold text-xs hover:bg-yellow-100 transition-colors"
-                  title="Edit Course"
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
                 >
-                  <FaEdit /> Edit
+                  <Eye className="h-3.5 w-3.5 text-slate-400" />
+                  Batches
                 </button>
 
                 <button
-                  onClick={() => deleteCourse.mutate(course._id)}
-                  disabled={deleteCourse.isPending && deleteCourse.variables === course._id}
-                  className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors disabled:opacity-50 shrink-0"
-                  title="Delete Course"
+                  type="button"
+                  onClick={() =>
+                    router.push(
+                      `/admin-panel/courses/edit-course?courseId=${course?._id}`
+                    )
+                  }
+                  className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-2.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300 cursor-pointer"
                 >
-                  {deleteCourse.isPending && deleteCourse.variables === course._id ? (
-                    <FaSpinner className="animate-spin" />
-                  ) : (
-                    <FaTrash />
-                  )}
+                  <Pencil className="h-3.5 w-3.5" />
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setDeletingCourse(course)}
+                  aria-label={`Delete course ${course?.title}`}
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       ) : (
-        <PortalEmptyState
-          icon={FaBookOpen}
-          title="No Courses Created Yet"
-          description="Build your first curriculum module and publish courses to start accepting students."
-          actionText="Add New Course"
-          onAction={() => router.push("/admin-panel/add-course")}
-        />
+        <div className="rounded-xl border border-slate-200/80 bg-white">
+          <PortalEmptyState
+            icon={BookOpen}
+            title="No courses created yet"
+            description="Create your first course to organize batches, live classes, and notes."
+            actionText="Add course"
+            onAction={() => router.push("/admin-panel/add-course")}
+          />
+        </div>
       )}
+
+      <DeleteConfirmModal
+        isOpen={Boolean(deletingCourse)}
+        onClose={() => setDeletingCourse(null)}
+        onConfirm={confirmDelete}
+        title="Delete Course"
+        message={`Are you sure you want to delete "${capitalizeFirstLetter(
+          deletingCourse?.title || ""
+        )}"? Associated batches and materials may be affected.`}
+        confirmText="Delete Course"
+        isDeleting={deleteCourse.isPending}
+      />
     </div>
   );
 }

@@ -1,36 +1,41 @@
 "use client";
 
-import { motion } from "framer-motion";
 import PortalButton from "./PortalButton";
 
 export default function PortalEmptyState({
   icon: Icon,
   title = "No data found",
   description = "There are no items to display right now.",
+  action,
   actionText,
   onAction,
   className = "",
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className={`rounded-[32px] border border-dashed border-slate-200 bg-white/60 p-8 sm:p-12 text-center backdrop-blur-xs ${className}`}
+    <div
+      className={`rounded-xl border border-dashed border-slate-200 bg-white px-6 py-10 text-center ${className}`}
     >
       {Icon && (
-        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-yellow-50 text-yellow-600 text-3xl shadow-xs border border-yellow-200/60">
-          <Icon />
+        <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-500">
+          <Icon className="h-5 w-5" />
         </div>
       )}
-      <h3 className="mt-5 text-xl font-bold text-slate-900">{title}</h3>
-      <p className="mx-auto mt-2 max-w-sm text-sm text-slate-500 leading-relaxed">
+      <h3 className="mt-3.5 text-sm font-semibold text-slate-900">{title}</h3>
+      <p className="mx-auto mt-1 max-w-sm text-xs text-slate-500 leading-relaxed">
         {description}
       </p>
-      {actionText && onAction && (
-        <div className="mt-6">
-          <PortalButton onClick={onAction}>{actionText}</PortalButton>
-        </div>
+      {action ? (
+        <div className="mt-4 flex justify-center">{action}</div>
+      ) : (
+        actionText &&
+        onAction && (
+          <div className="mt-4">
+            <PortalButton size="sm" onClick={onAction}>
+              {actionText}
+            </PortalButton>
+          </div>
+        )
       )}
-    </motion.div>
+    </div>
   );
 }

@@ -1,40 +1,37 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import {
-  FaArrowLeft,
-  FaUser,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaUserShield,
-  FaCheckCircle,
-  FaBan,
-  FaSave,
-  FaTimes,
-  FaMapMarkerAlt,
-  FaGraduationCap,
-  FaChalkboardTeacher,
-  FaBook,
-  FaUserGraduate,
-  FaLaptop,
-  FaCalendarAlt,
-  FaClock,
-  FaUndo,
-  FaVenusMars,
-  FaIdCard,
-  FaGlobe,
-  FaEyeSlash,
-  FaSlidersH,
-  FaShieldAlt,
-} from "react-icons/fa";
+  ArrowLeft,
+  User,
+  Mail,
+  Phone,
+  Shield,
+  CheckCircle2,
+  Ban,
+  Save,
+  X,
+  MapPin,
+  GraduationCap,
+  BookOpen,
+  Laptop,
+  Calendar,
+  Clock,
+  RotateCcw,
+  Globe,
+  EyeOff,
+  SlidersHorizontal,
+  ShieldCheck,
+  Check,
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
 import { profileSchema } from "@/schemas/profileSchema";
 import { useAdminUserById } from "@/Hooks/useUserByIdAdmin";
+import { useAdminTeacherById } from "@/Hooks/useAdminGetTeacher";
 import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
 import {
   useAdminApproveUser,
@@ -49,6 +46,7 @@ import {
 } from "@/app/mutations/AdminMutations";
 
 import Modal from "@/app/Components/ui/Modals";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
 import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
@@ -56,7 +54,6 @@ import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
 import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
-import { useAdminTeacherById } from "@/Hooks/useAdminGetTeacher";
 
 const tutorSubjectOptions = [
   "English",
@@ -154,7 +151,6 @@ export default function UserDetailsPage({ id }) {
   const publicSettingsMutation = useAdminUpdateTeacherPublicSettingsMutation(id);
   const router = useRouter();
 
-  // Public publication & privacy permission states
   const [headline, setHeadline] = useState("");
   const [rateMin, setRateMin] = useState(500);
   const [rateMax, setRateMax] = useState(1500);
@@ -194,7 +190,11 @@ export default function UserDetailsPage({ id }) {
     if (!id) return;
     publicSettingsMutation.mutate({
       headline,
-      hourlyRate: { min: Number(rateMin) || 0, max: Number(rateMax) || 0, currency: "INR" },
+      hourlyRate: {
+        min: Number(rateMin) || 0,
+        max: Number(rateMax) || 0,
+        currency: "INR",
+      },
       allowedPublicFields: allowedFields,
     });
   };
@@ -232,7 +232,10 @@ export default function UserDetailsPage({ id }) {
   const { data, isLoading } = useAdminUserById(id);
   const currentRole = watch("role") || data?.role || "student";
   const isTeacher = currentRole === "teacher";
-  const { data: teacher, isLoading: teacherLoading } = useAdminTeacherById(id, isTeacher);
+  const { data: teacher, isLoading: teacherLoading } = useAdminTeacherById(
+    id,
+    isTeacher
+  );
 
   const selectedAvailability = watch("availability") || [];
   const selectedTimeSlots = watch("timeSlot") || [];
@@ -397,13 +400,22 @@ export default function UserDetailsPage({ id }) {
       } else if (teacher.subject) {
         setHeadline(`${teacher.subject} Educator`);
       }
-      if (teacher.hourlyRate?.min !== undefined && teacher.hourlyRate?.min !== null) {
+      if (
+        teacher.hourlyRate?.min !== undefined &&
+        teacher.hourlyRate?.min !== null
+      ) {
         setRateMin(teacher.hourlyRate.min);
       }
-      if (teacher.hourlyRate?.max !== undefined && teacher.hourlyRate?.max !== null) {
+      if (
+        teacher.hourlyRate?.max !== undefined &&
+        teacher.hourlyRate?.max !== null
+      ) {
         setRateMax(teacher.hourlyRate.max);
       }
-      if (Array.isArray(teacher.allowedPublicFields) && teacher.allowedPublicFields.length > 0) {
+      if (
+        Array.isArray(teacher.allowedPublicFields) &&
+        teacher.allowedPublicFields.length > 0
+      ) {
         setAllowedFields(teacher.allowedPublicFields);
       }
     }
@@ -450,7 +462,11 @@ export default function UserDetailsPage({ id }) {
     if (!id) return;
     publishTeacherMutation.mutate({
       headline,
-      hourlyRate: { min: Number(rateMin) || 0, max: Number(rateMax) || 0, currency: "INR" },
+      hourlyRate: {
+        min: Number(rateMin) || 0,
+        max: Number(rateMax) || 0,
+        currency: "INR",
+      },
       allowedPublicFields: allowedFields,
     });
   };
@@ -464,223 +480,192 @@ export default function UserDetailsPage({ id }) {
     return <PortalSkeleton type="profile" />;
   }
 
+  const resolvedSubject =
+    teacher?.subject ||
+    data?.subject ||
+    teacher?.tutorProfile?.subject ||
+    data?.tutorProfile?.subject ||
+    data?.lead?.subject;
+  const resolvedExp =
+    teacher?.experience ||
+    data?.experience ||
+    teacher?.tutorProfile?.experience ||
+    data?.tutorProfile?.experience ||
+    data?.lead?.experience;
+  const resolvedQual =
+    teacher?.qualification ||
+    data?.qualification ||
+    teacher?.tutorProfile?.qualification ||
+    data?.tutorProfile?.qualification ||
+    data?.lead?.qualification;
+  const resolvedMode =
+    teacher?.mode ||
+    teacher?.teachingMode ||
+    data?.mode ||
+    data?.teachingMode ||
+    teacher?.tutorProfile?.mode;
+
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-6xl mx-auto">
-      {/* Executive Hero Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-
-        <div className="relative">
+    <div className="mx-auto max-w-6xl space-y-5 pb-10">
+      <PortalPageHeader
+        title={data?.fullName || data?.name || "User Profile"}
+        description="Inspect details, update credentials and availability, and manage account access."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Users & Students", href: "/admin-panel/student" },
+          { label: `#${id?.slice(-6).toUpperCase() || "User"}` },
+        ]}
+        meta={
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600">
+              {capitalizeFirstLetter(data?.role || "student")}
+            </span>
+            <PortalBadge variant={data?.approvalStatus || "pending"} size="sm">
+              {data?.approvalStatus || "pending"}
+            </PortalBadge>
+            <PortalBadge variant={data?.status || "active"} size="sm">
+              {data?.status || "active"}
+            </PortalBadge>
+          </div>
+        }
+        actions={
           <button
+            type="button"
             onClick={() => router.push("/admin-panel/student")}
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/90 hover:text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-xl transition-all mb-2.5 backdrop-blur-xs"
+            className="inline-flex h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 cursor-pointer"
           >
-            <FaArrowLeft />
-            Back to Directory
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to directory
           </button>
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-            User Profile & Edit
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Inspect, update details, credentials, availability, and configure account access.
-          </p>
-        </div>
-      </motion.div>
+        }
+      />
 
-      {/* Top User Identity Overview Card */}
-      <div className="overflow-hidden rounded-2xl sm:rounded-[28px] border border-slate-200/90 bg-white shadow-xs">
-        {/* Subtle decorative top accent */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500" />
-
-        <div className="p-4 sm:p-6 lg:p-7">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6 min-w-0">
-            {/* Left: Avatar + Primary Info */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5 min-w-0 text-center sm:text-left flex-1">
-              {/* Avatar with Status Dot */}
-              <div className="relative shrink-0">
-                <div className="flex h-20 w-20 sm:h-24 sm:w-24 items-center justify-center rounded-2xl sm:rounded-[24px] bg-gradient-to-br from-yellow-100 to-amber-100 font-black text-yellow-800 text-2xl sm:text-3xl border-2 border-yellow-300/80 shadow-xs">
-                  {data?.profileImage ? (
-                    <img
-                      src={data.profileImage}
-                      alt={data?.fullName || "User"}
-                      className="h-full w-full object-cover rounded-2xl sm:rounded-[24px]"
-                    />
-                  ) : (
-                    data?.fullName?.charAt(0) || data?.name?.charAt(0) || "U"
-                  )}
-                </div>
-                {/* Live Status Indicator Dot */}
-                <span
-                  className={`absolute -bottom-1 -right-1 h-5 w-5 rounded-full border-2 border-white shadow-xs flex items-center justify-center ${
-                    data?.status === "active"
-                      ? "bg-emerald-500"
-                      : data?.status === "blocked"
-                      ? "bg-rose-500"
-                      : "bg-amber-500"
-                  }`}
-                  title={`Account: ${data?.status || "active"}`}
-                />
+      {/* Compact Identity Summary */}
+      <PortalCard padding="p-4 sm:p-5">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 items-center gap-3.5">
+            <div className="relative shrink-0">
+              <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-yellow-200 bg-yellow-50 text-xl font-semibold text-yellow-900">
+                {data?.profileImage ? (
+                  <img
+                    src={data.profileImage}
+                    alt={data?.fullName || "User"}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  (data?.fullName?.charAt(0) || data?.name?.charAt(0) || "U").toUpperCase()
+                )}
               </div>
-
-              {/* Names & Core Metadata */}
-              <div className="min-w-0 flex-1 space-y-1.5 w-full">
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                  <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 break-words leading-tight">
-                    {data?.fullName || data?.name || "Unnamed User"}
-                  </h2>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-bold text-amber-900 border border-amber-200">
-                    {data?.role === "teacher" ? (
-                      <FaChalkboardTeacher className="text-amber-700 text-xs" />
-                    ) : (
-                      <FaUserGraduate className="text-amber-700 text-xs" />
-                    )}
-                    {capitalizeFirstLetter(data?.role || "student")}
-                  </span>
-                </div>
-
-                {/* Email with full overflow safety */}
-                <div className="flex items-center justify-center sm:justify-start gap-2 text-xs sm:text-sm text-slate-600 min-w-0">
-                  <FaEnvelope className="text-yellow-600 shrink-0 text-xs" />
-                  <span className="break-all select-all font-medium text-slate-700">
-                    {data?.email || "No email available"}
-                  </span>
-                </div>
-
-                {/* Contact & Location Chips */}
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1 text-xs text-slate-500 pt-0.5 font-medium">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="text-slate-400 font-semibold">ID:</span>
-                    <strong className="text-slate-800 font-mono bg-slate-100 px-1.5 py-0.5 rounded text-[11px]">
-                      #{id?.slice(-6).toUpperCase()}
-                    </strong>
-                  </span>
-
-                  {data?.phone && (
-                    <span className="inline-flex items-center gap-1.5">
-                      <FaPhoneAlt className="text-yellow-600 text-[10px]" />
-                      <strong className="text-slate-700 font-semibold">{data.phone}</strong>
-                    </span>
-                  )}
-
-                  {(data?.city || data?.address?.city) && (
-                    <span className="inline-flex items-center gap-1.5">
-                      <FaMapMarkerAlt className="text-yellow-600 text-[10px]" />
-                      <span className="text-slate-700 font-semibold">
-                        {data.city || data.address?.city}
-                      </span>
-                    </span>
-                  )}
-                </div>
-              </div>
+              <span
+                className={`absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white ${
+                  data?.status === "active"
+                    ? "bg-emerald-500"
+                    : data?.status === "blocked"
+                    ? "bg-rose-500"
+                    : "bg-amber-500"
+                }`}
+                title={`Account: ${data?.status || "active"}`}
+              />
             </div>
 
-            {/* Right: Status Badges Column */}
-            <div className="flex flex-row lg:flex-col items-center lg:items-end justify-center gap-2.5 shrink-0 pt-3 lg:pt-0 border-t lg:border-t-0 border-slate-100">
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">
-                  Approval:
+            <div className="min-w-0 flex-1 space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="truncate text-base font-semibold text-slate-900">
+                  {data?.fullName || data?.name || "Unnamed User"}
+                </h2>
+                <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                  #{id?.slice(-6).toUpperCase()}
                 </span>
-                <PortalBadge variant={data?.approvalStatus || "pending"} size="sm">
-                  {data?.approvalStatus || "pending"}
-                </PortalBadge>
               </div>
-
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">
-                  Account:
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500">
+                <span className="inline-flex min-w-0 items-center gap-1.5 break-all">
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <span className="text-slate-700">{data?.email || "No email"}</span>
                 </span>
-                <PortalBadge variant={data?.status || "active"} size="sm">
-                  {data?.status || "active"}
-                </PortalBadge>
-              </div>
-
-              {isTeacher && (
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">
-                    Directory:
+                {data?.phone && (
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <span className="font-mono text-slate-700">{data.phone}</span>
                   </span>
-                  <PortalBadge
-                    variant={teacher?.isPublished ? "active" : "default"}
-                    size="sm"
-                  >
-                    {teacher?.isPublished ? "Public" : "Private"}
-                  </PortalBadge>
-                </div>
-              )}
+                )}
+                {(data?.city || data?.address?.city) && (
+                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                    <span className="text-slate-700">
+                      {data.city || data.address?.city}
+                    </span>
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
-          {/* Bottom Quick-Info Cards Strip (Subject, Experience, Qualification, Mode) - only visible if role is teacher */}
-          {isTeacher &&
-            ((teacher?.subject || data?.subject || teacher?.tutorProfile?.subject || data?.tutorProfile?.subject || data?.lead?.subject) ||
-              (teacher?.experience || data?.experience || teacher?.tutorProfile?.experience || data?.tutorProfile?.experience || data?.lead?.experience) ||
-              (teacher?.qualification || data?.qualification || teacher?.tutorProfile?.qualification || data?.tutorProfile?.qualification) ||
-              (teacher?.mode || teacher?.teachingMode || data?.mode || data?.teachingMode || teacher?.tutorProfile?.mode)) && (
-            <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-slate-100 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-              {/* Subject */}
-              <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-amber-50/70 border border-amber-200/60 min-w-0">
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-800">
-                  Subject
-                </p>
-                <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-slate-900 truncate">
-                  {teacher?.subject || data?.subject || teacher?.tutorProfile?.subject || data?.tutorProfile?.subject || data?.lead?.subject || "Not set"}
-                </p>
-              </div>
-
-              {/* Experience */}
-              <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/70 min-w-0">
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  Experience
-                </p>
-                <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-slate-800 truncate">
-                  {teacher?.experience || data?.experience || teacher?.tutorProfile?.experience || data?.tutorProfile?.experience || data?.lead?.experience || "N/A"}
-                </p>
-              </div>
-
-              {/* Qualification */}
-              <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/70 min-w-0">
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  Qualification
-                </p>
-                <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-slate-800 truncate">
-                  {teacher?.qualification || data?.qualification || teacher?.tutorProfile?.qualification || data?.tutorProfile?.qualification || data?.lead?.qualification || "N/A"}
-                </p>
-              </div>
-
-              {/* Mode */}
-              <div className="p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-50 border border-slate-200/70 min-w-0">
-                <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  Teaching Mode
-                </p>
-                <p className="mt-0.5 text-xs sm:text-sm font-extrabold text-slate-800 truncate">
-                  {teacher?.mode || teacher?.teachingMode || data?.mode || data?.teachingMode || teacher?.tutorProfile?.mode || "N/A"}
-                </p>
-              </div>
+          {isTeacher && (
+            <div className="flex shrink-0 items-center gap-2 border-t border-slate-100 pt-3 sm:border-t-0 sm:pt-0">
+              <span className="text-xs text-slate-400">Directory</span>
+              <PortalBadge
+                variant={teacher?.isPublished ? "active" : "default"}
+                size="sm"
+              >
+                {teacher?.isPublished ? "Public" : "Private"}
+              </PortalBadge>
             </div>
           )}
         </div>
-      </div>
+
+        {isTeacher && (resolvedSubject || resolvedExp || resolvedQual || resolvedMode) && (
+          <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-4 sm:grid-cols-4">
+            <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5 min-w-0">
+              <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                Subject
+              </p>
+              <p className="mt-0.5 truncate text-xs font-semibold text-slate-900">
+                {resolvedSubject || "Not set"}
+              </p>
+            </div>
+            <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5 min-w-0">
+              <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                Experience
+              </p>
+              <p className="mt-0.5 truncate text-xs font-semibold text-slate-800">
+                {resolvedExp || "N/A"}
+              </p>
+            </div>
+            <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5 min-w-0">
+              <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                Qualification
+              </p>
+              <p className="mt-0.5 truncate text-xs font-semibold text-slate-800">
+                {resolvedQual || "N/A"}
+              </p>
+            </div>
+            <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5 min-w-0">
+              <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                Mode
+              </p>
+              <p className="mt-0.5 truncate text-xs font-semibold text-slate-800">
+                {resolvedMode || "N/A"}
+              </p>
+            </div>
+          </div>
+        )}
+      </PortalCard>
 
       {/* Main Edit Form */}
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 sm:space-y-6">
-        {/* Section 1: Personal & Contact Information */}
-        <PortalCard header="Personal & Contact Information">
-          <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <PortalCard header="Personal & contact information">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <PortalInput
-              label="Full Name"
-              icon={FaUser}
+              label="Full name"
+              icon={User}
               placeholder="e.g. John Doe"
               error={errors.fullName?.message}
               {...register("fullName")}
             />
 
             <PortalInput
-              label="Email Address"
-              icon={FaEnvelope}
+              label="Email address"
+              icon={Mail}
               disabled
               helperText="Email address cannot be changed."
               error={errors.email?.message}
@@ -688,24 +673,24 @@ export default function UserDetailsPage({ id }) {
             />
 
             <PortalInput
-              label="Phone Number"
-              icon={FaPhoneAlt}
+              label="Phone number"
+              icon={Phone}
               placeholder="e.g. +91 98552 93752"
               error={errors.phone?.message}
               {...register("phone")}
             />
 
             <PortalInput
-              label="City / Location"
-              icon={FaMapMarkerAlt}
+              label="City / location"
+              icon={MapPin}
               placeholder="e.g. Chandigarh, Mohali"
               error={errors.city?.message}
               {...register("city")}
             />
 
             <PortalSelect
-              label="System Role"
-              icon={FaUserShield}
+              label="System role"
+              icon={Shield}
               disabled={true}
               error={errors.role?.message}
               {...register("role")}
@@ -716,19 +701,18 @@ export default function UserDetailsPage({ id }) {
 
             <PortalSelect
               label="Gender"
-              icon={FaVenusMars}
               error={errors.gender?.message}
               {...register("gender")}
             >
-              <option value="">Select Gender</option>
+              <option value="">Select gender</option>
               <option value="male">Male</option>
               <option value="female">Female</option>
               <option value="other">Other</option>
             </PortalSelect>
 
             <PortalInput
-              label="Date of Birth"
-              icon={FaCalendarAlt}
+              label="Date of birth"
+              icon={Calendar}
               type="date"
               error={errors.dateOfBirth?.message}
               {...register("dateOfBirth")}
@@ -736,24 +720,19 @@ export default function UserDetailsPage({ id }) {
           </div>
         </PortalCard>
 
-        {/* Section 2: Tutor Profile & Teaching Information (Become a Tutor Fields) - ONLY visible if role is teacher */}
         {isTeacher && (
           <PortalCard
-            header="Tutor Profile & Teaching Credentials"
-            className="border-yellow-200/70"
+            header="Tutor profile & teaching credentials"
+            description="Fields collected during tutor onboarding, applications, and teacher registration."
           >
-            <p className="text-xs text-slate-500 -mt-2 mb-4">
-              Fields collected during tutor onboarding, applications, and teacher registrations.
-            </p>
-
-            <div className="grid gap-4 sm:gap-5 grid-cols-1 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <PortalSelect
-                label="Primary Subject"
-                icon={FaBook}
+                label="Primary subject"
+                icon={BookOpen}
                 error={errors.subject?.message}
                 {...register("subject")}
               >
-                <option value="">Select Primary Subject</option>
+                <option value="">Select primary subject</option>
                 {tutorSubjectOptions.map((subj) => (
                   <option key={subj} value={subj}>
                     {subj}
@@ -762,12 +741,11 @@ export default function UserDetailsPage({ id }) {
               </PortalSelect>
 
               <PortalSelect
-                label="Teaching Experience"
-                icon={FaChalkboardTeacher}
+                label="Teaching experience"
                 error={errors.experience?.message}
                 {...register("experience")}
               >
-                <option value="">Select Experience Level</option>
+                <option value="">Select experience level</option>
                 {experienceOptions.map((exp) => (
                   <option key={exp} value={exp}>
                     {exp}
@@ -776,12 +754,12 @@ export default function UserDetailsPage({ id }) {
               </PortalSelect>
 
               <PortalSelect
-                label="Highest Qualification"
-                icon={FaGraduationCap}
+                label="Highest qualification"
+                icon={GraduationCap}
                 error={errors.qualification?.message}
                 {...register("qualification")}
               >
-                <option value="">Select Qualification</option>
+                <option value="">Select qualification</option>
                 {qualificationOptions.map((qual) => (
                   <option key={qual} value={qual}>
                     {qual}
@@ -790,12 +768,11 @@ export default function UserDetailsPage({ id }) {
               </PortalSelect>
 
               <PortalSelect
-                label="Target Student Level"
-                icon={FaUserGraduate}
+                label="Target student level"
                 error={errors.studentLevel?.message}
                 {...register("studentLevel")}
               >
-                <option value="">Select Student Level</option>
+                <option value="">Select student level</option>
                 {studentLevelOptions.map((lvl) => (
                   <option key={lvl} value={lvl}>
                     {lvl}
@@ -804,12 +781,12 @@ export default function UserDetailsPage({ id }) {
               </PortalSelect>
 
               <PortalSelect
-                label="Teaching Mode"
-                icon={FaLaptop}
+                label="Teaching mode"
+                icon={Laptop}
                 error={errors.mode?.message}
                 {...register("mode")}
               >
-                <option value="">Select Teaching Mode</option>
+                <option value="">Select teaching mode</option>
                 {teachingModeOptions.map((m) => (
                   <option key={m} value={m}>
                     {m}
@@ -819,7 +796,7 @@ export default function UserDetailsPage({ id }) {
 
               <div className="sm:col-span-2">
                 <PortalTextArea
-                  label="Tutor Bio / Description"
+                  label="Tutor bio / description"
                   placeholder="Brief introduction, teaching methodology, or specializations..."
                   rows={3}
                   error={errors.bio?.message}
@@ -827,18 +804,12 @@ export default function UserDetailsPage({ id }) {
                 />
               </div>
 
-              {/* Interactive Availability Days Selector */}
-              <div className="sm:col-span-2 space-y-2">
-                <div className="flex items-center gap-2">
-                  <FaCalendarAlt className="text-yellow-600 text-xs" />
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-700">
-                    Available Days (Tutor Schedule)
-                  </label>
+              <div className="space-y-2 sm:col-span-2">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                  <Calendar className="h-3.5 w-3.5 text-yellow-600" />
+                  Available days
                 </div>
-                <p className="text-xs text-slate-400">
-                  Tap days to toggle availability for student sessions.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2">
                   {tutorAvailabilityOptions.map((day) => {
                     const active = selectedAvailability.includes(day);
                     return (
@@ -846,31 +817,26 @@ export default function UserDetailsPage({ id }) {
                         key={day}
                         type="button"
                         onClick={() => toggleDay(day)}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
+                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer ${
                           active
-                            ? "bg-yellow-400 text-slate-950 border-yellow-500 shadow-xs scale-[1.02]"
-                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-yellow-50 hover:border-yellow-300"
+                            ? "border-yellow-500/50 bg-yellow-400 text-slate-950 font-semibold"
+                            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                         }`}
                       >
-                        {active ? `✓ ${day}` : day}
+                        {active && <Check className="h-3 w-3" />}
+                        {day}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Interactive Time Slots Selector */}
-              <div className="sm:col-span-2 space-y-2">
-                <div className="flex items-center gap-2">
-                  <FaClock className="text-yellow-600 text-xs" />
-                  <label className="text-xs font-semibold uppercase tracking-wider text-slate-700">
-                    Preferred Time Slots
-                  </label>
+              <div className="space-y-2 sm:col-span-2">
+                <div className="flex items-center gap-1.5 text-xs font-medium text-slate-700">
+                  <Clock className="h-3.5 w-3.5 text-yellow-600" />
+                  Preferred time slots
                 </div>
-                <p className="text-xs text-slate-400">
-                  Tap time slots to toggle preferred teaching hours.
-                </p>
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="flex flex-wrap gap-2">
                   {tutorTimeSlots.map((slot) => {
                     const active = selectedTimeSlots.includes(slot);
                     return (
@@ -878,13 +844,14 @@ export default function UserDetailsPage({ id }) {
                         key={slot}
                         type="button"
                         onClick={() => toggleSlot(slot)}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
+                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer ${
                           active
-                            ? "bg-yellow-400 text-slate-950 border-yellow-500 shadow-xs scale-[1.02]"
-                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-yellow-50 hover:border-yellow-300"
+                            ? "border-yellow-500/50 bg-yellow-400 text-slate-950 font-semibold"
+                            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                         }`}
                       >
-                        {active ? `✓ ${slot}` : slot}
+                        {active && <Check className="h-3 w-3" />}
+                        {slot}
                       </button>
                     );
                   })}
@@ -894,22 +861,20 @@ export default function UserDetailsPage({ id }) {
           </PortalCard>
         )}
 
-        {/* Form Action Controls (always visible for both student and teacher) */}
-        <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-3 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+        <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 rounded-xl border border-slate-200/80 bg-white p-4 sm:flex-row sm:items-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <PortalButton
             variant="outline"
             type="button"
-            icon={FaUndo}
+            icon={RotateCcw}
             onClick={() => reset()}
             disabled={!isDirty}
-            className="w-full sm:w-auto"
           >
-            Reset Changes
+            Reset changes
           </PortalButton>
 
           <PortalButton
             type="submit"
-            icon={FaSave}
+            icon={Save}
             isLoading={
               isSubmitting ||
               updateMutation.isPending ||
@@ -921,264 +886,221 @@ export default function UserDetailsPage({ id }) {
               updateMutation.isPending ||
               teacherUpdate.isPending
             }
-            className="w-full sm:w-auto"
           >
-            Save Profile Changes
+            Save profile changes
           </PortalButton>
         </div>
       </form>
 
-      {/* Public Directory Visibility & Website Publication (Only for Teachers) */}
+      {/* Public Website Directory (Teachers only) */}
       {isTeacher && (
         <PortalCard
           header={
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
-              <div className="space-y-1">
-                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100 text-amber-700 text-sm shrink-0">
-                    <FaGlobe />
-                  </span>
-                  <span>Public Website Directory & Visibility</span>
-                </h2>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Control whether this teacher appears in public tutor search directories, location pages, and is eligible for active matching with students.
-                </p>
-              </div>
-              <div className="self-start sm:self-auto shrink-0">
-                <PortalBadge
-                  variant={teacher?.isPublished ? "active" : "default"}
-                  size="md"
-                >
-                  {teacher?.isPublished ? "Live on Website" : "Private (Hidden)"}
-                </PortalBadge>
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <Globe className="h-4 w-4 text-yellow-600" />
+              <h2 className="text-[15px] font-semibold text-slate-900">
+                Public Website Directory
+              </h2>
             </div>
           }
+          description="Control whether this tutor appears in public listings and choose which fields are visible."
+          action={
+            <PortalBadge
+              variant={teacher?.isPublished ? "active" : "default"}
+              size="sm"
+            >
+              {teacher?.isPublished ? "Live on website" : "Private"}
+            </PortalBadge>
+          }
         >
-          <div className="space-y-4 sm:space-y-5">
-            {/* Publication Status & Main Switch */}
+          <div className="space-y-5">
+            {/* Publication Toggle Banner */}
             <div
-              className={`p-3.5 sm:p-5 rounded-2xl border transition-all ${
+              className={`rounded-xl border p-4 ${
                 teacher?.isPublished
-                  ? "bg-emerald-50/70 border-emerald-200/90 text-emerald-950"
-                  : "bg-slate-50 border-slate-200 text-slate-800"
+                  ? "border-emerald-200 bg-emerald-50/50"
+                  : "border-slate-200 bg-slate-50/70"
               }`}
             >
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5 sm:gap-4">
+              <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3 min-w-0">
                   <div
-                    className={`flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl text-lg sm:text-xl border ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${
                       teacher?.isPublished
-                        ? "bg-emerald-100 text-emerald-700 border-emerald-300"
-                        : "bg-slate-200 text-slate-600 border-slate-300"
+                        ? "border-emerald-200 bg-emerald-100/80 text-emerald-700"
+                        : "border-slate-200 bg-white text-slate-500"
                     }`}
                   >
-                    {teacher?.isPublished ? <FaGlobe /> : <FaEyeSlash />}
+                    {teacher?.isPublished ? (
+                      <Globe className="h-4 w-4" />
+                    ) : (
+                      <EyeOff className="h-4 w-4" />
+                    )}
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="font-bold text-sm sm:text-base text-slate-900 flex flex-wrap items-center gap-1.5 sm:gap-2">
-                      <span>{teacher?.isPublished ? "Tutor Profile is Published & Live" : "Tutor Profile is Private / Hidden"}</span>
-                      {teacher?.isPublished && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold border border-emerald-300">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                          LIVE
-                        </span>
-                      )}
-                    </h4>
-                    <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  <div className="min-w-0">
+                    <h4 className="text-sm font-semibold text-slate-900">
                       {teacher?.isPublished
-                        ? "This tutor profile is currently visible on the public website and searchable by prospective students."
-                        : "This tutor profile is currently hidden from public search and listings. Only admins can see this account."}
+                        ? "Published on public directory"
+                        : "Hidden from public directory"}
+                    </h4>
+                    <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+                      {teacher?.isPublished
+                        ? "Visible to prospective students browsing tutors on the website."
+                        : "Only academy administrators can view this tutor profile."}
                     </p>
                     {teacher?.publishedAt && teacher?.isPublished && (
-                      <p className="text-[11px] font-semibold text-emerald-700 mt-1.5">
-                        Published on {new Date(teacher.publishedAt).toLocaleDateString()}
+                      <p className="mt-1 text-[11px] font-medium text-emerald-700">
+                        Published {new Date(teacher.publishedAt).toLocaleDateString()}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <div className="w-full sm:w-auto shrink-0 pt-1 sm:pt-0">
+                <div className="w-full shrink-0 sm:w-auto">
                   {teacher?.isPublished ? (
                     <PortalButton
                       type="button"
-                      variant="outline"
-                      icon={FaEyeSlash}
+                      variant="dangerOutline"
+                      icon={EyeOff}
                       isLoading={unpublishTeacherMutation.isPending}
                       onClick={handleUnpublishTeacher}
-                      className="w-full sm:w-auto min-h-[44px] border-rose-200 text-rose-700 hover:bg-rose-50 hover:border-rose-300 justify-center font-bold"
+                      className="w-full sm:w-auto"
                     >
-                      Make Profile Private
+                      Make private
                     </PortalButton>
                   ) : (
                     <PortalButton
                       type="button"
                       variant="primary"
-                      icon={FaGlobe}
+                      icon={Globe}
                       isLoading={publishTeacherMutation.isPending}
                       onClick={handlePublishTeacher}
-                      className="w-full sm:w-auto min-h-[44px] justify-center font-bold shadow-sm"
+                      className="w-full sm:w-auto"
                     >
-                      Publish to Public Website
+                      Publish profile
                     </PortalButton>
                   )}
                 </div>
               </div>
             </div>
 
-            {/* Customization Form: Directory Specs & Allowed Public Field Permissions */}
-            <form onSubmit={handleSavePublicSettings} className="space-y-4 pt-2 border-t border-slate-100">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-                {/* Left Column: Headline & Rates */}
-                <div className="lg:col-span-5 space-y-3.5">
-                  <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3.5">
-                    <div className="flex items-center justify-between pb-1 border-b border-slate-200/60">
-                      <h5 className="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-2">
-                        <FaSlidersH className="text-amber-500" />
-                        <span>Public Directory Specs</span>
-                      </h5>
-                      <span className="text-[10px] font-semibold text-slate-500 bg-white px-2 py-0.5 rounded-md border border-slate-200">
-                        Discovery Card
-                      </span>
-                    </div>
+            {/* Public Specs & Field Permissions */}
+            <form
+              onSubmit={handleSavePublicSettings}
+              className="space-y-4 border-t border-slate-100 pt-4"
+            >
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                <div className="space-y-3.5 rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 lg:col-span-5">
+                  <div className="flex items-center justify-between border-b border-slate-200/70 pb-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                      <SlidersHorizontal className="h-3.5 w-3.5 text-yellow-600" />
+                      Directory specs
+                    </span>
+                    <span className="text-[11px] text-slate-400">
+                      {headline?.length || 0}/80
+                    </span>
+                  </div>
 
-                    <div>
-                      <div className="flex items-center justify-between mb-1">
-                        <label className="block text-xs font-bold text-slate-700">
-                          Public Headline / Tagline
-                        </label>
-                        <span className="text-[10px] text-slate-400">
-                          {headline?.length || 0}/80
-                        </span>
-                      </div>
-                      <PortalInput
-                        value={headline}
-                        onChange={(e) => setHeadline(e.target.value)}
-                        placeholder="e.g. Certified French Instructor | 5+ Years Experience"
-                        className="w-full text-xs sm:text-sm"
-                      />
-                      <p className="text-[10px] text-slate-400 mt-1">
-                        One-line catchy headline shown on tutor cards and search results.
-                      </p>
-                    </div>
+                  <PortalInput
+                    label="Public headline / tagline"
+                    value={headline}
+                    onChange={(e) => setHeadline(e.target.value)}
+                    placeholder="e.g. Certified French Instructor"
+                    helperText="Shown on public tutor discovery cards."
+                  />
 
-                    <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3 pt-1">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Min Hourly Rate (₹)
-                        </label>
-                        <PortalInput
-                          type="number"
-                          min="0"
-                          step="50"
-                          value={rateMin}
-                          onChange={(e) => setRateMin(Number(e.target.value))}
-                          className="w-full text-xs sm:text-sm font-semibold"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 mb-1">
-                          Max Hourly Rate (₹)
-                        </label>
-                        <PortalInput
-                          type="number"
-                          min="0"
-                          step="50"
-                          value={rateMax}
-                          onChange={(e) => setRateMax(Number(e.target.value))}
-                          className="w-full text-xs sm:text-sm font-semibold"
-                        />
-                      </div>
-                    </div>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <PortalInput
+                      label="Min rate (₹/hr)"
+                      type="number"
+                      min="0"
+                      step="50"
+                      value={rateMin}
+                      onChange={(e) => setRateMin(Number(e.target.value))}
+                    />
+                    <PortalInput
+                      label="Max rate (₹/hr)"
+                      type="number"
+                      min="0"
+                      step="50"
+                      value={rateMax}
+                      onChange={(e) => setRateMax(Number(e.target.value))}
+                    />
                   </div>
                 </div>
 
-                {/* Right Column: Allowlist Permissions */}
-                <div className="lg:col-span-7 space-y-3.5">
-                  <div className="p-3.5 sm:p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3">
-                    <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-2 pb-1 border-b border-slate-200/60">
-                      <div className="flex items-center gap-2">
-                        <FaShieldAlt className="text-amber-500 text-xs shrink-0" />
-                        <h5 className="font-bold text-xs uppercase tracking-wider text-slate-700">
-                          Allowed Public Profile Fields
-                        </h5>
-                      </div>
-                      <div className="flex items-center gap-2 self-start xs:self-auto">
-                        <span className="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
-                          {allowedFields.length} of {Object.keys(readableFieldLabels).length} permitted
-                        </span>
-                      </div>
-                    </div>
+                <div className="space-y-3 rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 lg:col-span-7">
+                  <div className="flex flex-col gap-2 border-b border-slate-200/70 pb-2 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600">
+                      <ShieldCheck className="h-3.5 w-3.5 text-yellow-600" />
+                      Allowed public fields
+                    </span>
+                    <span className="self-start rounded-full border border-slate-200 bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 sm:self-auto tabular-nums">
+                      {allowedFields.length} / {Object.keys(readableFieldLabels).length} visible
+                    </span>
+                  </div>
 
-                    {/* Quick Selection Action Bar for Mobile & Desktop */}
-                    <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <p className="text-[11px] text-slate-500 leading-tight">
-                        Only checked fields appear on public tutor cards.
-                      </p>
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        <button
-                          type="button"
-                          onClick={handleSelectAllFields}
-                          className="text-[11px] font-bold text-amber-700 hover:text-amber-800 bg-amber-100/70 hover:bg-amber-100 px-2.5 py-1 rounded-lg transition cursor-pointer"
-                        >
-                          Select All
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleClearAllFields}
-                          className="text-[11px] font-bold text-slate-600 hover:text-slate-800 bg-white hover:bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-lg transition cursor-pointer"
-                        >
-                          Clear
-                        </button>
-                      </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-[11px] text-slate-500">
+                      Only checked fields appear on public tutor cards.
+                    </p>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={handleSelectAllFields}
+                        className="rounded-md border border-yellow-200 bg-yellow-50 px-2.5 py-1 text-[11px] font-medium text-yellow-900 hover:bg-yellow-100 cursor-pointer"
+                      >
+                        Select all
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleClearAllFields}
+                        className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100 cursor-pointer"
+                      >
+                        Clear
+                      </button>
                     </div>
+                  </div>
 
-                    {/* Touch-Friendly Grid of Permission Cards (min 44px touch targets) */}
-                    <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-2 pt-1 max-h-80 overflow-y-auto pr-1 overscroll-contain custom-scrollbar">
-                      {Object.entries(readableFieldLabels).map(([fieldKey, label]) => {
-                        const isChecked = allowedFields.includes(fieldKey);
-                        return (
-                          <label
-                            key={fieldKey}
-                            className={`flex items-center gap-3 p-3 rounded-xl border text-xs cursor-pointer transition-all select-none min-h-[44px] active:scale-[0.98] ${
-                              isChecked
-                                ? "bg-amber-50/90 border-amber-300 text-amber-950 font-bold shadow-2xs"
-                                : "bg-white border-slate-200/90 text-slate-600 hover:bg-slate-50 hover:border-slate-300 font-medium"
-                            }`}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              onChange={() => toggleFieldPermission(fieldKey)}
-                              className="rounded text-amber-500 focus:ring-amber-400 h-4 w-4 cursor-pointer shrink-0 accent-amber-500"
-                            />
-                            <span className="truncate flex-1 leading-snug">{label}</span>
-                            {isChecked && (
-                              <span className="text-[10px] text-amber-600 font-bold shrink-0 hidden xs:inline">
-                                ✓
-                              </span>
-                            )}
-                          </label>
-                        );
-                      })}
-                    </div>
+                  <div className="grid max-h-80 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2">
+                    {Object.entries(readableFieldLabels).map(([fieldKey, label]) => {
+                      const isChecked = allowedFields.includes(fieldKey);
+                      return (
+                        <label
+                          key={fieldKey}
+                          className={`flex min-h-[44px] cursor-pointer select-none items-center gap-2.5 rounded-lg border px-3 py-2 text-xs transition-colors ${
+                            isChecked
+                              ? "border-yellow-300 bg-yellow-50/70 font-medium text-slate-900"
+                              : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isChecked}
+                            onChange={() => toggleFieldPermission(fieldKey)}
+                            className="h-4 w-4 shrink-0 cursor-pointer rounded accent-yellow-500"
+                          />
+                          <span className="truncate">{label}</span>
+                        </label>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
 
-              <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
-                <div className="flex items-center gap-2 text-[11px] text-slate-500 w-full sm:w-auto">
-                  <FaCheckCircle className="text-emerald-500 shrink-0" />
-                  <span>Changes sync instantly across website directory and location pages.</span>
-                </div>
+              <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center">
+                <p className="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  Changes sync across the public directory immediately.
+                </p>
                 <PortalButton
                   type="submit"
+                  icon={Save}
                   disabled={publicSettingsMutation.isPending}
                   isLoading={publicSettingsMutation.isPending}
-                  icon={FaSave}
-                  className="w-full sm:w-auto min-h-[44px] justify-center text-xs sm:text-sm font-bold shadow-sm"
+                  className="w-full sm:w-auto"
                 >
-                  Save Directory & Privacy Permissions
+                  Save directory permissions
                 </PortalButton>
               </div>
             </form>
@@ -1186,109 +1108,101 @@ export default function UserDetailsPage({ id }) {
         </PortalCard>
       )}
 
-      {/* Account Administrative Status Actions */}
-      <PortalCard header="Administrative Account Actions">
-        <p className="text-xs text-slate-500 -mt-2 mb-4">
-          Manage account approvals, restrictions, or block malicious activities.
-        </p>
-
-        <div className="flex flex-col sm:flex-row flex-wrap gap-3">
-          {isTeacher && data?.approvalStatus === "approved" && data?.status === "active" && (
-            teacher?.isPublished ? (
+      {/* Administrative Account Actions */}
+      <PortalCard
+        header="Account access actions"
+        description="Approve, reject, block, or unblock this account."
+      >
+        <div className="flex flex-col flex-wrap gap-2.5 sm:flex-row">
+          {isTeacher &&
+            data?.approvalStatus === "approved" &&
+            data?.status === "active" &&
+            (teacher?.isPublished ? (
               <PortalButton
                 variant="outline"
-                icon={FaEyeSlash}
+                icon={EyeOff}
                 isLoading={unpublishTeacherMutation.isPending}
                 onClick={handleUnpublishTeacher}
-                className="w-full sm:w-auto border-slate-300 text-slate-700 hover:bg-slate-100"
               >
-                Make Private (Unpublish)
+                Make private
               </PortalButton>
             ) : (
               <PortalButton
                 variant="primary"
-                icon={FaGlobe}
+                icon={Globe}
                 isLoading={publishTeacherMutation.isPending}
                 onClick={handlePublishTeacher}
-                className="w-full sm:w-auto"
               >
-                Publish Tutor to Website
+                Publish to website
               </PortalButton>
-            )
-          )}
+            ))}
+
           {data?.approvalStatus === "pending" && (
             <>
               <PortalButton
                 variant="primary"
-                icon={FaCheckCircle}
+                icon={CheckCircle2}
                 isLoading={approveUserMutation.isPending}
                 onClick={handleApproveUserClick}
-                className="w-full sm:w-auto"
               >
-                Approve Account
+                Approve account
               </PortalButton>
-
               <PortalButton
                 variant="danger"
-                icon={FaTimes}
+                icon={X}
                 isLoading={rejectUserMutation.isPending}
                 onClick={handleRejectUserClick}
-                className="w-full sm:w-auto"
               >
-                Reject Account
+                Reject account
               </PortalButton>
             </>
           )}
 
           {data?.approvalStatus === "approved" && data?.status === "active" && (
             <PortalButton
-              variant="danger"
-              icon={FaBan}
+              variant="dangerOutline"
+              icon={Ban}
               onClick={() => setOpen(true)}
-              className="w-full sm:w-auto"
             >
-              Block User Account
+              Block account
             </PortalButton>
           )}
 
           {data?.approvalStatus === "approved" && data?.status === "blocked" && (
             <PortalButton
               variant="primary"
-              icon={FaCheckCircle}
+              icon={CheckCircle2}
               isLoading={unblockUserMutation.isPending}
               onClick={handleUnblockUserClick}
-              className="w-full sm:w-auto"
             >
-              Unblock Account
+              Unblock account
             </PortalButton>
           )}
 
           {data?.approvalStatus === "rejected" && (
             <PortalButton
               variant="primary"
-              icon={FaCheckCircle}
+              icon={CheckCircle2}
               isLoading={approveUserMutation.isPending}
               onClick={handleApproveUserClick}
-              className="w-full sm:w-auto"
             >
-              Approve Account
+              Approve account
             </PortalButton>
           )}
         </div>
       </PortalCard>
 
-      {/* Block Reason Modal */}
       <Modal
         isOpen={open}
         onClose={() => setOpen(false)}
         title="Block User Account"
+        subtitle="Provide a reason before restricting access."
         actions={
-          <div className="flex flex-col-reverse sm:flex-row justify-end gap-2.5 pt-4 w-full sm:w-auto">
+          <div className="flex w-full flex-col-reverse justify-end gap-2 sm:w-auto sm:flex-row">
             <PortalButton
               variant="outline"
               size="sm"
               onClick={() => setOpen(false)}
-              className="w-full sm:w-auto"
             >
               Cancel
             </PortalButton>
@@ -1297,22 +1211,18 @@ export default function UserDetailsPage({ id }) {
               size="sm"
               isLoading={blockUserMutation.isPending}
               onClick={handleBlockUserClick}
-              className="w-full sm:w-auto"
             >
-              Confirm Block
+              Confirm block
             </PortalButton>
           </div>
         }
       >
-        <p className="mb-3 text-sm text-slate-600">
-          Please provide a reason for blocking this user account.
-        </p>
-        <textarea
+        <PortalTextArea
+          label="Reason for blocking"
           rows={4}
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          placeholder="Reason for blocking..."
-          className="w-full rounded-2xl border border-slate-200 p-3 text-sm outline-none focus:border-red-500 focus:ring-2 focus:ring-rose-100 transition-all"
+          placeholder="Explain why this account is being blocked..."
         />
       </Modal>
     </div>
@@ -1339,9 +1249,6 @@ function getDirtyValues(dirtyFields, allValues) {
       .filter(
         (key) => dirtyFields[key] !== undefined && dirtyFields[key] !== false
       )
-      .map((key) => [
-        key,
-        getDirtyValues(dirtyFields[key], allValues[key]),
-      ])
+      .map((key) => [key, getDirtyValues(dirtyFields[key], allValues[key])])
   );
 }

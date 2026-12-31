@@ -3,10 +3,11 @@
 import { use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FaArrowLeft, FaUserTie } from "react-icons/fa";
+import { ArrowLeft, UserCheck } from "lucide-react";
 import { useAdminTutorApplicationById } from "@/Hooks/useAdminTutorApplications";
 import TutorApplicationDetailView from "../components/TutorApplicationDetailView";
 import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
+import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
 
 export default function TutorApplicationDetailPage({ params }) {
   const router = useRouter();
@@ -17,37 +18,29 @@ export default function TutorApplicationDetailPage({ params }) {
     useAdminTutorApplicationById(applicationId);
 
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Top Breadcrumb & Navigation */}
-      <div className="flex items-center justify-between gap-4">
+    <div className="space-y-5 max-w-6xl mx-auto">
+      <div className="flex items-center justify-between gap-3">
         <Link
           href="/admin-panel/tutor-applications"
-          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 px-3.5 py-2 rounded-xl bg-white border border-slate-200/80 shadow-2xs transition"
+          className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900"
         >
-          <FaArrowLeft className="text-xs" /> Back to Tutor Applications
+          <ArrowLeft className="h-3.5 w-3.5" />
+          <span>Back to applications</span>
         </Link>
       </div>
 
       {isLoading ? (
         <PortalSkeleton type="profile" />
       ) : !application ? (
-        <div className="text-center py-16 rounded-2xl bg-white border border-slate-200 space-y-3">
-          <div className="flex h-14 w-14 mx-auto items-center justify-center rounded-2xl bg-amber-100 text-amber-800 text-xl font-bold">
-            <FaUserTie />
-          </div>
-          <h2 className="text-lg font-bold text-slate-800">Application Not Found</h2>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            The requested tutor application does not exist or has been removed.
-          </p>
-          <Link
-            href="/admin-panel/tutor-applications"
-            className="inline-block px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs"
-          >
-            Return to Applications List
-          </Link>
-        </div>
+        <PortalEmptyState
+          icon={UserCheck}
+          title="Application not found"
+          description="The requested tutor application does not exist or has been removed."
+          actionText="Return to applications"
+          onAction={() => router.push("/admin-panel/tutor-applications")}
+        />
       ) : (
-        <div className="rounded-2xl sm:rounded-3xl border border-slate-200/80 bg-white p-4 sm:p-7 shadow-xs">
+        <div className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <TutorApplicationDetailView
             application={application}
             onApplicationUpdated={() => refetch()}

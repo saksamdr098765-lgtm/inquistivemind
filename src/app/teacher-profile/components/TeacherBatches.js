@@ -1,14 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { FaUsers, FaCalendarAlt, FaClock, FaChalkboardTeacher, FaVideo, FaBookOpen } from "react-icons/fa";
+import { Layers, Users, Video } from "lucide-react";
 
 import { useTeacherBatches } from "@/Hooks/useTeacherBatches";
-import { formatISTDateTime } from "@/Utils/formatDate";
-import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
 import BatchesSkeleton from "@/app/Skeletons/BatchSkeleton";
 
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalStatCard from "@/app/Components/portal-ui/PortalStatCard";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
@@ -20,116 +19,130 @@ export default function TeacherBatches() {
 
   if (isLoading) return <BatchesSkeleton />;
 
-  const activeCount = (batches || []).filter((b) => b.status === "active").length;
-  const totalStudents = (batches || []).reduce((acc, b) => acc + (b.students?.length || 0), 0);
+  const safeBatches = batches || [];
+  const activeCount = safeBatches.filter((b) => b.status === "active").length;
+  const totalStudents = safeBatches.reduce(
+    (acc, b) => acc + (b.students?.length || 0),
+    0
+  );
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      {/* Hero Header Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Teacher Portal
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Assigned Batches
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            View assigned classrooms, meeting platforms, student rosters, and schedules.
-          </p>
-        </div>
+    <div className="space-y-5">
+      <PortalPageHeader
+        title="My Batches"
+        description="View your assigned classrooms, timetables, meeting platforms, and enrolled student counts."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/teacher-profile/dashboard" },
+          { label: "My Batches" },
+        ]}
+      />
 
-        <div className="relative grid grid-cols-2 gap-2.5 sm:gap-3 w-full sm:w-auto">
-          <div className="rounded-xl sm:rounded-2xl border border-white/30 bg-white/15 p-2.5 sm:p-3.5 backdrop-blur-md text-center min-w-[100px]">
-            <p className="text-[10px] uppercase font-bold text-amber-100">Batches</p>
-            <p className="mt-0.5 text-base sm:text-xl font-extrabold text-white">
-              {batches?.length || 0}
-            </p>
-          </div>
-          <div className="rounded-xl sm:rounded-2xl border border-white/30 bg-white/15 p-2.5 sm:p-3.5 backdrop-blur-md text-center min-w-[100px]">
-            <p className="text-[10px] uppercase font-bold text-amber-100">Students</p>
-            <p className="mt-0.5 text-base sm:text-xl font-extrabold text-white">
-              {totalStudents}
-            </p>
-          </div>
-        </div>
-      </motion.div>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <PortalStatCard
+          title="Assigned batches"
+          value={safeBatches.length}
+          icon={<Layers className="h-4 w-4" />}
+          colorScheme="yellow"
+        />
+        <PortalStatCard
+          title="Active batches"
+          value={activeCount}
+          icon={<Video className="h-4 w-4" />}
+          colorScheme="emerald"
+        />
+        <PortalStatCard
+          title="Total students"
+          value={totalStudents}
+          icon={<Users className="h-4 w-4" />}
+          colorScheme="blue"
+        />
+      </div>
 
-      {/* Main Batches List */}
-      {!batches || batches.length === 0 ? (
-        <PortalCard padding="p-8">
+      {safeBatches.length === 0 ? (
+        <PortalCard>
           <PortalEmptyState
-            title="No Assigned Batches Yet"
-            description="You currently have no batches assigned by the administration. As soon as you are assigned to a class, it will appear here."
-            icon={FaUsers}
+            icon={Layers}
+            title="No assigned batches yet"
+            description="When an academy administrator assigns you to a batch, it will appear here."
           />
         </PortalCard>
       ) : (
-        <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {batches.map((batch) => (
-            <motion.div
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {safeBatches.map((batch) => (
+            <div
               key={batch._id}
-              whileHover={{ y: -4 }}
-              transition={{ duration: 0.2 }}
-              className="rounded-2xl sm:rounded-[28px] border border-slate-200/90 bg-white p-5 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
+              className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-all hover:border-slate-300"
             >
               <div>
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
-                    {batch.name}
-                  </h3>
-                  <PortalBadge variant={batch.status === "active" ? "active" : "upcoming"}>
-                    {batch.status || "Upcoming"}
-                  </PortalBadge>
-                </div>
-                <p className="text-xs text-slate-500 font-medium mt-1">
-                  {batch.course?.title || "Language Course"}
-                </p>
-
-                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="rounded-xl bg-yellow-50/70 p-2.5 border border-yellow-200/60">
-                    <span className="text-[10px] uppercase font-bold text-yellow-800">Enrolled</span>
-                    <p className="font-extrabold text-slate-900 mt-0.5">
-                      {batch.students?.length || 0} Students
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-[15px] font-semibold text-slate-900">
+                      {batch.name}
+                    </h3>
+                    <p className="mt-0.5 truncate text-xs text-slate-500">
+                      {batch.course?.title || "Language course"}
                     </p>
                   </div>
-                  <div className="rounded-xl bg-slate-50 p-2.5 border border-slate-200/70">
-                    <span className="text-[10px] uppercase font-semibold text-slate-500">Platform</span>
-                    <p className="font-bold text-slate-800 mt-0.5 capitalize">
+                  <PortalBadge
+                    variant={batch.status === "active" ? "active" : batch.status || "upcoming"}
+                    size="sm"
+                  >
+                    {batch.status || "upcoming"}
+                  </PortalBadge>
+                </div>
+
+                <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
+                  <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5">
+                    <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                      Students
+                    </span>
+                    <p className="mt-0.5 font-semibold tabular-nums text-slate-900">
+                      {batch.students?.length || 0}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-slate-200/70 bg-slate-50/70 p-2.5">
+                    <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                      Platform
+                    </span>
+                    <p className="mt-0.5 font-semibold capitalize text-slate-800">
                       {batch.meetingPlatform || "Zoom"}
                     </p>
                   </div>
                 </div>
 
-                {batch.schedule && (batch.schedule.days?.length > 0 || batch.schedule.startTime) && (
-                  <div className="mt-3 p-2.5 rounded-xl bg-slate-50/80 border border-slate-100 text-xs">
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">Timetable</span>
-                    <p className="text-slate-700 font-medium mt-0.5">
-                      {batch.schedule.days?.length > 0 ? batch.schedule.days.join(", ") : "Weekly"}
-                      {batch.schedule.startTime && ` • ${batch.schedule.startTime}`}
-                      {batch.schedule.endTime && ` - ${batch.schedule.endTime}`}
-                    </p>
-                  </div>
-                )}
+                {batch.schedule &&
+                  (batch.schedule.days?.length > 0 ||
+                    batch.schedule.startTime) && (
+                    <div className="mt-3 rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-xs">
+                      <span className="block text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                        Schedule
+                      </span>
+                      <p className="mt-0.5 font-medium text-slate-700">
+                        {batch.schedule.days?.length > 0
+                          ? batch.schedule.days.join(", ")
+                          : "Weekly"}
+                        {batch.schedule.startTime &&
+                          ` • ${batch.schedule.startTime}`}
+                        {batch.schedule.endTime && ` – ${batch.schedule.endTime}`}
+                      </p>
+                    </div>
+                  )}
               </div>
 
-              <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div className="mt-4 border-t border-slate-100 pt-3.5">
                 <PortalButton
-                  variant="secondary"
+                  variant="primary"
                   size="sm"
-                  icon={FaVideo}
-                  onClick={() => router.push(`/teacher-profile/classes?batchId=${batch._id}`)}
-                  className="w-full justify-center"
+                  icon={Video}
+                  onClick={() =>
+                    router.push(`/teacher-profile/classes?batchId=${batch._id}`)
+                  }
+                  className="w-full"
                 >
-                  Live Classes
+                  Open live classes
                 </PortalButton>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       )}

@@ -1,26 +1,17 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import Link from "next/link";
 import {
-  FaHandshake,
-  FaSearch,
-  FaCheckCircle,
-  FaStar,
-  FaClock,
-  FaMapMarkerAlt,
-  FaGraduationCap,
-  FaUserGraduate,
-  FaTimes,
-  FaExchangeAlt,
-  FaArrowLeft,
-  FaSpinner,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaExternalLinkAlt,
-} from "react-icons/fa";
-import { toast } from "sonner";
+  Mail,
+  Phone,
+  MapPin,
+  CheckCircle2,
+  ArrowLeft,
+  Loader2,
+  ArrowLeftRight,
+  Eye,
+} from "lucide-react";
 import { useAdminStudentRequirements } from "@/Hooks/useAdminStudentRequirements";
 import { useAdminMatchingCandidates } from "@/Hooks/useAdminMatching";
 import {
@@ -29,21 +20,25 @@ import {
   useAdminUpdateMatchStatusMutation,
 } from "@/app/mutations/AdminMutations";
 
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
-import PortalButton from "@/app/Components/portal-ui/PortalButton";
 import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
+import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
+import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 
 function MatchingContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const queryReqId = searchParams.get("reqId") || "";
 
-  const [selectedReqId, setSelectedReqId] = useState(queryReqId);
-  const [pendingCandidateAction, setPendingCandidateAction] = useState({ id: null, type: null });
+  const [manualReqId, setManualReqId] = useState("");
+  const [pendingCandidateAction, setPendingCandidateAction] = useState({
+    id: null,
+    type: null,
+  });
 
-  // Requirements list to populate selector
-  const { data: reqData, isLoading: reqLoading, isFetching: reqFetching } = useAdminStudentRequirements(
+  const { data: reqData, isLoading: reqLoading } = useAdminStudentRequirements(
     1,
     "",
     "",
@@ -52,24 +47,18 @@ function MatchingContent() {
   );
 
   const requirements = reqData?.requirements || [];
+  const selectedReqId = queryReqId || manualReqId || requirements[0]?._id || "";
 
-  // Sync state if query param changes
-  useEffect(() => {
-    if (queryReqId && queryReqId !== selectedReqId) {
-      setSelectedReqId(queryReqId);
-    } else if (!selectedReqId && requirements.length > 0) {
-      setSelectedReqId(requirements[0]._id);
-    }
-  }, [queryReqId, requirements, selectedReqId]);
-
-  // Load candidates for selected requirement
-  const { data: matchData, isLoading: matchLoading, isFetching: matchFetching, refetch } =
-    useAdminMatchingCandidates(selectedReqId);
+  const {
+    data: matchData,
+    isLoading: matchLoading,
+    isFetching: matchFetching,
+    refetch,
+  } = useAdminMatchingCandidates(selectedReqId);
 
   const requirement = matchData?.requirement;
   const candidates = matchData?.candidates || [];
 
-  // Match action mutations
   const shortlistMutation = useAdminShortlistCandidateMutation(() => refetch());
   const recommendMutation = useAdminRecommendCandidateMutation(() => refetch());
   const updateMatchMutation = useAdminUpdateMatchStatusMutation(() => refetch());
@@ -112,210 +101,160 @@ function MatchingContent() {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 border border-amber-200 text-lg">
-              <FaHandshake />
-            </span>
-            Tutor–Student Matching Console
-          </h1>
-          <p className="text-sm font-medium text-slate-500 mt-1">
-            Deterministic, explainable candidate scoring based on subject, mode, availability, and level.
-          </p>
-        </div>
+    <div className="space-y-5">
+      <PortalPageHeader
+        title="Tutor Matching"
+        description="Compare approved tutors against student requirements by subject, teaching mode, level, and schedule."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Tutor Matching" },
+        ]}
+        actions={
+          <button
+            type="button"
+            onClick={() => router.push("/admin-panel/student-requirements")}
+            className="inline-flex h-[38px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 cursor-pointer"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            All requirements
+          </button>
+        }
+      />
 
-        {/* Requirement Selector */}
-        <div className="w-full sm:w-84">
-          <label className="block text-xs font-bold text-slate-700 mb-1">
-            Active Student Requirement
-          </label>
+      {/* Requirement selector */}
+      <PortalCard padding="p-4">
+        <div className="max-w-lg">
           <PortalSelect
+            label="Active student requirement"
             value={selectedReqId}
             isLoading={reqLoading || matchFetching}
             onChange={(e) => {
-              setSelectedReqId(e.target.value);
+              setManualReqId(e.target.value);
               router.push(`/admin-panel/matching?reqId=${e.target.value}`);
             }}
           >
-            {requirements.map((r) => (
-              <option key={r._id} value={r._id}>
-                {r.referenceCode} — {r.name} ({r.subject})
-              </option>
-            ))}
+            {requirements.length === 0 ? (
+              <option value="">No student requirements available</option>
+            ) : (
+              requirements.map((r) => (
+                <option key={r._id} value={r._id}>
+                  {r.referenceCode} — {r.name} ({r.subject})
+                </option>
+              ))
+            )}
           </PortalSelect>
         </div>
-      </div>
+      </PortalCard>
 
-      {/* Top indeterminate refetch indicator */}
       {matchFetching && !matchLoading && (
-        <div className="h-1 w-full bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 animate-pulse rounded-full" />
+        <div className="h-0.5 w-full overflow-hidden rounded-full bg-yellow-100">
+          <div className="h-full w-1/3 animate-pulse bg-yellow-500" />
+        </div>
       )}
 
-      {/* ⭐ PROMINENTLY HIGHLIGHTED STUDENT USER CARD */}
+      {/* Selected Student Summary */}
       {matchLoading && !requirement ? (
-        <div className="animate-pulse p-5 sm:p-6 rounded-3xl bg-amber-50/70 border-2 border-amber-200/80 shadow-xs">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex items-start gap-4 flex-1 min-w-0">
-              <div className="h-16 w-16 rounded-2xl bg-amber-200/80 shrink-0" />
-              <div className="space-y-2 flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <div className="h-6 w-24 rounded-lg bg-amber-200/70" />
-                  <div className="h-6 w-36 rounded-lg bg-amber-200/50" />
-                </div>
-                <div className="h-4 w-48 rounded bg-amber-200/40" />
-                <div className="flex gap-2 pt-1 flex-wrap">
-                  <div className="h-6 w-20 rounded-md bg-white/80" />
-                  <div className="h-6 w-20 rounded-md bg-white/80" />
-                  <div className="h-6 w-24 rounded-md bg-white/80" />
-                </div>
-              </div>
-            </div>
-            <div className="h-10 w-32 rounded-xl bg-amber-200/60 shrink-0" />
-          </div>
-        </div>
+        <PortalSkeleton type="card" />
       ) : requirement ? (
-        <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-amber-100/90 via-amber-50 to-yellow-100/60 border-2 border-amber-400 shadow-md">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="flex items-start gap-4 min-w-0 flex-1">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-slate-950 font-black text-2xl shadow-sm border border-amber-300">
+        <div className="rounded-xl border border-yellow-200/90 bg-yellow-50/40 p-4 sm:p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 flex-1 items-start gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-yellow-300 bg-yellow-400 text-base font-semibold text-slate-950">
                 {requirement.name?.charAt(0)?.toUpperCase() || "S"}
               </div>
 
-              <div className="space-y-1.5 min-w-0 flex-1">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <span className="font-mono text-xs font-black px-2.5 py-0.5 rounded-lg bg-amber-200/90 text-amber-950 border border-amber-300 shrink-0">
+              <div className="min-w-0 flex-1 space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-md border border-yellow-300/80 bg-white px-2 py-0.5 font-mono text-[11px] font-semibold text-yellow-900">
                     {requirement.referenceCode}
                   </span>
-                  <h3 className="text-xl font-black text-slate-900 truncate" title={requirement.name}>
+                  <h2 className="truncate text-base font-semibold text-slate-900">
                     {requirement.name}
-                  </h3>
-                  <PortalBadge variant={requirement.status}>{requirement.status}</PortalBadge>
+                  </h2>
+                  <PortalBadge variant={requirement.status} size="sm">
+                    {requirement.status}
+                  </PortalBadge>
                 </div>
 
-                <div className="flex items-center gap-3 text-xs text-slate-700 flex-wrap">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
                   {requirement.email && (
                     <a
                       href={`mailto:${requirement.email}`}
-                      className="flex items-center gap-1 font-bold text-slate-800 hover:text-amber-700 truncate max-w-[220px]"
-                      title={requirement.email}
+                      className="inline-flex min-w-0 items-center gap-1.5 font-medium text-slate-700 hover:text-yellow-700"
                     >
-                      <FaEnvelope className="text-amber-700 text-xs shrink-0" />
-                      <span className="truncate">{requirement.email}</span>
+                      <Mail className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span className="truncate max-w-[220px]">{requirement.email}</span>
                     </a>
                   )}
                   {requirement.phone && (
                     <a
                       href={`tel:${requirement.phone}`}
-                      className="flex items-center gap-1 font-bold text-slate-800 hover:text-amber-700 whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-yellow-700 whitespace-nowrap"
                     >
-                      <FaPhoneAlt className="text-amber-700 text-xs shrink-0" />
+                      <Phone className="h-3.5 w-3.5 shrink-0 text-slate-400" />
                       <span>{requirement.phone}</span>
                     </a>
                   )}
                   {requirement.city && (
-                    <span className="flex items-center gap-1 font-semibold text-slate-600 whitespace-nowrap">
-                      <FaMapMarkerAlt className="text-amber-700 text-xs shrink-0" />
-                      <span>{requirement.city}</span>
+                    <span className="inline-flex items-center gap-1 text-slate-500 whitespace-nowrap">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      {requirement.city}
                     </span>
                   )}
                 </div>
 
-                {/* Requirement criteria specs */}
-                <div className="flex items-center gap-2 flex-wrap pt-1 text-xs text-slate-700">
-                  <span className="px-2 py-0.5 rounded-md bg-white border border-amber-200 font-bold text-amber-900">
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-xs">
+                  <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-medium text-slate-800">
                     Subject: {requirement.subject}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white border border-amber-200 font-semibold text-slate-700">
+                  <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
                     Mode: {requirement.mode || "Online"}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white border border-amber-200 font-semibold text-slate-700">
+                  <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
                     Level: {requirement.level || "Any"}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white border border-amber-200 font-semibold text-slate-700">
+                  <span className="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-slate-600">
                     Days: {requirement.availability?.join(", ") || "Flexible"}
                   </span>
                 </div>
               </div>
             </div>
-
-            <div className="flex items-center gap-2 lg:shrink-0">
-              <button
-                type="button"
-                onClick={() => router.push("/admin-panel/student-requirements")}
-                className="text-xs font-bold text-slate-700 hover:text-slate-900 flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 transition shadow-2xs cursor-pointer whitespace-nowrap"
-              >
-                <FaArrowLeft className="text-xs" /> All Requirements
-              </button>
-            </div>
           </div>
         </div>
       ) : null}
 
-      {/* Candidates List */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 text-xs font-bold">
-              <FaStar />
-            </span>
-            Eligible Tutor Candidates ({candidates.length})
-          </h2>
-          <span className="text-xs text-slate-400">
-            Ranked deterministically by compatibility score
-          </span>
-        </div>
-
+      {/* Candidates */}
+      <PortalCard
+        header={`Eligible tutor candidates (${candidates.length})`}
+        description="Ranked deterministically by compatibility score."
+        noPadding
+      >
         {matchLoading ? (
-          <div className="space-y-3.5">
+          <div className="divide-y divide-slate-100">
             {[1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="animate-pulse p-5 sm:p-6 rounded-3xl border-2 border-slate-200/90 bg-white space-y-4 shadow-xs"
-              >
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                  <div className="flex items-start gap-4 flex-1 min-w-0">
-                    <div className="h-14 w-14 rounded-2xl bg-amber-100/80 shrink-0" />
-                    <div className="space-y-2 flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <div className="h-5 w-40 rounded-lg bg-slate-200" />
-                        <div className="h-5 w-20 rounded-full bg-slate-100" />
-                      </div>
-                      <div className="h-4 w-64 rounded bg-slate-100" />
-                      <div className="flex gap-1.5 pt-1">
-                        <div className="h-6 w-28 rounded-lg bg-slate-100" />
-                        <div className="h-6 w-32 rounded-lg bg-slate-100" />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-4 lg:border-l lg:border-slate-100 lg:pl-6 shrink-0">
-                    <div className="h-10 w-16 rounded-xl bg-slate-100" />
-                    <div className="flex gap-2">
-                      <div className="h-9 w-24 rounded-xl bg-slate-100" />
-                      <div className="h-9 w-28 rounded-xl bg-amber-200/80" />
-                    </div>
+              <div key={i} className="animate-pulse p-4 sm:p-5">
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 shrink-0 rounded-full bg-slate-100" />
+                  <div className="flex-1 space-y-1.5">
+                    <div className="h-4 w-40 rounded bg-slate-200/80" />
+                    <div className="h-3 w-64 max-w-full rounded bg-slate-100" />
                   </div>
                 </div>
               </div>
             ))}
           </div>
         ) : candidates.length === 0 ? (
-          <PortalCard className="text-center py-12">
-            <div className="flex h-16 w-16 mx-auto items-center justify-center rounded-full bg-slate-100 text-slate-400 text-2xl mb-3">
-              <FaExchangeAlt />
-            </div>
-            <h3 className="text-base font-bold text-slate-800">
-              No Eligible Tutors Found
-            </h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto mt-1">
-              No approved, active tutors currently match the required subject ({requirement?.subject})
-              or schedule. Review pending applications or adjust requirement criteria.
-            </p>
-          </PortalCard>
+          <PortalEmptyState
+            icon={ArrowLeftRight}
+            title="No eligible tutors found"
+            description={
+              requirement?.subject
+                ? `No approved tutors currently match "${requirement.subject}" or the requested schedule.`
+                : "Select a student requirement above to evaluate tutor matches."
+            }
+          />
         ) : (
-          <div className="grid grid-cols-1 gap-4">
+          <div className="divide-y divide-slate-100">
             {candidates.map((cand) => {
               const score = cand.score;
               const isMatch = cand.existingMatch;
@@ -324,140 +263,145 @@ function MatchingContent() {
               return (
                 <div
                   key={cand.teacherId}
-                  className={`p-5 rounded-3xl border-2 transition-all ${
-                    score >= 80
-                      ? "bg-gradient-to-r from-emerald-50/40 via-white to-emerald-50/20 border-emerald-300 shadow-xs hover:border-emerald-400"
-                      : score >= 60
-                      ? "bg-white border-amber-300 hover:border-amber-400 shadow-2xs"
-                      : "bg-white border-slate-200 hover:border-slate-300"
-                  }`}
+                  className="p-4 sm:p-5 transition-colors hover:bg-slate-50/60"
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    {/* Tutor Info */}
-                    <div className="flex items-start gap-4">
-                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-amber-900 font-extrabold text-lg border border-amber-300 shadow-2xs">
+                  <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-yellow-200 bg-yellow-50 text-sm font-semibold text-yellow-900">
                         {cand.fullName?.charAt(0)?.toUpperCase() || "T"}
                       </div>
 
-                      <div className="space-y-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h4 className="font-extrabold text-slate-900 text-base">
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h4 className="truncate text-sm font-semibold text-slate-900">
                             {cand.fullName}
                           </h4>
                           {cand.isPublished && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                              Published Profile
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
+                              <Eye className="h-3 w-3" />
+                              Published
                             </span>
                           )}
-                          <PortalBadge variant={matchStatus}>{matchStatus}</PortalBadge>
+                          {matchStatus && (
+                            <PortalBadge variant={matchStatus} size="sm">
+                              {matchStatus}
+                            </PortalBadge>
+                          )}
                         </div>
 
-                        <p className="text-xs text-slate-600">
-                          <strong>Subject:</strong> {cand.subject} •{" "}
-                          <strong>Experience:</strong> {cand.experience || "N/A"} •{" "}
-                          <strong>Mode:</strong> {cand.mode || "Online"}
+                        <p className="text-xs text-slate-500">
+                          {cand.subject} • {cand.experience || "Not specified"} •{" "}
+                          {cand.mode || "Online"}
                           {cand.city ? ` • ${cand.city}` : ""}
                         </p>
 
-                        {/* Explainable match reason tags */}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {cand.reasons.map((reason, idx) => (
-                            <span
-                              key={idx}
-                              className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-white text-slate-800 border border-slate-200 shadow-2xs"
-                            >
-                              <FaCheckCircle className="text-emerald-500 text-[10px]" />
-                              {reason}
-                            </span>
-                          ))}
-                        </div>
+                        {cand.reasons?.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {cand.reasons.map((reason, idx) => (
+                              <span
+                                key={idx}
+                                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-600"
+                              >
+                                <CheckCircle2 className="h-3 w-3 shrink-0 text-emerald-600" />
+                                <span>{reason}</span>
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
-                    {/* Score & Actions */}
-                    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 lg:border-l lg:border-slate-100 lg:pl-6 shrink-0">
-                      {/* Score Badge */}
-                      <div className="text-center sm:text-right">
-                        <div
-                          className={`text-2xl font-black ${
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:border-l lg:border-slate-100 lg:pl-5 shrink-0">
+                      <div className="flex items-baseline gap-2 sm:flex-col sm:items-end sm:gap-0">
+                        <span
+                          className={`text-xl font-semibold tabular-nums leading-none ${
                             score >= 80
-                              ? "text-emerald-600"
+                              ? "text-emerald-700"
                               : score >= 60
-                              ? "text-amber-600"
+                              ? "text-yellow-700"
                               : "text-slate-600"
                           }`}
                         >
                           {score}%
-                        </div>
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                        </span>
+                        <span className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
                           Compatibility
                         </span>
                       </div>
 
-                      {/* Action buttons */}
-                      <div className="flex flex-wrap sm:flex-col gap-2 w-full sm:w-auto">
-                        <div className="flex gap-2">
+                      <div className="flex flex-col gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <button
                             type="button"
                             disabled={
-                              shortlistMutation.isPending || matchStatus === "shortlisted"
+                              shortlistMutation.isPending ||
+                              matchStatus === "shortlisted"
                             }
                             onClick={() => handleShortlist(cand)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs ${
+                            className={`inline-flex h-9 sm:h-8 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
                               matchStatus === "shortlisted"
-                                ? "bg-indigo-100 text-indigo-700 border border-indigo-200 cursor-default"
-                                : "bg-indigo-50 text-indigo-700 border border-indigo-300 hover:bg-indigo-100 cursor-pointer"
+                                ? "border-sky-200 bg-sky-50 text-sky-700 cursor-default"
+                                : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50 cursor-pointer"
                             }`}
                           >
                             {shortlistMutation.isPending &&
                             pendingCandidateAction.id === cand.teacherId &&
                             pendingCandidateAction.type === "shortlist" ? (
                               <>
-                                <FaSpinner className="animate-spin text-xs" />
-                                <span>Shortlisting...</span>
+                                <Loader2 className="h-3 w-3 animate-spin" />
+                                Saving...
                               </>
                             ) : (
-                              <span>Shortlist</span>
+                              <span>
+                                {matchStatus === "shortlisted"
+                                  ? "Shortlisted"
+                                  : "Shortlist"}
+                              </span>
                             )}
                           </button>
 
                           <button
                             type="button"
                             disabled={
-                              recommendMutation.isPending || matchStatus === "recommended"
+                              recommendMutation.isPending ||
+                              matchStatus === "recommended"
                             }
                             onClick={() => handleRecommend(cand)}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 shadow-2xs ${
+                            className={`inline-flex h-9 sm:h-8 items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors whitespace-nowrap ${
                               matchStatus === "recommended"
-                                ? "bg-amber-400 text-slate-950 border border-amber-400 cursor-default"
-                                : "bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-500 hover:to-yellow-500 text-slate-950 cursor-pointer"
+                                ? "border-yellow-400 bg-yellow-100 text-yellow-900 cursor-default"
+                                : "border-yellow-500/40 bg-yellow-400 text-slate-950 hover:bg-yellow-300 cursor-pointer"
                             }`}
                           >
                             {recommendMutation.isPending &&
                             pendingCandidateAction.id === cand.teacherId &&
                             pendingCandidateAction.type === "recommend" ? (
                               <>
-                                <FaSpinner className="animate-spin text-xs" />
-                                <span>Recommending...</span>
+                                <Loader2 className="h-3 w-3 animate-spin" />
+                                Saving...
                               </>
                             ) : (
-                              <span>Recommend</span>
+                              <span>
+                                {matchStatus === "recommended"
+                                  ? "Recommended"
+                                  : "Recommend"}
+                              </span>
                             )}
                           </button>
                         </div>
 
-                        {/* Status update if matched */}
                         {isMatch && (
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-[10px] font-bold text-slate-400">
-                              Outcome:
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-medium text-slate-400">
+                              Outcome
                             </span>
                             <select
+                              aria-label={`Outcome for ${cand.fullName}`}
                               value={matchStatus}
                               onChange={(e) =>
                                 handleUpdateStatus(isMatch._id, e.target.value)
                               }
-                              className="text-xs p-1 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold focus:outline-amber-500"
+                              className="h-8 flex-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-medium text-slate-700 focus:border-yellow-500 focus:outline-none focus:ring-2 focus:ring-yellow-400/30"
                             >
                               <option value="shortlisted">Shortlisted</option>
                               <option value="recommended">Recommended</option>
@@ -475,7 +419,7 @@ function MatchingContent() {
             })}
           </div>
         )}
-      </div>
+      </PortalCard>
     </div>
   );
 }
@@ -484,8 +428,9 @@ export default function MatchingPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-12 text-center text-slate-500 font-semibold">
-          Loading matching console...
+        <div className="space-y-4">
+          <PortalSkeleton type="card" />
+          <PortalSkeleton type="table" />
         </div>
       }
     >

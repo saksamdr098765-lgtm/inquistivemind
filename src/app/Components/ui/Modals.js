@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaTimes } from "react-icons/fa";
+import { X } from "lucide-react";
 
 export default function Modal({
   isOpen,
@@ -27,92 +27,88 @@ export default function Modal({
   useEffect(() => {
     if (!isOpen) return;
 
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") onClose?.();
     };
 
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, onClose]);
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-[999] flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-[999] flex items-end sm:items-center justify-center p-0 sm:p-5"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
         >
-          {/* Backdrop */}
-          <motion.div
+          <div
             onClick={closeOnOverlay ? onClose : undefined}
-            className="absolute inset-0 bg-slate-950/55 backdrop-blur-md"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            className="absolute inset-0 bg-slate-950/45 backdrop-blur-[2px]"
           />
 
-          {/* Modal */}
           <motion.div
-            initial={{
-              opacity: 0,
-              scale: 0.94,
-              y: 30,
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              y: 0,
-            }}
-            exit={{
-              opacity: 0,
-              scale: 0.97,
-              y: 15,
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 320,
-              damping: 28,
-            }}
-            className={`relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_rgba(0,0,0,0.18)] ${sizes[size]}`}
+            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: "easeOut" }}
+            className={`relative z-10 flex max-h-[92vh] sm:max-h-[90vh] w-full flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-slate-200 bg-white shadow-2xl ${
+              sizes[size] || sizes.md
+            }`}
           >
-            {/* Header */}
-            <div className="flex items-start justify-between border-b border-slate-200/70 bg-slate-50/70 px-5 sm:px-7 py-4 sm:py-5 backdrop-blur">
-              <div>
-                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-                  {title}
-                </h2>
+            {(title || subtitle) && (
+              <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200/80 bg-white px-4 py-3.5 sm:px-6 sm:py-4">
+                <div className="min-w-0">
+                  {title && (
+                    <h2 className="truncate text-base sm:text-lg font-semibold tracking-tight text-slate-900">
+                      {title}
+                    </h2>
+                  )}
+                  {subtitle && (
+                    <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>
+                  )}
+                </div>
 
-                {subtitle && (
-                  <p className="mt-0.5 sm:mt-1 text-xs sm:text-sm text-slate-500">
-                    {subtitle}
-                  </p>
-                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close modal"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
+            )}
 
+            {!title && !subtitle && (
               <button
+                type="button"
                 onClick={onClose}
-                className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl text-slate-500 transition-all duration-200 hover:bg-slate-200 hover:text-slate-900 cursor-pointer"
+                aria-label="Close modal"
+                className="absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-lg bg-white/90 text-slate-500 border border-slate-200 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer"
               >
-                <FaTimes className="text-sm" />
+                <X className="h-4 w-4" />
               </button>
-            </div>
+            )}
 
-            {/* Body - Single Clean Scrollbar */}
-            <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-7 py-5 sm:py-6">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-4 sm:px-6 sm:py-5 custom-scrollbar">
               {children}
             </div>
 
-            {/* Footer */}
             {actions && (
-              <div className="flex flex-col-reverse gap-3 border-t border-slate-200 bg-slate-50 px-5 sm:px-7 py-4 sm:py-5 sm:flex-row sm:justify-end">
+              <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200/80 bg-slate-50/70 px-4 py-3 sm:flex-row sm:justify-end sm:px-6 sm:py-3.5">
                 {actions}
               </div>
             )}

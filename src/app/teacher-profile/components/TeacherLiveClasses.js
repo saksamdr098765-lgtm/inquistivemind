@@ -2,27 +2,22 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  FaVideo,
-  FaCalendarAlt,
-  FaClock,
-  FaPlus,
-  FaExternalLinkAlt,
-  FaFilter,
-  FaUsers,
-  FaTimes,
-  FaSave,
-} from "react-icons/fa";
+  Video,
+  Calendar,
+  Plus,
+  ExternalLink,
+  Save,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { useTeacherClasses } from "@/Hooks/useTeacherClasses";
 import { useTeacherBatches } from "@/Hooks/useTeacherBatches";
 import { useTeacherCreateClassLinkMutation } from "@/app/mutations/teacherMutations";
 import { formatISTDateTime } from "@/Utils/formatDate";
-import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
-import Loading from "@/app/Components/ui/Loading";
+import Modal from "@/app/Components/ui/Modals";
 
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
@@ -30,6 +25,7 @@ import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
 import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
 import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
+import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 
 export default function TeacherLiveClasses() {
   const searchParams = useSearchParams();
@@ -41,7 +37,6 @@ export default function TeacherLiveClasses() {
   const { data: classes, isLoading: classesLoading } = useTeacherClasses();
   const { data: batches, isLoading: batchesLoading } = useTeacherBatches();
 
-  // Form state for scheduling a new class
   const [form, setForm] = useState({
     batchId: "",
     title: "",
@@ -65,13 +60,34 @@ export default function TeacherLiveClasses() {
     });
   });
 
-  if (classesLoading || batchesLoading) return <Loading />;
+  if (classesLoading || batchesLoading) {
+    return (
+      <div className="space-y-4">
+        <PortalSkeleton type="card" />
+        <PortalSkeleton type="card" />
+      </div>
+    );
+  }
 
-  const filteredClasses = (classes || []).filter((cls) => {
+  const safeBatches = batches || [];
+  const safeClasses = classes || [];
+
+  const filteredClasses = safeClasses.filter((cls) => {
     if (selectedBatch === "all") return true;
     const bId = cls.batch?._id || cls.batch;
     return bId?.toString() === selectedBatch;
   });
+
+  const handleOpenSchedule = () => {
+    setForm((prev) => ({
+      ...prev,
+      batchId:
+        selectedBatch !== "all"
+          ? selectedBatch
+          : safeBatches[0]?._id || "",
+    }));
+    setScheduleModalOpen(true);
+  };
 
   const handleScheduleSubmit = async (e) => {
     e.preventDefault();
@@ -106,270 +122,257 @@ export default function TeacherLiveClasses() {
   };
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      {/* Hero Header Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Teacher Portal
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Live Classes Timetable
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Host live online sessions, manage class links, and view your upcoming teaching schedule.
-          </p>
-        </div>
-
-        <div className="relative flex gap-2.5 w-full sm:w-auto">
-          {batches && batches.length > 0 && (
+    <div className="space-y-5">
+      <PortalPageHeader
+        title="Live Classes"
+        description="Launch upcoming online sessions and schedule new class links for your assigned batches."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/teacher-profile/dashboard" },
+          { label: "Live Classes" },
+        ]}
+        actions={
+          safeBatches.length > 0 ? (
             <PortalButton
-              variant="secondary"
-              size="md"
-              icon={FaPlus}
-              onClick={() => {
-                setForm((prev) => ({
-                  ...prev,
-                  batchId: selectedBatch !== "all" ? selectedBatch : batches[0]?._id || "",
-                }));
-                setScheduleModalOpen(true);
-              }}
-              className="w-full sm:w-auto"
+              variant="primary"
+              size="sm"
+              icon={Plus}
+              onClick={handleOpenSchedule}
             >
-              Schedule Class
+              Schedule class
             </PortalButton>
-          )}
-        </div>
-      </motion.div>
+          ) : null
+        }
+      />
 
-      {/* Filter Toolbar */}
-      {batches && batches.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs">
-          <div className="flex items-center gap-2">
-            <FaFilter className="text-yellow-600 text-sm" />
-            <span className="text-xs font-bold text-slate-700">Filter by Batch:</span>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
+      {safeBatches.length > 0 && (
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <button
+            type="button"
+            onClick={() => setSelectedBatch("all")}
+            className={`shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              selectedBatch === "all"
+                ? "border-yellow-500/50 bg-yellow-400 font-semibold text-slate-950"
+                : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+            }`}
+          >
+            All batches ({safeClasses.length})
+          </button>
+          {safeBatches.map((b) => (
             <button
-              onClick={() => setSelectedBatch("all")}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                selectedBatch === "all"
-                  ? "bg-yellow-500 text-slate-950 shadow-xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              key={b._id}
+              type="button"
+              onClick={() => setSelectedBatch(b._id)}
+              className={`shrink-0 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                selectedBatch === b._id
+                  ? "border-yellow-500/50 bg-yellow-400 font-semibold text-slate-950"
+                  : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
               }`}
             >
-              All Batches ({classes?.length || 0})
+              {b.name}
             </button>
-            {batches.map((b) => (
-              <button
-                key={b._id}
-                onClick={() => setSelectedBatch(b._id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                  selectedBatch === b._id
-                    ? "bg-yellow-500 text-slate-950 shadow-xs"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                }`}
-              >
-                {b.name}
-              </button>
-            ))}
-          </div>
+          ))}
         </div>
       )}
 
-      {/* Live Classes List */}
-      {!filteredClasses || filteredClasses.length === 0 ? (
-        <PortalCard padding="p-8">
+      {filteredClasses.length === 0 ? (
+        <PortalCard>
           <PortalEmptyState
-            title="No Scheduled Classes Found"
+            icon={Video}
+            title="No scheduled classes"
             description={
-              batches && batches.length > 0
-                ? "No live classes have been scheduled for this batch yet. Click 'Schedule Class' above to create your first session link."
-                : "You must be assigned to an active batch before you can schedule or view live classes."
+              safeBatches.length > 0
+                ? "Schedule a new class link for this batch to get started."
+                : "You need an assigned batch before scheduling live classes."
             }
-            icon={FaVideo}
+            action={
+              safeBatches.length > 0 ? (
+                <PortalButton size="sm" icon={Plus} onClick={handleOpenSchedule}>
+                  Schedule class
+                </PortalButton>
+              ) : null
+            }
           />
         </PortalCard>
       ) : (
-        <div className="space-y-3.5">
+        <div className="space-y-3">
           {filteredClasses.map((cls) => (
-            <motion.div
+            <div
               key={cls._id}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="rounded-2xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-xs hover:border-yellow-300 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+              className="flex flex-col gap-4 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:flex-row md:items-center md:justify-between"
             >
-              <div className="flex items-start gap-3.5">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-yellow-100 text-yellow-800 font-bold border border-yellow-200">
-                  <FaVideo className="text-lg" />
+              <div className="flex min-w-0 items-start gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-700">
+                  <Video className="h-4 w-4" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-extrabold text-slate-900">{cls.title}</h3>
+                    <h3 className="break-words text-sm sm:text-[15px] font-semibold text-slate-900">
+                      {cls.title}
+                    </h3>
                     {cls.classNumber && (
-                      <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-600">
-                        Class #{cls.classNumber}
+                      <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                        #{cls.classNumber}
                       </span>
                     )}
-                    <PortalBadge variant={cls.status === "live" ? "active" : "upcoming"}>
-                      {cls.status || "Scheduled"}
+                    <PortalBadge
+                      variant={
+                        cls.status === "live"
+                          ? "active"
+                          : cls.status || "upcoming"
+                      }
+                      size="sm"
+                    >
+                      {cls.status || "scheduled"}
                     </PortalBadge>
                   </div>
 
-                  <p className="text-xs text-slate-500 font-medium mt-1">
-                    Batch: <span className="font-bold text-slate-800">{cls.batch?.name || "Assigned Batch"}</span>
-                    {" • "}
-                    <span className="capitalize">Platform: {cls.platform || cls.batch?.meetingPlatform || "Zoom"}</span>
+                  <p className="text-xs text-slate-500">
+                    <span className="font-medium text-slate-700">
+                      {cls.batch?.name || "Assigned batch"}
+                    </span>{" "}
+                    •{" "}
+                    <span className="capitalize">
+                      {cls.platform || cls.batch?.meetingPlatform || "Zoom"}
+                    </span>
                   </p>
 
-                  <div className="flex items-center gap-2 text-xs text-slate-500 mt-2 font-medium">
-                    <FaCalendarAlt className="text-yellow-600" />
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <Calendar className="h-3.5 w-3.5 shrink-0 text-yellow-600" />
                     <span>{formatISTDateTime(cls.meetingDate)}</span>
                     {cls.durationMinutes && (
-                      <span className="text-slate-400">({cls.durationMinutes} mins)</span>
+                      <span className="text-slate-400">
+                        ({cls.durationMinutes} min)
+                      </span>
                     )}
                   </div>
 
                   {cls.description && (
-                    <p className="text-xs text-slate-600 mt-2 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                    <p className="mt-1.5 rounded-lg border border-slate-100 bg-slate-50/70 p-2.5 text-xs text-slate-600">
                       {cls.description}
                     </p>
                   )}
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
+              <div className="shrink-0 border-t border-slate-100 pt-3 md:border-t-0 md:pt-0">
                 <a
                   href={cls.meetingLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-yellow-500 hover:bg-yellow-600 active:scale-95 text-slate-950 font-bold text-xs px-4 py-2.5 shadow-xs transition-all w-full md:w-auto"
+                  className="inline-flex h-10 md:h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-4 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300 md:w-auto"
                 >
-                  Launch Class <FaExternalLinkAlt className="text-[10px]" />
+                  Launch class
+                  <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       )}
 
-      {/* Schedule Class Modal */}
-      <AnimatePresence>
-        {scheduleModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="relative w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl border border-slate-200"
-            >
-              <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-100 text-yellow-800">
-                    <FaVideo className="text-base" />
-                  </div>
-                  <div>
-                    <h3 className="font-extrabold text-slate-900 text-base">Schedule New Live Class</h3>
-                    <p className="text-xs text-slate-500">Provide session meeting details for your batch</p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => setScheduleModalOpen(false)}
-                  className="h-8 w-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all"
-                >
-                  <FaTimes />
-                </button>
-              </div>
+      <Modal
+        isOpen={scheduleModalOpen}
+        onClose={() => setScheduleModalOpen(false)}
+        title="Schedule Live Class"
+        subtitle="Create a new meeting link for one of your assigned batches."
+      >
+        <form onSubmit={handleScheduleSubmit} className="space-y-4">
+          <PortalSelect
+            label="Batch"
+            value={form.batchId}
+            onChange={(e) => setForm({ ...form, batchId: e.target.value })}
+            required
+          >
+            <option value="">Choose a batch</option>
+            {safeBatches.map((b) => (
+              <option key={b._id} value={b._id}>
+                {b.name} ({b.course?.title || "Course"})
+              </option>
+            ))}
+          </PortalSelect>
 
-              <form onSubmit={handleScheduleSubmit} className="mt-4 space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Select Batch</label>
-                  <select
-                    value={form.batchId}
-                    onChange={(e) => setForm({ ...form, batchId: e.target.value })}
-                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-800 focus:border-yellow-500 focus:outline-hidden"
-                    required
-                  >
-                    <option value="">-- Choose Batch --</option>
-                    {(batches || []).map((b) => (
-                      <option key={b._id} value={b._id}>
-                        {b.name} ({b.course?.title || "Course"})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+          <PortalInput
+            label="Session title"
+            placeholder="e.g. French Grammar: Conjugation"
+            value={form.title}
+            onChange={(e) => setForm({ ...form, title: e.target.value })}
+            required
+          />
 
-                <PortalInput
-                  label="Session Title"
-                  placeholder="e.g. French Grammar: Conjugation & Pronunciation"
-                  value={form.title}
-                  onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  required
-                />
+          <PortalInput
+            label="Meeting link"
+            placeholder="https://zoom.us/j/... or https://meet.google.com/..."
+            value={form.meetingLink}
+            onChange={(e) => setForm({ ...form, meetingLink: e.target.value })}
+            required
+          />
 
-                <PortalInput
-                  label="Meeting Link (Zoom / Google Meet)"
-                  placeholder="https://zoom.us/j/... or https://meet.google.com/..."
-                  value={form.meetingLink}
-                  onChange={(e) => setForm({ ...form, meetingLink: e.target.value })}
-                  required
-                />
-
-                <div className="grid grid-cols-2 gap-3">
-                  <PortalInput
-                    label="Date & Time (IST)"
-                    type="datetime-local"
-                    value={form.meetingDate}
-                    onChange={(e) => setForm({ ...form, meetingDate: e.target.value })}
-                    required
-                  />
-                  <PortalInput
-                    label="Duration (Minutes)"
-                    type="number"
-                    min="15"
-                    max="240"
-                    value={form.durationMinutes}
-                    onChange={(e) => setForm({ ...form, durationMinutes: e.target.value })}
-                  />
-                </div>
-
-                <PortalTextArea
-                  label="Session Description / Objectives (Optional)"
-                  placeholder="Topics covered, prerequisite notes, or homework check..."
-                  rows={2}
-                  value={form.description}
-                  onChange={(e) => setForm({ ...form, description: e.target.value })}
-                />
-
-                <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => setScheduleModalOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all"
-                  >
-                    Cancel
-                  </button>
-                  <PortalButton
-                    type="submit"
-                    variant="primary"
-                    size="sm"
-                    icon={FaSave}
-                    disabled={createClassMutation.isPending}
-                  >
-                    {createClassMutation.isPending ? "Scheduling..." : "Create Live Class"}
-                  </PortalButton>
-                </div>
-              </form>
-            </motion.div>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <PortalInput
+              label="Date & time (IST)"
+              type="datetime-local"
+              value={form.meetingDate}
+              onChange={(e) =>
+                setForm({ ...form, meetingDate: e.target.value })
+              }
+              required
+            />
+            <PortalInput
+              label="Duration (minutes)"
+              type="number"
+              min="15"
+              max="240"
+              value={form.durationMinutes}
+              onChange={(e) =>
+                setForm({ ...form, durationMinutes: e.target.value })
+              }
+            />
           </div>
-        )}
-      </AnimatePresence>
+
+          <PortalSelect
+            label="Platform"
+            value={form.platform}
+            onChange={(e) => setForm({ ...form, platform: e.target.value })}
+            options={[
+              { label: "Zoom", value: "zoom" },
+              { label: "Google Meet", value: "google-meet" },
+              { label: "Microsoft Teams", value: "teams" },
+              { label: "Custom", value: "custom" },
+            ]}
+          />
+
+          <PortalTextArea
+            label="Session notes (optional)"
+            placeholder="Topics covered, prep materials, or homework..."
+            rows={2}
+            value={form.description}
+            onChange={(e) => setForm({ ...form, description: e.target.value })}
+          />
+
+          <div className="flex flex-col-reverse items-stretch justify-end gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center">
+            <PortalButton
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setScheduleModalOpen(false)}
+            >
+              Cancel
+            </PortalButton>
+            <PortalButton
+              type="submit"
+              variant="primary"
+              size="sm"
+              icon={Save}
+              isLoading={createClassMutation.isPending}
+              disabled={createClassMutation.isPending}
+            >
+              {createClassMutation.isPending
+                ? "Scheduling..."
+                : "Create live class"}
+            </PortalButton>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

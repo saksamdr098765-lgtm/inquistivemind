@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { FaSave, FaUndo } from "react-icons/fa";
+import { Save, RotateCcw } from "lucide-react";
 
 import { profileSchema } from "@/schemas/profileSchema";
 import ProfileSidebar from "./profile/ProfileSidebar";
@@ -17,6 +16,8 @@ import EmergencySection from "./profile/EmergencySection";
 import { useProfileUpdateMutation } from "@/app/mutations/studentMutation";
 import { useProfileImageMutation } from "@/app/mutations/userMutation";
 import ProfileSkeleton from "@/app/Skeletons/ProfileSkeleton";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
 
 export default function Profile({ user, profile }) {
@@ -60,42 +61,44 @@ export default function Profile({ user, profile }) {
     },
   });
 
-  const { mutate: uploadImage, isPending: isUploading } = useProfileImageMutation();
+  const { mutate: uploadImage, isPending: isUploading } =
+    useProfileImageMutation();
+
+  const buildValues = (u, p) => ({
+    fullName: u.fullName || "",
+    email: u.email || "",
+    phone: u.phone || "",
+    profileImage: u.profileImage || "",
+    dateOfBirth: p.dateOfBirth
+      ? new Date(p.dateOfBirth).toISOString().split("T")[0]
+      : "",
+    gender: p.gender || "",
+    languageLevel: p.languageLevel || "Beginner",
+    address: {
+      street: p.address?.street || "",
+      city: p.address?.city || "",
+      state: p.address?.state || "",
+      country: p.address?.country || "",
+      postalCode: p.address?.postalCode || "",
+    },
+    guardian: {
+      fatherName: p.guardian?.fatherName || "",
+      motherName: p.guardian?.motherName || "",
+      guardianName: p.guardian?.guardianName || "",
+      relationship: p.guardian?.relationship || "",
+      phone: p.guardian?.phone || "",
+      email: p.guardian?.email || "",
+    },
+    emergencyContact: {
+      name: p.emergencyContact?.name || "",
+      phone: p.emergencyContact?.phone || "",
+      relation: p.emergencyContact?.relation || "",
+    },
+  });
 
   useEffect(() => {
     if (!user || !profile) return;
-
-    reset({
-      fullName: user.fullName || "",
-      email: user.email || "",
-      phone: user.phone || "",
-      profileImage: user.profileImage || "",
-      dateOfBirth: profile.dateOfBirth
-        ? new Date(profile.dateOfBirth).toISOString().split("T")[0]
-        : "",
-      gender: profile.gender || "",
-      languageLevel: profile.languageLevel || "Beginner",
-      address: {
-        street: profile.address?.street || "",
-        city: profile.address?.city || "",
-        state: profile.address?.state || "",
-        country: profile.address?.country || "",
-        postalCode: profile.address?.postalCode || "",
-      },
-      guardian: {
-        fatherName: profile.guardian?.fatherName || "",
-        motherName: profile.guardian?.motherName || "",
-        guardianName: profile.guardian?.guardianName || "",
-        relationship: profile.guardian?.relationship || "",
-        phone: profile.guardian?.phone || "",
-        email: profile.guardian?.email || "",
-      },
-      emergencyContact: {
-        name: profile.emergencyContact?.name || "",
-        phone: profile.emergencyContact?.phone || "",
-        relation: profile.emergencyContact?.relation || "",
-      },
-    });
+    reset(buildValues(user, profile));
   }, [user, profile, reset]);
 
   const onSubmit = async (data) => {
@@ -109,92 +112,43 @@ export default function Profile({ user, profile }) {
 
   const handleCancel = () => {
     if (!user || !profile) return;
-    reset({
-      fullName: user.fullName || "",
-      email: user.email || "",
-      phone: user.phone || "",
-      profileImage: user.profileImage || "",
-      dateOfBirth: profile.dateOfBirth
-        ? new Date(profile.dateOfBirth).toISOString().split("T")[0]
-        : "",
-      gender: profile.gender || "",
-      languageLevel: profile.languageLevel || "Beginner",
-      address: {
-        street: profile.address?.street || "",
-        city: profile.address?.city || "",
-        state: profile.address?.state || "",
-        country: profile.address?.country || "",
-        postalCode: profile.address?.postalCode || "",
-      },
-      guardian: {
-        fatherName: profile.guardian?.fatherName || "",
-        motherName: profile.guardian?.motherName || "",
-        guardianName: profile.guardian?.guardianName || "",
-        relationship: profile.guardian?.relationship || "",
-        phone: profile.guardian?.phone || "",
-        email: profile.guardian?.email || "",
-      },
-      emergencyContact: {
-        name: profile.emergencyContact?.name || "",
-        phone: profile.emergencyContact?.phone || "",
-        relation: profile.emergencyContact?.relation || "",
-      },
-    });
+    reset(buildValues(user, profile));
   };
 
   const handleImageUpload = (file, done) => {
     uploadImage(file, {
-      onSuccess: () => {
-        done();
-      },
+      onSuccess: () => done(),
     });
   };
 
   if (!user || !profile) return <ProfileSkeleton />;
 
   return (
-    <div className="space-y-4 sm:space-y-6">
-      {/* Hero Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-
-        <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-              Student Dashboard
-            </span>
-            <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-              My Profile & Information
-            </h1>
-            <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-              Manage personal details, address, guardian contact info, and emergency references.
-            </p>
+    <div className="mx-auto max-w-6xl space-y-5 pb-10">
+      <PortalPageHeader
+        title="My Profile"
+        description="Manage your personal information, address, guardian details, and emergency contact."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/student-profile/dashboard" },
+          { label: "My Profile" },
+        ]}
+        meta={
+          <div className="flex items-center gap-1.5">
+            <PortalBadge variant={user?.status || "active"} size="sm">
+              {user?.status || "active"}
+            </PortalBadge>
+            <PortalBadge variant="yellow" size="sm">
+              {profile?.languageLevel || "Beginner"}
+            </PortalBadge>
           </div>
+        }
+      />
 
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full sm:w-auto">
-            <div className="rounded-xl sm:rounded-2xl border border-white/30 bg-white/15 p-2.5 sm:p-3.5 backdrop-blur-md text-center text-white">
-              <p className="text-[10px] uppercase font-bold text-orange-100">Status</p>
-              <p className="mt-0.5 text-xs sm:text-base font-extrabold text-white">Active</p>
-            </div>
-            <div className="rounded-xl sm:rounded-2xl border border-white/30 bg-white/15 p-2.5 sm:p-3.5 backdrop-blur-md text-center text-white">
-              <p className="text-[10px] uppercase font-bold text-orange-100">Level</p>
-              <p className="mt-0.5 text-xs sm:text-base font-extrabold text-white">{profile?.languageLevel || "Beginner"}</p>
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Main Grid Content */}
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="grid gap-4 sm:gap-6 lg:grid-cols-[300px_minmax(0,1fr)]"
+        className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]"
       >
-        {/* Sidebar */}
-        <div className="lg:sticky lg:top-24 lg:self-start">
+        <div className="lg:sticky lg:top-20 lg:self-start">
           <ProfileSidebar
             user={user}
             profile={profile}
@@ -203,8 +157,7 @@ export default function Profile({ user, profile }) {
           />
         </div>
 
-        {/* Form Sections */}
-        <div className="space-y-4 sm:space-y-6">
+        <div className="min-w-0 space-y-5">
           <PersonalInformation register={register} errors={errors} />
           <AddressSection register={register} errors={errors} />
           <GuardianSection register={register} errors={errors} />
@@ -216,27 +169,24 @@ export default function Profile({ user, profile }) {
             handleCancel={handleCancel}
           />
 
-          {/* Action Bar */}
-          <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 sm:gap-3 pt-2 sm:pt-4">
+          <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 rounded-xl border border-slate-200/80 bg-white p-4 sm:flex-row sm:items-center shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             <PortalButton
               variant="outline"
-              icon={FaUndo}
+              icon={RotateCcw}
               type="button"
               onClick={handleCancel}
-              disabled={isSubmitting}
-              className="w-full sm:w-auto"
+              disabled={isSubmitting || !isDirty}
             >
-              Reset Changes
+              Reset changes
             </PortalButton>
 
             <PortalButton
               type="submit"
-              icon={FaSave}
-              isLoading={isSubmitting}
-              disabled={isSubmitting}
-              className="w-full sm:w-auto"
+              icon={Save}
+              isLoading={isSubmitting || profileUpdateMutation.isPending}
+              disabled={isSubmitting || profileUpdateMutation.isPending}
             >
-              Save All Profile Details
+              Save profile changes
             </PortalButton>
           </div>
         </div>

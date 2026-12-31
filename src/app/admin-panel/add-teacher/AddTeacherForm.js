@@ -3,22 +3,21 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  FaArrowLeft,
-  FaSave,
-  FaChalkboardTeacher,
-  FaUser,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaGraduationCap,
-  FaBook,
-  FaCalendarAlt,
-  FaClock,
-  FaMapMarkerAlt,
-  FaDollarSign,
-  FaCheck,
-} from "react-icons/fa";
+  ArrowLeft,
+  Save,
+  User,
+  Mail,
+  Phone,
+  GraduationCap,
+  BookOpen,
+  MapPin,
+  IndianRupee,
+  Check,
+  UserCheck,
+} from "lucide-react";
 import { toast } from "sonner";
 
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
 import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
@@ -200,87 +199,83 @@ export default function AddTeacherForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 max-w-7xl mx-auto pb-12">
-      {/* Top Hero Banner */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
+    <form
+      onSubmit={handleSubmit}
+      className="mx-auto max-w-5xl space-y-5 pb-10"
+    >
+      <PortalPageHeader
+        title="Add New Teacher"
+        description="Register, configure teaching credentials, and onboard an educator into the academy."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Users & Students", href: "/admin-panel/student" },
+          { label: "Add Teacher" },
+        ]}
+        actions={
+          <PortalButton
+            type="button"
+            variant="outline"
+            size="sm"
+            icon={ArrowLeft}
+            onClick={() => router.push("/admin-panel/student")}
+          >
+            Back to users
+          </PortalButton>
+        }
+      />
 
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Faculty Recruitment
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Add New Teacher Profile
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Register, configure teaching credentials, and immediately onboard an educator into the academy.
-          </p>
-        </div>
-
-        <PortalButton
-          type="button"
-          variant="secondary"
-          size="sm"
-          icon={FaArrowLeft}
-          onClick={() => router.push("/admin-panel/student")}
-          className="w-full sm:w-auto"
-        >
-          Back to Users & Students
-        </PortalButton>
-      </div>
-
-      {/* Teacher Profile Callout */}
-      <PortalCard header="Teacher Account Setup">
-        <div className="flex flex-col items-center gap-6 sm:flex-row">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-amber-50 text-4xl text-amber-700 border border-amber-200 shadow-xs">
-            <FaChalkboardTeacher />
+      <PortalCard padding="p-4">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-700">
+            <UserCheck className="h-5 w-5" />
           </div>
           <div>
-            <h4 className="font-bold text-slate-800 text-base">Direct Teacher Registration</h4>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl leading-relaxed">
-              Adding a teacher here creates their system account with verified status, configures their instructor profile, and emails them their login credentials automatically.
+            <p className="text-sm font-semibold text-slate-900">
+              Direct teacher onboarding
+            </p>
+            <p className="text-xs text-slate-500">
+              Creates a verified instructor account and emails their login credentials automatically.
             </p>
           </div>
         </div>
       </PortalCard>
 
-      {/* Personal & Account Details */}
-      <PortalCard header="Personal & Account Information">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <PortalCard header="Personal & account information">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <PortalInput
-            label="First Name"
+            label="First name"
             name="firstName"
             value={form.firstName}
             onChange={handleChange}
             placeholder="e.g. Ramesh"
-            icon={FaUser}
+            icon={User}
             required
           />
           <PortalInput
-            label="Last Name"
+            label="Last name"
             name="lastName"
             value={form.lastName}
             onChange={handleChange}
             placeholder="e.g. Verma"
-            icon={FaUser}
+            icon={User}
           />
           <PortalInput
-            label="Email Address"
+            label="Email address"
             type="email"
             name="email"
             value={form.email}
             onChange={handleChange}
             placeholder="teacher@example.com"
-            icon={FaEnvelope}
+            icon={Mail}
             required
           />
           <PortalInput
-            label="Phone Number"
+            label="Phone number"
             name="phone"
             value={form.phone}
             onChange={handleChange}
             placeholder="+91 98552 93752"
-            icon={FaPhoneAlt}
+            icon={Phone}
           />
           <PortalSelect
             label="Gender"
@@ -288,35 +283,34 @@ export default function AddTeacherForm() {
             value={form.gender}
             onChange={handleChange}
           >
-            <option value="">Select Gender</option>
+            <option value="">Select gender</option>
             <option value="Male">Male</option>
             <option value="Female">Female</option>
             <option value="Other">Other</option>
           </PortalSelect>
           <PortalInput
-            label="Default Password (Optional)"
+            label="Default password (optional)"
             name="password"
             type="password"
             value={form.password}
             onChange={handleChange}
             placeholder="Auto-generated if left empty"
-            helperText="Leave empty to auto-generate a secure password (e.g. Teacher@4821)"
+            helperText="Leave blank to auto-generate a secure password."
           />
         </div>
       </PortalCard>
 
-      {/* Professional & Academic Information */}
-      <PortalCard header="Teaching & Professional Qualifications">
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <PortalCard header="Teaching & professional qualifications">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-2">
             <PortalSelect
-              label="Primary Teaching Subject"
+              label="Primary subject"
               name="subject"
               value={form.subject}
               onChange={handleChange}
-              icon={FaBook}
+              icon={BookOpen}
             >
-              <option value="">Select Subject</option>
+              <option value="">Select subject</option>
               {tutorSubjectOptions.map((subj) => (
                 <option key={subj} value={subj}>
                   {subj}
@@ -336,7 +330,7 @@ export default function AddTeacherForm() {
           </div>
 
           <PortalSelect
-            label="Teaching Mode"
+            label="Teaching mode"
             name="mode"
             value={form.mode}
             onChange={handleChange}
@@ -349,12 +343,12 @@ export default function AddTeacherForm() {
           </PortalSelect>
 
           <PortalSelect
-            label="Teaching Experience"
+            label="Teaching experience"
             name="experience"
             value={form.experience}
             onChange={handleChange}
           >
-            <option value="">Select Experience</option>
+            <option value="">Select experience</option>
             {experienceOptions.map((exp) => (
               <option key={exp} value={exp}>
                 {exp}
@@ -363,13 +357,13 @@ export default function AddTeacherForm() {
           </PortalSelect>
 
           <PortalSelect
-            label="Highest Qualification"
+            label="Highest qualification"
             name="qualification"
             value={form.qualification}
             onChange={handleChange}
-            icon={FaGraduationCap}
+            icon={GraduationCap}
           >
-            <option value="">Select Qualification</option>
+            <option value="">Select qualification</option>
             {qualificationOptions.map((q) => (
               <option key={q} value={q}>
                 {q}
@@ -378,12 +372,12 @@ export default function AddTeacherForm() {
           </PortalSelect>
 
           <PortalSelect
-            label="Target Student Level"
+            label="Target student level"
             name="studentLevel"
             value={form.studentLevel}
             onChange={handleChange}
           >
-            <option value="">Select Target Level</option>
+            <option value="">Select target level</option>
             {studentLevelOptions.map((lvl) => (
               <option key={lvl} value={lvl}>
                 {lvl}
@@ -392,33 +386,32 @@ export default function AddTeacherForm() {
           </PortalSelect>
 
           <PortalInput
-            label="City / Location"
+            label="City / location"
             name="city"
             value={form.city}
             onChange={handleChange}
-            placeholder="e.g. New Delhi"
-            icon={FaMapMarkerAlt}
+            placeholder="e.g. Chandigarh"
+            icon={MapPin}
           />
 
           <PortalInput
-            label="Hourly Rate (Optional)"
+            label="Hourly rate (optional)"
             name="hourlyRate"
             value={form.hourlyRate}
             onChange={handleChange}
-            placeholder="e.g. ₹500/hr"
-            icon={FaDollarSign}
+            placeholder="e.g. 500"
+            icon={IndianRupee}
           />
         </div>
       </PortalCard>
 
-      {/* Availability & Time Slots */}
-      <PortalCard header="Availability & Preferred Schedule">
-        <div className="space-y-6">
+      <PortalCard header="Availability & preferred schedule">
+        <div className="space-y-5">
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-2.5">
-              Available Days of Week
-            </label>
-            <div className="flex flex-wrap gap-2 sm:gap-2.5">
+            <p className="mb-2 text-xs font-medium text-slate-700">
+              Available days
+            </p>
+            <div className="flex flex-wrap gap-2">
               {tutorAvailabilityOptions.map((day) => {
                 const selected = form.availability.includes(day);
                 return (
@@ -426,13 +419,13 @@ export default function AddTeacherForm() {
                     key={day}
                     type="button"
                     onClick={() => toggleAvailability(day)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer ${
                       selected
-                        ? "bg-amber-500 text-white border-amber-500 shadow-xs"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-300 hover:bg-amber-50/50"
+                        ? "border-yellow-500/50 bg-yellow-400 text-slate-950 font-semibold"
+                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                     }`}
                   >
-                    {selected && <FaCheck className="text-[10px]" />}
+                    {selected && <Check className="h-3 w-3" />}
                     {day}
                   </button>
                 );
@@ -441,10 +434,10 @@ export default function AddTeacherForm() {
           </div>
 
           <div>
-            <label className="text-xs font-bold uppercase tracking-wider text-slate-600 block mb-2.5">
-              Preferred Time Slots
-            </label>
-            <div className="flex flex-wrap gap-2 sm:gap-2.5">
+            <p className="mb-2 text-xs font-medium text-slate-700">
+              Preferred time slots
+            </p>
+            <div className="flex flex-wrap gap-2">
               {tutorTimeSlots.map((slot) => {
                 const selected = form.timeSlot.includes(slot);
                 return (
@@ -452,13 +445,13 @@ export default function AddTeacherForm() {
                     key={slot}
                     type="button"
                     onClick={() => toggleTimeSlot(slot)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                    className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer ${
                       selected
-                        ? "bg-amber-500 text-white border-amber-500 shadow-xs"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:border-amber-300 hover:bg-amber-50/50"
+                        ? "border-yellow-500/50 bg-yellow-400 text-slate-950 font-semibold"
+                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                     }`}
                   >
-                    {selected && <FaCheck className="text-[10px]" />}
+                    {selected && <Check className="h-3 w-3" />}
                     {slot}
                   </button>
                 );
@@ -468,35 +461,34 @@ export default function AddTeacherForm() {
         </div>
       </PortalCard>
 
-      {/* Professional Bio */}
-      <PortalCard header="Professional Summary / Bio">
+      <PortalCard header="Professional summary / bio">
         <PortalTextArea
           name="bio"
           value={form.bio}
           onChange={handleChange}
           rows={4}
-          placeholder="Enter a brief background, achievements, teaching methodology, or intro for the teacher..."
-          helperText="This bio will be visible to students and parents when browsing instructors or reviewing matching results."
+          placeholder="Brief background, achievements, teaching methodology, or intro for the teacher..."
+          helperText="Displayed to students and parents when browsing instructors or reviewing matches."
         />
       </PortalCard>
 
-      {/* Form Submission Controls */}
-      <div className="flex flex-col sm:flex-row items-center justify-end gap-3 sm:gap-4 pt-2">
+      <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 sm:flex-row sm:items-center">
         <PortalButton
           type="button"
           variant="outline"
           onClick={() => router.push("/admin-panel/student")}
-          className="w-full sm:w-auto"
         >
           Cancel
         </PortalButton>
         <PortalButton
-          icon={FaSave}
+          icon={Save}
           type="submit"
+          isLoading={createTeacherMutation.isPending}
           disabled={createTeacherMutation.isPending}
-          className="w-full sm:w-auto min-w-[200px]"
         >
-          {createTeacherMutation.isPending ? "Creating Teacher..." : "Save Teacher Profile"}
+          {createTeacherMutation.isPending
+            ? "Creating teacher..."
+            : "Save teacher profile"}
         </PortalButton>
       </div>
     </form>

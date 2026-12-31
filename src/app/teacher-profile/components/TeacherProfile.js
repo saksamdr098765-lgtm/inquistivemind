@@ -1,38 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import {
-  FaSave,
-  FaUser,
-  FaEnvelope,
-  FaPhoneAlt,
-  FaMapMarkerAlt,
-  FaVenusMars,
-  FaGraduationCap,
-  FaAward,
-  FaChalkboardTeacher,
-  FaLaptop,
-  FaCalendarAlt,
-  FaClock,
-  FaBookOpen,
-  FaCheck,
-} from "react-icons/fa";
+  Save,
+  User,
+  Mail,
+  Phone,
+  MapPin,
+  GraduationCap,
+  Award,
+  Laptop,
+  BookOpen,
+  Check,
+  Sunrise,
+  Sun,
+  CloudSun,
+  Coffee,
+  Sunset,
+  Moon,
+} from "lucide-react";
 
 import ProfileSidebar from "@/app/student-profile/components/profile/ProfileSidebar";
-import Input from "@/app/student-profile/components/profile/Input";
-import Select from "@/app/student-profile/components/profile/Select";
-import TextArea from "@/app/student-profile/components/profile/TextArea";
 import { profileSchema } from "@/schemas/profileSchema";
-import useAuthStore from "@/store/authStore";
 import { useProfileImageMutation } from "@/app/mutations/userMutation";
 import { useTeacherProfileUpdateMutation } from "@/app/mutations/teacherMutations";
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalCard from "@/app/Components/portal-ui/PortalCard";
+import PortalInput from "@/app/Components/portal-ui/PortalInput";
+import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
+import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
 
-// Standardized options exactly matching Become-a-Tutor & Find-Tutor Lead Flows
 const DAY_OPTIONS = [
   "Monday",
   "Tuesday",
@@ -44,12 +45,12 @@ const DAY_OPTIONS = [
 ];
 
 const TIME_SLOT_OPTIONS = [
-  { slot: "6:00 AM - 9:00 AM", title: "Morning Fresh", icon: "🌅" },
-  { slot: "9:00 AM - 12:00 PM", title: "Midday Prime", icon: "☀️" },
-  { slot: "12:00 PM - 3:00 PM", title: "Afternoon Session", icon: "🌤️" },
-  { slot: "3:00 PM - 6:00 PM", title: "Post-School Slot", icon: "☕" },
-  { slot: "6:00 PM - 9:00 PM", title: "Evening Peak", icon: "🔥" },
-  { slot: "9:00 PM - 11:00 PM", title: "Night Owl", icon: "🌙" },
+  { slot: "6:00 AM - 9:00 AM", title: "Early morning", icon: Sunrise },
+  { slot: "9:00 AM - 12:00 PM", title: "Morning", icon: Sun },
+  { slot: "12:00 PM - 3:00 PM", title: "Afternoon", icon: CloudSun },
+  { slot: "3:00 PM - 6:00 PM", title: "Late afternoon", icon: Coffee },
+  { slot: "6:00 PM - 9:00 PM", title: "Evening", icon: Sunset },
+  { slot: "9:00 PM - 11:00 PM", title: "Night", icon: Moon },
 ];
 
 const SUBJECT_OPTIONS = [
@@ -65,10 +66,10 @@ const SUBJECT_OPTIONS = [
 ];
 
 const EXPERIENCE_OPTIONS = [
-  { value: "Less than 1 Year", label: "Less than 1 Year (Fresh Talent)" },
-  { value: "1 - 3 Years", label: "1 - 3 Years (Interactive Educator)" },
-  { value: "3 - 5 Years", label: "3 - 5 Years (Experienced Mentor)" },
-  { value: "5+ Years", label: "5+ Years (Senior Faculty)" },
+  { value: "Less than 1 Year", label: "Less than 1 Year" },
+  { value: "1 - 3 Years", label: "1 - 3 Years" },
+  { value: "3 - 5 Years", label: "3 - 5 Years" },
+  { value: "5+ Years", label: "5+ Years" },
 ];
 
 const STUDENT_LEVEL_OPTIONS = [
@@ -86,20 +87,19 @@ const STUDENT_LEVEL_OPTIONS = [
 
 const MODE_OPTIONS = [
   { value: "Online Classes", label: "Online Live Classes" },
-  { value: "Home Tutoring (visits student's home)", label: "Home Tutoring (In-Person at Student's Home)" },
-  { value: "Hybrid Teaching", label: "Hybrid Teaching (Flexible Online & In-Person)" },
+  { value: "Home Tutoring (visits student's home)", label: "Home Tutoring (In-Person)" },
+  { value: "Hybrid Teaching", label: "Hybrid (Online & In-Person)" },
 ];
 
 const QUALIFICATION_OPTIONS = [
-  { value: "Post Graduate", label: "Post Graduate (Master's Degree — M.A., M.Sc., M.Com, M.Ed)" },
-  { value: "Graduate", label: "Graduate (Bachelor's Degree — B.A., B.Sc., B.Com, B.Tech)" },
+  { value: "Post Graduate", label: "Post Graduate (Master's Degree)" },
+  { value: "Graduate", label: "Graduate (Bachelor's Degree)" },
   { value: "B.Ed", label: "B.Ed (Bachelor of Education)" },
-  { value: "IELTS / Language Certified", label: "Language Certified (DELF / TEF / Goethe / IELTS 8.0+)" },
-  { value: "Teaching Certification", label: "Teaching Certification (CTET / State Board Certified)" },
-  { value: "Other Professional Qualification", label: "Other Professional Qualification / Industry Expert" },
+  { value: "IELTS / Language Certified", label: "Language Certified (DELF / TEF / Goethe / IELTS)" },
+  { value: "Teaching Certification", label: "Teaching Certification (CTET / State Board)" },
+  { value: "Other Professional Qualification", label: "Other Professional Qualification" },
 ];
 
-// Helper to normalize legacy mode strings to modern standardized values
 function normalizeMode(val) {
   const m = (val || "").toLowerCase();
   if (m.includes("hybrid") || m.includes("both") || m.includes("flexible")) {
@@ -111,7 +111,6 @@ function normalizeMode(val) {
   return "Online Classes";
 }
 
-// Helper to normalize legacy experience strings
 function normalizeExperience(val) {
   const e = (val || "").toLowerCase();
   if (e.includes("<") || e.includes("less")) return "Less than 1 Year";
@@ -121,7 +120,6 @@ function normalizeExperience(val) {
   return val || "3 - 5 Years";
 }
 
-// Helper to normalize day strings (e.g. "Mon" -> "Monday")
 function normalizeDays(daysArray) {
   if (!Array.isArray(daysArray)) return [];
   const map = {
@@ -149,20 +147,27 @@ function normalizeDays(daysArray) {
   );
 }
 
-// Helper to normalize time slots
 function normalizeTimeSlots(slotsArray) {
   if (!Array.isArray(slotsArray)) return [];
   const validSlots = TIME_SLOT_OPTIONS.map((o) => o.slot);
   return slotsArray.map((s) => {
     const trimmed = (s || "").trim();
     if (validSlots.includes(trimmed)) return trimmed;
-    if (trimmed.includes("Morning") || trimmed.includes("8:00 AM") || trimmed.includes("6:00 AM")) {
+    if (
+      trimmed.includes("Morning") ||
+      trimmed.includes("8:00 AM") ||
+      trimmed.includes("6:00 AM")
+    ) {
       return "9:00 AM - 12:00 PM";
     }
     if (trimmed.includes("Afternoon") || trimmed.includes("12:00 PM")) {
       return "12:00 PM - 3:00 PM";
     }
-    if (trimmed.includes("Evening") || trimmed.includes("4:00 PM") || trimmed.includes("6:00 PM")) {
+    if (
+      trimmed.includes("Evening") ||
+      trimmed.includes("4:00 PM") ||
+      trimmed.includes("6:00 PM")
+    ) {
       return "6:00 PM - 9:00 PM";
     }
     if (trimmed.includes("Late") || trimmed.includes("9:00 PM")) {
@@ -206,11 +211,11 @@ export default function TeacherProfile({ user, profile }) {
   const selectedDays = watch("availability") || [];
   const selectedSlots = watch("timeSlot") || [];
 
-  const { mutate: uploadImage, isPending: isUploading } = useProfileImageMutation();
+  const { mutate: uploadImage, isPending: isUploading } =
+    useProfileImageMutation();
 
   useEffect(() => {
     if (!user) return;
-
     reset({
       fullName: user.fullName || "",
       email: user.email || "",
@@ -232,27 +237,20 @@ export default function TeacherProfile({ user, profile }) {
   const toggleDay = (day) => {
     const current = [...selectedDays];
     const index = current.indexOf(day);
-    if (index > -1) {
-      current.splice(index, 1);
-    } else {
-      current.push(day);
-    }
+    if (index > -1) current.splice(index, 1);
+    else current.push(day);
     setValue("availability", current, { shouldDirty: true, shouldValidate: true });
   };
 
   const toggleSlot = (slot) => {
     const current = [...selectedSlots];
     const index = current.indexOf(slot);
-    if (index > -1) {
-      current.splice(index, 1);
-    } else {
-      current.push(slot);
-    }
+    if (index > -1) current.splice(index, 1);
+    else current.push(slot);
     setValue("timeSlot", current, { shouldDirty: true, shouldValidate: true });
   };
 
   const onInvalid = (validationErrors) => {
-    console.error("Profile Form Validation Errors:", validationErrors);
     const firstKey = Object.keys(validationErrors)[0];
     const msg =
       validationErrors[firstKey]?.message ||
@@ -277,7 +275,6 @@ export default function TeacherProfile({ user, profile }) {
         availability: Array.isArray(data.availability) ? data.availability : [],
         timeSlot: Array.isArray(data.timeSlot) ? data.timeSlot : [],
       };
-
       await profileUpdateMutation.mutateAsync(payload);
     } catch (err) {
       console.error("Profile submit error:", err);
@@ -286,205 +283,146 @@ export default function TeacherProfile({ user, profile }) {
 
   const handleImageUpload = (file, done) => {
     uploadImage(file, {
-      onSuccess: () => {
-        done();
-      },
+      onSuccess: () => done(),
     });
   };
 
-  return (
-    <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto">
-      {/* Hero Header Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
+  const isPending = isSubmitting || profileUpdateMutation.isPending;
 
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Teacher Profile &amp; Lead Synchronization
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Instructor Profile
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Update your teaching credentials, subject specializations, and schedule. All changes automatically sync with your active student matching leads.
-          </p>
-        </div>
-      </motion.div>
+  return (
+    <div className="mx-auto max-w-6xl space-y-5 pb-10">
+      <PortalPageHeader
+        title="My Profile"
+        description="Update your personal details, qualifications, teaching preferences, and availability."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/teacher-profile/dashboard" },
+          { label: "My Profile" },
+        ]}
+      />
 
       <form
         onSubmit={handleSubmit(onSubmit, onInvalid)}
-        className="grid gap-4 sm:gap-6 lg:grid-cols-[300px_1fr]"
+        className="grid gap-5 lg:grid-cols-[280px_1fr]"
       >
-        {/* Sidebar */}
-        <ProfileSidebar
-          user={user}
-          profile={profile}
-          onImageUpload={handleImageUpload}
-          isUploading={isUploading}
-        />
+        <div className="lg:sticky lg:top-20 lg:self-start">
+          <ProfileSidebar
+            user={user}
+            profile={profile}
+            onImageUpload={handleImageUpload}
+            isUploading={isUploading}
+          />
+        </div>
 
-        {/* Form Body */}
-        <div className="space-y-5 sm:space-y-6">
-          {/* 1. Personal & Contact Details */}
-          <section className="rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs">
-            <div className="mb-5 flex items-start gap-3 sm:gap-4">
-              <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-yellow-100 text-yellow-800 text-base sm:text-lg border border-yellow-200">
-                <FaUser />
-              </div>
-              <div>
-                <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
-                  Personal &amp; Contact Information
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  Update your contact details to receive batch notifications, demo requests, and counseling links.
-                </p>
-              </div>
-            </div>
-
+        <div className="space-y-5 min-w-0">
+          <PortalCard
+            header="Personal & contact information"
+            description="Used for batch updates, scheduling notifications, and student matching."
+          >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Input
-                icon={<FaUser />}
-                label="Full Name"
+              <PortalInput
+                icon={User}
+                label="Full name"
                 placeholder="e.g. Rohini Gupta"
-                error={errors.fullName}
+                error={errors.fullName?.message}
                 {...register("fullName")}
               />
-
-              <Input
-                icon={<FaEnvelope />}
-                label="Email Address"
+              <PortalInput
+                icon={Mail}
+                label="Email address"
                 placeholder="Email address"
                 disabled
-                error={errors.email}
+                helperText="Email cannot be changed."
+                error={errors.email?.message}
                 {...register("email")}
               />
-
-              <Input
-                icon={<FaPhoneAlt />}
-                label="Phone Number"
+              <PortalInput
+                icon={Phone}
+                label="Phone number"
                 placeholder="+91 98552 93752"
-                error={errors.phone}
+                error={errors.phone?.message}
                 {...register("phone")}
               />
-
-              <Input
-                icon={<FaMapMarkerAlt />}
-                label="City / Base Location"
-                placeholder="e.g. Chandigarh, Mohali, Panchkula"
-                error={errors.city}
+              <PortalInput
+                icon={MapPin}
+                label="City / base location"
+                placeholder="e.g. Chandigarh, Mohali"
+                error={errors.city?.message}
                 {...register("city")}
               />
-
-              <Select
-                icon={<FaVenusMars />}
+              <PortalSelect
                 label="Gender"
-                error={errors.gender}
+                error={errors.gender?.message}
                 {...register("gender")}
                 options={[
-                  { value: "", label: "Select Gender" },
+                  { value: "", label: "Select gender" },
                   { value: "male", label: "Male" },
                   { value: "female", label: "Female" },
                   { value: "other", label: "Other" },
                 ]}
               />
             </div>
-          </section>
+          </PortalCard>
 
-          {/* 2. Academic & Teaching Credentials (Synced with Become a Tutor Lead) */}
-          <section className="rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs">
-            <div className="mb-5 flex items-start gap-3 sm:gap-4">
-              <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-amber-100 text-amber-800 text-base sm:text-lg border border-amber-200">
-                <FaGraduationCap />
-              </div>
-              <div>
-                <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
-                  Academic &amp; Teaching Credentials
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  Fields strictly matched with the Student &amp; Tutor Matching Engine.
-                </p>
-              </div>
-            </div>
-
+          <PortalCard
+            header="Academic & teaching credentials"
+            description="Used by administrators to match you with relevant student requirements."
+          >
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <Select
-                icon={<FaBookOpen />}
-                label="Primary Subject Specialization"
-                error={errors.subject}
+              <PortalSelect
+                icon={BookOpen}
+                label="Primary subject"
+                error={errors.subject?.message}
                 {...register("subject")}
                 options={SUBJECT_OPTIONS}
               />
-
-              <Select
-                icon={<FaChalkboardTeacher />}
-                label="Teaching Experience"
-                error={errors.experience}
+              <PortalSelect
+                label="Teaching experience"
+                error={errors.experience?.message}
                 {...register("experience")}
                 options={EXPERIENCE_OPTIONS}
               />
-
-              <Select
-                icon={<FaGraduationCap />}
-                label="Target Student Level"
-                error={errors.studentLevel}
+              <PortalSelect
+                icon={GraduationCap}
+                label="Target student level"
+                error={errors.studentLevel?.message}
                 {...register("studentLevel")}
                 options={STUDENT_LEVEL_OPTIONS}
               />
-
-              <Select
-                icon={<FaAward />}
-                label="Highest Academic Qualification Level"
-                error={errors.qualification}
+              <PortalSelect
+                icon={Award}
+                label="Highest qualification"
+                error={errors.qualification?.message}
                 {...register("qualification")}
                 options={QUALIFICATION_OPTIONS}
               />
-
-              <div className="sm:col-span-2">
-                <Input
-                  icon={<FaAward />}
-                  label="Professional Tagline / Bio Headline"
-                  placeholder="e.g. Certified French Faculty & TEF Canada Exam Specialist | 5+ Years Experience"
-                  error={errors.headline}
-                  {...register("headline")}
-                />
-              </div>
+              <PortalInput
+                icon={Award}
+                label="Profile headline"
+                placeholder="e.g. Certified French Educator | TEF & DELF Prep"
+                error={errors.headline?.message}
+                containerClassName="sm:col-span-2"
+                {...register("headline")}
+              />
             </div>
-          </section>
+          </PortalCard>
 
-          {/* 3. Teaching Preferences & Availability (Synced with Matching Engine) */}
-          <section className="rounded-2xl sm:rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xs">
-            <div className="mb-5 flex items-start gap-3 sm:gap-4">
-              <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-orange-100 text-orange-800 text-base sm:text-lg border border-orange-200">
-                <FaLaptop />
-              </div>
-              <div>
-                <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
-                  Teaching Mode &amp; Schedule Preferences
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-                  Select your available teaching days, standard time slots, and delivery mode.
-                </p>
-              </div>
-            </div>
-
+          <PortalCard
+            header="Teaching mode & availability"
+            description="Select your preferred delivery mode, available days, and time slots."
+          >
             <div className="space-y-5">
-              <Select
-                icon={<FaLaptop />}
-                label="Preferred Teaching Mode"
-                error={errors.mode}
+              <PortalSelect
+                icon={Laptop}
+                label="Preferred teaching mode"
+                error={errors.mode?.message}
                 {...register("mode")}
                 options={MODE_OPTIONS}
               />
 
-              {/* Day Availability Pills */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-2">
-                  Available Teaching Days (Select all that apply)
-                </label>
+                <p className="mb-2 text-xs font-medium text-slate-700">
+                  Available teaching days
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {DAY_OPTIONS.map((day) => {
                     const isSelected = selectedDays.includes(day);
@@ -493,75 +431,79 @@ export default function TeacherProfile({ user, profile }) {
                         key={day}
                         type="button"
                         onClick={() => toggleDay(day)}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                        className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-yellow-500 text-slate-950 border-yellow-500 shadow-xs"
-                            : "bg-slate-50 text-slate-600 border-slate-200 hover:border-yellow-300 hover:bg-yellow-50/50"
+                            ? "border-yellow-500/50 bg-yellow-400 text-slate-950 font-semibold"
+                            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                         }`}
                       >
-                        {isSelected ? `✓ ${day}` : day}
+                        {isSelected && <Check className="h-3 w-3" />}
+                        {day}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Time Slots Pills (Synced with Become a Tutor & Find Tutor) */}
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-2">
-                  Prime Teaching Slots (Select all that apply)
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                  {TIME_SLOT_OPTIONS.map(({ slot, title, icon }) => {
+                <p className="mb-2 text-xs font-medium text-slate-700">
+                  Preferred time slots
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  {TIME_SLOT_OPTIONS.map(({ slot, title, icon: Icon }) => {
                     const isSelected = selectedSlots.includes(slot);
                     return (
                       <button
                         key={slot}
                         type="button"
                         onClick={() => toggleSlot(slot)}
-                        className={`p-3 rounded-xl text-xs font-bold text-left transition-all border flex items-center justify-between cursor-pointer ${
+                        className={`flex min-h-[56px] items-center justify-between gap-2 rounded-lg border p-3 text-left transition-colors cursor-pointer ${
                           isSelected
-                            ? "bg-yellow-500 text-slate-950 border-yellow-500 shadow-xs"
-                            : "bg-slate-50 text-slate-600 border-slate-200 hover:border-yellow-300 hover:bg-yellow-50/50"
+                            ? "border-yellow-500/50 bg-yellow-50 text-slate-950"
+                            : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                         }`}
                       >
-                        <div>
-                          <div className="flex items-center gap-1.5">
-                            <span>{icon}</span>
-                            <span>{title}</span>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
+                            <Icon
+                              className={`h-3.5 w-3.5 shrink-0 ${
+                                isSelected ? "text-yellow-700" : "text-slate-400"
+                              }`}
+                            />
+                            <span className="truncate">{title}</span>
                           </div>
-                          <span className="text-[11px] font-medium opacity-85 block mt-0.5">
+                          <span className="mt-0.5 block text-[11px] tabular-nums text-slate-500">
                             {slot}
                           </span>
                         </div>
-                        {isSelected && <FaCheck className="text-xs text-slate-950 shrink-0" />}
+                        {isSelected && (
+                          <Check className="h-4 w-4 shrink-0 text-yellow-700" />
+                        )}
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Teaching Biography */}
-              <TextArea
-                label="Teacher Introduction &amp; Pedagogy Statement"
-                placeholder="Describe your background, teaching methodology, student achievements, and exam preparation pacing..."
+              <PortalTextArea
+                label="Introduction & teaching approach"
+                placeholder="Describe your background, teaching methodology, and exam preparation focus..."
                 rows={4}
-                error={errors.bio}
+                error={errors.bio?.message}
                 {...register("bio")}
               />
             </div>
-          </section>
+          </PortalCard>
 
-          {/* Form Submit Button */}
-          <div className="flex items-center justify-end gap-3 pt-2">
+          <div className="flex justify-end">
             <PortalButton
               type="submit"
-              icon={FaSave}
-              isLoading={isSubmitting || profileUpdateMutation.isPending}
-              disabled={isSubmitting || profileUpdateMutation.isPending}
+              icon={Save}
+              isLoading={isPending}
+              disabled={isPending}
               className="w-full sm:w-auto"
             >
-              {profileUpdateMutation.isPending ? "Synchronizing Profile & Leads..." : "Save Profile Changes"}
+              {isPending ? "Saving changes..." : "Save profile changes"}
             </PortalButton>
           </div>
         </div>

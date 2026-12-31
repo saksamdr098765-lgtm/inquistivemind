@@ -1,44 +1,36 @@
 "use client";
 
-import { FaMapMarkerAlt } from "react-icons/fa";
+import { MapPin } from "lucide-react";
 import Input from "./Input";
 
-export default function AddressSection({
-  register,
-  errors,
-}) {
+export default function AddressSection({ register, errors }) {
   return (
-    <section className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 lg:p-8 shadow-sm transition-all duration-300 hover:shadow-md">
-      {/* Header */}
-      <div className="mb-4 sm:mb-6 flex items-start gap-3 sm:gap-4">
-        <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-xl sm:rounded-2xl bg-orange-100 text-base sm:text-lg text-[#D6451B]">
-          <FaMapMarkerAlt />
+    <section className="rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <div className="mb-4 flex items-start gap-3 border-b border-slate-100 pb-3.5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600">
+          <MapPin className="h-4 w-4" />
         </div>
-
         <div>
-          <h2 className="text-lg sm:text-2xl font-bold text-slate-900">
+          <h2 className="text-sm sm:text-[15px] font-semibold text-slate-900">
             Address Details
           </h2>
-
-          <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-slate-500">
-            Keep your residential address updated for communication and records.
+          <p className="mt-0.5 text-xs text-slate-500">
+            Your residential address for records and communication.
           </p>
         </div>
       </div>
 
-      {/* Form */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Input
-          icon={<FaMapMarkerAlt />}
+          icon={<MapPin className="h-4 w-4" />}
           label="Street Address"
           placeholder="Enter your street address"
           error={errors.address?.street}
           {...register("address.street")}
-          className="md:col-span-2"
+          className="sm:col-span-2"
         />
 
         <Input
-          icon={<FaMapMarkerAlt />}
           label="City"
           placeholder="Enter city"
           error={errors.address?.city}
@@ -46,7 +38,6 @@ export default function AddressSection({
         />
 
         <Input
-          icon={<FaMapMarkerAlt />}
           label="State"
           placeholder="Enter state"
           error={errors.address?.state}
@@ -54,7 +45,6 @@ export default function AddressSection({
         />
 
         <Input
-          icon={<FaMapMarkerAlt />}
           label="Country"
           placeholder="Enter country"
           error={errors.address?.country}
@@ -62,7 +52,6 @@ export default function AddressSection({
         />
 
         <Input
-          icon={<FaMapMarkerAlt />}
           label="Postal Code"
           placeholder="Enter postal code"
           error={errors.address?.postalCode}

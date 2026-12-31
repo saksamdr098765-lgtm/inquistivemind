@@ -1,6 +1,7 @@
 "use client";
 
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
+import { ChevronDown } from "lucide-react";
 
 const PortalSelect = forwardRef(function PortalSelect(
   {
@@ -14,72 +15,66 @@ const PortalSelect = forwardRef(function PortalSelect(
     containerClassName = "",
     required = false,
     isLoading = false,
+    id,
     ...props
   },
   ref
 ) {
-  const isSelected = props.value !== undefined && props.value !== null && props.value !== "";
+  const autoId = useId();
+  const selectId = id || props.name || autoId;
 
   return (
-    <div className={`flex flex-col gap-1.5 ${containerClassName}`}>
+    <div className={`flex flex-col gap-1.5 min-w-0 ${containerClassName}`}>
       {label && (
-        <div className="flex items-center justify-between">
-          <label className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            {label}
-            {required && <span className="text-rose-500 ml-1">*</span>}
-          </label>
-          {isSelected && (
-            <span className="inline-flex h-2 w-2 rounded-full bg-amber-500 animate-pulse" title="Active filter" />
-          )}
-        </div>
+        <label
+          htmlFor={selectId}
+          className="text-xs font-medium text-slate-700"
+        >
+          {label}
+          {required && <span className="ml-0.5 text-rose-500">*</span>}
+        </label>
       )}
-      <div className="relative flex items-center group">
+      <div className="relative flex items-center">
         {Icon && (
-          <div
-            className={`absolute left-3.5 pointer-events-none z-10 transition-colors duration-200 ${
-              isLoading
-                ? "text-amber-500"
-                : isSelected
-                ? "text-amber-600"
-                : "text-slate-400 group-hover:text-amber-500"
-            }`}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 z-10 text-slate-400"
           >
-            <Icon className="text-base" />
-          </div>
+            <Icon className="h-4 w-4" />
+          </span>
         )}
         <select
           ref={ref}
+          id={selectId}
           disabled={isLoading || props.disabled}
-          className={`w-full min-h-[46px] rounded-2xl border px-4 py-2.5 text-sm font-medium outline-none transition-all duration-200 appearance-none cursor-pointer pr-10 shadow-xs ${
-            Icon ? "pl-11" : ""
+          aria-invalid={error ? "true" : undefined}
+          className={`w-full min-h-[42px] sm:min-h-[38px] appearance-none rounded-lg border bg-white py-2 pl-3 pr-9 text-base sm:text-[13px] text-slate-900 outline-none transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 ${
+            Icon ? "pl-9" : ""
           } ${
             error
-              ? "border-rose-300 focus:border-rose-500 bg-rose-50/10 text-slate-900"
-              : isLoading
-              ? "border-amber-400 bg-amber-50/40 text-amber-950 ring-2 ring-amber-400/20 cursor-wait"
-              : isSelected
-              ? "border-amber-300/90 bg-amber-50/30 text-amber-950 font-semibold hover:border-amber-400 focus:border-amber-500 focus:ring-4 focus:ring-amber-400/20 focus:bg-white"
-              : "border-slate-200 bg-white text-slate-700 hover:border-amber-300 hover:text-slate-900 focus:border-amber-500 focus:ring-4 focus:ring-amber-400/20"
+              ? "border-rose-300 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+              : "border-slate-200 hover:border-slate-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-400/30"
           } ${className}`}
           {...props}
         >
-          {children ? (
-            children
-          ) : (
-            options.map((opt) => (
-              <option
-                key={typeof opt === "object" ? opt.value : opt}
-                value={typeof opt === "object" ? opt.value : opt}
-              >
-                {typeof opt === "object" ? opt.label : opt}
-              </option>
-            ))
-          )}
+          {children
+            ? children
+            : options.map((opt) => (
+                <option
+                  key={typeof opt === "object" ? opt.value : opt}
+                  value={typeof opt === "object" ? opt.value : opt}
+                >
+                  {typeof opt === "object" ? opt.label : opt}
+                </option>
+              ))}
         </select>
-        <div className="absolute right-3.5 flex items-center justify-center pointer-events-none">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-2.5 flex items-center justify-center text-slate-400"
+        >
           {isLoading ? (
             <svg
-              className="h-4 w-4 animate-spin text-amber-500"
+              className="h-3.5 w-3.5 animate-spin text-yellow-600"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
@@ -99,27 +94,15 @@ const PortalSelect = forwardRef(function PortalSelect(
               />
             </svg>
           ) : (
-            <svg
-              className={`h-4 w-4 transition-colors duration-200 ${
-                isSelected ? "text-amber-600 font-bold" : "text-slate-400 group-hover:text-amber-500"
-              }`}
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path
-                fillRule="evenodd"
-                d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-                clipRule="evenodd"
-              />
-            </svg>
+            <ChevronDown className="h-4 w-4" />
           )}
-        </div>
+        </span>
       </div>
       {error && (
-        <p className="text-xs font-medium text-rose-500 mt-0.5">{error}</p>
+        <p className="text-xs font-medium text-rose-600">{error}</p>
       )}
       {!error && helperText && (
-        <p className="text-xs text-slate-400 mt-0.5">{helperText}</p>
+        <p className="text-[11px] text-slate-500 leading-snug">{helperText}</p>
       )}
     </div>
   );

@@ -1,12 +1,18 @@
+import { Suspense } from "react";
+import BatchDetailsPage from "./BatchClient";
+import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 
-import Loading from '@/app/Components/ui/Loading'
-import React from 'react'
-import BatchDetailsPage from './BatchClient'
-
-
-export default  function page() {
-
+export default function page() {
   return (
-   <BatchDetailsPage ></BatchDetailsPage>
-  )
+    <Suspense
+      fallback={
+        <div className="space-y-4">
+          <PortalSkeleton type="card" />
+          <PortalSkeleton type="table" />
+        </div>
+      }
+    >
+      <BatchDetailsPage />
+    </Suspense>
+  );
 }

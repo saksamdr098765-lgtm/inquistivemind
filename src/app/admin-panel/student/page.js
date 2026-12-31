@@ -1,31 +1,31 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import {
-  FaSearch,
-  FaPlus,
-  FaEdit,
-  FaTrash,
-  FaFilter,
-  FaUserCheck,
-  FaUserGraduate,
-  FaChalkboardTeacher,
-  FaUndo,
-} from "react-icons/fa";
+  Search,
+  Plus,
+  Pencil,
+  Trash2,
+  RotateCcw,
+  Eye,
+  EyeOff,
+  UserPlus,
+} from "lucide-react";
 
 import { useAdminStudent } from "@/Hooks/useAdminStudents";
 import useDebounce from "@/Hooks/useDebounce";
 import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
 import { useAdminDeleteUser } from "@/app/mutations/AdminMutations";
 
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalTable from "@/app/Components/portal-ui/PortalTable";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
 import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
 import PortalBadge from "@/app/Components/portal-ui/PortalBadge";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
+import PortalPagination from "@/app/Components/portal-ui/PortalPagination";
 import DeleteConfirmModal from "@/app/Components/portal-ui/DeleteConfirmModal";
 
 export default function Students() {
@@ -51,21 +51,6 @@ export default function Students() {
   const users = data?.users || [];
   const pagination = data?.pagination || {};
 
-  const handleStatusChange = (e) => {
-    setPage(1);
-    setFilters((prev) => ({ ...prev, status: e.target.value }));
-  };
-
-  const handleApprovalChange = (e) => {
-    setPage(1);
-    setFilters((prev) => ({ ...prev, approvalStatus: e.target.value }));
-  };
-
-  const handleRoleChange = (e) => {
-    setPage(1);
-    setFilters((prev) => ({ ...prev, role: e.target.value }));
-  };
-
   const handleResetFilters = () => {
     setSearch("");
     setPage(1);
@@ -79,12 +64,6 @@ export default function Students() {
   const hasActiveFilters = Boolean(
     filters.status || filters.approvalStatus || filters.role || search
   );
-  const activeCount = [
-    filters.status,
-    filters.approvalStatus,
-    filters.role,
-    search,
-  ].filter(Boolean).length;
 
   const [deletingUser, setDeletingUser] = useState(null);
 
@@ -97,360 +76,354 @@ export default function Students() {
 
   const columns = [
     {
-      header: "User / Student Name",
+      header: "User",
       key: "fullName",
+      headerClassName: "min-w-[220px]",
       render: (student) => (
-        <div className="flex items-center gap-3.5 min-w-0 max-w-[240px]">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-yellow-100 font-bold text-yellow-800 border border-yellow-300 text-lg shadow-xs">
-            {student.fullName?.charAt(0) || "U"}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-yellow-200 bg-yellow-50 text-xs font-semibold text-yellow-900">
+            {student.fullName?.charAt(0)?.toUpperCase() || "U"}
           </div>
-          <div className="min-w-0 flex-1">
-            <h4 className="font-bold text-slate-900 leading-snug truncate" title={student.fullName}>
-              {student.fullName}
-              <span className="ml-2 text-xs font-semibold text-slate-400">
-                ({capitalizeFirstLetter(student.role)})
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <p
+                className="truncate font-medium text-slate-900"
+                title={student.fullName}
+              >
+                {student.fullName}
+              </p>
+              <span className="shrink-0 rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                {capitalizeFirstLetter(student.role)}
               </span>
               {student.role === "teacher" && (
                 <span
-                  className={`ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  className={`inline-flex shrink-0 items-center gap-0.5 rounded border px-1.5 py-0.5 text-[10px] font-medium ${
                     student.isPublished
-                      ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                      : "bg-slate-100 text-slate-600 border border-slate-200"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                      : "border-slate-200 bg-white text-slate-500"
                   }`}
-                  title={student.isPublished ? "Published on website directory" : "Unpublished / Private"}
+                  title={
+                    student.isPublished
+                      ? "Published on public directory"
+                      : "Unpublished / Private"
+                  }
                 >
+                  {student.isPublished ? (
+                    <Eye className="h-2.5 w-2.5" />
+                  ) : (
+                    <EyeOff className="h-2.5 w-2.5" />
+                  )}
                   {student.isPublished ? "Public" : "Private"}
                 </span>
               )}
-            </h4>
-            <p className="text-xs text-slate-400 font-medium">
-              ID #{student._id?.toString().slice(-6).toUpperCase()}
+            </div>
+            <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+              #{student._id?.toString().slice(-6).toUpperCase()}
             </p>
           </div>
         </div>
       ),
     },
     {
-      header: "Contact Info",
+      header: "Contact",
       key: "email",
+      headerClassName: "min-w-[200px]",
       render: (student) => (
-        <div className="max-w-[220px] xl:max-w-[280px] min-w-0">
+        <div className="min-w-0 text-xs">
           <p
-            className="font-semibold text-slate-800 text-sm break-all leading-snug"
+            className="truncate max-w-[240px] font-medium text-slate-800"
             title={student.email}
           >
             {student.email}
           </p>
-          <p className="text-xs text-slate-400 mt-0.5 truncate">{student.phone || "No phone"}</p>
+          <p className="mt-0.5 truncate text-[11px] text-slate-400 font-mono">
+            {student.phone || "No phone"}
+          </p>
         </div>
       ),
     },
     {
       header: "Approval",
       key: "approvalStatus",
-      render: (student) => <PortalBadge variant={student.approvalStatus}>{student.approvalStatus}</PortalBadge>,
+      headerClassName: "whitespace-nowrap",
+      cellClassName: "whitespace-nowrap",
+      render: (student) => (
+        <PortalBadge variant={student.approvalStatus} size="sm">
+          {student.approvalStatus}
+        </PortalBadge>
+      ),
     },
     {
-      header: "Account Status",
+      header: "Status",
       key: "status",
-      render: (student) => <PortalBadge variant={student.status}>{student.status}</PortalBadge>,
+      headerClassName: "whitespace-nowrap",
+      cellClassName: "whitespace-nowrap",
+      render: (student) => (
+        <PortalBadge variant={student.status} size="sm">
+          {student.status}
+        </PortalBadge>
+      ),
     },
     {
       header: "Actions",
       key: "actions",
       align: "right",
+      headerClassName: "whitespace-nowrap text-right",
+      cellClassName: "whitespace-nowrap text-right",
       render: (student) => (
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end gap-1.5">
           <button
-            onClick={() => router.push(`/admin-panel/user/${student._id}`)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-yellow-50 text-yellow-800 border border-yellow-200 hover:bg-yellow-100 transition-colors"
-            title="Edit User"
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              router.push(`/admin-panel/user/${student._id}`);
+            }}
+            aria-label={`Edit ${student.fullName}`}
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
           >
-            <FaEdit />
+            <Pencil className="h-3 w-3" />
+            Edit
           </button>
           <button
-            onClick={() => setDeletingUser(student)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors"
-            title="Delete User"
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setDeletingUser(student);
+            }}
+            aria-label={`Delete ${student.fullName}`}
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
           >
-            <FaTrash />
+            <Trash2 className="h-3.5 w-3.5" />
           </button>
         </div>
       ),
     },
   ];
 
-  return (
-    <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto">
-      {/* Executive Hero Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
-
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Administration
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            User & Student Management
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Monitor, approve, update, and manage student and teacher accounts across the academy.
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-          <PortalButton
-            variant="secondary"
-            size="sm"
-            icon={FaChalkboardTeacher}
-            onClick={() => router.push("/admin-panel/add-teacher")}
-            className="w-full sm:w-auto"
-          >
-            Add Teacher
-          </PortalButton>
-          <PortalButton
-            variant="secondary"
-            size="sm"
-            icon={FaPlus}
-            onClick={() => router.push("/admin-panel/add-student")}
-            className="w-full sm:w-auto"
-          >
-            Add New Student
-          </PortalButton>
-        </div>
-      </motion.div>
-
-      {/* Filter and Search Bar */}
-      <PortalCard padding="p-4 sm:p-6" className="relative overflow-hidden">
-        {isFetching && (
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 animate-pulse z-10" />
-        )}
-
-        <div className="space-y-3 sm:space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-xl bg-amber-50 text-amber-600 border border-amber-200/70 text-xs shadow-2xs">
-                <FaFilter />
+  const renderMobileCard = (student) => (
+    <div className="space-y-3 min-w-0">
+      <div className="flex items-start justify-between gap-2.5 min-w-0">
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-yellow-200 bg-yellow-50 text-sm font-semibold text-yellow-900">
+            {student.fullName?.charAt(0)?.toUpperCase() || "U"}
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <h4
+                className="truncate text-sm font-semibold text-slate-900"
+                title={student.fullName}
+              >
+                {student.fullName}
+              </h4>
+              <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                {capitalizeFirstLetter(student.role)}
               </span>
-              <span className="text-xs sm:text-sm font-bold text-slate-800">
-                Filter & Search
-              </span>
-              {hasActiveFilters && (
-                <span className="inline-flex items-center rounded-full bg-amber-100 border border-amber-200 px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-amber-800">
-                  {activeCount} active
+              {student.role === "teacher" && (
+                <span
+                  className={`inline-flex items-center gap-0.5 rounded border px-1.5 py-0.5 text-[10px] font-medium ${
+                    student.isPublished
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                      : "border-slate-200 bg-white text-slate-500"
+                  }`}
+                >
+                  {student.isPublished ? "Public" : "Private"}
                 </span>
               )}
             </div>
+            <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+              #{student._id?.toString().slice(-6).toUpperCase()}
+            </p>
+          </div>
+        </div>
+        <PortalBadge variant={student.status} size="sm">
+          {student.status}
+        </PortalBadge>
+      </div>
 
+      <div className="space-y-1.5 rounded-lg border border-slate-100 bg-slate-50/70 p-2.5 text-xs min-w-0">
+        <div className="flex items-start justify-between gap-2 min-w-0">
+          <span className="shrink-0 text-slate-400">Email</span>
+          <span className="min-w-0 break-all text-right font-medium text-slate-800">
+            {student.email}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-slate-200/60 pt-1.5">
+          <span className="shrink-0 text-slate-400">Phone</span>
+          <span className="truncate font-mono text-slate-700">
+            {student.phone || "No phone"}
+          </span>
+        </div>
+        <div className="flex items-center justify-between gap-2 border-t border-slate-200/60 pt-1.5">
+          <span className="shrink-0 text-slate-400">Approval</span>
+          <PortalBadge variant={student.approvalStatus} size="sm">
+            {student.approvalStatus}
+          </PortalBadge>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <PortalButton
+          variant="outline"
+          size="sm"
+          icon={Pencil}
+          className="flex-1"
+          onClick={() => router.push(`/admin-panel/user/${student._id}`)}
+        >
+          Edit details
+        </PortalButton>
+        <button
+          type="button"
+          onClick={() => setDeletingUser(student)}
+          aria-label={`Delete ${student.fullName}`}
+          className="inline-flex h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-rose-600 transition-colors hover:border-rose-200 hover:bg-rose-50 cursor-pointer"
+        >
+          <Trash2 className="h-3.5 w-3.5" />
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="space-y-5">
+      <PortalPageHeader
+        title="Users & Students"
+        description="Approve, update, and manage student and teacher accounts across the academy."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Users & Students" },
+        ]}
+        meta={
+          typeof pagination.total === "number" ? (
+            <span className="rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-xs font-medium text-slate-600 tabular-nums">
+              {pagination.total}
+            </span>
+          ) : null
+        }
+        actions={
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+            <PortalButton
+              variant="outline"
+              size="sm"
+              icon={UserPlus}
+              onClick={() => router.push("/admin-panel/add-teacher")}
+              className="flex-1 sm:flex-none"
+            >
+              Add teacher
+            </PortalButton>
+            <PortalButton
+              variant="primary"
+              size="sm"
+              icon={Plus}
+              onClick={() => router.push("/admin-panel/add-student")}
+              className="flex-1 sm:flex-none"
+            >
+              Add student
+            </PortalButton>
+          </div>
+        }
+      />
+
+      {/* Filter toolbar */}
+      <PortalCard padding="p-3.5 sm:p-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <PortalInput
+            icon={Search}
+            placeholder="Search by name, email..."
+            value={search}
+            isLoading={isFetching && Boolean(search)}
+            onChange={(e) => {
+              setPage(1);
+              setSearch(e.target.value);
+            }}
+          />
+
+          <PortalSelect
+            aria-label="Filter by account status"
+            value={filters.status}
+            isLoading={isFetching}
+            onChange={(e) => {
+              setPage(1);
+              setFilters((prev) => ({ ...prev, status: e.target.value }));
+            }}
+          >
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="blocked">Blocked</option>
+          </PortalSelect>
+
+          <PortalSelect
+            aria-label="Filter by approval status"
+            value={filters.approvalStatus}
+            isLoading={isFetching}
+            onChange={(e) => {
+              setPage(1);
+              setFilters((prev) => ({
+                ...prev,
+                approvalStatus: e.target.value,
+              }));
+            }}
+          >
+            <option value="">All approvals</option>
+            <option value="approved">Approved</option>
+            <option value="pending">Pending approval</option>
+            <option value="rejected">Rejected</option>
+          </PortalSelect>
+
+          <div className="flex items-center gap-2">
+            <PortalSelect
+              aria-label="Filter by role"
+              value={filters.role}
+              isLoading={isFetching}
+              onChange={(e) => {
+                setPage(1);
+                setFilters((prev) => ({ ...prev, role: e.target.value }));
+              }}
+              containerClassName="flex-1"
+            >
+              <option value="">All roles</option>
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+            </PortalSelect>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer"
+                title="Reset filters"
+                aria-label="Reset filters"
+                className="flex h-[42px] sm:h-[38px] w-[42px] sm:w-[38px] shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
               >
-                <FaUndo className="text-[10px]" />
-                <span>Reset Filters</span>
+                <RotateCcw className="h-3.5 w-3.5" />
               </button>
             )}
-          </div>
-
-          <div className="grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <PortalInput
-              icon={FaSearch}
-              placeholder="Search by name, email..."
-              value={search}
-              isLoading={isFetching && Boolean(search)}
-              onChange={(e) => {
-                setPage(1);
-                setSearch(e.target.value);
-              }}
-            />
-
-            <PortalSelect
-              icon={FaFilter}
-              value={filters.status}
-              isLoading={isFetching}
-              onChange={handleStatusChange}
-            >
-              <option value="">All Statuses</option>
-              <option value="active">Active</option>
-              <option value="pending">Pending</option>
-              <option value="blocked">Blocked</option>
-            </PortalSelect>
-
-            <PortalSelect
-              icon={FaUserCheck}
-              value={filters.approvalStatus}
-              isLoading={isFetching}
-              onChange={handleApprovalChange}
-            >
-              <option value="">All Approvals</option>
-              <option value="approved">Approved</option>
-              <option value="pending">Pending Approval</option>
-              <option value="rejected">Rejected</option>
-            </PortalSelect>
-
-            <PortalSelect
-              icon={FaUserGraduate}
-              value={filters.role}
-              isLoading={isFetching}
-              onChange={handleRoleChange}
-            >
-              <option value="">All Roles</option>
-              <option value="student">Student</option>
-              <option value="teacher">Teacher</option>
-            </PortalSelect>
           </div>
         </div>
       </PortalCard>
 
-      {/* Main Student Data Table */}
-      <div className="space-y-4">
-        <PortalTable
-          columns={columns}
-          data={users}
-          isLoading={isLoading}
-          isFetching={isFetching}
-          emptyTitle="No users found"
-          emptyDescription="No student or teacher records matched your search parameters."
-          renderMobileCard={(student) => (
-            <div className="space-y-3 min-w-0 w-full">
-              {/* Header: Avatar, Name, Role, ID & Status Badge */}
-              <div className="flex items-start justify-between gap-3 min-w-0">
-                <div className="flex items-center gap-3 min-w-0 flex-1">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-yellow-100 font-bold text-yellow-800 border border-yellow-300 text-base shadow-xs">
-                    {student.fullName?.charAt(0) || "U"}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h4
-                        className="font-bold text-slate-900 text-sm sm:text-base leading-snug truncate"
-                        title={student.fullName}
-                      >
-                        {student.fullName}
-                      </h4>
-                      <span className="inline-flex items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-200/60">
-                        {capitalizeFirstLetter(student.role)}
-                      </span>
-                    </div>
-                    <p className="text-[11px] font-semibold text-slate-400 mt-0.5">
-                      ID #{student._id?.toString().slice(-6).toUpperCase()}
-                    </p>
-                  </div>
-                </div>
-                <div className="shrink-0">
-                  <PortalBadge variant={student.status} size="sm">
-                    {student.status}
-                  </PortalBadge>
-                </div>
-              </div>
+      <PortalTable
+        columns={columns}
+        data={users}
+        isLoading={isLoading}
+        isFetching={isFetching}
+        onRowClick={(student) => router.push(`/admin-panel/user/${student._id}`)}
+        emptyTitle="No users found"
+        emptyDescription="No student or teacher records match your current filters."
+        renderMobileCard={renderMobileCard}
+      />
 
-              {/* Contact Info: Email & Phone (break-all prevents overflow from long emails) */}
-              <div className="rounded-xl bg-slate-50/90 p-3 border border-slate-100 space-y-2 min-w-0">
-                <div className="flex items-start gap-2.5 min-w-0">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 w-14 pt-0.5">
-                    Email
-                  </span>
-                  <span
-                    className="text-xs font-semibold text-slate-800 break-all leading-relaxed select-all min-w-0 flex-1"
-                    title={student.email}
-                  >
-                    {student.email}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5 min-w-0 pt-2 border-t border-slate-200/60">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 w-14">
-                    Phone
-                  </span>
-                  <span className="text-xs font-semibold text-slate-700 truncate">
-                    {student.phone || "No phone provided"}
-                  </span>
-                </div>
-              </div>
-
-              {/* Approval Status Row */}
-              <div className="flex items-center justify-between gap-2 pt-0.5 text-xs">
-                <span className="text-xs font-semibold text-slate-500">Approval Status</span>
-                <PortalBadge variant={student.approvalStatus} size="sm">
-                  {student.approvalStatus}
-                </PortalBadge>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-2 pt-1.5">
-                <PortalButton
-                  variant="yellowOutline"
-                  size="sm"
-                  icon={FaEdit}
-                  className="flex-1 justify-center shadow-xs"
-                  onClick={() => router.push(`/admin-panel/user/${student._id}`)}
-                >
-                  Edit Details
-                </PortalButton>
-                <button
-                  type="button"
-                  onClick={() => setDeletingUser(student)}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 min-h-[40px] rounded-xl bg-rose-50 border border-rose-200 text-rose-600 font-bold text-xs hover:bg-rose-100 active:scale-[0.98] transition-all shadow-xs cursor-pointer"
-                  title="Delete User"
-                >
-                  <FaTrash className="text-xs" />
-                  <span>Delete</span>
-                </button>
-              </div>
-            </div>
-          )}
+      {users.length > 0 && (
+        <PortalPagination
+          page={pagination.page || page}
+          totalPages={pagination.totalPages || 1}
+          totalItems={pagination.total}
+          itemLabel="users"
+          hasPreviousPage={pagination.hasPreviousPage}
+          hasNextPage={pagination.hasNextPage}
+          onPageChange={setPage}
         />
+      )}
 
-        {/* Pagination Footer */}
-        {users.length > 0 && pagination.totalPages > 1 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs">
-            <p className="text-xs font-semibold text-slate-500 text-center sm:text-left">
-              Showing Page <span className="text-slate-900">{pagination.page}</span> of{" "}
-              <span className="text-slate-900">{pagination.totalPages}</span> ({pagination.total} total students)
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-1.5 sm:gap-2">
-              <PortalButton
-                variant="outline"
-                size="sm"
-                disabled={!pagination.hasPreviousPage}
-                onClick={() => setPage((prev) => prev - 1)}
-              >
-                Previous
-              </PortalButton>
-
-              {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((pageNum) => (
-                <button
-                  key={pageNum}
-                  onClick={() => setPage(pageNum)}
-                  className={`h-8 w-8 sm:h-9 sm:w-9 rounded-xl text-xs font-bold transition-all ${
-                    page === pageNum
-                      ? "bg-yellow-400 text-slate-950 font-extrabold shadow-xs"
-                      : "border border-slate-200 text-slate-700 hover:bg-slate-50"
-                  }`}
-                >
-                  {pageNum}
-                </button>
-              ))}
-
-              <PortalButton
-                variant="outline"
-                size="sm"
-                disabled={!pagination.hasNextPage}
-                onClick={() => setPage((prev) => prev + 1)}
-              >
-                Next
-              </PortalButton>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Delete Confirmation Modal */}
       <DeleteConfirmModal
         isOpen={Boolean(deletingUser)}
         onClose={() => setDeletingUser(null)}

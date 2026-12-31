@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import TeacherDashboard from "../components/TeacherDashboard";
 import TeacherProfile from "../components/TeacherProfile";
 import TeacherBatches from "../components/TeacherBatches";
@@ -8,6 +9,7 @@ import TeacherCourses from "../components/TeacherCourses";
 import TeacherStudents from "../components/TeacherStudents";
 import TeacherSettings from "../components/TeacherSettings";
 import TeacherLoading from "../components/TeacherLoading";
+import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 
 import useMe from "@/Hooks/useMe";
 import useAuthStore from "@/store/authStore";
@@ -23,16 +25,30 @@ export default function TeacherClient({ section }) {
 
   return (
     <>
-      {section === "dashboard" && <TeacherDashboard user={user} />}
-      {section === "profile" && <TeacherProfile user={user} profile={profile} />}
+      {section === "dashboard" && (
+        <TeacherDashboard user={user} profile={profile} />
+      )}
+      {section === "profile" && (
+        <TeacherProfile user={user} profile={profile} />
+      )}
       {section === "batches" && <TeacherBatches />}
-      {section === "classes" && <TeacherLiveClasses />}
+      {section === "classes" && (
+        <Suspense fallback={<PortalSkeleton type="card" />}>
+          <TeacherLiveClasses />
+        </Suspense>
+      )}
       {section === "courses" && <TeacherCourses />}
       {section === "students" && <TeacherStudents />}
       {section === "settings" && <TeacherSettings />}
-      {!["dashboard", "profile", "batches", "classes", "courses", "students", "settings"].includes(section) && (
-        <TeacherDashboard user={user} />
-      )}
+      {![
+        "dashboard",
+        "profile",
+        "batches",
+        "classes",
+        "courses",
+        "students",
+        "settings",
+      ].includes(section) && <TeacherDashboard user={user} profile={profile} />}
     </>
   );
 }

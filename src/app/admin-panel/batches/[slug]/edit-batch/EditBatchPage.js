@@ -1,584 +1,469 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Users,
+  Save,
+  Trash2,
+  Calendar,
+  BookOpen,
+  Layers,
+  ArrowLeft,
+  Plus,
+} from "lucide-react";
+
 import { useUpdateBatchMutation } from "@/app/mutations/BatchMutation";
-import Input from "@/app/student-profile/components/profile/Input";
-import Select from "@/app/student-profile/components/profile/Select";
-import TextArea from "@/app/student-profile/components/profile/TextArea";
 import { useAdminStudent } from "@/Hooks/useAdminStudents";
 import { useGetBatchById } from "@/Hooks/useGetBatchById";
 import { editBatchSchema } from "@/schemas/EditBatchSchema";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
-import { FaUsers, FaChalkboardTeacher, FaSave, FaTrash, FaCalendarAlt, FaBookOpen, FaLayerGroup } from "react-icons/fa";
-import { toast } from "sonner";
 
-export default function EditBatchPage({batchId}) {
-const {data:batch}=useGetBatchById(batchId)
-const [trainers,seTtrainers]=useState([])
-const [students,setStudents]=useState([])
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalCard from "@/app/Components/portal-ui/PortalCard";
+import PortalInput from "@/app/Components/portal-ui/PortalInput";
+import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
+import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
+import PortalButton from "@/app/Components/portal-ui/PortalButton";
+import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 
-  const { register, handleSubmit, watch,reset, setValue,formState:{isSubmitting,errors,isDirty} } = useForm({
-    resolver:zodResolver(editBatchSchema),
-    mode:"onBlur",
-  defaultValues: {
-  startDate: "",
-  endDate: "",
-  status: "upcoming",
-  maxStudents: 50,
-  description: "",
-  meetingPlatform: "zoom",
-  enrollmentOpen: true,
-  "schedule.days": [],
-  "schedule.startTime": "",
-  "schedule.endTime": "",
-  students: [],
-  trainers: [],
-},
+const DAYS = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+export default function EditBatchPage({ batchId }) {
+  const router = useRouter();
+  const params = useParams();
+  const slug = params?.slug;
+
+  const { data: batch, isLoading: batchLoading } = useGetBatchById(batchId);
+  const [trainers, setTrainers] = useState([]);
+  const [students, setStudents] = useState([]);
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    reset,
+    setValue,
+    formState: { isSubmitting, errors },
+  } = useForm({
+    resolver: zodResolver(editBatchSchema),
+    mode: "onBlur",
+    defaultValues: {
+      startDate: "",
+      endDate: "",
+      status: "upcoming",
+      maxStudents: 50,
+      description: "",
+      meetingPlatform: "zoom",
+      enrollmentOpen: true,
+      "schedule.days": [],
+      "schedule.startTime": "",
+      "schedule.endTime": "",
+      students: [],
+      trainers: [],
+    },
   });
-  const batchMutation=useUpdateBatchMutation(reset)
-const {data:studentsData,isLoading}=useAdminStudent(1,"" ,"" ,"" ,"student")
-const {data:trainersData}=useAdminStudent(1,"" ,"" ,"" ,"teacher")
-useEffect(()=>{
-if(!batch) return
-reset({
-  startDate: batch?.startDate?.split("T")[0] || "",
-  endDate: batch?.endDate?.split("T")[0] || "",
-  status: batch?.status || "upcoming",
-  maxStudents: batch?.maxStudents || 50,
-  description: batch?.description || "",
-  meetingPlatform: batch?.meetingPlatform || "zoom",
-  enrollmentOpen: batch?.enrollmentOpen ?? true,
 
-  "schedule.days": batch?.schedule?.days || [],
-  "schedule.startTime":
-    batch?.schedule?.startTime || "",
-  "schedule.endTime":
-    batch?.schedule?.endTime || "",
-
-  students:
-    batch?.students?.map((s) => s._id) || [],
-  trainers:
-    batch?.trainers?.map((t) => t._id) || [],
-});
-},[batch,reset])
-useEffect(()=>{
-  if(!studentsData || !trainersData) return 
-  
-   seTtrainers(trainersData?.users)
-   setStudents(studentsData?.users)
-  
-},[trainersData,studentsData])
-
-
-const selectedStudentIds = watch("students") || [];
-const selectedTrainerIds = watch("trainers") || [];
-
-const addStudent = (student) => {
-  if (selectedStudentIds.includes(student._id)) return;
-
-  setValue("students", [
-    ...selectedStudentIds,
-    student._id,
-  ]);
-};
-
-const removeStudent = (studentId) => {
-  setValue(
-    "students",
-    selectedStudentIds.filter(
-      (id) => id !== studentId
-    )
+  const batchMutation = useUpdateBatchMutation(reset);
+  const { data: studentsData, isLoading } = useAdminStudent(
+    1,
+    "",
+    "",
+    "",
+    "student"
   );
-};
+  const { data: trainersData } = useAdminStudent(1, "", "", "", "teacher");
 
+  useEffect(() => {
+    if (!batch) return;
+    reset({
+      startDate: batch?.startDate?.split("T")[0] || "",
+      endDate: batch?.endDate?.split("T")[0] || "",
+      status: batch?.status || "upcoming",
+      maxStudents: batch?.maxStudents || 50,
+      description: batch?.description || "",
+      meetingPlatform: batch?.meetingPlatform || "zoom",
+      enrollmentOpen: batch?.enrollmentOpen ?? true,
+      "schedule.days": batch?.schedule?.days || [],
+      "schedule.startTime": batch?.schedule?.startTime || "",
+      "schedule.endTime": batch?.schedule?.endTime || "",
+      students: batch?.students?.map((s) => s._id) || [],
+      trainers: batch?.trainers?.map((t) => t._id) || [],
+    });
+  }, [batch, reset]);
 
-const addTrainer = (trainer) => {
+  useEffect(() => {
+    if (!studentsData || !trainersData) return;
+    setTrainers(trainersData?.users || []);
+    setStudents(studentsData?.users || []);
+  }, [trainersData, studentsData]);
 
-  if (selectedTrainerIds.includes(trainer._id)) return;
+  const selectedStudentIds = watch("students") || [];
+  const selectedTrainerIds = watch("trainers") || [];
 
-  setValue("trainers", [
-    ...selectedTrainerIds,
-    trainer._id,
-  ]);
-};
+  const addStudent = (student) => {
+    if (selectedStudentIds.includes(student._id)) return;
+    setValue("students", [...selectedStudentIds, student._id]);
+  };
 
-const removeTrainer = (trainerId) => {
-  setValue(
-    "trainers",
-    selectedTrainerIds.filter(
-      (id) => id !== trainerId
-    )
-  );
-};
-const onSubmit = async (data) => {
-console.log(data)
-  await batchMutation.mutateAsync({id:batch._id,data});
-};
-if(isLoading) return
+  const removeStudent = (studentId) => {
+    setValue(
+      "students",
+      selectedStudentIds.filter((id) => id !== studentId)
+    );
+  };
+
+  const addTrainer = (trainer) => {
+    if (selectedTrainerIds.includes(trainer._id)) return;
+    setValue("trainers", [...selectedTrainerIds, trainer._id]);
+  };
+
+  const removeTrainer = (trainerId) => {
+    setValue(
+      "trainers",
+      selectedTrainerIds.filter((id) => id !== trainerId)
+    );
+  };
+
+  const onSubmit = async (data) => {
+    await batchMutation.mutateAsync({ id: batch._id, data });
+  };
+
+  if (isLoading || batchLoading) {
+    return <PortalSkeleton type="profile" />;
+  }
+
   return (
-    <div className="space-y-6 sm:space-y-8 max-w-5xl mx-auto">
-      {/* Executive Mobile-Friendly Hero Banner */}
-      <div className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-xl">
-        <div className="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
+    <form
+      onSubmit={handleSubmit(onSubmit, (error) => console.log(error))}
+      className="mx-auto max-w-5xl space-y-5 pb-10"
+    >
+      <PortalPageHeader
+        title={`Edit ${batch?.name || "Batch"}`}
+        description="Update schedule, platform settings, assigned trainers, and enrolled students."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Courses", href: "/admin-panel/courses" },
+          {
+            label: "Batches",
+            href: slug ? `/admin-panel/batches/${slug}` : "/admin-panel/courses",
+          },
+          { label: "Edit Batch" },
+        ]}
+        actions={
+          slug ? (
+            <PortalButton
+              type="button"
+              variant="outline"
+              size="sm"
+              icon={ArrowLeft}
+              onClick={() => router.push(`/admin-panel/batches/${slug}`)}
+            >
+              Back to batches
+            </PortalButton>
+          ) : null
+        }
+      />
 
-        <div className="relative flex items-center gap-4 sm:gap-6">
-          <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-2xl bg-white/20 border border-white/30 text-white text-xl sm:text-2xl shrink-0">
-            <FaLayerGroup />
+      <PortalCard header="Batch information">
+        <div className="space-y-5">
+          <PortalTextArea
+            label="Description"
+            rows={3}
+            placeholder="Batch overview or focus areas..."
+            {...register("description")}
+            error={errors?.description?.message}
+          />
+
+          <div className="space-y-3 border-t border-slate-100 pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Schedule
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <PortalInput
+                type="date"
+                label="Start date"
+                icon={Calendar}
+                {...register("startDate")}
+                error={errors?.startDate?.message}
+              />
+              <PortalInput
+                type="date"
+                label="End date"
+                icon={Calendar}
+                {...register("endDate")}
+                error={errors?.endDate?.message}
+              />
+              <PortalInput
+                label="Start time"
+                type="time"
+                {...register("schedule.startTime")}
+                error={errors?.schedule?.startTime?.message}
+              />
+              <PortalInput
+                label="End time"
+                type="time"
+                {...register("schedule.endTime")}
+                error={errors?.schedule?.endTime?.message}
+              />
+            </div>
+
+            <div className="pt-1">
+              <p className="mb-2 text-xs font-medium text-slate-700">
+                Class days
+              </p>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {DAYS.map((day) => (
+                  <label
+                    key={day}
+                    className="flex min-h-[40px] cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                  >
+                    <input
+                      type="checkbox"
+                      value={day}
+                      {...register("schedule.days")}
+                      className="h-4 w-4 shrink-0 rounded accent-yellow-500"
+                    />
+                    <span className="truncate">{day}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div>
-            <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-              Batch Management
-            </span>
-            <h1 className="mt-1 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-              Edit Batch
-            </h1>
-            <p className="mt-1 text-xs sm:text-sm text-orange-100 font-medium">
-              Update batch details, assigned students, and trainers.
-            </p>
+          <div className="space-y-3 border-t border-slate-100 pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Batch settings
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <PortalInput
+                type="number"
+                label="Maximum students"
+                placeholder="50"
+                icon={Users}
+                {...register("maxStudents")}
+                error={errors?.maxStudents?.message}
+              />
+              <PortalSelect
+                label="Meeting platform"
+                icon={BookOpen}
+                {...register("meetingPlatform")}
+                error={errors?.meetingPlatform?.message}
+                options={[
+                  { label: "Zoom", value: "zoom" },
+                  { label: "Google Meet", value: "google-meet" },
+                  { label: "Home Tutoring / In-Person", value: "offline" },
+                  { label: "Other", value: "other" },
+                ]}
+              />
+              <PortalSelect
+                label="Enrollment open"
+                {...register("enrollmentOpen", {
+                  setValueAs: (value) => value === "true",
+                })}
+                options={[
+                  { label: "Yes", value: "true" },
+                  { label: "No", value: "false" },
+                ]}
+              />
+              <PortalSelect
+                label="Status"
+                icon={Layers}
+                {...register("status")}
+                error={errors?.status?.message}
+                options={[
+                  { label: "Upcoming", value: "upcoming" },
+                  { label: "Active", value: "active" },
+                  { label: "Completed", value: "completed" },
+                  { label: "Cancelled", value: "cancelled" },
+                ]}
+              />
+            </div>
           </div>
         </div>
-      </div>
+      </PortalCard>
 
-      <form onSubmit={handleSubmit(onSubmit,(error)=>console.log(error))} className="space-y-8">
-        <div className="grid gap-8 ">
-          <div className="rounded-[32px] bg-white p-8 shadow-lg">
-            <h2 className="text-2xl font-bold mb-6">Batch Information</h2>
-
-            <div className="space-y-5">
-           <div>
-              
-           
-             
-             </div>
-             <TextArea
-  label="Description"
-  rows={4}
-  placeholder="Batch description"
-  {...register("description")}
-  error={errors?.description}
-/>
-           
-             {/* Schedule */}
-           
-             <div>
-               <h2 className="mb-4 text-xl font-bold text-slate-800">
-                 Schedule
-               </h2>
-           
-               <div className="grid gap-6 md:grid-cols-2">
-                 <Input
-                   type="date"
-                   label="Start Date"
-                   icon={<FaCalendarAlt />}
-                   {...register("startDate")}
-                   error={errors?.startDate}
-                 />
-           
-                 <Input
-                   type="date"
-                   label="End Date"
-                   icon={<FaCalendarAlt />}
-                   {...register("endDate")}
-                   error={errors?.endDate}
-                 />
-               </div>
-               <div className="grid gap-6 md:grid-cols-2">
-  <Input
-    label="Start Time"
-    type="time"
-    {...register("schedule.startTime")}
-    error={errors?.schedule?.startTime}
-  />
-
-  <Input
-    label="End Time"
-    type="time"
-    {...register("schedule.endTime")}
-    error={errors?.schedule?.endTime}
-  />
-</div>
-             </div>
-           
-             {/* Settings */}
-           
-             <div>
-               <h2 className="mb-4 text-xl font-bold text-slate-800">
-                 Batch Settings
-               </h2>
-           
-               <div className="grid gap-6 md:grid-cols-2">
-                 <Input
-                   type="number"
-                   label="Maximum Students"
-                   placeholder="50"
-                   icon={<FaUsers />}
-                   {...register("maxStudents")}
-                   error={errors?.maxStudents}
-                 />
-                 <Select
-  label="Meeting Platform"
-  icon={<FaBookOpen />}
-
-  {...register("meetingPlatform")}
-  error={errors?.meetingPlatform}
-  options={[
-    {
-      label: "Zoom",
-      value: "zoom",
-    },
-    {
-      label: "Google Meet",
-      value: "google-meet",
-    },
-    {
-      label: "Home Tutoring / In-Person",
-      value: "offline",
-    },
-    {
-      label: "Other",
-      value: "other",
-    },
-  ]}
-/>
- <Select
-  label="Enrollment Open"
-  {...register("enrollmentOpen", {
-    setValueAs: (value) => value === "true",
-  })}
-  options={[
-    { label: "Yes", value: "true" },
-    { label: "No", value: "false" },
-  ]}
-/>
-           
-                 <Select
-                   label="Status"
-                   icon={<FaLayerGroup />}
-                   {...register("status")}
-                   error={errors?.status}
-                   options={[
-                     {
-                       label: "Upcoming",
-                       value: "upcoming",
-                     },
-                     {
-                       label: "Active",
-                       value: "active",
-                     },
-                     {
-                       label: "Completed",
-                       value: "completed",
-                     },
-                     {
-                       label: "Cancelled",
-                       value: "cancelled",
-                     },
-                   ]}
-                 />
-               </div>
-               <div className="mt-6">
-   <label className="mb-4 text-xl font-bold text-slate-800">
-    Class Days
-  </label>
-
-  <div className="grid grid-cols-2 gap-3 md:grid-cols-4 items-center space-y-6">
-    {[
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ].map((day) => (
-      <label
-        key={day}
-        className="flex items-center gap-2"
+      {/* Trainers */}
+      <PortalCard
+        header="Assigned trainers"
+        description="Add or remove educators teaching this batch."
+        action={
+          <span className="rounded-full border border-yellow-200 bg-yellow-50 px-2.5 py-0.5 text-xs font-semibold text-yellow-900 tabular-nums">
+            {selectedTrainerIds.length} assigned
+          </span>
+        }
       >
-        <input
-          type="checkbox"
-          value={day}
-          {...register("schedule.days")}
-        />
-        {day}
-      </label>
-    ))}
-    
-  </div>
-  
-</div>
+        <div className="space-y-5">
+          {trainers.filter((t) => selectedTrainerIds.includes(t._id)).length > 0 ? (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {trainers
+                .filter((trainer) => selectedTrainerIds.includes(trainer._id))
+                .map((trainer) => (
+                  <div
+                    key={trainer._id}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-yellow-200 bg-yellow-50/40 p-3"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-yellow-300 bg-yellow-100 text-xs font-semibold text-yellow-900">
+                        {trainer.fullName?.charAt(0)?.toUpperCase() || "T"}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-slate-900">
+                          {trainer.fullName}
+                        </p>
+                        <p className="text-[11px] text-slate-500">Trainer</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeTrainer(trainer._id)}
+                      className="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-rose-600 transition-colors hover:border-rose-200 hover:bg-rose-50 cursor-pointer"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+            </div>
+          ) : (
+            <p className="text-xs text-slate-400">No trainers assigned yet.</p>
+          )}
 
-             </div>
+          <div className="space-y-2.5 border-t border-slate-100 pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Available trainers
+            </h3>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {trainers
+                .filter((trainer) => !selectedTrainerIds.includes(trainer._id))
+                .map((trainer) => (
+                  <button
+                    key={trainer._id}
+                    type="button"
+                    onClick={() => addTrainer(trainer)}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-yellow-300 hover:bg-yellow-50/40 cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-slate-900">
+                        {trainer.fullName}
+                      </p>
+                      <p className="text-[11px] text-slate-500">Add to batch</p>
+                    </div>
+                    <span className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 text-xs font-medium text-slate-700">
+                      <Plus className="h-3 w-3" />
+                      Add
+                    </span>
+                  </button>
+                ))}
             </div>
           </div>
+        </div>
+      </PortalCard>
 
-    <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-lg">
-  <div className="flex items-center justify-between">
-    <div>
-      <h2 className="text-2xl font-bold text-slate-900">
-        Assigned Trainers
-      </h2>
-      <p className="mt-1 text-slate-500">
-        Manage trainers assigned to this batch
-      </p>
-    </div>
-
-    <div className="rounded-2xl bg-orange-50 px-4 py-2 font-semibold text-[#D6451B]">
-      {selectedTrainerIds.length} Trainers
-    </div>
-  </div>
-
-  {/* Selected Trainers */}
-
-  <div className="mt-8 space-y-4">
-    {trainers
-      .filter((trainer) =>
-        selectedTrainerIds.includes(trainer._id)
-      )
-      .map((trainer) => (
-        <div
-          key={trainer._id}
-          className="
-            flex items-center justify-between
-            rounded-3xl border border-slate-200
-            p-5 transition
-            hover:border-[#D6451B]
-          "
-        >
-          <div className="flex items-center gap-4">
-            <div
-              className="
-                flex h-14 w-14 items-center justify-center
-                rounded-2xl bg-orange-50
-                font-bold text-[#D6451B]
-              "
-            >
-              {trainer.fullName?.charAt(0)}
+      {/* Students */}
+      <PortalCard
+        header="Enrolled students"
+        description="Add or remove students assigned to this batch."
+        action={
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-semibold text-slate-700 tabular-nums">
+            {selectedStudentIds.length} / {batch?.maxStudents || 50}
+          </span>
+        }
+      >
+        <div className="space-y-5">
+          {students.filter((s) => selectedStudentIds.includes(s._id)).length > 0 ? (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {students
+                .filter((student) => selectedStudentIds.includes(student._id))
+                .map((student) => (
+                  <div
+                    key={student._id}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/60 p-3"
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-semibold text-slate-700">
+                        {student.fullName?.charAt(0)?.toUpperCase() || "S"}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-slate-900">
+                          {student.fullName}
+                        </p>
+                        <p className="text-[11px] text-slate-500">Student</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeStudent(student._id)}
+                      aria-label={`Remove ${student.fullName}`}
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-rose-600 transition-colors hover:border-rose-200 hover:bg-rose-50 cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))}
             </div>
+          ) : (
+            <p className="text-xs text-slate-400">No students enrolled yet.</p>
+          )}
 
-            <div>
-              <h3 className="font-semibold text-slate-900">
-                {trainer.fullName}
-              </h3>
-
-              <p className="text-sm text-slate-500">
-                Trainer
-              </p>
+          <div className="space-y-2.5 border-t border-slate-100 pt-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Available students
+            </h3>
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {students
+                .filter((student) => !selectedStudentIds.includes(student._id))
+                .map((student) => (
+                  <button
+                    key={student._id}
+                    type="button"
+                    onClick={() => addStudent(student)}
+                    className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-3 text-left transition-colors hover:border-yellow-300 hover:bg-yellow-50/40 cursor-pointer"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-slate-900">
+                        {student.fullName}
+                      </p>
+                      <p className="text-[11px] text-slate-500">Add to batch</p>
+                    </div>
+                    <span className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 text-xs font-medium text-slate-700">
+                      <Plus className="h-3 w-3" />
+                      Add
+                    </span>
+                  </button>
+                ))}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={() => removeTrainer(trainer._id)}
-            className="
-              rounded-xl bg-red-50
-              px-4 py-2
-              text-red-600
-              transition
-              hover:bg-red-100
-            "
-          >
-            Remove
-          </button>
         </div>
-      ))}
-  </div>
+      </PortalCard>
 
-  {/* Available Trainers */}
-
-  <div className="mt-10 border-t border-slate-200 pt-8">
-    <h3 className="mb-5 text-lg font-semibold">
-      Available Trainers
-    </h3>
-
-    <div className="grid gap-4 md:grid-cols-2">
-      {trainers
-        .filter(
-          (trainer) =>
-            !selectedTrainerIds.includes(
-              trainer._id
-            )
-        )
-        .map((trainer) => (
-          <button
-            key={trainer._id}
+      <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 sm:flex-row sm:items-center">
+        {slug && (
+          <PortalButton
             type="button"
-            onClick={() => addTrainer(trainer)}
-            className="
-              flex items-center justify-between
-              rounded-2xl border border-slate-200
-              p-4 text-left
-              transition
-              hover:border-[#D6451B]
-              hover:bg-orange-50
-            "
+            variant="outline"
+            onClick={() => router.push(`/admin-panel/batches/${slug}`)}
           >
-            <div>
-              <p className="font-medium">
-                {trainer.fullName}
-              </p>
-
-              <p className="text-sm text-slate-500">
-                Add to batch
-              </p>
-            </div>
-
-            <span
-              className="
-                rounded-xl bg-[#D6451B]
-                px-3 py-2
-                text-sm text-white
-              "
-            >
-              Add
-            </span>
-          </button>
-        ))}
-    </div>
-  </div>
-</div>
-        </div>
-
- <div className="rounded-[32px] border border-slate-200 bg-white p-8 shadow-lg">
-  <div className="flex items-center justify-between">
-    <div>
-      <h2 className="text-2xl font-bold text-slate-900">
-        Students
-      </h2>
-
-      <p className="mt-1 text-slate-500">
-        Manage students assigned to this batch
-      </p>
-    </div>
-
-    <div className="rounded-2xl bg-orange-50 px-4 py-2 font-semibold text-[#D6451B]">
-      {selectedStudentIds.length} / {batch?.maxStudents}
-    </div>
-  </div>
-
-  {/* Assigned Students */}
-
-  <div className="mt-8 grid gap-4 md:grid-cols-2">
-    {students
-      .filter((student) =>
-        selectedStudentIds.includes(student._id)
-      )
-      .map((student) => (
-        <div
-          key={student._id}
-          className="
-            flex items-center justify-between
-            rounded-3xl border border-slate-200
-            p-5 transition
-            hover:border-[#D6451B]
-          "
-        >
-          <div className="flex items-center gap-4">
-            <div
-              className="
-                flex h-14 w-14 items-center justify-center
-                rounded-2xl bg-orange-50
-                font-bold text-[#D6451B]
-              "
-            >
-              {student.fullName?.charAt(0)}
-            </div>
-
-            <div>
-              <h3 className="font-semibold text-slate-900">
-                {student.fullName}
-              </h3>
-
-              <p className="text-sm text-slate-500">
-                Student
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => removeStudent(student._id)}
-            className="
-              rounded-xl bg-red-50
-              px-4 py-2
-              text-red-600
-              transition
-              hover:bg-red-100
-            "
-          >
-            <FaTrash />
-          </button>
-        </div>
-      ))}
-  </div>
-
-  {/* Available Students */}
-
-  <div className="mt-10 border-t border-slate-200 pt-8">
-    <h3 className="mb-5 text-lg font-semibold">
-      Available Students
-    </h3>
-
-    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {students
-        .filter(
-          (student) =>
-            !selectedStudentIds.includes(
-              student._id
-            )
-        )
-        .map((student) => (
-          <button
-            key={student._id}
-            type="button"
-            onClick={() => addStudent(student)}
-            className="
-              flex items-center justify-between
-              rounded-2xl border border-slate-200
-              p-4 text-left
-              transition
-              hover:border-[#D6451B]
-              hover:bg-orange-50
-            "
-          >
-            <div>
-              <p className="font-medium">
-                {student.fullName}
-              </p>
-
-              <p className="text-sm text-slate-500">
-                Add to batch
-              </p>
-            </div>
-
-            <span
-              className="
-                rounded-xl bg-[#D6451B]
-                px-3 py-2
-                text-sm text-white
-              "
-            >
-              Add
-            </span>
-          </button>
-        ))}
-    </div>
-  </div>
-</div>
-
-        <button
+            Cancel
+          </PortalButton>
+        )}
+        <PortalButton
           type="submit"
+          icon={Save}
+          isLoading={isSubmitting || batchMutation.isPending}
           disabled={isSubmitting || batchMutation.isPending}
-          className="flex items-center gap-2 rounded-2xl bg-yellow-500 px-6 py-3 text-white disabled:cursor-not-allowed disabled:opacity-30"
         >
-          <FaSave />
-          {isSubmitting
-            ? "Saving..."
-            : "Save Batch"}
-        </button>
-      </form>
-    </div>
+          {isSubmitting || batchMutation.isPending ? "Saving..." : "Save batch"}
+        </PortalButton>
+      </div>
+    </form>
   );
 }

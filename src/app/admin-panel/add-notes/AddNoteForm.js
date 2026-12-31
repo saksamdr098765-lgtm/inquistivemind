@@ -1,183 +1,179 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
-import {
-  FaFileAlt,
-  FaSave,
-  FaEye,
-  FaLock,
-  FaTag,
-} from "react-icons/fa";
-import Input from "@/app/student-profile/components/profile/Input";
-import TextArea from "@/app/student-profile/components/profile/TextArea";
-import { useCreateNotesMutation } from "@/app/mutations/notesMutation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowLeft, FileText, Save, Eye, Tag } from "lucide-react";
+
+import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
+import PortalCard from "@/app/Components/portal-ui/PortalCard";
+import PortalInput from "@/app/Components/portal-ui/PortalInput";
+import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
+import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
+import PortalButton from "@/app/Components/portal-ui/PortalButton";
+import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
+import { useCreateNotesMutation } from "@/app/mutations/notesMutation";
 import { createNoteSchema } from "@/schemas/createNoteSchema";
-import { useSearchParams } from "next/navigation";
-import Select from "@/app/student-profile/components/profile/Select";
 
 export default function AddNoteForm() {
-  const searchParams=useSearchParams()
-  const batchId=searchParams.get("batchId") 
-  if(!batchId) return 
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const batchId = searchParams.get("batchId");
+
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
   } = useForm({
-    resolver:zodResolver(createNoteSchema),
-    mode:"onBlur",
+    resolver: zodResolver(createNoteSchema),
+    mode: "onBlur",
     defaultValues: {
-  title: "",
-  description: "",
-  type: "pdf",
-  visibility: "public",
-},
+      title: "",
+      description: "",
+      type: "pdf",
+      visibility: "public",
+    },
   });
-const createNoteMutation=useCreateNotesMutation(reset)
-const onSubmit = async (data) => {
-  const formData = new FormData();
 
-  formData.append("title", data.title);
-  formData.append(
-    "description",
-    data.description || ""
-  );
+  const createNoteMutation = useCreateNotesMutation(reset);
 
-  formData.append("type", data.type);
-  formData.append(
-    "visibility",
-    data.visibility
-  );
+  const onSubmit = async (data) => {
+    if (!batchId) return;
+    const formData = new FormData();
+    formData.append("title", data.title);
+    formData.append("description", data.description || "");
+    formData.append("type", data.type);
+    formData.append("visibility", data.visibility);
 
-  if (data.file?.[0]) {
-    formData.append("file", data.file[0]);
+    if (data.file?.[0]) {
+      formData.append("file", data.file[0]);
+    }
+
+    await createNoteMutation.mutateAsync({
+      id: batchId,
+      data: formData,
+    });
+  };
+
+  if (!batchId) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-5">
+        <PortalPageHeader
+          title="Upload Class Notes"
+          description="Attach PDF study materials to a specific batch."
+        />
+        <PortalCard>
+          <PortalEmptyState
+            icon={FileText}
+            title="No batch selected"
+            description="Open a batch from Courses and click Add note to upload materials to that batch."
+            actionText="Go to courses"
+            onAction={() => router.push("/admin-panel/courses")}
+          />
+        </PortalCard>
+      </div>
+    );
   }
 
-  await createNoteMutation.mutateAsync({
-    id: batchId,
-    data: formData,
-  });
-};
+  const isPending = isSubmitting || createNoteMutation.isPending;
 
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="space-y-4 sm:space-y-6 max-w-7xl mx-auto"
+      className="mx-auto max-w-4xl space-y-5 pb-10"
     >
-      {/* Hero Header Banner */}
-      <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="relative overflow-hidden rounded-2xl sm:rounded-[32px] bg-gradient-to-r from-amber-500 to-yellow-500 p-5 sm:p-8 text-white shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-6"
-      >
-        <div className="absolute -right-10 -top-10 h-48 sm:h-64 w-48 sm:w-64 rounded-full bg-white/20 blur-3xl pointer-events-none" />
+      <PortalPageHeader
+        title="Upload Class Notes"
+        description="Attach PDF documents, worksheets, or lesson summaries to this batch."
+        breadcrumbs={[
+          { label: "Dashboard", href: "/admin-panel/dashboard" },
+          { label: "Courses", href: "/admin-panel/courses" },
+          { label: "Upload Note" },
+        ]}
+        actions={
+          <PortalButton
+            type="button"
+            variant="outline"
+            size="sm"
+            icon={ArrowLeft}
+            onClick={() => router.back()}
+          >
+            Back
+          </PortalButton>
+        }
+      />
 
-        <div className="relative">
-          <span className="inline-flex rounded-full bg-white/20 border border-white/30 px-3 py-0.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md">
-            Learning Resources
-          </span>
-          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            Upload Class Notes & Materials
-          </h1>
-          <p className="mt-1 text-orange-100 font-medium text-xs sm:text-sm max-w-xl">
-            Attach PDF files, lesson notes, or study materials to this batch.
-          </p>
+      <PortalCard header="Note details">
+        <div className="space-y-4">
+          <PortalInput
+            label="Note title"
+            placeholder="e.g. Chapter 1 Grammar Notes"
+            icon={FileText}
+            {...register("title", { required: "Title is required" })}
+            error={errors.title?.message}
+          />
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <PortalSelect
+              label="Note type"
+              icon={Tag}
+              {...register("type")}
+              error={errors.type?.message}
+              options={[{ label: "PDF", value: "pdf" }]}
+            />
+
+            <PortalSelect
+              label="Visibility"
+              icon={Eye}
+              {...register("visibility")}
+              error={errors.visibility?.message}
+              options={[
+                { label: "Public", value: "public" },
+                { label: "Private", value: "private" },
+              ]}
+            />
+          </div>
+
+          <PortalTextArea
+            label="Description"
+            placeholder="Optional summary or instructions..."
+            rows={3}
+            {...register("description")}
+            error={errors.description?.message}
+          />
         </div>
-      </motion.div>
-      <Input
-        label="Note Title"
-        placeholder="Chapter 1 Notes"
-        icon={<FaFileAlt />}
-        {...register("title", {
-          required: "Title is required",
-        })}
-        error={errors.title}
-      />
-<div className="grid gap-6 md:grid-cols-2">
+      </PortalCard>
 
-  <Select
-    label="Note Type"
-    icon={<FaTag />}
-    {...register("type")}
-    error={errors.type}
-    options={[
-      { label: "PDF", value: "pdf" },
-      // { label: "PPT", value: "ppt" },
-      // { label: "DOC", value: "doc" },
-      // { label: "Image", value: "image" },
-      // { label: "Video", value: "video" },
-      // { label: "Other", value: "other" },
-    ]}
-  />
+      <PortalCard header="Attachment">
+        <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50/60 p-4">
+          <PortalInput
+            type="file"
+            label="Upload note file"
+            helperText="Supported format: PDF"
+            className="file:mr-3 file:rounded-md file:border-0 file:bg-white file:px-3 file:py-1 file:text-xs file:font-medium file:text-slate-700 hover:file:bg-slate-100"
+            {...register("file")}
+            error={errors.file?.message}
+          />
+        </div>
+      </PortalCard>
 
-  <Select
-    label="Visibility"
-    icon={<FaEye />}
-    {...register("visibility")}
-    error={errors.visibility}
-    options={[
-      {
-        label: "Public",
-        value: "public",
-      },
-      {
-        label: "Private",
-        value: "private",
-      },
-    ]}
-  />
-
-</div>
-      <TextArea
-        label="Description"
-        placeholder="Optional description..."
-        rows={4}
-        {...register("description")}
-        error={errors.description}
-      />
-
-   <div className="rounded-2xl border border-dashed border-slate-300 p-5">
-
-  <Input
-    type="file"
-    label="Upload Note File"
-    {...register("file")}
-    error={errors.file}
-  />
-
-  <p className="mt-2 text-sm text-slate-500">
-    Supported: PDF,
-     {/* PPT, DOC, Images, Videos */}
-  </p>
-
-</div>
-
-      <div className="flex justify-end">
-        <button
-          type="submit"
-          disabled={
-            isSubmitting ||
-            createNoteMutation.isPending
-          }
-          className="
-            flex items-center gap-2
-            rounded-2xl
-            bg-amber-500
-            px-6 py-3
-            text-white
-            font-semibold
-            hover:bg-yellow-500
-          "
+      <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 sm:flex-row sm:items-center">
+        <PortalButton
+          type="button"
+          variant="outline"
+          onClick={() => router.back()}
         >
-          <FaSave />
-
-          {createNoteMutation.isPending
-            ? "Uploading..."
-            : "Add Note"}
-        </button>
+          Cancel
+        </PortalButton>
+        <PortalButton
+          type="submit"
+          icon={Save}
+          isLoading={isPending}
+          disabled={isPending}
+        >
+          {isPending ? "Uploading..." : "Add note"}
+        </PortalButton>
       </div>
     </form>
   );

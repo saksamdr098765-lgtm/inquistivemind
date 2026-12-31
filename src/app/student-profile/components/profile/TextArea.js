@@ -1,34 +1,39 @@
 "use client";
 
-import { forwardRef } from "react";
+import { forwardRef, useId } from "react";
 
 const TextArea = forwardRef(function TextArea(
-  { label, error, rows = 4, placeholder, required = false, className = "", ...props },
+  { label, error, rows = 4, placeholder, required = false, className = "", id, ...props },
   ref
 ) {
+  const autoId = useId();
+  const textareaId = id || props.name || autoId;
+
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
+    <div className={`flex flex-col gap-1.5 min-w-0 ${className}`}>
       {label && (
-        <label className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+        <label htmlFor={textareaId} className="text-xs font-medium text-slate-700">
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="ml-0.5 text-rose-500">*</span>}
         </label>
       )}
 
       <textarea
         ref={ref}
+        id={textareaId}
         {...props}
         rows={rows}
         placeholder={placeholder}
-        className={`w-full rounded-2xl border bg-white px-4 py-3 text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none transition-all duration-200 resize-none focus:ring-2 focus:ring-[#D6451B]/20 ${
+        aria-invalid={error ? "true" : undefined}
+        className={`w-full rounded-lg border bg-white px-3 py-2.5 text-base sm:text-[13px] text-slate-900 placeholder:text-slate-400 outline-none transition-colors duration-150 ${
           error
-            ? "border-red-300 focus:border-red-500 bg-red-50/10"
-            : "border-slate-200 focus:border-[#D6451B] hover:border-slate-300"
+            ? "border-rose-300 bg-rose-50/20 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/15"
+            : "border-slate-200 hover:border-slate-300 focus:border-yellow-500 focus:ring-2 focus:ring-yellow-400/30"
         }`}
       />
 
       {error && (
-        <p className="text-xs font-medium text-red-500 mt-0.5">
+        <p className="text-xs font-medium text-rose-600">
           {typeof error === "string" ? error : error?.message}
         </p>
       )}

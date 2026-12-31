@@ -21,4 +21,10 @@ export  function updatePasswordApi(data){
 export  function forgotPasswordApi(data){
     return api.patch('/auth/forgot-password',data)
 }
+export function verifyPasswordSetupTokenApi(token){
+    return api.post('/auth/password-setup/verify', { token })
+}
+export function completePasswordSetupApi(data){
+    return api.post('/auth/password-setup/complete', data)
+}
 

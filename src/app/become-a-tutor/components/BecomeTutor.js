@@ -59,7 +59,6 @@ export default function BecomeTutor() {
     email: "",
     phone: "",
     city: "",
-    password: "",
     avatar: "prof",
   });
 

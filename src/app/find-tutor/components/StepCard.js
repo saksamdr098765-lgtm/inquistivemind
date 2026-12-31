@@ -305,15 +305,6 @@ export function ContactForm({ form, update, isTutor = false }) {
             icon: FaMapMarkerAlt,
             required: false,
           },
-          {
-            key: "password",
-            label: "Create Password (optional - to log in upon approval)",
-            type: "password",
-            placeholder: "At least 8 characters",
-            autoCap: "none",
-            icon: FaLock,
-            required: false,
-          },
         ]
       : []),
   ];

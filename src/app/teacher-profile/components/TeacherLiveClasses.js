@@ -13,8 +13,10 @@ import { toast } from "sonner";
 
 import { useTeacherClasses } from "@/Hooks/useTeacherClasses";
 import { useTeacherBatches } from "@/Hooks/useTeacherBatches";
+import { useTeacherSessions } from "@/Hooks/useClassSessions";
 import { useTeacherCreateClassLinkMutation } from "@/app/mutations/teacherMutations";
-import { formatISTDateTime } from "@/Utils/formatDate";
+import { zonedLocalToUtcIso } from "@/Utils/formatSessionDate";
+import { isSafeHttpMeetingUrl, mergeScheduleItems } from "@/Utils/mergeScheduleItems";
 import Modal from "@/app/Components/ui/Modals";
 
 import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
@@ -35,6 +37,11 @@ export default function TeacherLiveClasses() {
   const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
 
   const { data: classes, isLoading: classesLoading } = useTeacherClasses();
+  const { data: teacherSessionsData, isLoading: sessionsLoading } = useTeacherSessions({
+    timeframe: "all",
+    sort: "asc",
+    limit: 50,
+  });
   const { data: batches, isLoading: batchesLoading } = useTeacherBatches();
 
   const [form, setForm] = useState({
@@ -60,7 +67,7 @@ export default function TeacherLiveClasses() {
     });
   });
 
-  if (classesLoading || batchesLoading) {
+  if (classesLoading || sessionsLoading || batchesLoading) {
     return (
       <div className="space-y-4">
         <PortalSkeleton type="card" />
@@ -70,12 +77,14 @@ export default function TeacherLiveClasses() {
   }
 
   const safeBatches = batches || [];
-  const safeClasses = classes || [];
+  const allMerged = mergeScheduleItems(
+    teacherSessionsData?.sessions || [],
+    classes || []
+  );
 
-  const filteredClasses = safeClasses.filter((cls) => {
+  const filteredClasses = allMerged.filter((cls) => {
     if (selectedBatch === "all") return true;
-    const bId = cls.batch?._id || cls.batch;
-    return bId?.toString() === selectedBatch;
+    return cls.batchId?.toString() === selectedBatch;
   });
 
   const handleOpenSchedule = () => {
@@ -113,7 +122,8 @@ export default function TeacherLiveClasses() {
       data: {
         title: form.title.trim(),
         meetingLink: form.meetingLink.trim(),
-        meetingDate: form.meetingDate,
+        meetingDate:
+          zonedLocalToUtcIso(form.meetingDate, "Asia/Kolkata") || form.meetingDate,
         durationMinutes: Number(form.durationMinutes) || 60,
         description: form.description.trim(),
         platform: form.platform,
@@ -155,7 +165,7 @@ export default function TeacherLiveClasses() {
                 : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
             }`}
           >
-            All batches ({safeClasses.length})
+            All batches ({allMerged.length})
           </button>
           {safeBatches.map((b) => (
             <button
@@ -195,78 +205,90 @@ export default function TeacherLiveClasses() {
         </PortalCard>
       ) : (
         <div className="space-y-3">
-          {filteredClasses.map((cls) => (
-            <div
-              key={cls._id}
-              className="flex flex-col gap-4 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:flex-row md:items-center md:justify-between"
-            >
-              <div className="flex min-w-0 items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-700">
-                  <Video className="h-4 w-4" />
-                </div>
-                <div className="min-w-0 flex-1 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="break-words text-sm sm:text-[15px] font-semibold text-slate-900">
-                      {cls.title}
-                    </h3>
-                    {cls.classNumber && (
-                      <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
-                        #{cls.classNumber}
-                      </span>
-                    )}
-                    <PortalBadge
-                      variant={
-                        cls.status === "live"
-                          ? "active"
-                          : cls.status || "upcoming"
-                      }
-                      size="sm"
-                    >
-                      {cls.status || "scheduled"}
-                    </PortalBadge>
+          {filteredClasses.map((cls) => {
+            const canLaunch =
+              cls.status !== "cancelled" &&
+              cls.status !== "completed" &&
+              isSafeHttpMeetingUrl(cls.meetingLink);
+            return (
+              <div
+                key={cls.key}
+                className="flex flex-col gap-4 rounded-xl border border-slate-200/80 bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] md:flex-row md:items-center md:justify-between"
+              >
+                <div className="flex min-w-0 items-start gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-700">
+                    <Video className="h-4 w-4" />
                   </div>
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="break-words text-sm sm:text-[15px] font-semibold text-slate-900">
+                        {cls.title}
+                      </h3>
+                      {cls.source === "session" ? (
+                        <PortalBadge variant="yellow" size="sm" dot={false}>
+                          Session
+                        </PortalBadge>
+                      ) : cls.classNumber ? (
+                        <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                          #{cls.classNumber}
+                        </span>
+                      ) : null}
+                      <PortalBadge
+                        variant={
+                          cls.status === "live"
+                            ? "active"
+                            : cls.status || "scheduled"
+                        }
+                        size="sm"
+                      >
+                        {cls.status || "scheduled"}
+                      </PortalBadge>
+                    </div>
 
-                  <p className="text-xs text-slate-500">
-                    <span className="font-medium text-slate-700">
-                      {cls.batch?.name || "Assigned batch"}
-                    </span>{" "}
-                    •{" "}
-                    <span className="capitalize">
-                      {cls.platform || cls.batch?.meetingPlatform || "Zoom"}
-                    </span>
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                    <Calendar className="h-3.5 w-3.5 shrink-0 text-yellow-600" />
-                    <span>{formatISTDateTime(cls.meetingDate)}</span>
-                    {cls.durationMinutes && (
-                      <span className="text-slate-400">
-                        ({cls.durationMinutes} min)
+                    <p className="text-xs text-slate-500">
+                      <span className="font-medium text-slate-700">
+                        {cls.batchName || "Assigned batch"}
+                      </span>{" "}
+                      •{" "}
+                      <span className="capitalize">
+                        {cls.platform || "Zoom"}
                       </span>
-                    )}
-                  </div>
-
-                  {cls.description && (
-                    <p className="mt-1.5 rounded-lg border border-slate-100 bg-slate-50/70 p-2.5 text-xs text-slate-600">
-                      {cls.description}
                     </p>
-                  )}
-                </div>
-              </div>
 
-              <div className="shrink-0 border-t border-slate-100 pt-3 md:border-t-0 md:pt-0">
-                <a
-                  href={cls.meetingLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-10 md:h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-4 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300 md:w-auto"
-                >
-                  Launch class
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                      <Calendar className="h-3.5 w-3.5 shrink-0 text-yellow-600" />
+                      <span>{cls.displayDateTime}</span>
+                      {cls.durationMinutes && (
+                        <span className="text-slate-400">
+                          ({cls.durationMinutes} min)
+                        </span>
+                      )}
+                    </div>
+
+                    {cls.description && (
+                      <p className="mt-1.5 rounded-lg border border-slate-100 bg-slate-50/70 p-2.5 text-xs text-slate-600">
+                        {cls.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {canLaunch && (
+                  <div className="shrink-0 border-t border-slate-100 pt-3 md:border-t-0 md:pt-0">
+                    <a
+                      href={cls.meetingLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-10 md:h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-4 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300 md:w-auto"
+                    >
+                      Launch class
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

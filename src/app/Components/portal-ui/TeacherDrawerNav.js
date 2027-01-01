@@ -3,6 +3,7 @@
 import {
   LayoutDashboard,
   Users,
+  CalendarClock,
   Video,
   BookOpen,
   GraduationCap,
@@ -22,6 +23,7 @@ const teacherNavGroups = [
     label: "Teaching",
     items: [
       { name: "My Batches", href: "/teacher-profile/batches", icon: Users },
+      { name: "Sessions", href: "/teacher-profile/sessions", icon: CalendarClock },
       { name: "Live Classes", href: "/teacher-profile/classes", icon: Video },
       { name: "My Courses", href: "/teacher-profile/courses", icon: BookOpen },
       { name: "Students", href: "/teacher-profile/students", icon: GraduationCap },

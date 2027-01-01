@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import TeacherDashboard from "../components/TeacherDashboard";
 import TeacherProfile from "../components/TeacherProfile";
 import TeacherBatches from "../components/TeacherBatches";
+import TeacherSessions from "../components/TeacherSessions";
 import TeacherLiveClasses from "../components/TeacherLiveClasses";
 import TeacherCourses from "../components/TeacherCourses";
 import TeacherStudents from "../components/TeacherStudents";
@@ -32,6 +33,7 @@ export default function TeacherClient({ section }) {
         <TeacherProfile user={user} profile={profile} />
       )}
       {section === "batches" && <TeacherBatches />}
+      {section === "sessions" && <TeacherSessions />}
       {section === "classes" && (
         <Suspense fallback={<PortalSkeleton type="card" />}>
           <TeacherLiveClasses />
@@ -44,6 +46,7 @@ export default function TeacherClient({ section }) {
         "dashboard",
         "profile",
         "batches",
+        "sessions",
         "classes",
         "courses",
         "students",

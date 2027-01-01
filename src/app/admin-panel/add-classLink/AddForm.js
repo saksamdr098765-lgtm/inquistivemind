@@ -13,6 +13,7 @@ import PortalTextArea from "@/app/Components/portal-ui/PortalTextArea";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
 import { createClassLinkSchema } from "@/schemas/classLinkSchema";
 import { useAddClassLinkMutation } from "@/app/mutations/classLinkMutation";
+import { zonedLocalToUtcIso } from "@/Utils/formatSessionDate";
 
 export default function AddForm({ batchId }) {
   const router = useRouter();
@@ -41,6 +42,8 @@ export default function AddForm({ batchId }) {
   const onSubmit = async (data) => {
     const payload = {
       ...data,
+      meetingDate:
+        zonedLocalToUtcIso(data.meetingDate, "Asia/Kolkata") || data.meetingDate,
       attendanceEnabled: data.attendanceEnabled === "true",
     };
 
@@ -93,7 +96,7 @@ export default function AddForm({ batchId }) {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <PortalInput
             type="datetime-local"
-            label="Meeting date & time"
+            label="Meeting date & time (IST)"
             icon={Calendar}
             {...register("meetingDate")}
             error={errors.meetingDate?.message}

@@ -17,10 +17,11 @@ import {
 } from "lucide-react";
 
 import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
-import { formatISTDateTime } from "@/Utils/formatDate";
 import { useTeacherStats } from "@/Hooks/useTeacherStats";
 import { useTeacherClasses } from "@/Hooks/useTeacherClasses";
 import { useTeacherBatches } from "@/Hooks/useTeacherBatches";
+import { useTeacherSessions } from "@/Hooks/useClassSessions";
+import { isSafeHttpMeetingUrl, mergeScheduleItems } from "@/Utils/mergeScheduleItems";
 
 import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
@@ -57,13 +58,22 @@ export default function TeacherDashboard({ user, profile }) {
   const router = useRouter();
   const { data: stats, isLoading: statsLoading } = useTeacherStats();
   const { data: classes, isLoading: classesLoading } = useTeacherClasses();
+  const { data: teacherSessionsData, isLoading: sessionsLoading } = useTeacherSessions({
+    timeframe: "upcoming",
+    status: "scheduled",
+    limit: 5,
+  });
   const { data: batches, isLoading: batchesLoading } = useTeacherBatches();
 
-  if (statsLoading || classesLoading || batchesLoading) {
+  if (statsLoading || classesLoading || sessionsLoading || batchesLoading) {
     return <DashboardSkeleton />;
   }
 
-  const upcomingClasses = (classes || []).slice(0, 4);
+  const upcomingClasses = mergeScheduleItems(
+    teacherSessionsData?.sessions || [],
+    classes || [],
+    { upcomingOnly: true, limit: 4 }
+  );
   const activeBatches = (batches || []).slice(0, 4);
   const completion = calculateTeacherCompletion(user, profile);
 
@@ -223,7 +233,7 @@ export default function TeacherDashboard({ user, profile }) {
           header="Upcoming live classes"
           action={
             <Link
-              href="/teacher-profile/classes"
+              href="/teacher-profile/sessions"
               className="inline-flex items-center gap-1 text-xs font-medium text-yellow-700 hover:text-yellow-800"
             >
               View all
@@ -236,51 +246,60 @@ export default function TeacherDashboard({ user, profile }) {
             <PortalEmptyState
               icon={Video}
               title="No upcoming classes"
-              description="Schedule a live class link from the Live Classes section."
+              description="No upcoming sessions or live class links are scheduled yet."
               actionText="Go to live classes"
               onAction={() => router.push("/teacher-profile/classes")}
             />
           ) : (
             <div className="divide-y divide-slate-100">
-              {upcomingClasses.map((cls) => (
-                <div
-                  key={cls._id}
-                  className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between hover:bg-slate-50/60 transition-colors"
-                >
-                  <div className="flex min-w-0 items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-700">
-                      <Video className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <h4 className="truncate text-sm font-medium text-slate-900">
-                          {cls.title}
-                        </h4>
-                        <PortalBadge
-                          variant={cls.status === "live" ? "active" : cls.status || "upcoming"}
-                          size="sm"
-                        >
-                          {cls.status || "scheduled"}
-                        </PortalBadge>
-                      </div>
-                      <p className="mt-0.5 truncate text-xs text-slate-500">
-                        {cls.batch?.name || "Assigned batch"} •{" "}
-                        {formatISTDateTime(cls.meetingDate)}
-                      </p>
-                    </div>
-                  </div>
-
-                  <a
-                    href={cls.meetingLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
+              {upcomingClasses.map((cls) => {
+                const canLaunch = isSafeHttpMeetingUrl(cls.meetingLink);
+                return (
+                  <div
+                    key={cls.key}
+                    className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between hover:bg-slate-50/60 transition-colors"
                   >
-                    Launch
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
-              ))}
+                    <div className="flex min-w-0 items-start gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-yellow-200 bg-yellow-50 text-yellow-700">
+                        <Video className="h-4 w-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h4 className="truncate text-sm font-medium text-slate-900">
+                            {cls.title}
+                          </h4>
+                          {cls.source === "session" && (
+                            <PortalBadge variant="yellow" size="sm" dot={false}>
+                              Session
+                            </PortalBadge>
+                          )}
+                          <PortalBadge
+                            variant={cls.status === "live" ? "active" : cls.status || "scheduled"}
+                            size="sm"
+                          >
+                            {cls.status || "scheduled"}
+                          </PortalBadge>
+                        </div>
+                        <p className="mt-0.5 truncate text-xs text-slate-500">
+                          {cls.batchName || "Assigned batch"} • {cls.displayDateTime}
+                        </p>
+                      </div>
+                    </div>
+
+                    {canLaunch && (
+                      <a
+                        href={cls.meetingLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
+                      >
+                        Launch
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           )}
         </PortalCard>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   User,
@@ -18,8 +19,10 @@ import { useGetStudentClassLInks } from "@/Hooks/useGetStudentClassLinks";
 import { useGetStudentNotes } from "@/Hooks/useGetStudentNotes";
 import { useGetStudentBatchById } from "@/Hooks/useGetStudentBatchById";
 import { useAnnouncementByBatchId } from "@/Hooks/useAnnouncementByBatchId";
+import { useStudentSessions } from "@/Hooks/useClassSessions";
 import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
 import { formatISTDateTime } from "@/Utils/formatDate";
+import { isSafeHttpMeetingUrl, mergeScheduleItems } from "@/Utils/mergeScheduleItems";
 import PdfViewer from "@/Utils/pdfViewer";
 
 import Modal from "@/app/Components/ui/Modals";
@@ -48,6 +51,8 @@ export default function LiveClasses() {
 
   const { data: classLinks, isLoading: classLoading } =
     useGetStudentClassLInks(batchId, activeTab);
+  const { data: batchSessionsData, isLoading: sessionsLoading } =
+    useStudentSessions({ timeframe: "all", sort: "asc", limit: 50 });
   const { data: notes, isLoading: notesLoading } = useGetStudentNotes(
     batchId,
     activeTab
@@ -96,10 +101,15 @@ export default function LiveClasses() {
   const safeNotes = notes || [];
   const safeLinks = classLinks || [];
   const safeAnnouncements = announcements || [];
+  const visibleSessions = (batchSessionsData?.sessions || []).filter((s) => {
+    const sBatchId = s.batch?._id || s.batch || null;
+    return !sBatchId || String(sBatchId) === String(batchId);
+  });
+  const mergedLinks = mergeScheduleItems(visibleSessions, safeLinks);
 
   const tabs = [
     { id: "notes", label: "Class Notes", icon: BookOpen, count: safeNotes.length },
-    { id: "links", label: "Class Links", icon: Link2, count: safeLinks.length },
+    { id: "links", label: "Class Links", icon: Link2, count: mergedLinks.length },
     {
       id: "announcements",
       label: "Updates",
@@ -266,69 +276,94 @@ export default function LiveClasses() {
 
       {/* CLASS LINKS TAB */}
       {activeTab === "links" &&
-        (classLoading ? (
+        (classLoading || sessionsLoading ? (
           <ClassLinksSkeleton />
         ) : (
           <div className="space-y-4">
-            <h2 className="text-base font-semibold text-slate-900">
-              Live meeting links &amp; recordings
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-slate-900">
+                Live meeting links &amp; sessions
+              </h2>
+              <Link
+                href="/student-profile/sessions"
+                className="text-xs font-medium text-yellow-700 hover:text-yellow-800 hover:underline"
+              >
+                Open My Sessions →
+              </Link>
+            </div>
 
-            {safeLinks.length > 0 ? (
+            {mergedLinks.length > 0 ? (
               <div className="space-y-3">
-                {safeLinks.map((link) => (
-                  <PortalCard key={link._id} padding="p-4">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-md border border-yellow-200 bg-yellow-50 px-2 py-0.5 text-[11px] font-medium text-yellow-900">
-                            Class #{link.classNumber || "-"}
-                          </span>
-                          <PortalBadge variant={link.status} size="sm">
-                            {link.status}
-                          </PortalBadge>
+                {mergedLinks.map((item) => {
+                  const canJoin =
+                    item.status !== "cancelled" &&
+                    item.status !== "completed" &&
+                    isSafeHttpMeetingUrl(item.meetingLink);
+                  const hasRecording = isSafeHttpMeetingUrl(item.recordingUrl);
+                  return (
+                    <PortalCard key={item.key} padding="p-4">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded-md border border-yellow-200 bg-yellow-50 px-2 py-0.5 text-[11px] font-medium text-yellow-900">
+                              {item.source === "session"
+                                ? item.batchId
+                                  ? "Session"
+                                  : "Direct Session"
+                                : `Class #${item.classNumber || "-"}`}
+                            </span>
+                            <PortalBadge variant={item.status} size="sm">
+                              {item.status}
+                            </PortalBadge>
+                            {item.rescheduled && item.status === "scheduled" && (
+                              <PortalBadge variant="yellow" size="sm" dot={false}>
+                                Rescheduled
+                              </PortalBadge>
+                            )}
+                          </div>
+                          <h3 className="break-words text-sm sm:text-[15px] font-semibold text-slate-900">
+                            {item.title}
+                          </h3>
+                          <p className="text-xs text-slate-500">
+                            {item.displayDateTime} • {item.durationMinutes} min
+                          </p>
                         </div>
-                        <h3 className="break-words text-sm sm:text-[15px] font-semibold text-slate-900">
-                          {link.title}
-                        </h3>
-                        <p className="text-xs text-slate-500">
-                          {formatISTDateTime(link.meetingDate)} •{" "}
-                          {link.durationMinutes} min
-                        </p>
-                      </div>
 
-                      <div className="flex flex-col gap-2 sm:flex-row sm:shrink-0">
-                        <a
-                          href={link.meetingLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-4 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          Join live
-                        </a>
-                        {link.recordingUrl && (
-                          <a
-                            href={link.recordingUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
-                          >
-                            <Video className="h-3.5 w-3.5 text-slate-400" />
-                            Recording
-                          </a>
-                        )}
+                        <div className="flex flex-col gap-2 sm:flex-row sm:shrink-0">
+                          {canJoin && (
+                            <a
+                              href={item.meetingLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-4 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                              Join live
+                            </a>
+                          )}
+                          {hasRecording && (
+                            <a
+                              href={item.recordingUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex h-10 sm:h-9 items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                            >
+                              <Video className="h-3.5 w-3.5 text-slate-400" />
+                              Recording
+                            </a>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </PortalCard>
-                ))}
+                    </PortalCard>
+                  );
+                })}
               </div>
             ) : (
               <PortalCard>
                 <PortalEmptyState
                   icon={Video}
                   title="No class links available"
-                  description="No live meeting links have been posted for this batch yet."
+                  description="No live meeting links or sessions have been scheduled for this batch yet."
                 />
               </PortalCard>
             )}

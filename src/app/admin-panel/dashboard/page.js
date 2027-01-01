@@ -27,7 +27,9 @@ import { useAdminGetRecentActivities } from "@/Hooks/useAdminGetRecentEnrollment
 import { useAdminGetStats } from "@/Hooks/useAdminGetStats";
 import { useAdminTutorApplications } from "@/Hooks/useAdminTutorApplications";
 import { useAdminStudentRequirements } from "@/Hooks/useAdminStudentRequirements";
+import { useAdminSessions } from "@/Hooks/useClassSessions";
 import { formatISTDateTime } from "@/Utils/formatDate";
+import { isSafeHttpMeetingUrl, mergeScheduleItems } from "@/Utils/mergeScheduleItems";
 
 import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalCard from "@/app/Components/portal-ui/PortalCard";
@@ -50,15 +52,26 @@ export default function Dashboard() {
   const { data, isLoading: statsLoading } = useAdminGetStats();
   const { data: recentStudents, isLoading: activitiesLoading } = useAdminGetRecentActivities();
   const { data: classes, isLoading: classesLoading } = useAdminGetAllClasses();
+  const { data: sessionsData, isLoading: sessionsLoading } = useAdminSessions({
+    timeframe: "upcoming",
+    status: "scheduled",
+    limit: 5,
+  });
   const { data: announcements, isLoading: announcementsLoading } = useAdminGetAllAnnoucements();
   const { data: pendingAppsData, isLoading: appsLoading } = useAdminTutorApplications(1, "", "pending", "");
   const { data: openReqsData, isLoading: reqsLoading } = useAdminStudentRequirements(1, "", "open", "", "");
 
-  const isLoading = statsLoading || classesLoading || announcementsLoading || activitiesLoading;
+  const isLoading = statsLoading || classesLoading || sessionsLoading || announcementsLoading || activitiesLoading;
 
   if (isLoading) {
     return <DashboardSkeleton />;
   }
+
+  const upcomingItems = mergeScheduleItems(
+    sessionsData?.sessions || [],
+    classes || [],
+    { upcomingOnly: true, limit: 4 }
+  );
 
   const pendingApps = pendingAppsData?.applications || [];
   const pendingAppsTotal = pendingAppsData?.pagination?.total ?? pendingApps.length;
@@ -539,35 +552,57 @@ export default function Dashboard() {
         </div>
 
         <div className="space-y-4 sm:space-y-5">
-          <PortalCard header="Live Classes" description="Upcoming scheduled sessions.">
-            {classes?.length > 0 ? (
+          <PortalCard
+            header="Live Classes"
+            description="Upcoming scheduled sessions."
+            action={
+              <Link
+                href="/admin-panel/sessions"
+                className="inline-flex items-center gap-1 text-xs font-medium text-yellow-700 hover:text-yellow-800"
+              >
+                View all
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+            }
+          >
+            {upcomingItems.length > 0 ? (
               <div className="divide-y divide-slate-100">
-                {classes.slice(0, 3).map((item) => (
-                  <div
-                    key={item?._id}
-                    className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-[13px] font-medium text-slate-900">
-                        {item?.title}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-slate-500">
-                        {formatISTDateTime(item?.meetingDate)}
-                      </p>
+                {upcomingItems.map((item) => {
+                  const canJoin = isSafeHttpMeetingUrl(item.meetingLink);
+                  return (
+                    <div
+                      key={item.key}
+                      className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 min-w-0">
+                          <p className="truncate text-[13px] font-medium text-slate-900">
+                            {item.title}
+                          </p>
+                          {item.source === "session" && (
+                            <PortalBadge variant="yellow" size="sm" dot={false}>
+                              Session
+                            </PortalBadge>
+                          )}
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-slate-500">
+                          {item.displayDateTime}
+                        </p>
+                      </div>
+                      {canJoin && (
+                        <a
+                          href={item.meetingLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Join ${item.title}`}
+                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-yellow-400/50 bg-yellow-400 text-slate-950 transition-colors hover:bg-yellow-300"
+                        >
+                          <Video className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
-                    {item?.meetingLink && (
-                      <a
-                        href={item.meetingLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Join ${item.title}`}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-yellow-400/50 bg-yellow-400 text-slate-950 transition-colors hover:bg-yellow-300"
-                      >
-                        <Video className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             ) : (
               <div className="py-5 text-center">

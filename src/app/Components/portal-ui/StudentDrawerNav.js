@@ -3,6 +3,7 @@
 import {
   LayoutDashboard,
   BookOpen,
+  CalendarClock,
   Video,
   Users,
   UserCircle,
@@ -22,6 +23,7 @@ const studentNavGroups = [
     items: [
       { name: "My Courses", href: "/student-profile/courses", icon: BookOpen },
       { name: "My Batches", href: "/student-profile/batches", icon: Users },
+      { name: "My Sessions", href: "/student-profile/sessions", icon: CalendarClock },
       { name: "Live Classes", href: "/student-profile/classes", icon: Video },
     ],
   },

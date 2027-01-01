@@ -6,6 +6,7 @@ import {
   UserCheck,
   Handshake,
   Users,
+  CalendarClock,
   BookOpen,
   UserCircle,
   Settings,
@@ -35,6 +36,11 @@ const adminNavGroups = [
         href: "/admin-panel/student",
         icon: Users,
         matchPrefixes: ["/admin-panel/user", "/admin-panel/add-student", "/admin-panel/add-teacher"],
+      },
+      {
+        name: "Classes & Sessions",
+        href: "/admin-panel/sessions",
+        icon: CalendarClock,
       },
       {
         name: "Courses & Batches",

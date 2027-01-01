@@ -18,8 +18,10 @@ import {
 import { useStudentsAllAnnouncements } from "@/Hooks/useStudentAllAnnoucements";
 import { useStudentsAllClasses } from "@/Hooks/useStudentAllClasses";
 import { useStudentStatics } from "@/Hooks/useStudentsStatics";
+import { useStudentSessions } from "@/Hooks/useClassSessions";
 import capitalizeFirstLetter from "@/Utils/captilizeFirstLetter";
 import { formatISTDateTime } from "@/Utils/formatDate";
+import { isSafeHttpMeetingUrl, mergeScheduleItems } from "@/Utils/mergeScheduleItems";
 
 import DashboardSkeleton from "@/app/Skeletons/DashBoardSkeleton";
 import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
@@ -57,14 +59,25 @@ export default function Dashboard({ user, profile }) {
   const { data: announcements, isLoading: announcementsLoading } =
     useStudentsAllAnnouncements();
   const { data: classes, isLoading: classesLoading } = useStudentsAllClasses();
+  const { data: sessionsData, isLoading: sessionsLoading } = useStudentSessions({
+    timeframe: "upcoming",
+    status: "scheduled",
+    limit: 5,
+  });
   const { data: statics, isLoading: staticsLoading } = useStudentStatics();
   const router = useRouter();
 
-  if (announcementsLoading || classesLoading || staticsLoading) {
+  if (announcementsLoading || classesLoading || sessionsLoading || staticsLoading) {
     return <DashboardSkeleton />;
   }
 
-  const safeClasses = classes || [];
+  const upcomingItems = mergeScheduleItems(
+    sessionsData?.sessions || [],
+    classes || [],
+    { upcomingOnly: true, limit: 4 }
+  );
+  const totalUpcomingCount =
+    (sessionsData?.summary?.upcoming || 0) + (statics?.classes || 0);
   const safeAnnouncements = announcements || [];
   const completion = calculateStudentCompletion(user, profile);
 
@@ -96,11 +109,11 @@ export default function Dashboard({ user, profile }) {
       {/* Real Stats Grid */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <PortalStatCard
-          title="Live classes"
-          value={statics?.classes || 0}
+          title="Upcoming classes"
+          value={totalUpcomingCount}
           icon={<Video className="h-4 w-4" />}
           colorScheme="yellow"
-          href="/student-profile/classes"
+          href="/student-profile/sessions"
         />
         <PortalStatCard
           title="Batches"
@@ -177,47 +190,57 @@ export default function Dashboard({ user, profile }) {
           header="Upcoming live classes"
           action={
             <Link
-              href="/student-profile/classes"
+              href="/student-profile/sessions"
               className="inline-flex items-center gap-1 text-xs font-medium text-yellow-700 hover:text-yellow-800"
             >
-              Batch room
+              My sessions
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           }
           noPadding
         >
-          {safeClasses.length > 0 ? (
+          {upcomingItems.length > 0 ? (
             <div className="divide-y divide-slate-100">
-              {safeClasses.map((item) => (
-                <div
-                  key={item._id}
-                  className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between hover:bg-slate-50/60 transition-colors"
-                >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <PortalBadge variant={item.status || "upcoming"} size="sm">
-                        {item.status || "upcoming"}
-                      </PortalBadge>
-                      <span className="text-[11px] text-slate-400">
-                        {formatISTDateTime(item.meetingDate)}
-                      </span>
-                    </div>
-                    <h4 className="mt-1 truncate text-sm font-medium text-slate-900">
-                      {item.title}
-                    </h4>
-                  </div>
-
-                  <a
-                    href={item.meetingLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
+              {upcomingItems.map((item) => {
+                const canJoin = isSafeHttpMeetingUrl(item.meetingLink);
+                return (
+                  <div
+                    key={item.key}
+                    className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between hover:bg-slate-50/60 transition-colors"
                   >
-                    Join class
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              ))}
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <PortalBadge variant={item.status || "scheduled"} size="sm">
+                          {item.status || "scheduled"}
+                        </PortalBadge>
+                        {item.source === "session" && (
+                          <PortalBadge variant="yellow" size="sm" dot={false}>
+                            Session
+                          </PortalBadge>
+                        )}
+                        <span className="text-[11px] text-slate-400">
+                          {item.displayDateTime}
+                        </span>
+                      </div>
+                      <h4 className="mt-1 truncate text-sm font-medium text-slate-900">
+                        {item.title}
+                      </h4>
+                    </div>
+
+                    {canJoin && (
+                      <a
+                        href={item.meetingLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-yellow-500/40 bg-yellow-400 px-3.5 text-xs font-semibold text-slate-950 transition-colors hover:bg-yellow-300"
+                      >
+                        Join class
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           ) : (
             <PortalEmptyState

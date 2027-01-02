@@ -12,7 +12,8 @@ import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 import PortalPagination from "@/app/Components/portal-ui/PortalPagination";
 import SessionCardList from "@/app/Components/sessions/SessionCardList";
 import SessionDetailsModal from "@/app/Components/sessions/SessionDetailsModal";
-import { useTeacherSessions } from "@/Hooks/useClassSessions";
+import { useAdminCompleteSession, useTeacherSessions } from "@/Hooks/useClassSessions";
+import { useSessionJoinAccess, useZoomHostAccess } from "@/Hooks/useRecurringSchedules";
 import useDebounce from "@/Hooks/useDebounce";
 
 export default function TeacherSessions() {
@@ -43,6 +44,9 @@ export default function TeacherSessions() {
   }, [activeTab, page, debouncedSearch]);
 
   const { data, isLoading, isFetching } = useTeacherSessions(params);
+  const hostAccessMutation = useZoomHostAccess();
+  const joinAccessMutation = useSessionJoinAccess();
+  const completeMutation = useAdminCompleteSession();
   const sessions = data?.sessions || [];
   const summary = data?.summary || { upcoming: 0, completed: 0, cancelled: 0, total: 0 };
   const pagination = data?.pagination || { page: 1, totalPages: 1, total: 0 };
@@ -130,6 +134,9 @@ export default function TeacherSessions() {
               sessions={sessions}
               role="teacher"
               onView={setDetailSession}
+              onStartHost={(s) => hostAccessMutation.mutate(s._id)}
+              onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
+              onComplete={(s) => completeMutation.mutate(s._id)}
             />
           )}
         </div>
@@ -150,6 +157,9 @@ export default function TeacherSessions() {
         onClose={() => setDetailSession(null)}
         session={detailSession}
         role="teacher"
+        onStartHost={(s) => hostAccessMutation.mutate(s._id)}
+        onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
+        onComplete={(s) => completeMutation.mutate(s._id)}
       />
     </div>
   );

@@ -31,7 +31,11 @@ export function mergeScheduleItems(sessions = [], classLinks = [], options = {})
       durationMinutes: s.durationMinutes || 60,
       timezone: s.timezone || "Asia/Kolkata",
       platform: s.platform || "zoom",
-      meetingLink: s.status === "cancelled" ? "" : s.meetingLink || "",
+      meetingLink:
+        s.status === "cancelled" || s.joinAccess?.canJoin === false
+          ? ""
+          : s.meetingLink || "",
+      joinAccess: s.joinAccess || null,
       recordingUrl: "",
       classNumber: null,
       batchId: s.batch?._id || s.batch || null,

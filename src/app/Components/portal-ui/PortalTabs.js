@@ -1,8 +1,20 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 export default function PortalTabs({ tabs = [], activeTab, onChange, className = "" }) {
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    const activeEl = listRef.current?.querySelector('[aria-selected="true"]');
+    if (activeEl && typeof activeEl.scrollIntoView === "function") {
+      activeEl.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+    }
+  }, [activeTab]);
+
   return (
     <div
+      ref={listRef}
       role="tablist"
       className={`flex items-center gap-1 overflow-x-auto border-b border-slate-200/80 no-scrollbar ${className}`}
     >

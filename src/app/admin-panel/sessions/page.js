@@ -2,13 +2,16 @@
 
 import { useMemo, useState } from "react";
 import {
+  AlertTriangle,
   CalendarClock,
   CheckCircle2,
   Filter,
   Layers,
   Plus,
+  Repeat,
   RotateCcw,
   Search,
+  Settings2,
   XCircle,
 } from "lucide-react";
 import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
@@ -29,6 +32,10 @@ import {
   CancelSessionModal,
   RescheduleSessionModal,
 } from "@/app/Components/sessions/RescheduleCancelModals";
+import RecurringScheduleFormModal from "@/app/Components/sessions/RecurringScheduleFormModal";
+import RecurringSchedulesList from "@/app/Components/sessions/RecurringSchedulesList";
+import RecurringScopeModal from "@/app/Components/sessions/RecurringScopeModal";
+import ZoomJobsModal from "@/app/Components/sessions/ZoomJobsModal";
 import {
   useAdminCancelSession,
   useAdminCompleteSession,
@@ -39,6 +46,18 @@ import {
   useAdminSessions,
   useAdminUpdateSession,
 } from "@/Hooks/useClassSessions";
+import {
+  useCancelRecurringSchedule,
+  useCreateRecurringSchedule,
+  useGenerateRecurringWindow,
+  usePauseRecurringSchedule,
+  useRecurringSchedules,
+  useResumeRecurringSchedule,
+  useRetryZoomSync,
+  useSessionJoinAccess,
+  useUpdateRecurringSchedule,
+  useZoomHostAccess,
+} from "@/Hooks/useRecurringSchedules";
 import useDebounce from "@/Hooks/useDebounce";
 
 export default function AdminSessionsPage() {
@@ -48,6 +67,7 @@ export default function AdminSessionsPage() {
   const [studentFilter, setStudentFilter] = useState("all");
   const [courseFilter, setCourseFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [zoomStatusFilter, setZoomStatusFilter] = useState("all");
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [showFilters, setShowFilters] = useState(false);
@@ -58,7 +78,16 @@ export default function AdminSessionsPage() {
   const [detailSession, setDetailSession] = useState(null);
   const [rescheduleTarget, setRescheduleTarget] = useState(null);
   const [cancelTarget, setCancelTarget] = useState(null);
+  const [cancelScope, setCancelScope] = useState("single");
   const [deleteTarget, setDeleteTarget] = useState(null);
+
+  const [recurringFormOpen, setRecurringFormOpen] = useState(false);
+  const [editingSchedule, setEditingSchedule] = useState(null);
+  const [recurringAnchorId, setRecurringAnchorId] = useState(null);
+  const [recurringScope, setRecurringScope] = useState("future");
+  const [cancelScheduleTarget, setCancelScheduleTarget] = useState(null);
+  const [scopePrompt, setScopePrompt] = useState(null); // { mode: "edit"|"cancel", session }
+  const [jobsModalOpen, setJobsModalOpen] = useState(false);
 
   const debouncedSearch = useDebounce(searchInput, 300);
 
@@ -83,13 +112,17 @@ export default function AdminSessionsPage() {
     if (teacherFilter !== "all") params.teacher = teacherFilter;
     if (studentFilter !== "all") params.student = studentFilter;
     if (courseFilter !== "all") params.course = courseFilter;
+    if (zoomStatusFilter !== "all") params.zoomStatus = zoomStatusFilter;
     if (dateFrom) params.dateFrom = dateFrom;
     if (dateTo) params.dateTo = dateTo;
     return params;
-  }, [activeTab, page, debouncedSearch, teacherFilter, studentFilter, courseFilter, statusFilter, dateFrom, dateTo]);
+  }, [activeTab, page, debouncedSearch, teacherFilter, studentFilter, courseFilter, statusFilter, zoomStatusFilter, dateFrom, dateTo]);
 
   const { data, isLoading, isFetching } = useAdminSessions(queryParams);
   const { data: options } = useAdminSessionFormOptions(true);
+  const { data: recurringData, isLoading: recurringLoading } = useRecurringSchedules({}, {
+    enabled: true,
+  });
 
   const createMutation = useAdminCreateSession(() => {
     setFormOpen(false);
@@ -100,12 +133,41 @@ export default function AdminSessionsPage() {
     setEditingSession(null);
   });
   const rescheduleMutation = useAdminRescheduleSession(() => setRescheduleTarget(null));
-  const cancelMutation = useAdminCancelSession(() => setCancelTarget(null));
+  const cancelMutation = useAdminCancelSession(() => {
+    setCancelTarget(null);
+    setCancelScope("single");
+  });
   const completeMutation = useAdminCompleteSession();
   const deleteMutation = useAdminDeleteSession(() => setDeleteTarget(null));
 
+  const createRecurringMutation = useCreateRecurringSchedule(() => {
+    setRecurringFormOpen(false);
+    setEditingSchedule(null);
+    setRecurringAnchorId(null);
+  });
+  const updateRecurringMutation = useUpdateRecurringSchedule(() => {
+    setRecurringFormOpen(false);
+    setEditingSchedule(null);
+    setRecurringAnchorId(null);
+  });
+  const pauseRecurringMutation = usePauseRecurringSchedule();
+  const resumeRecurringMutation = useResumeRecurringSchedule();
+  const cancelRecurringMutation = useCancelRecurringSchedule(() => setCancelScheduleTarget(null));
+  const generateRecurringMutation = useGenerateRecurringWindow();
+  const retryZoomMutation = useRetryZoomSync();
+  const hostAccessMutation = useZoomHostAccess();
+  const joinAccessMutation = useSessionJoinAccess();
+
   const sessions = data?.sessions || [];
-  const summary = data?.summary || { upcoming: 0, completed: 0, cancelled: 0, total: 0 };
+  const recurringSchedules = recurringData?.schedules || [];
+  const summary = data?.summary || {
+    upcoming: 0,
+    completed: 0,
+    cancelled: 0,
+    total: 0,
+    zoomFailed: 0,
+    zoomMissing: 0,
+  };
   const pagination = data?.pagination || { page: 1, totalPages: 1, total: 0 };
 
   const safeOptions = options || { teachers: [], students: [], courses: [], batches: [] };
@@ -115,6 +177,7 @@ export default function AdminSessionsPage() {
     { id: "completed", label: "Completed", icon: CheckCircle2, count: summary.completed },
     { id: "cancelled", label: "Cancelled", icon: XCircle, count: summary.cancelled },
     { id: "all", label: "All Sessions", icon: Layers, count: summary.total },
+    { id: "recurring", label: "Recurring", icon: Repeat, count: recurringSchedules.length },
   ];
 
   const resetFilters = () => {
@@ -123,23 +186,53 @@ export default function AdminSessionsPage() {
     setStudentFilter("all");
     setCourseFilter("all");
     setStatusFilter("all");
+    setZoomStatusFilter("all");
     setDateFrom("");
     setDateTo("");
     setPage(1);
   };
 
-  const hasActiveFilters =
-    Boolean(searchInput.trim()) ||
-    teacherFilter !== "all" ||
-    studentFilter !== "all" ||
-    courseFilter !== "all" ||
-    statusFilter !== "all" ||
-    Boolean(dateFrom) ||
-    Boolean(dateTo);
+  const activeFilterCount = [
+    Boolean(searchInput.trim()),
+    teacherFilter !== "all",
+    studentFilter !== "all",
+    courseFilter !== "all",
+    statusFilter !== "all",
+    zoomStatusFilter !== "all",
+    Boolean(dateFrom),
+    Boolean(dateTo),
+  ].filter(Boolean).length;
+
+  const hasActiveFilters = activeFilterCount > 0;
 
   const handleOpenCreate = () => {
     setEditingSession(null);
     setFormOpen(true);
+  };
+
+  const handleOpenCreateRecurring = () => {
+    setEditingSchedule(null);
+    setRecurringAnchorId(null);
+    setRecurringScope("future");
+    setRecurringFormOpen(true);
+  };
+
+  const handleSessionEditClick = (session) => {
+    if (session.recurringSchedule) {
+      setScopePrompt({ mode: "edit", session });
+    } else {
+      setEditingSession(session);
+      setFormOpen(true);
+    }
+  };
+
+  const handleSessionCancelClick = (session) => {
+    if (session.recurringSchedule) {
+      setScopePrompt({ mode: "cancel", session });
+    } else {
+      setCancelScope("single");
+      setCancelTarget(session);
+    }
   };
 
   const handleFormSubmit = (payload) => {
@@ -150,19 +243,61 @@ export default function AdminSessionsPage() {
     }
   };
 
+  const handleRecurringSubmit = (payload) => {
+    if (editingSchedule?._id) {
+      updateRecurringMutation.mutate({
+        id: editingSchedule._id,
+        data: {
+          ...payload,
+          ...(recurringAnchorId && payload.scope === "future"
+            ? { fromSessionId: recurringAnchorId }
+            : {}),
+        },
+      });
+    } else {
+      createRecurringMutation.mutate(payload);
+    }
+  };
+
   return (
     <div className="space-y-5 pb-10 min-w-0">
       <PortalPageHeader
         title="Classes & Sessions"
-        description="Schedule, edit, reschedule, cancel, and track academy sessions with timezone accuracy and conflict prevention."
+        description="Schedule one-time or recurring sessions with timezone accuracy, conflict prevention, and Zoom sync."
         breadcrumbs={[
           { label: "Dashboard", href: "/admin-panel/dashboard" },
           { label: "Classes & Sessions" },
         ]}
         actions={
-          <PortalButton variant="primary" size="sm" icon={Plus} onClick={handleOpenCreate}>
-            Create session
-          </PortalButton>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
+            <PortalButton
+              variant="secondary"
+              size="sm"
+              icon={Plus}
+              onClick={handleOpenCreate}
+              className="col-span-2 min-h-[42px] sm:col-span-1 sm:min-h-[36px] sm:order-3"
+            >
+              Create session
+            </PortalButton>
+            <PortalButton
+              variant="outline"
+              size="sm"
+              icon={Repeat}
+              onClick={handleOpenCreateRecurring}
+              className="min-h-[40px] sm:min-h-[36px] sm:order-2"
+            >
+              Recurring
+            </PortalButton>
+            <PortalButton
+              variant="outline"
+              size="sm"
+              icon={Settings2}
+              onClick={() => setJobsModalOpen(true)}
+              className="min-h-[40px] sm:min-h-[36px] sm:order-1"
+            >
+              Zoom Jobs
+            </PortalButton>
+          </div>
         }
       />
 
@@ -193,25 +328,107 @@ export default function AdminSessionsPage() {
         />
       </div>
 
-      <PortalCard className="p-0 overflow-hidden">
-        <div className="px-4 pt-2">
+      {(summary.zoomFailed > 0 || summary.zoomMissing > 0) && (
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 border-l-[3px] border-l-rose-500 bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5 min-w-0">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+            <div className="min-w-0 text-xs">
+              <p className="font-semibold text-slate-900">
+                Zoom sync needs attention
+              </p>
+              <p className="mt-0.5 text-slate-600 leading-relaxed">
+                {summary.zoomFailed > 0 && (
+                  <span>
+                    <strong className="font-semibold text-rose-700 tabular-nums">
+                      {summary.zoomFailed}
+                    </strong>{" "}
+                    failing or retrying
+                  </span>
+                )}
+                {summary.zoomFailed > 0 && summary.zoomMissing > 0 && (
+                  <span className="text-slate-300"> · </span>
+                )}
+                {summary.zoomMissing > 0 && (
+                  <span>
+                    <strong className="font-semibold text-amber-800 tabular-nums">
+                      {summary.zoomMissing}
+                    </strong>{" "}
+                    without a Zoom meeting
+                  </span>
+                )}
+              </p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center shrink-0">
+            {summary.zoomFailed > 0 && (
+              <PortalButton
+                variant="outline"
+                size="sm"
+                className="min-h-[38px] sm:min-h-[32px] border-rose-200 text-rose-700 hover:bg-rose-50"
+                onClick={() => {
+                  setActiveTab("all");
+                  setStatusFilter("all");
+                  setZoomStatusFilter("issues");
+                  setShowFilters(true);
+                  setPage(1);
+                }}
+              >
+                View failing ({summary.zoomFailed})
+              </PortalButton>
+            )}
+            {summary.zoomMissing > 0 && (
+              <PortalButton
+                variant="outline"
+                size="sm"
+                className="min-h-[38px] sm:min-h-[32px]"
+                onClick={() => {
+                  setActiveTab("all");
+                  setStatusFilter("scheduled");
+                  setZoomStatusFilter("missing");
+                  setShowFilters(true);
+                  setPage(1);
+                }}
+              >
+                Missing ({summary.zoomMissing})
+              </PortalButton>
+            )}
+            <PortalButton
+              variant="ghost"
+              size="sm"
+              className="col-span-2 min-h-[36px] sm:col-span-1 sm:min-h-[32px]"
+              onClick={() => setJobsModalOpen(true)}
+            >
+              Open Zoom Jobs
+            </PortalButton>
+          </div>
+        </div>
+      )}
+
+      <PortalCard className="p-0">
+        <div className="relative rounded-t-xl px-2 pt-1.5 sm:px-4 sm:pt-2">
           <PortalTabs
             tabs={tabs}
             activeTab={activeTab}
+            className="pr-8 sm:pr-0"
             onChange={(tab) => {
               setActiveTab(tab);
               setPage(1);
             }}
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-2 top-1.5 bottom-px w-10 bg-gradient-to-l from-white via-white/80 to-transparent lg:hidden"
+          />
         </div>
 
-        <div className="space-y-3 border-b border-slate-200/80 bg-slate-50/40 p-4">
+        {activeTab !== "recurring" && (
+          <div className="space-y-3 border-b border-slate-200/80 bg-slate-50/40 p-3 sm:p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="flex-1 min-w-0">
               <PortalInput
                 icon={Search}
                 aria-label="Search sessions"
-                placeholder="Search session title or description..."
+                placeholder="Search sessions..."
                 value={searchInput}
                 onChange={(e) => {
                   setSearchInput(e.target.value);
@@ -219,17 +436,24 @@ export default function AdminSessionsPage() {
                 }}
               />
             </div>
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <PortalButton
-                variant={showFilters ? "primary" : "secondary"}
+                variant={showFilters ? "secondary" : "outline"}
                 size="sm"
                 icon={Filter}
+                className="flex-1 min-h-[40px] sm:flex-none sm:min-h-[36px]"
                 onClick={() => setShowFilters((prev) => !prev)}
               >
-                Filters
+                {activeFilterCount > 0 ? `Filters (${activeFilterCount})` : "Filters"}
               </PortalButton>
               {hasActiveFilters && (
-                <PortalButton variant="ghost" size="sm" icon={RotateCcw} onClick={resetFilters}>
+                <PortalButton
+                  variant="ghost"
+                  size="sm"
+                  icon={RotateCcw}
+                  className="min-h-[40px] sm:min-h-[36px]"
+                  onClick={resetFilters}
+                >
                   Reset
                 </PortalButton>
               )}
@@ -306,6 +530,22 @@ export default function AdminSessionsPage() {
                 }}
               />
 
+              <PortalSelect
+                label="Zoom Status"
+                value={zoomStatusFilter}
+                onChange={(e) => {
+                  setZoomStatusFilter(e.target.value);
+                  setPage(1);
+                }}
+              >
+                <option value="all">All Zoom states</option>
+                <option value="issues">Failed or retrying</option>
+                <option value="failed">Failed only</option>
+                <option value="retrying">Retrying</option>
+                <option value="missing">No Zoom meeting</option>
+                <option value="synced">Zoom synced</option>
+              </PortalSelect>
+
               {activeTab === "all" && (
                 <PortalSelect
                   label="Status"
@@ -324,9 +564,39 @@ export default function AdminSessionsPage() {
             </div>
           )}
         </div>
+        )}
 
-        <div className={`p-4 space-y-4 ${isFetching && !isLoading ? "opacity-75 transition-opacity" : ""}`}>
-          {isLoading ? (
+        <div className={`p-4 space-y-4 ${activeTab !== "recurring" && isFetching && !isLoading ? "opacity-75 transition-opacity" : ""}`}>
+          {activeTab === "recurring" ? (
+            recurringLoading ? (
+              <div className="space-y-3">
+                <PortalSkeleton type="card" />
+                <PortalSkeleton type="card" />
+              </div>
+            ) : recurringSchedules.length === 0 ? (
+              <PortalEmptyState
+                icon={Repeat}
+                title="No recurring schedules yet"
+                description="Create a recurring schedule to automatically generate upcoming sessions and Zoom meetings."
+                actionText="Create Recurring"
+                onAction={handleOpenCreateRecurring}
+              />
+            ) : (
+              <RecurringSchedulesList
+                schedules={recurringSchedules}
+                onEdit={(sched) => {
+                  setEditingSchedule(sched);
+                  setRecurringAnchorId(null);
+                  setRecurringScope("future");
+                  setRecurringFormOpen(true);
+                }}
+                onPause={(id) => pauseRecurringMutation.mutate(id)}
+                onResume={(id) => resumeRecurringMutation.mutate(id)}
+                onGenerate={(id) => generateRecurringMutation.mutate(id)}
+                onCancel={setCancelScheduleTarget}
+              />
+            )
+          ) : isLoading ? (
             <div className="space-y-3">
               <PortalSkeleton type="card" />
               <PortalSkeleton type="card" />
@@ -348,28 +618,30 @@ export default function AdminSessionsPage() {
               sessions={sessions}
               role="admin"
               onView={setDetailSession}
-              onEdit={(s) => {
-                setEditingSession(s);
-                setFormOpen(true);
-              }}
+              onEdit={handleSessionEditClick}
               onReschedule={setRescheduleTarget}
               onComplete={(s) => completeMutation.mutate(s._id)}
-              onCancel={setCancelTarget}
+              onCancel={handleSessionCancelClick}
               onDelete={setDeleteTarget}
+              onStartHost={(s) => hostAccessMutation.mutate(s._id)}
+              onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
+              onRetryZoom={(s) => retryZoomMutation.mutate(s._id)}
             />
           )}
         </div>
       </PortalCard>
 
-      <PortalPagination
-        page={pagination.page}
-        totalPages={pagination.totalPages}
-        totalItems={pagination.total}
-        itemLabel="sessions"
-        hasPreviousPage={pagination.hasPreviousPage}
-        hasNextPage={pagination.hasNextPage}
-        onPageChange={setPage}
-      />
+      {activeTab !== "recurring" && (
+        <PortalPagination
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          totalItems={pagination.total}
+          itemLabel="sessions"
+          hasPreviousPage={pagination.hasPreviousPage}
+          hasNextPage={pagination.hasNextPage}
+          onPageChange={setPage}
+        />
+      )}
 
       <SessionFormModal
         isOpen={formOpen}
@@ -383,11 +655,73 @@ export default function AdminSessionsPage() {
         onSubmit={handleFormSubmit}
       />
 
+      <RecurringScheduleFormModal
+        isOpen={recurringFormOpen}
+        onClose={() => {
+          setRecurringFormOpen(false);
+          setEditingSchedule(null);
+          setRecurringAnchorId(null);
+        }}
+        initialSchedule={editingSchedule}
+        initialScope={recurringScope}
+        options={safeOptions}
+        isSubmitting={createRecurringMutation.isPending || updateRecurringMutation.isPending}
+        onSubmit={handleRecurringSubmit}
+      />
+
+      <RecurringScopeModal
+        isOpen={Boolean(scopePrompt)}
+        onClose={() => setScopePrompt(null)}
+        mode={scopePrompt?.mode || "edit"}
+        sessionTitle={scopePrompt?.session?.title || ""}
+        onChooseSingle={() => {
+          const target = scopePrompt?.session;
+          const mode = scopePrompt?.mode;
+          setScopePrompt(null);
+          if (!target) return;
+          if (mode === "edit") {
+            setEditingSession(target);
+            setFormOpen(true);
+          } else {
+            setCancelScope("single");
+            setCancelTarget(target);
+          }
+        }}
+        onChooseFuture={() => {
+          const target = scopePrompt?.session;
+          const mode = scopePrompt?.mode;
+          setScopePrompt(null);
+          if (!target) return;
+          if (mode === "edit") {
+            const sched = recurringSchedules.find(
+              (rs) => String(rs._id) === String(target.recurringSchedule)
+            );
+            if (sched) {
+              setEditingSchedule(sched);
+              setRecurringAnchorId(target._id);
+              setRecurringScope("future");
+              setRecurringFormOpen(true);
+            } else {
+              setEditingSession(target);
+              setFormOpen(true);
+            }
+          } else {
+            setCancelScope("future");
+            setCancelTarget(target);
+          }
+        }}
+      />
+
+      <ZoomJobsModal isOpen={jobsModalOpen} onClose={() => setJobsModalOpen(false)} />
+
       <SessionDetailsModal
         isOpen={Boolean(detailSession)}
         onClose={() => setDetailSession(null)}
         session={detailSession}
         role="admin"
+        onStartHost={(s) => hostAccessMutation.mutate(s._id)}
+        onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
+        onRetryZoom={(s) => retryZoomMutation.mutate(s._id)}
       />
 
       <RescheduleSessionModal
@@ -402,10 +736,16 @@ export default function AdminSessionsPage() {
 
       <CancelSessionModal
         isOpen={Boolean(cancelTarget)}
-        onClose={() => setCancelTarget(null)}
+        onClose={() => {
+          setCancelTarget(null);
+          setCancelScope("single");
+        }}
         session={cancelTarget}
+        scope={cancelScope}
         isSubmitting={cancelMutation.isPending}
-        onConfirm={(reason) => cancelMutation.mutate({ id: cancelTarget._id, reason })}
+        onConfirm={(reason) =>
+          cancelMutation.mutate({ id: cancelTarget._id, reason, scope: cancelScope })
+        }
       />
 
       <DeleteConfirmModal
@@ -416,6 +756,21 @@ export default function AdminSessionsPage() {
         title="Delete Session?"
         message={`"${deleteTarget?.title || "This session"}" will be removed from active schedules (soft-deleted and kept safely in the database).`}
         confirmText="Delete Session"
+      />
+
+      <DeleteConfirmModal
+        isOpen={Boolean(cancelScheduleTarget)}
+        onClose={() => setCancelScheduleTarget(null)}
+        onConfirm={() =>
+          cancelRecurringMutation.mutate({
+            id: cancelScheduleTarget._id,
+            reason: "Recurring schedule cancelled by admin.",
+          })
+        }
+        isDeleting={cancelRecurringMutation.isPending}
+        title="Cancel Recurring Schedule?"
+        message={`"${cancelScheduleTarget?.title || "This schedule"}" and all upcoming scheduled sessions in it will be cancelled. Completed history will be preserved.`}
+        confirmText="Cancel Schedule"
       />
     </div>
   );

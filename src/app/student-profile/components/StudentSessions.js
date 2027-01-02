@@ -13,6 +13,7 @@ import PortalPagination from "@/app/Components/portal-ui/PortalPagination";
 import SessionCardList from "@/app/Components/sessions/SessionCardList";
 import SessionDetailsModal from "@/app/Components/sessions/SessionDetailsModal";
 import { useStudentSessions } from "@/Hooks/useClassSessions";
+import { useSessionJoinAccess } from "@/Hooks/useRecurringSchedules";
 import useDebounce from "@/Hooks/useDebounce";
 
 export default function StudentSessions() {
@@ -43,6 +44,7 @@ export default function StudentSessions() {
   }, [activeTab, page, debouncedSearch]);
 
   const { data, isLoading, isFetching } = useStudentSessions(params);
+  const joinAccessMutation = useSessionJoinAccess();
   const sessions = data?.sessions || [];
   const summary = data?.summary || { upcoming: 0, completed: 0, cancelled: 0, total: 0 };
   const pagination = data?.pagination || { page: 1, totalPages: 1, total: 0 };
@@ -130,6 +132,7 @@ export default function StudentSessions() {
               sessions={sessions}
               role="student"
               onView={setDetailSession}
+              onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
             />
           )}
         </div>
@@ -150,6 +153,7 @@ export default function StudentSessions() {
         onClose={() => setDetailSession(null)}
         session={detailSession}
         role="student"
+        onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
       />
     </div>
   );

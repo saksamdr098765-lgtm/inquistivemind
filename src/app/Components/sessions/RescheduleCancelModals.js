@@ -124,7 +124,7 @@ export function RescheduleSessionModal({
   );
 }
 
-function CancelFormBody({ onConfirm }) {
+function CancelFormBody({ onConfirm, isFutureScope = false }) {
   const [reason, setReason] = useState("");
   return (
     <form
@@ -136,8 +136,18 @@ function CancelFormBody({ onConfirm }) {
       className="space-y-4 p-4 sm:p-6"
     >
       <p className="text-sm text-slate-600">
-        This session will be marked as <strong>cancelled</strong> and the meeting link will be
-        hidden from students. The record remains in history.
+        {isFutureScope ? (
+          <>
+            This and all <strong>future scheduled sessions</strong> in this recurring series will
+            be marked as <strong>cancelled</strong> and their Zoom meetings will be queued for
+            cancellation. Completed sessions remain untouched.
+          </>
+        ) : (
+          <>
+            This session will be marked as <strong>cancelled</strong> and the meeting link will be
+            hidden from students. The record remains in history.
+          </>
+        )}
       </p>
       <PortalTextArea
         label="Cancellation Reason (optional)"
@@ -154,15 +164,17 @@ export function CancelSessionModal({
   isOpen,
   onClose,
   session,
+  scope = "single",
   onConfirm,
   isSubmitting = false,
 }) {
+  const isFutureScope = scope === "future";
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
       size="sm"
-      title="Cancel Session"
+      title={isFutureScope ? "Cancel This & Future Sessions" : "Cancel Session"}
       subtitle={session?.title}
       actions={
         <div className="flex items-center justify-end gap-2">
@@ -177,12 +189,18 @@ export function CancelSessionModal({
             icon={XCircle}
             isLoading={isSubmitting}
           >
-            Confirm Cancel
+            {isFutureScope ? "Cancel Series Forward" : "Confirm Cancel"}
           </PortalButton>
         </div>
       }
     >
-      {isOpen && session && <CancelFormBody key={session._id} onConfirm={onConfirm} />}
+      {isOpen && session && (
+        <CancelFormBody
+          key={`${session._id}-${scope}`}
+          onConfirm={onConfirm}
+          isFutureScope={isFutureScope}
+        />
+      )}
     </Modal>
   );
 }

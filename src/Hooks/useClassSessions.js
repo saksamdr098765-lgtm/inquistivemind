@@ -118,10 +118,13 @@ export function useAdminRescheduleSession(onSuccess) {
 export function useAdminCancelSession(onSuccess) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, reason }) => adminCancelSessionApi(id, { reason }),
+    mutationFn: ({ id, reason, scope }) =>
+      adminCancelSessionApi(id, { reason, ...(scope ? { scope } : {}) }),
     onSuccess: (res) => {
       toast.success(res?.data?.message || "Session cancelled.");
       qc.invalidateQueries({ queryKey: ["class-sessions"] });
+      qc.invalidateQueries({ queryKey: ["recurring-schedules"] });
+      qc.invalidateQueries({ queryKey: ["background-jobs"] });
       if (onSuccess) onSuccess(res.data);
     },
     onError: (err) => toast.error(extractErrorMessage(err, "Failed to cancel session.")),

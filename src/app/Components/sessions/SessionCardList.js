@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  ClipboardCheck,
   Clock,
   ExternalLink,
   Eye,
@@ -82,6 +83,7 @@ export default function SessionCardList({
   onStartHost,
   onJoinClass,
   onRetryZoom,
+  onOpenAttendance,
 }) {
   const nowMs = useNowTick(30000);
   const [expandedErrors, setExpandedErrors] = useState({});
@@ -136,6 +138,11 @@ export default function SessionCardList({
           session.status !== "cancelled" &&
           (isZoomFailed || (isZoomRetrying && !session.zoom?.meetingId)) &&
           Boolean(onRetryZoom);
+
+        const canOpenAttendance =
+          (role === "admin" || role === "teacher") &&
+          session.status === "completed" &&
+          Boolean(onOpenAttendance);
 
         const linkReady =
           session.linkReady !== undefined
@@ -229,7 +236,9 @@ export default function SessionCardList({
             ? "join"
             : canRetryZoom
               ? "retry"
-              : "details";
+              : canOpenAttendance
+                ? "attendance"
+                : "details";
 
         const mobileMenuItems =
           role === "admin"
@@ -298,8 +307,273 @@ export default function SessionCardList({
         return (
           <article
             key={session._id}
-            className={`rounded-xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors hover:border-slate-300 min-w-0 ${accentClass}`}
+            className={`rounded-2xl sm:rounded-xl border border-slate-200/80 sm:border-slate-200/90 bg-white p-3.5 sm:p-4 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-colors hover:border-slate-300 min-w-0 ${accentClass}`}
           >
+            {/* Dedicated Mobile-First App Card (< 640px) */}
+            <div className="sm:hidden space-y-2.5">
+              <div className="flex items-start justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => onView?.(session)}
+                  className="min-w-0 flex-1 text-left text-[15px] font-semibold leading-snug text-slate-900 active:opacity-75 break-words"
+                >
+                  {session.title}
+                </button>
+                <PortalBadge variant={session.status} size="sm" className="shrink-0">
+                  {session.status}
+                </PortalBadge>
+              </div>
+
+              <div className="space-y-1 text-xs">
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-medium text-slate-800">
+                  <Calendar className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                  <span className="whitespace-nowrap">
+                    {formatSessionDate(session.startAt, session.timezone)}
+                  </span>
+                  <span className="text-slate-300">·</span>
+                  <span className="tabular-nums text-slate-700">
+                    {formatSessionTimeRange(
+                      session.startAt,
+                      session.endAt,
+                      session.timezone
+                    )}
+                  </span>
+                  <span className="text-[11px] font-normal text-slate-400 tabular-nums">
+                    ({session.durationMinutes}m)
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+                  {role !== "teacher" && session.teacher?.fullName && (
+                    <span className="inline-flex items-center gap-1 min-w-0 max-w-full">
+                      <User className="h-3 w-3 shrink-0 text-slate-400" />
+                      <span className="truncate font-medium text-slate-600">
+                        {session.teacher.fullName}
+                      </span>
+                    </span>
+                  )}
+                  {(role === "admin" || role === "teacher") && (
+                    <span className="inline-flex items-center gap-1 whitespace-nowrap tabular-nums">
+                      <Users className="h-3 w-3 shrink-0 text-slate-400" />
+                      {studentCount} {studentCount === 1 ? "student" : "students"}
+                    </span>
+                  )}
+                  <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                    <Video className="h-3 w-3 shrink-0 text-slate-400" />
+                    {formatPlatformLabel(session.platform)}
+                  </span>
+                </div>
+              </div>
+
+              {(session.status === "scheduled" ||
+                session.recurringSchedule ||
+                showZoomLiveBadge ||
+                (role === "admin" && isZoomFailed) ||
+                (role === "admin" && isZoomRetrying) ||
+                (role === "admin" && isZoomMissing) ||
+                ((role === "admin" || role === "teacher") && session.status === "completed")) && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {session.status === "scheduled" && (
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap ${countdownTone}`}
+                    >
+                      <Clock className="h-2.5 w-2.5 shrink-0" />
+                      {access.label}
+                    </span>
+                  )}
+                  {session.recurringSchedule && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600 whitespace-nowrap">
+                      <Repeat className="h-2.5 w-2.5 shrink-0" />
+                      Recurring
+                    </span>
+                  )}
+                  {showZoomLiveBadge && (
+                    <PortalBadge
+                      variant={zoomLiveStatus === "started" ? "live" : "completed"}
+                      size="sm"
+                      dot={zoomLiveStatus === "started"}
+                    >
+                      {zoomLiveStatus === "started" ? "Live" : "Ended"}
+                    </PortalBadge>
+                  )}
+                  {(role === "admin" || role === "teacher") &&
+                    session.zoom?.enabled &&
+                    zoomBadgeMeta &&
+                    (isZoomFailed || isZoomRetrying || role === "admin") && (
+                      <PortalBadge
+                        variant={zoomBadgeMeta.variant}
+                        size="sm"
+                        dot={zoomBadgeMeta.variant === "active" || isZoomFailed}
+                      >
+                        {zoomBadgeMeta.label}
+                      </PortalBadge>
+                    )}
+                  {role === "admin" && isZoomMissing && !isZoomFailed && !isZoomRetrying && (
+                    <PortalBadge variant="yellow" size="sm" dot={false}>
+                      No Zoom
+                    </PortalBadge>
+                  )}
+                  {(role === "admin" || role === "teacher") &&
+                    session.status === "completed" && (
+                      <PortalBadge
+                        variant={
+                          session.attendanceStatus === "approved"
+                            ? "active"
+                            : session.attendanceStatus === "submitted"
+                              ? "scheduled"
+                              : session.attendanceStatus === "rejected"
+                                ? "cancelled"
+                                : "pending"
+                        }
+                        size="sm"
+                        dot={false}
+                      >
+                        {session.attendanceStatus === "approved"
+                          ? "Verified"
+                          : session.attendanceStatus === "submitted"
+                            ? "In Review"
+                            : session.attendanceStatus === "rejected"
+                              ? "Rejected"
+                              : session.attendanceStatus === "draft"
+                                ? "Draft"
+                                : "Attendance Needed"}
+                      </PortalBadge>
+                    )}
+                </div>
+              )}
+
+              {hasZoomError && (
+                <div
+                  className={`rounded-xl px-3 py-2 text-[11px] leading-snug ${
+                    isZoomFailed
+                      ? "bg-rose-50 text-rose-800"
+                      : "bg-amber-50 text-amber-900"
+                  }`}
+                >
+                  <span className="font-semibold">
+                    {isZoomFailed ? "Zoom failed: " : `Retry ${session.zoom.retryCount || 1}: `}
+                  </span>
+                  <span className="break-words">
+                    {errorExpanded ? session.zoom.lastError : shortError}
+                  </span>
+                  {hasMoreDetails && (
+                    <button
+                      type="button"
+                      onClick={() => toggleError(session._id)}
+                      className="ml-1.5 font-semibold underline underline-offset-2"
+                    >
+                      {errorExpanded ? "Hide" : "Details"}
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {session.status === "cancelled" && session.cancellationReason && (
+                <p className="rounded-xl bg-rose-50 px-3 py-2 text-[11px] text-rose-800 break-words">
+                  <span className="font-semibold">Cancelled:</span> {session.cancellationReason}
+                </p>
+              )}
+
+              <div className="flex items-center gap-2 pt-1">
+                {showStartHost ? (
+                  <PortalButton
+                    variant="secondary"
+                    size="md"
+                    icon={Play}
+                    className="flex-1 min-h-[42px] rounded-xl"
+                    onClick={() => onStartHost(session)}
+                  >
+                    {role === "teacher" ? "Start Class" : "Start as Host"}
+                  </PortalButton>
+                ) : showJoinButton ? (
+                  onJoinClass ? (
+                    <PortalButton
+                      variant="secondary"
+                      size="md"
+                      icon={ExternalLink}
+                      className="flex-1 min-h-[42px] rounded-xl"
+                      onClick={() => onJoinClass(session)}
+                    >
+                      Join Class
+                    </PortalButton>
+                  ) : (
+                    <a
+                      href={session.meetingLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-4 text-[13px] font-medium text-white"
+                    >
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                      Join Class
+                    </a>
+                  )
+                ) : canRetryZoom ? (
+                  <PortalButton
+                    variant="secondary"
+                    size="md"
+                    icon={RefreshCw}
+                    className="flex-1 min-h-[42px] rounded-xl"
+                    onClick={() => onRetryZoom(session)}
+                  >
+                    Retry Zoom
+                  </PortalButton>
+                ) : canOpenAttendance ? (
+                  <PortalButton
+                    variant="secondary"
+                    size="md"
+                    icon={ClipboardCheck}
+                    className="flex-1 min-h-[42px] rounded-xl"
+                    onClick={() => onOpenAttendance(session)}
+                  >
+                    Open Attendance
+                  </PortalButton>
+                ) : (
+                  <PortalButton
+                    variant="outline"
+                    size="md"
+                    icon={Eye}
+                    className="flex-1 min-h-[42px] rounded-xl"
+                    onClick={() => onView?.(session)}
+                  >
+                    View details
+                  </PortalButton>
+                )}
+
+                {showTeacherComplete && (
+                  <PortalButton
+                    variant="outline"
+                    size="md"
+                    icon={CheckCircle2}
+                    className="min-h-[42px] rounded-xl"
+                    onClick={() => onComplete(session)}
+                  >
+                    Complete
+                  </PortalButton>
+                )}
+
+                {showPreparing && (
+                  <span
+                    className={`inline-flex min-h-[42px] items-center rounded-xl px-2.5 text-[11px] font-medium whitespace-nowrap ${
+                      showLinkError
+                        ? "bg-rose-50 text-rose-700"
+                        : "bg-amber-50 text-amber-800"
+                    }`}
+                  >
+                    {showLinkError ? (role === "admin" ? "Failed" : "Unavailable") : "Preparing…"}
+                  </span>
+                )}
+
+                {role === "admin" && (
+                  <SessionActionsMenu
+                    items={mobileMenuItems}
+                    ariaLabel={`More actions for ${session.title}`}
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* Approved Desktop Layout (>= 640px) — preserved verbatim */}
+            <div className="hidden sm:block">
             {/* Top section: Title + Status badges + Desktop Actions */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 flex-1 space-y-2">
@@ -362,6 +636,32 @@ export default function SessionCardList({
                       {zoomLiveStatus === "started" ? "In Zoom Meeting" : "Zoom Ended"}
                     </PortalBadge>
                   )}
+                  {(role === "admin" || role === "teacher") &&
+                    session.status === "completed" && (
+                      <PortalBadge
+                        variant={
+                          session.attendanceStatus === "approved"
+                            ? "active"
+                            : session.attendanceStatus === "submitted"
+                              ? "scheduled"
+                              : session.attendanceStatus === "rejected"
+                                ? "cancelled"
+                                : "pending"
+                        }
+                        size="sm"
+                        dot={false}
+                      >
+                        {session.attendanceStatus === "approved"
+                          ? "Attendance Verified"
+                          : session.attendanceStatus === "submitted"
+                            ? "Attendance Review"
+                            : session.attendanceStatus === "rejected"
+                              ? "Attendance Rejected"
+                              : session.attendanceStatus === "draft"
+                                ? "Attendance Draft"
+                                : "Attendance Needed"}
+                      </PortalBadge>
+                    )}
                 </div>
               </div>
 
@@ -436,6 +736,17 @@ export default function SessionCardList({
                     onClick={() => onComplete(session)}
                   >
                     Complete
+                  </PortalButton>
+                )}
+
+                {canOpenAttendance && (
+                  <PortalButton
+                    variant="secondary"
+                    size="sm"
+                    icon={ClipboardCheck}
+                    onClick={() => onOpenAttendance(session)}
+                  >
+                    Open Attendance
                   </PortalButton>
                 )}
 
@@ -634,6 +945,16 @@ export default function SessionCardList({
                 >
                   Retry Zoom
                 </PortalButton>
+              ) : canOpenAttendance ? (
+                <PortalButton
+                  variant="secondary"
+                  size="md"
+                  icon={ClipboardCheck}
+                  className="flex-1 min-h-[42px]"
+                  onClick={() => onOpenAttendance(session)}
+                >
+                  Open Attendance
+                </PortalButton>
               ) : (
                 <PortalButton
                   variant="outline"
@@ -680,6 +1001,7 @@ export default function SessionCardList({
                   ariaLabel={`More actions for ${session.title}`}
                 />
               )}
+            </div>
             </div>
           </article>
         );

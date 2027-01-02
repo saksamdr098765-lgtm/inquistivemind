@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   CalendarClock,
@@ -16,7 +17,6 @@ import {
 } from "lucide-react";
 import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalStatCard from "@/app/Components/portal-ui/PortalStatCard";
-import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalTabs from "@/app/Components/portal-ui/PortalTabs";
 import PortalButton from "@/app/Components/portal-ui/PortalButton";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
@@ -24,6 +24,8 @@ import PortalSelect from "@/app/Components/portal-ui/PortalSelect";
 import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
 import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 import PortalPagination from "@/app/Components/portal-ui/PortalPagination";
+import MobileBottomSheet from "@/app/Components/portal-ui/MobileBottomSheet";
+import MobileSegmentedControl from "@/app/Components/portal-ui/MobileSegmentedControl";
 import DeleteConfirmModal from "@/app/Components/portal-ui/DeleteConfirmModal";
 import SessionCardList from "@/app/Components/sessions/SessionCardList";
 import SessionDetailsModal from "@/app/Components/sessions/SessionDetailsModal";
@@ -61,6 +63,7 @@ import {
 import useDebounce from "@/Hooks/useDebounce";
 
 export default function AdminSessionsPage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("upcoming");
   const [searchInput, setSearchInput] = useState("");
   const [teacherFilter, setTeacherFilter] = useState("all");
@@ -71,6 +74,7 @@ export default function AdminSessionsPage() {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [page, setPage] = useState(1);
 
   const [formOpen, setFormOpen] = useState(false);
@@ -260,7 +264,128 @@ export default function AdminSessionsPage() {
   };
 
   return (
-    <div className="space-y-5 pb-10 min-w-0">
+    <div className="space-y-3.5 sm:space-y-5 pb-10 min-w-0">
+      {/* Compact Mobile Header (< 640px) */}
+      <div className="sm:hidden space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 leading-tight">
+              Classes &amp; Sessions
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+              {summary.upcoming} upcoming · {summary.completed} completed · {summary.cancelled} cancelled
+            </p>
+          </div>
+          <PortalButton
+            variant="secondary"
+            size="sm"
+            icon={Plus}
+            onClick={handleOpenCreate}
+            className="shrink-0 min-h-[38px] rounded-xl px-3"
+          >
+            New
+          </PortalButton>
+        </div>
+
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button
+            type="button"
+            onClick={handleOpenCreateRecurring}
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 text-xs font-medium text-slate-700 active:bg-slate-200 whitespace-nowrap"
+          >
+            <Repeat className="h-3.5 w-3.5 text-slate-500" />
+            Recurring
+          </button>
+          <button
+            type="button"
+            onClick={() => setJobsModalOpen(true)}
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 text-xs font-medium text-slate-700 active:bg-slate-200 whitespace-nowrap"
+          >
+            <Settings2 className="h-3.5 w-3.5 text-slate-500" />
+            Zoom Jobs
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab(activeTab === "all" ? "upcoming" : "all");
+              setPage(1);
+            }}
+            className={`inline-flex min-h-[34px] shrink-0 items-center rounded-full px-3 text-xs font-medium whitespace-nowrap ${
+              activeTab === "all"
+                ? "bg-slate-900 text-white"
+                : "bg-slate-100 text-slate-700 active:bg-slate-200"
+            }`}
+          >
+            All ({summary.total})
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab(activeTab === "recurring" ? "upcoming" : "recurring");
+              setPage(1);
+            }}
+            className={`inline-flex min-h-[34px] shrink-0 items-center rounded-full px-3 text-xs font-medium whitespace-nowrap ${
+              activeTab === "recurring"
+                ? "bg-slate-900 text-white"
+                : "bg-slate-100 text-slate-700 active:bg-slate-200"
+            }`}
+          >
+            Series
+          </button>
+        </div>
+
+        <MobileSegmentedControl
+          layoutId="admin-sessions-seg"
+          value={["upcoming", "completed", "cancelled"].includes(activeTab) ? activeTab : ""}
+          onChange={(tab) => {
+            setActiveTab(tab);
+            setPage(1);
+          }}
+          options={[
+            { id: "upcoming", label: "Upcoming", count: summary.upcoming },
+            { id: "completed", label: "Completed", count: summary.completed },
+            { id: "cancelled", label: "Cancelled", count: summary.cancelled },
+          ]}
+        />
+
+        {activeTab !== "recurring" && (
+          <div className="flex items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <PortalInput
+                icon={Search}
+                aria-label="Search sessions"
+                placeholder="Search sessions..."
+                value={searchInput}
+                onChange={(e) => {
+                  setSearchInput(e.target.value);
+                  setPage(1);
+                }}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileFiltersOpen(true)}
+              aria-label="Open filters"
+              className={`relative flex h-[40px] shrink-0 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
+                activeFilterCount > 0
+                  ? "border-slate-900 bg-slate-900 text-white"
+                  : "border-slate-200 bg-white text-slate-700 active:bg-slate-50"
+              }`}
+            >
+              <Filter className="h-3.5 w-3.5 shrink-0" />
+              <span>Filter</span>
+              {activeFilterCount > 0 && (
+                <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-yellow-400 px-1 text-[10px] font-bold text-slate-950 tabular-nums">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Approved Desktop Header & Stats (>= 640px) — preserved verbatim */}
+      <div className="hidden sm:block space-y-5">
       <PortalPageHeader
         title="Classes & Sessions"
         description="Schedule one-time or recurring sessions with timezone accuracy, conflict prevention, and Zoom sync."
@@ -326,6 +451,7 @@ export default function AdminSessionsPage() {
           colorScheme="yellow"
           icon={<Layers className="h-4 w-4" />}
         />
+      </div>
       </div>
 
       {(summary.zoomFailed > 0 || summary.zoomMissing > 0) && (
@@ -404,8 +530,9 @@ export default function AdminSessionsPage() {
         </div>
       )}
 
-      <PortalCard className="p-0">
-        <div className="relative rounded-t-xl px-2 pt-1.5 sm:px-4 sm:pt-2">
+      {/* Desktop PortalCard wrapper kept verbatim; flat borderless flow on mobile */}
+      <div className="sm:rounded-xl sm:border sm:border-slate-200/90 sm:bg-white sm:shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+        <div className="hidden sm:block relative rounded-t-xl px-2 pt-1.5 sm:px-4 sm:pt-2">
           <PortalTabs
             tabs={tabs}
             activeTab={activeTab}
@@ -422,7 +549,7 @@ export default function AdminSessionsPage() {
         </div>
 
         {activeTab !== "recurring" && (
-          <div className="space-y-3 border-b border-slate-200/80 bg-slate-50/40 p-3 sm:p-4">
+          <div className="hidden sm:block space-y-3 border-b border-slate-200/80 bg-slate-50/40 p-3 sm:p-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="flex-1 min-w-0">
               <PortalInput
@@ -566,7 +693,7 @@ export default function AdminSessionsPage() {
         </div>
         )}
 
-        <div className={`p-4 space-y-4 ${activeTab !== "recurring" && isFetching && !isLoading ? "opacity-75 transition-opacity" : ""}`}>
+        <div className={`sm:p-4 space-y-4 ${activeTab !== "recurring" && isFetching && !isLoading ? "opacity-75 transition-opacity" : ""}`}>
           {activeTab === "recurring" ? (
             recurringLoading ? (
               <div className="space-y-3">
@@ -626,10 +753,13 @@ export default function AdminSessionsPage() {
               onStartHost={(s) => hostAccessMutation.mutate(s._id)}
               onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
               onRetryZoom={(s) => retryZoomMutation.mutate(s._id)}
+              onOpenAttendance={(s) =>
+                router.push(`/admin-panel/attendance?sessionId=${s._id}`)
+              }
             />
           )}
         </div>
-      </PortalCard>
+      </div>
 
       {activeTab !== "recurring" && (
         <PortalPagination
@@ -722,6 +852,10 @@ export default function AdminSessionsPage() {
         onStartHost={(s) => hostAccessMutation.mutate(s._id)}
         onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
         onRetryZoom={(s) => retryZoomMutation.mutate(s._id)}
+        onOpenAttendance={(s) => {
+          setDetailSession(null);
+          router.push(`/admin-panel/attendance?sessionId=${s._id}`);
+        }}
       />
 
       <RescheduleSessionModal
@@ -772,6 +906,143 @@ export default function AdminSessionsPage() {
         message={`"${cancelScheduleTarget?.title || "This schedule"}" and all upcoming scheduled sessions in it will be cancelled. Completed history will be preserved.`}
         confirmText="Cancel Schedule"
       />
+
+      <MobileBottomSheet
+        isOpen={mobileFiltersOpen}
+        onClose={() => setMobileFiltersOpen(false)}
+        title="Filter Sessions"
+        subtitle={
+          activeFilterCount > 0
+            ? `${activeFilterCount} active filter${activeFilterCount === 1 ? "" : "s"}`
+            : "Narrow down by teacher, student, course, or date"
+        }
+        footer={
+          <div className="flex items-center gap-2">
+            <PortalButton
+              variant="outline"
+              size="md"
+              className="flex-1 min-h-[44px] rounded-xl"
+              onClick={() => {
+                resetFilters();
+                setMobileFiltersOpen(false);
+              }}
+            >
+              Reset
+            </PortalButton>
+            <PortalButton
+              variant="secondary"
+              size="md"
+              className="flex-1 min-h-[44px] rounded-xl"
+              onClick={() => setMobileFiltersOpen(false)}
+            >
+              Apply Filters
+            </PortalButton>
+          </div>
+        }
+      >
+        <div className="space-y-3.5">
+          <PortalSelect
+            label="Teacher"
+            value={teacherFilter}
+            onChange={(e) => {
+              setTeacherFilter(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="all">All teachers</option>
+            {safeOptions.teachers.map((t) => (
+              <option key={t._id} value={t._id}>
+                {t.fullName}
+              </option>
+            ))}
+          </PortalSelect>
+
+          <PortalSelect
+            label="Student"
+            value={studentFilter}
+            onChange={(e) => {
+              setStudentFilter(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="all">All students</option>
+            {safeOptions.students.map((s) => (
+              <option key={s._id} value={s._id}>
+                {s.fullName}
+              </option>
+            ))}
+          </PortalSelect>
+
+          <PortalSelect
+            label="Course"
+            value={courseFilter}
+            onChange={(e) => {
+              setCourseFilter(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="all">All courses</option>
+            {safeOptions.courses.map((c) => (
+              <option key={c._id} value={c._id}>
+                {c.title}
+              </option>
+            ))}
+          </PortalSelect>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            <PortalInput
+              label="From Date"
+              type="date"
+              value={dateFrom}
+              onChange={(e) => {
+                setDateFrom(e.target.value);
+                setPage(1);
+              }}
+            />
+            <PortalInput
+              label="To Date"
+              type="date"
+              value={dateTo}
+              onChange={(e) => {
+                setDateTo(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+
+          <PortalSelect
+            label="Zoom Status"
+            value={zoomStatusFilter}
+            onChange={(e) => {
+              setZoomStatusFilter(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="all">All Zoom states</option>
+            <option value="issues">Failed or retrying</option>
+            <option value="failed">Failed only</option>
+            <option value="retrying">Retrying</option>
+            <option value="missing">No Zoom meeting</option>
+            <option value="synced">Zoom synced</option>
+          </PortalSelect>
+
+          {activeTab === "all" && (
+            <PortalSelect
+              label="Status"
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="all">All statuses</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </PortalSelect>
+          )}
+        </div>
+      </MobileBottomSheet>
     </div>
   );
 }

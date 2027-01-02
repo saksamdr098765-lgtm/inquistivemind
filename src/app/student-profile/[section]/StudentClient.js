@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Dashboard from "../components/Dashboard";
 import Courses from "../components/Courses";
 import StudentSessions from "../components/StudentSessions";
+import StudentAttendance from "../components/StudentAttendance";
 import LiveClasses from "../components/LiveClasses";
 import Batches from "../components/Batches";
 import Settings from "../components/Settings";
@@ -38,6 +39,7 @@ export default function StudentPortal({ section }) {
       {section === "profile" && <Profile user={user} profile={profile} />}
       {section === "courses" && <Courses />}
       {section === "sessions" && <StudentSessions />}
+      {section === "attendance" && <StudentAttendance />}
       {section === "classes" && (
         <Suspense fallback={<PortalSkeleton type="card" />}>
           <LiveClasses />

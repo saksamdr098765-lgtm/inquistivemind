@@ -1,15 +1,16 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { CalendarClock, CheckCircle2, History, Layers, Search, XCircle } from "lucide-react";
 import PortalPageHeader from "@/app/Components/portal-ui/PortalPageHeader";
 import PortalStatCard from "@/app/Components/portal-ui/PortalStatCard";
-import PortalCard from "@/app/Components/portal-ui/PortalCard";
 import PortalTabs from "@/app/Components/portal-ui/PortalTabs";
 import PortalInput from "@/app/Components/portal-ui/PortalInput";
 import PortalEmptyState from "@/app/Components/portal-ui/PortalEmptyState";
 import PortalSkeleton from "@/app/Components/portal-ui/PortalSkeleton";
 import PortalPagination from "@/app/Components/portal-ui/PortalPagination";
+import MobileSegmentedControl from "@/app/Components/portal-ui/MobileSegmentedControl";
 import SessionCardList from "@/app/Components/sessions/SessionCardList";
 import SessionDetailsModal from "@/app/Components/sessions/SessionDetailsModal";
 import { useAdminCompleteSession, useTeacherSessions } from "@/Hooks/useClassSessions";
@@ -17,6 +18,7 @@ import { useSessionJoinAccess, useZoomHostAccess } from "@/Hooks/useRecurringSch
 import useDebounce from "@/Hooks/useDebounce";
 
 export default function TeacherSessions() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("upcoming");
   const [searchInput, setSearchInput] = useState("");
   const [page, setPage] = useState(1);
@@ -59,7 +61,66 @@ export default function TeacherSessions() {
   ];
 
   return (
-    <div className="space-y-5 pb-10 min-w-0">
+    <div className="space-y-3.5 sm:space-y-5 pb-10 min-w-0">
+      {/* Compact Mobile Header (< 640px) */}
+      <div className="sm:hidden space-y-3">
+        <div className="flex items-end justify-between gap-2">
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold tracking-tight text-slate-900 leading-tight">
+              My Sessions
+            </h1>
+            <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+              {summary.upcoming} upcoming · {summary.completed} completed · {summary.cancelled} cancelled
+            </p>
+          </div>
+        </div>
+
+        <MobileSegmentedControl
+          layoutId="teacher-sessions-seg"
+          value={activeTab === "all" ? "" : activeTab}
+          onChange={(tab) => {
+            setActiveTab(tab);
+            setPage(1);
+          }}
+          options={[
+            { id: "upcoming", label: "Upcoming", count: summary.upcoming },
+            { id: "previous", label: "Previous" },
+            { id: "cancelled", label: "Cancelled", count: summary.cancelled },
+          ]}
+        />
+
+        <div className="flex items-center gap-2">
+          <div className="min-w-0 flex-1">
+            <PortalInput
+              icon={Search}
+              aria-label="Search assigned sessions"
+              placeholder="Search sessions..."
+              value={searchInput}
+              onChange={(e) => {
+                setSearchInput(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab(activeTab === "all" ? "upcoming" : "all");
+              setPage(1);
+            }}
+            className={`shrink-0 rounded-lg px-3 min-h-[40px] text-xs font-medium transition-colors whitespace-nowrap ${
+              activeTab === "all"
+                ? "bg-slate-900 text-white"
+                : "bg-slate-100 text-slate-700 active:bg-slate-200"
+            }`}
+          >
+            All ({summary.total})
+          </button>
+        </div>
+      </div>
+
+      {/* Approved Desktop Header & Stats (>= 640px) — preserved verbatim */}
+      <div className="hidden sm:block space-y-5">
       <PortalPageHeader
         title="My Sessions"
         description="View your upcoming and previous assigned classes, schedules, and student lists."
@@ -91,9 +152,11 @@ export default function TeacherSessions() {
           />
         </div>
       </div>
+      </div>
 
-      <PortalCard className="p-0 overflow-hidden">
-        <div className="px-4 pt-2">
+      {/* Desktop PortalCard wrapper kept verbatim; flat borderless flow on mobile */}
+      <div className="sm:rounded-xl sm:border sm:border-slate-200/90 sm:bg-white sm:shadow-[0_1px_2px_rgba(15,23,42,0.03)] sm:overflow-hidden">
+        <div className="hidden sm:block px-4 pt-2">
           <PortalTabs
             tabs={tabs}
             activeTab={activeTab}
@@ -104,7 +167,7 @@ export default function TeacherSessions() {
           />
         </div>
 
-        <div className="border-b border-slate-200/80 bg-slate-50/40 p-4">
+        <div className="hidden sm:block border-b border-slate-200/80 bg-slate-50/40 p-4">
           <PortalInput
             icon={Search}
             aria-label="Search assigned sessions"
@@ -117,7 +180,7 @@ export default function TeacherSessions() {
           />
         </div>
 
-        <div className={`p-4 ${isFetching && !isLoading ? "opacity-75 transition-opacity" : ""}`}>
+        <div className={`sm:p-4 ${isFetching && !isLoading ? "opacity-75 transition-opacity" : ""}`}>
           {isLoading ? (
             <div className="space-y-3">
               <PortalSkeleton type="card" />
@@ -137,10 +200,13 @@ export default function TeacherSessions() {
               onStartHost={(s) => hostAccessMutation.mutate(s._id)}
               onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
               onComplete={(s) => completeMutation.mutate(s._id)}
+              onOpenAttendance={(s) =>
+                router.push(`/teacher-profile/attendance?sessionId=${s._id}`)
+              }
             />
           )}
         </div>
-      </PortalCard>
+      </div>
 
       <PortalPagination
         page={pagination.page}
@@ -160,6 +226,10 @@ export default function TeacherSessions() {
         onStartHost={(s) => hostAccessMutation.mutate(s._id)}
         onJoinClass={(s) => joinAccessMutation.mutate(s._id)}
         onComplete={(s) => completeMutation.mutate(s._id)}
+        onOpenAttendance={(s) => {
+          setDetailSession(null);
+          router.push(`/teacher-profile/attendance?sessionId=${s._id}`);
+        }}
       />
     </div>
   );

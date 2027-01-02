@@ -7,6 +7,7 @@ import {
   Handshake,
   Users,
   CalendarClock,
+  ClipboardCheck,
   BookOpen,
   UserCircle,
   Settings,
@@ -41,6 +42,11 @@ const adminNavGroups = [
         name: "Classes & Sessions",
         href: "/admin-panel/sessions",
         icon: CalendarClock,
+      },
+      {
+        name: "Attendance",
+        href: "/admin-panel/attendance",
+        icon: ClipboardCheck,
       },
       {
         name: "Courses & Batches",

@@ -64,10 +64,14 @@ export default function Modal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
-            className={`relative z-10 flex max-h-[92vh] sm:max-h-[90vh] w-full flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl border border-slate-200 bg-white shadow-2xl ${
+            className={`relative z-10 flex max-h-[94dvh] sm:max-h-[90vh] w-full flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border border-slate-200 bg-white shadow-2xl ${
               sizes[size] || sizes.md
             }`}
           >
+            <div className="flex shrink-0 justify-center pt-2 sm:hidden">
+              <span aria-hidden="true" className="h-1 w-10 rounded-full bg-slate-300" />
+            </div>
+
             {(title || subtitle) && (
               <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200/80 bg-white px-4 py-3.5 sm:px-6 sm:py-4">
                 <div className="min-w-0">
@@ -108,7 +112,7 @@ export default function Modal({
             </div>
 
             {actions && (
-              <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200/80 bg-slate-50/70 px-4 py-3 sm:flex-row sm:justify-end sm:px-6 sm:py-3.5">
+              <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-200/80 bg-white sm:bg-slate-50/70 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end sm:px-6 sm:py-3.5">
                 {actions}
               </div>
             )}

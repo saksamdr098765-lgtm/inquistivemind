@@ -26,6 +26,24 @@ export function useAdminSessions(params = {}) {
       return res.data;
     },
     placeholderData: keepPreviousData,
+    // Auto-poll every 3s only while Zoom jobs are actively in flight (stops once synced/failed)
+    refetchInterval: (query) => {
+      const list = query.state.data?.sessions || [];
+      const hasInFlight = list.some(
+        (s) =>
+          s.platform === "zoom" &&
+          s.status !== "cancelled" &&
+          ["pending", "creating", "update_pending", "cancellation_pending"].includes(
+            s.zoom?.status
+          ) &&
+          !(
+            s.zoom?.status === "pending" &&
+            Number(s.zoom?.retryCount || 0) > 0 &&
+            s.zoom?.lastError
+          )
+      );
+      return hasInFlight ? 3000 : false;
+    },
   });
 }
 

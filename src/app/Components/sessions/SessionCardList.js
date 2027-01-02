@@ -100,10 +100,20 @@ export default function SessionCardList({
           session.zoom?.status === "pending" &&
           Number(session.zoom?.retryCount || 0) > 0 &&
           Boolean(session.zoom?.lastError);
+        const isZoomInFlight =
+          isZoomSession &&
+          session.status !== "cancelled" &&
+          !session.zoom?.meetingId &&
+          ["pending", "creating"].includes(session.zoom?.status) &&
+          !isZoomRetrying &&
+          !isZoomFailed &&
+          nowMs - new Date(session.updatedAt || session.createdAt || 0).getTime() <
+            2 * 60 * 1000;
         const isZoomMissing =
           isZoomSession &&
           session.status === "scheduled" &&
-          !session.zoom?.meetingId;
+          !session.zoom?.meetingId &&
+          !isZoomInFlight;
         const zoomLiveStatus = session.zoom?.liveStatus || "waiting";
         const showZoomLiveBadge =
           (role === "admin" || role === "teacher") &&

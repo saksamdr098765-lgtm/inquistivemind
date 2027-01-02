@@ -266,10 +266,14 @@ function SessionFormBody({ initialSession, options, onSubmit, isEditing }) {
           label="Meeting Link (optional)"
           name="meetingLink"
           type="url"
-          placeholder="https://zoom.us/j/..."
+          placeholder={form.platform === "zoom" ? "Auto-created if left blank" : "https://..."}
           value={form.meetingLink}
           onChange={(e) => updateField("meetingLink", e.target.value)}
-          helperText="Optional now; automated Zoom links will arrive in Phase 2."
+          helperText={
+            form.platform === "zoom"
+              ? "Optional — leave blank to auto-create a Zoom meeting link."
+              : "Optional — paste your meeting link (http or https)."
+          }
         />
       </div>
 
